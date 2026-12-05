@@ -211,7 +211,22 @@ class Site:
             raise BuildError(f"{where}: title and meta description are required")
         block = [self.seo_links(alternates)]
         if "application/ld+json" not in text:
-            block.append(json_ld([self.web_page_node(url, tag, html.unescape(parsed.title).strip(), parsed.description)]))
+            graph = [self.web_page_node(url, tag, html.unescape(parsed.title).strip(), parsed.description)]
+            if page["id"] == "support":
+                # The verified browser chat is the contact channel, not an invented mailbox (5 Dec 2026, NIK-863).
+                organization_id = f"{self.origin}/#organization"
+                contact_id = f"{url}#contact"
+                graph[0]["publisher"] = {"@id": organization_id}
+                graph.extend([
+                    {"@type": "Organization", "@id": organization_id, "name": "731labs",
+                     "alternateName": "InvoiceSnap", "url": f"{self.origin}/",
+                     "logo": f"{self.origin}/assets/invoicesnap-icon.png",
+                     "sameAs": ["https://apps.apple.com/app/id6759242022"],
+                     "contactPoint": {"@id": contact_id}},
+                    {"@type": "ContactPoint", "@id": contact_id, "contactType": "customer support",
+                     "url": "https://app.invoicesnap.work/support/chat"},
+                ])
+            block.append(json_ld(graph))
         if text.count("</head>") != 1:
             raise BuildError(f"{where}: expected exactly one </head>")
         return text.replace("</head>", "  " + "\n  ".join(block) + "\n</head>")
