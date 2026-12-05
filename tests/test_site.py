@@ -12,6 +12,7 @@ No mocks. Fixture text is throwaway; it never goes live.
 """
 from __future__ import annotations
 
+import datetime as dt
 import json
 import re
 import shutil
@@ -23,6 +24,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES, LOCALES = 36, 39
+# NIK-863, 5 Dec 2026: copied live review checks must not be in the fixture's future.
+TODAY = dt.datetime.now(dt.timezone.utc).date()
+FIRST_DAY = TODAY.isoformat()
+LATER_DAY = (TODAY + dt.timedelta(days=46)).isoformat()
+LAST_DAY = (TODAY + dt.timedelta(days=57)).isoformat()
 failures: list[str] = []
 
 
@@ -107,7 +113,7 @@ def mutations(out: Path) -> list[tuple[str, str, object]]:
         ("WebPage name differs", "WebPage name", lambda: sub(de, '"name": "Fixture 0 de"', '"name": "Other"')),
         ("duplicate title", "same title", lambda: sub(de, "<title>Fixture 0 de</title>", "<title>Fixture 1 de</title>")),
         ("URL missing from sitemap", "not in a sitemap", lambda: sub(out / "sitemap-de.xml", "/de/fixture-0/", "/de/fixture-0-nope/")),
-        ("URL in wrong sitemap", "is listed in", lambda: sub(out / "sitemap-fr.xml", "/fr/fixture-1/", "/de/fixture-1/") or sub(out / "sitemap-de.xml", "  <url><loc>https://invoicesnap.work/de/fixture-1/</loc><lastmod>2026-11-09</lastmod></url>\n", "")),
+        ("URL in wrong sitemap", "is listed in", lambda: sub(out / "sitemap-fr.xml", "/fr/fixture-1/", "/de/fixture-1/") or sub(out / "sitemap-de.xml", f"  <url><loc>https://invoicesnap.work/de/fixture-1/</loc><lastmod>{FIRST_DAY}</lastmod></url>\n", "")),
         ("sitemap is not an index", "not a sitemap index", lambda: shutil.copy(out / "sitemap-en.xml", out / "sitemap.xml")),
         ("internal link with query", "query string", lambda: sub(de, 'href="/privacy/"', 'href="/privacy/?utm_source=x"')),
         ("broken internal link", "HTTP 404", lambda: sub(de, 'href="/privacy/"', 'href="/nope/"')),
@@ -129,7 +135,7 @@ def main() -> int:
         privacy_seed_date = json.loads((data / "lastmod.json").read_text(encoding="utf-8"))["/privacy/"]["lastmod"]
         # 1. full scale
         started = time.time()
-        result = build(data, out, "--today", "2026-11-09")
+        result = build(data, out, "--today", FIRST_DAY)
         expect("fixture builds", result.returncode == 0, result.stderr)
         built = time.time() - started
         started = time.time()
@@ -147,29 +153,29 @@ def main() -> int:
 
         # 2. lastmod
         first = lastmods(out)
-        result = build(data, out, "--today", "2026-12-25", "--check")
+        result = build(data, out, "--today", LATER_DAY, "--check")
         expect("second build with no change: --check passes on a later day", result.returncode == 0, result.stderr)
         expect("second build keeps every lastmod", lastmods(out) == first, "")
         expect("old page keeps its real date", first["https://invoicesnap.work/privacy/"] == privacy_seed_date, str(first.get("https://invoicesnap.work/privacy/")))
         page_file = data / "pages" / "fixture-3.json"
         original = page_file.read_text(encoding="utf-8")
         page_file.write_text(original.replace("Line 2 of page 3 in de", "Line 2 of page 3 in DE changed"), encoding="utf-8")
-        result = build(data, out, "--today", "2026-12-25", "--check")
+        result = build(data, out, "--today", LATER_DAY, "--check")
         expect("--check fails on changed text and says the fix", result.returncode == 1 and "Run: python3 build.py" in result.stderr, result.stderr)
-        build(data, out, "--today", "2026-12-25")
+        build(data, out, "--today", LATER_DAY)
         moved = {u for u, m in lastmods(out).items() if first.get(u) != m}
         expect("only the changed page moves", moved == {"https://invoicesnap.work/de/fixture-3/"}, str(sorted(moved))[:300])
         page_file.write_text(original, encoding="utf-8")
-        build(data, out, "--today", "2026-11-09")
+        build(data, out, "--today", FIRST_DAY)
         one = json.loads(original)
         sibling_lang = one["locales"].pop("vi")
         page_file.write_text(json.dumps(one), encoding="utf-8")
         before_removal = lastmods(out)
-        build(data, out, "--today", "2027-01-05")
+        build(data, out, "--today", LAST_DAY)
         moved = {u for u, m in lastmods(out).items() if before_removal.get(u) != m}
         expect("a language list change moves no sibling date", not moved and sibling_lang, str(sorted(moved))[:300])
         page_file.write_text(original, encoding="utf-8")
-        build(data, out, "--today", "2026-11-09")
+        build(data, out, "--today", FIRST_DAY)
 
         # 3. each check can fail
         pristine = tmp_path / "pristine"
