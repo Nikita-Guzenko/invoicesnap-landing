@@ -162,10 +162,14 @@ class ReportingTests(unittest.TestCase):
         self.assertEqual(json.loads(last[last.index('--params') + 1])['range'], 'weekly!A2')
 
     def test_locale_prefixes_and_provider_rows(self):
-        self.assertEqual(report.locale_for_path('/en-GB/invoice-generator/'), 'en-GB')
+        # Real live prefixes from data/locales.json (lowercase), NIK-865: the old test used /en-GB/, which is not a live URL.
+        self.assertEqual(report.locale_for_path('/en-gb/invoice-generator/'), 'en-GB')
+        self.assertEqual(report.locale_for_path('https://invoicesnap.work/pt-br/estimate-generator/'), 'pt-BR')
+        self.assertEqual(report.locale_for_path('/zh-hant/estimate-template/plumbing/'), 'zh-Hant')
+        self.assertEqual(report.locale_for_path('/ja/'), 'ja')
         self.assertEqual(report.locale_for_path('/de/'), 'de')
         self.assertEqual(report.locale_for_path('/invoice-generator/'), 'en')
-        for path in ('/fr-CA/outils/', '/pt-BR/', 'https://app.invoicesnap.work/de/', '/zz/'):
+        for path in ('/fr-CA/outils/', '/en-GB/quote/', '/ru/', 'https://app.invoicesnap.work/de/', '/zz/'):
             self.assertIsNone(report.locale_for_path(path))
         def boundary(request, timeout):
             body = json.loads(request.data) if 'oauth2' not in request.full_url else {}
@@ -176,22 +180,22 @@ class ReportingTests(unittest.TestCase):
                 self.assertEqual(filters[0]['filter']['stringFilter']['value'], report.SITE_HOST)
                 self.assertIn('notExpression', filters[-1])
                 historic = body['dateRanges'][0]['startDate'] == str(report.FUNNEL_SINCE)
-                rows = [('/en-GB/quote/', 'tool_used', '3'), ('/fr-CA/outils/', 'tool_used', '90')]
+                rows = [('/en-gb/quote/', 'tool_used', '3'), ('/fr-CA/outils/', 'tool_used', '90')]
                 if historic:
-                    rows += [('/en-GB/quote/', 'tool_download', '1')]
+                    rows += [('/en-gb/quote/', 'tool_download', '1')]
                 data = {'metadata': {'timeZone': 'UTC'}, 'rowCount': len(rows), 'rows': [
                     {'dimensionValues': [{'value': path}, {'value': event}],
                      'metricValues': [{'value': value}]} for path, event, value in rows]}
             else:
                 self.assertEqual(body['dimensions'], ['page'])
-                data = {'rows': [{'keys': ['https://invoicesnap.work/en-GB/quote/'], 'clicks': 2, 'impressions': 9},
+                data = {'rows': [{'keys': ['https://invoicesnap.work/en-gb/quote/'], 'clicks': 2, 'impressions': 9},
                                  {'keys': ['https://app.invoicesnap.work/'], 'clicks': 100, 'impressions': 100}]}
             return contextlib.closing(io.BytesIO(json.dumps(data).encode()))
         locale_env = dict(ENV, GOOGLE_SEARCH_CONSOLE_CLIENT_ID='test',
                           GOOGLE_SEARCH_CONSOLE_CLIENT_SECRET='test', GOOGLE_SEARCH_CONSOLE_REFRESH_TOKEN='test')
         with patch.dict(os.environ, locale_env, clear=True), patch('urllib.request.urlopen', boundary):
             values = report.per_locale(dt.date(2026, 11, 23), dt.date(2026, 11, 29), False)
-        self.assertEqual(len(values), 9)
+        self.assertEqual(len(values), 17)
         self.assertEqual(values['en-GB']['tool_used']['count'], 3)
         self.assertEqual(values['en-GB']['tool_download']['count'], 0)  # Actual historical delivery proved.
         self.assertEqual(values['en-GB']['search']['impressions'], 9)
