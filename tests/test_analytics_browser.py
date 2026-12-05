@@ -47,10 +47,13 @@ def decoded(raw):
 with sync_playwright() as p:
     exe=glob.glob(str(Path.home()/'.cache/ms-playwright/chromium-1200/chrome-linux*/chrome'))[0]
     browser=p.chromium.launch(executable_path=exe,args=['--host-resolver-rules=MAP invoicesnap.work 127.0.0.1:8738'])
+    violations=[]
     def context(zone='America/Chicago'):
         c=browser.new_context(ignore_https_errors=True,user_agent=UA,timezone_id=zone)
         c.add_init_script("Object.defineProperty(navigator,'webdriver',{get:()=>false})")
         c.add_init_script(CAPTURE)
+        c.add_init_script("document.addEventListener('securitypolicyviolation', e => console.error('CSP_VIOLATION '+e.effectiveDirective+' '+e.blockedURI))")
+        c.on('console', lambda msg: violations.append(msg.text) if msg.text.startswith('CSP_VIOLATION') else None)
         if OLD:
             source=subprocess.check_output(['git','show','2c8aa9a:src/static/assets/ga.js'],cwd=ROOT,text=True)
             c.route('**/assets/ga.js',lambda route:route.fulfill(body=source,content_type='application/javascript'))
@@ -107,4 +110,6 @@ with sync_playwright() as p:
     pg.wait_for_timeout(3000);pg.locator('[data-cookie-settings]').first.click();pg.locator('[data-consent=granted]').click()
     pg.wait_for_function('window.posthog && posthog.__loaded');assert not pg.evaluate('posthog.has_opted_out_capturing()')
     c.close();print('PASS Accept/Decline during script load then Accept recovery',flush=True)
+    assert not violations, violations
+    print("PASS zero CSP violations across consent, analytics and replay", flush=True)
     browser.close()
