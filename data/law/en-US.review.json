@@ -1,8 +1,10 @@
 {
  "locale": "en-US",
  "method": "Automated. Each checker model read the fetched source text on its own and did not see the other verdicts. No person reviewed these facts.",
- "updated": "2026-11-09",
+ "updated": "2026-12-05",
  "checkers": [
+  "Claude Sonnet (claude --model sonnet)",
+  "Codex GPT-6 current session",
   "anthropic/claude-sonnet",
   "gemini-sub/gemini-3.8-flash-high"
  ],
@@ -32868,6 +32870,222 @@
    "source_url": "https://www.bls.gov/ooh/building-and-grounds-cleaning/janitors-and-building-cleaners.htm",
    "source_fetched": "2026-11-09",
    "source_sha256": "4791b71cde428cfdca192e6190b3e55bca85d540294e53b0d011f96c10232661"
+  },
+  "prose-ee1903a375d0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Should I show a price per square foot? Show a price per square foot when your client compares bids that way. State the area, cleaning tasks and visit frequency covered by that rate.",
+   "pages": [
+    "cleaning-estimate#faq[2]"
+   ],
+   "checks": [
+    {
+     "checker": "Claude Sonnet (claude --model sonnet)",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction on how to present price and scope; the 'when client compares bids' is a conditional instruction, not a stated fact."
+    },
+    {
+     "checker": "Codex GPT-6 current session",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructs presentation conditional on client comparison."
+    }
+   ]
+  },
+  "prose-11daa5aed2d1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Can I show an apprentice and a journeyman on one job? Yes. Give the apprentice and journeyman separate labor lines, each with hours and an hourly rate, so the customer can check both charges.",
+   "pages": [
+    "electrical-invoice#faq[3]"
+   ],
+   "checks": [
+    {
+     "checker": "Claude Sonnet (claude --model sonnet)",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction on using separate labor lines on the form; no law, rate or amount stated."
+    },
+    {
+     "checker": "Codex GPT-6 current session",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes supported separate labor lines."
+    }
+   ]
+  },
+  "prose-91cb1631f110": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Is a signed estimate a contract? Ask a local lawyer before relying on a signed estimate as a contract. Check the wording, agreed scope and rules that apply in your state.",
+   "pages": [
+    "estimate-vs-invoice#faq[1]"
+   ],
+   "checks": [
+    {
+     "checker": "Claude Sonnet (claude --model sonnet)",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Tells reader to ask a lawyer and check wording; makes no claim about law."
+    },
+    {
+     "checker": "Codex GPT-6 current session",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Directs lawyer/local rule checks without legal conclusion."
+    }
+   ]
+  },
+  "prose-9e5890fe778f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Explain the added work before you incur the cost. Record the changed scope, price and timing in a change order for the customer to sign.",
+   "pages": [
+    "how-much-over-an-estimate#body[14]"
+   ],
+   "checks": [
+    {
+     "checker": "Claude Sonnet (claude --model sonnet)",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to explain added work and record a change order; no legal requirement claimed."
+    },
+    {
+     "checker": "Codex GPT-6 current session",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Directs change-order preparation."
+    }
+   ]
+  },
+  "prose-ea45e4bbff93": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Can I make a quote with InvoiceSnap? Yes. Fill in the estimate form with the job scope, line items and your terms, then download the quote to send yourself.",
+   "pages": [
+    "invoicesnap-vs-jobber#faq[1]"
+   ],
+   "checks": [
+    {
+     "checker": "Claude Sonnet (claude --model sonnet)",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes how to use the product form; no law or rate stated."
+    },
+    {
+     "checker": "Codex GPT-6 current session",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes actual estimate form workflow."
+    }
+   ]
+  },
+  "prose-137eac7d7521": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Do I need a separate line for delivery? List delivery separately when the material price does not include it. Name the load or trip so the customer can distinguish delivery from materials.",
+   "pages": [
+    "landscaping-estimate#faq[2]"
+   ],
+   "checks": [
+    {
+     "checker": "Claude Sonnet (claude --model sonnet)",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction on listing delivery separately for clarity; no rule or amount claimed."
+    },
+    {
+     "checker": "Codex GPT-6 current session",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructs delivery line formatting."
+    }
+   ]
+  },
+  "prose-43d3aaf921d2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Name the rooms and surfaces, preparation work, coat count and paint product. State who supplies the paint and which repairs the price excludes.",
+   "pages": [
+    "painting-estimate#must_show.intro"
+   ],
+   "checks": [
+    {
+     "checker": "Claude Sonnet (claude --model sonnet)",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions on what to state in a painting estimate; no law or amount."
+    },
+    {
+     "checker": "Codex GPT-6 current session",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Directs painting scope entry."
+    }
+   ]
+  },
+  "prose-cc498a90f0de": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Does an invoice need a signature? Check your contract and the customer’s requirements for a signature. If one is requested, leave space on the invoice and keep the signed copy.",
+   "pages": [
+    "what-to-include-on-an-invoice#faq[0]"
+   ],
+   "checks": [
+    {
+     "checker": "Claude Sonnet (claude --model sonnet)",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Tells reader to check their contract and customer requirements; states no rule."
+    },
+    {
+     "checker": "Codex GPT-6 current session",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Directs contract/signature checks without saying required."
+    }
+   ]
+  },
+  "prose-ab18e2f2f5fe": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ask Joist which plan includes the features you need. Check its current details for estimates, invoices, payment options and job records before choosing a plan.",
+   "pages": [
+    "invoicesnap-vs-joist#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "Claude Sonnet (claude --model sonnet)",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Tells reader to check Joist's plan details; no specific plan, price or feature claim."
+    },
+    {
+     "checker": "Codex GPT-6 current session",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Directs checking Joist details without asserting features."
+    }
+   ]
   }
  }
 }
