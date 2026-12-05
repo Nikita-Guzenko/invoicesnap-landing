@@ -89,6 +89,10 @@ class LocaleReviewBoundary(unittest.TestCase):
         self.assertTrue(rc.quote_ok('keep it for 5 years', rc.norm_q('You must keep it\nfor 5 years.')))
         long_src = 'x' * 70000 + '登録番号の記載が必要です' + 'y' * 70000
         self.assertIn('登録番号', rc.trim_source(long_src, ['請求書に登録番号の記載が必要']))
+        code = '/* PDF fonts header */ ' + 'var a=1;' * 12000  # English code, Chinese claim: no shared word
+        kept = rc.trim_source(code, ['本页生成的 PDF 只是账单'])
+        self.assertTrue(kept.startswith('/* PDF fonts header */'))
+        self.assertLessEqual(len(kept), rc.MAX_SOURCE)
 
 
 if __name__ == '__main__':

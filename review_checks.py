@@ -157,7 +157,10 @@ def trim_source(text: str, claims: list[str]) -> str:
             merged[-1][1] = max(b, merged[-1][1])
         else:
             merged.append([a, b])
-    return "\n[...]\n".join(text[a:b] for a, b in merged)[:MAX_SOURCE]
+    out = "\n[...]\n".join(text[a:b] for a, b in merged)[:MAX_SOURCE]
+    # No claim word in the source (Chinese claims vs the English tool.js, 86,852 chars): the windows were empty and both
+    # checkers got "Source text is empty" (NIK-865, 5 Dec 2026). Keep the start of the source instead of nothing.
+    return out if len(out) >= 2000 else (out + "\n[...]\n" + text[:MAX_SOURCE - len(out) - 7])[:MAX_SOURCE] if out else text[:MAX_SOURCE]
 
 
 PROMPT = """You check facts for a website. Work only from the SOURCE TEXT below. Do not use memory. Do not open any other file or page.
