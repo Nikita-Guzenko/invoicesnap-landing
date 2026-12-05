@@ -240,8 +240,11 @@ def crumbs(page: dict, ctx) -> tuple[str, list[tuple[str, str]]]:
         p = ctx.pages_by_id[parent]
         trail.append((p["crumb"], f"/{p['slug']}/"))
     trail.append((page["crumb"], ""))
-    links = " / ".join(f'<a href="{e(h)}">{e(n)}</a>' if h else e(n) for n, h in trail)
-    return f'<p class="crumbs" data-shared>{links}</p>', trail
+    # 2026-12-05: Origin UI breadcrumb (#440) keeps the existing slash trail and schema order.
+    links = ' <li role="presentation" aria-hidden="true">/</li> '.join(
+        f'<li><a href="{e(h)}">{e(n)}</a></li>' if h else f'<li><span aria-current="page">{e(n)}</span></li>'
+        for n, h in trail)
+    return f'<nav class="breadcrumb crumbs" aria-label="Breadcrumb" data-shared><ol>{links}</ol></nav>', trail
 
 
 def table_html(headers: list[str], rows: list[list[str]], cls: str = "") -> str:
