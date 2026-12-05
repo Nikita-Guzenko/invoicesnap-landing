@@ -237,6 +237,18 @@ def main() -> int:
         expect("real data: build --check passes", result.returncode == 0, result.stderr)
         result = run(str(ROOT / "check_site.py"), "--dir", str(real_out))
         expect("real data: crawl is clean", result.returncode == 0, result.stdout[-800:])
+        # 2026-12-05 NIK-864: verify exact raw-data routes; a count alone can hide skipped regional forms.
+        registry = json.loads((ROOT / "data/locales.json").read_text(encoding="utf-8"))
+        expected_forms = set()
+        for page_file in (ROOT / "data/tool-pages").glob("*.json"):
+            page = json.loads(page_file.read_text(encoding="utf-8"))
+            if page["type"] in {"trade_invoice", "trade_estimate", "freelancer_invoice", "tool"}:
+                prefix = registry[page.get("locale", "en")]["prefix"]
+                expected_forms.add("/" + "/".join(part for part in (prefix, page["slug"].strip("/")) if part) + "/")
+        paths_line = next((line for line in result.stdout.splitlines() if line.startswith("gate 2, 3: browser paths ")), "")
+        actual_forms = json.loads(paths_line.removeprefix("gate 2, 3: browser paths ")) if paths_line else []
+        expect("real data: browser covers every current form route", set(actual_forms) == expected_forms and len(actual_forms) == len(expected_forms),
+               f"missing {sorted(expected_forms - set(actual_forms))}; unexpected {sorted(set(actual_forms) - expected_forms)}")
     print(f"{len(failures)} failure(s)")
     return 1 if failures else 0
 

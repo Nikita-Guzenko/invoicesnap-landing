@@ -332,7 +332,8 @@ class Crawl:
         today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
         fetched, gated, texts, h1s, held = {}, [], {}, {}, {}
         jobs = gate.filled_job_problems(ctx.pages)
-        path_of = lambda p: ("" if p.get("locale", "en") == "en" else f"/{p['locale']}") + "/" + p["slug"].strip("/") + "/"  # noqa: E731
+        # 2026-12-05 NIK-864: language tags (en-CA) differ from registered URL prefixes (en-ca).
+        path_of = ctx.url_path
         for page in ctx.pages:
             path = path_of(page)
             status, raw, _ = self.fetch(path)
@@ -379,6 +380,7 @@ class Crawl:
                 for line in problems:
                     self.error(path, line)
             print(f"gate 2, 3: browser checked {len(forms)} form pages")
+            print("gate 2, 3: browser paths " + json.dumps(forms))
 
     def check_links(self, results: dict) -> None:
         internal: dict[str, str] = {}
