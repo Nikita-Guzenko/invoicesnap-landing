@@ -8,8 +8,8 @@
    at the download click, or after the first edit. Order: the page law locale, then the script (Hangul -> KR, kana -> JP), then
    the reader's browser language for Han, then SC. Each font goes into the PDF as Type0/CIDFontType2, Identity-H, CIDToGIDMap
    Identity, with /W widths and a ToUnicode CMap (pdftotext gets the native text), cut to the glyphs used (glyf/loca rewrite).
-   Bold in an embedded font = fill + stroke (2 Tr): one weight per script. If a fetch or a parse fails, the PDF falls back to
-   Helvetica with "?" and the pdf_lost warning names the letters; the download never breaks.
+   Bold in an embedded font = fill + stroke (2 Tr): one weight per script. If a fetch or a parse fails, or the fetch takes over
+   12 s (FONT_MS), the PDF falls back to Helvetica with "?" and the pdf_lost warning names the letters; the download never breaks.
    Add a script (Wave 3/4: Devanagari, Thai, Greek, Cyrillic, Vietnamese, Latin Extended): add a set in fonts/build_fonts.py
    and an entry here ({id, file, lang, own, may}). Limit: glyphs are placed one per character, left to right, with no
    GSUB/GPOS. That is right for CJK, Greek, Cyrillic and Latin; Arabic and Hebrew (joining, RTL order) and Devanagari/Thai
@@ -46,7 +46,7 @@ function numOk(v){return NUM_OK.test(String(v==null?'':v).trim())}
 function parseNum(v){if(!numOk(v))return 0;var s=String(v).replace(/[^\d.,-]/g,'');var dot=s.lastIndexOf('.'),com=s.lastIndexOf(','),dec;
  if(dot>=0&&com>=0)dec=dot>com?'.':',';else if(dot<0&&com<0)dec='';else{var one=dot>=0?'.':',';dec=one===L.fmt.decimal||!new RegExp('^-?\\d{1,3}(\\'+one+'\\d{3})+$').test(s)?one:''}
  var parts=dec?[s.slice(0,s.lastIndexOf(dec)),s.slice(s.lastIndexOf(dec)+1)]:[s,''];return +(parts[0].replace(/[.,]/g,'')+'.'+parts[1])||0}
-/* A percent in a totals line uses the law's decimal mark: 14,975 % in fr-CA. tool_pages.py pct() prints the same (NIK-865, 5 Dec 2026). */
+/* A percent in a totals line uses the law's decimal mark: "14,975%" in fr-CA. tool_pages.py pct() prints the same (NIK-865, 5 Dec 2026). */
 function pct(v){return String(parseNum(v)).replace('.',L.fmt.decimal)}
 function mode(s){return TAX.type==='modes'?TAX.modes[s.mode]:null}
 function totals(s){var t={net:0,labor:0,mat:0,tax:0};
@@ -129,13 +129,23 @@ function winAnsi(cp){return cp<=255||PDFMAP[cp]!==undefined}
 function needs(txt){var o={};Array.from(clean(txt)).forEach(function(ch){if(!winAnsi(ch.codePointAt(0))&&!/\s/.test(ch))o[ch]=1});return Object.keys(o)}
 function rank(need){var out=[],langs=[L.locale].concat(navigator.languages||[navigator.language||'']);function add(f){if(f&&out.indexOf(f)<0)out.push(f)}
  function byLang(l){return FONTS.filter(function(f){return f.lang.test(l)})[0]}
- add(byLang(L.locale));FONTS.forEach(function(f){if(f.own&&need.some(function(ch){return f.own.test(ch)}))add(f)});langs.forEach(function(l){add(byLang(l))});FONTS.forEach(add);return out}
-function load(f){if(!f.p){f.state='loading';f.p=fetch(FONT_DIR+f.file).then(function(r){if(!r.ok)throw new Error('font '+r.status);return r.arrayBuffer()}).then(function(b){f.font=ttf(b);f.state='ok';return f.font},function(e){f.state='failed';throw e})}return f.p}
-/* Loads, in rank order, each font that can hold a letter that the fonts loaded so far lack. A failed font is skipped, never fatal. */
-function fontsFor(need){return rank(need).reduce(function(p,f){return p.then(function(got){var left=need.filter(function(ch){var cp=ch.codePointAt(0);return !got.some(function(F){return F.map.has(cp)})});
-  if(!left.some(function(ch){return f.may.test(ch)}))return got;return load(f).then(function(F){return got.concat([F])},function(){return got})})},Promise.resolve([]))}
-function covered(ch){var cp=ch.codePointAt(0);return FONTS.some(function(f){return f.font?f.font.map.has(cp):f.state!=='failed'&&f.may.test(ch)})}
-function untried(need){return need.some(function(ch){var cp=ch.codePointAt(0);return !FONTS.some(function(f){return f.font&&f.font.map.has(cp)})&&FONTS.some(function(f){return !f.state&&f.may.test(ch)})})}
+ add(byLang(L.locale));FONTS.forEach(function(f){if(f.own&&need.some(function(ch){return f.own.test(ch)}))add(f)});langs.forEach(function(l){add(byLang(l))});add(FONTS.filter(function(f){return f.id==='SC'})[0]);FONTS.forEach(add);return out}
+/* Review round 1 (5 Dec 2026): one .catch() after the parse, so a 200 answer that is not a font (an HTML page, a cut file) also
+   marks the font failed: then lost() names the letters. A fetch that stalls is aborted after FONT_MS, so the download never hangs.
+   A failed font stays failed for this page view. */
+var FONT_MS=12000;
+function load(f,ms){if(f.state==='failed')return Promise.reject(new Error('font failed'));
+ if(!f.p){f.state='loading';var ac=typeof AbortController==='function'?new AbortController():null,tm=ac?setTimeout(function(){ac.abort()},ms||FONT_MS):0;
+  f.p=fetch(FONT_DIR+f.file,ac?{signal:ac.signal}:{}).then(function(r){if(!r.ok)throw new Error('font '+r.status);return r.arrayBuffer()})
+   .then(function(b){clearTimeout(tm);f.font=ttf(b);f.state='ok';return f.font}).catch(function(e){clearTimeout(tm);f.font=null;f.state='failed';throw e})}return f.p}
+/* Loads, in rank order, each font that can hold a letter that the fonts loaded so far lack. A failed font is skipped, never fatal.
+   One deadline (FONT_MS) covers all fonts of one call: a stalled network must not cost 12 s for each of JP, KR, TC and SC (review round 1). */
+function fontsFor(need){var end=Date.now()+FONT_MS;return rank(need).reduce(function(p,f){return p.then(function(got){var left=need.filter(function(ch){var cp=ch.codePointAt(0);return !got.some(function(F){return F.map.has(cp)})});
+  if(!left.some(function(ch){return f.may.test(ch)}))return got;
+  if(Date.now()>=end-200){if(!f.state)f.state='skipped';return got}/* out of time: its letters count as lost now; an edit tries it again */
+  return load(f,end-Date.now()).then(function(F){return got.concat([F])},function(){return got})})},Promise.resolve([]))}
+function covered(ch){var cp=ch.codePointAt(0);return FONTS.some(function(f){return f.font?f.font.map.has(cp):f.state!=='failed'&&f.state!=='skipped'&&f.may.test(ch)})}
+function untried(need){return need.some(function(ch){var cp=ch.codePointAt(0);return !FONTS.some(function(f){return f.font&&f.font.map.has(cp)})&&FONTS.some(function(f){return (!f.state||f.state==='skipped')&&f.may.test(ch)})})}
 /* The TrueType tables that the PDF needs; cmap 4 and 12 give code point -> glyph. */
 function ttf(buf){var v=new DataView(buf),n=v.getUint16(4),T={},i,s,cp;for(i=0;i<n;i++){var o=12+i*16;T[String.fromCharCode(v.getUint8(o),v.getUint8(o+1),v.getUint8(o+2),v.getUint8(o+3))]={o:v.getUint32(o+8),l:v.getUint32(o+12)}}
  ['head','hhea','hmtx','loca','glyf','maxp','cmap'].forEach(function(t){if(!T[t])throw new Error('font lacks '+t)});

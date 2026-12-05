@@ -187,12 +187,12 @@
     }
    ]
   },
-  "prose-0331311dd2c8": {
+  "prose-0297329ffb6a": {
    "type": "advice",
    "kind": "prose",
-   "claim": "Repita as linhas que o cliente aceitou no orçamento e indique o adiantamento já recebido, para o saldo em dívida ficar certo. Acrescente o IBAN ou a referência de pagamento e a data-limite. Deixe a frase de que o documento não serve de fatura.",
+   "claim": "Resumo de trabalhos em rascunho | InvoiceSnap",
    "pages": [
-    "pt-PT-invoice-generator#body[6]"
+    "pt-PT-invoice-generator#title"
    ],
    "checks": [
     {
@@ -200,38 +200,14 @@
      "verdict": "advice",
      "date": "2026-12-05",
      "quote": "",
-     "note": "Pure instructions on fields to include in a pro-forma invoice."
+     "note": "Page title describing the draft work summary tool."
     },
     {
      "checker": "Claude/claude-sonnet-5-5",
      "verdict": "advice",
      "date": "2026-12-05",
      "quote": "",
-     "note": "Instructions only"
-    }
-   ]
-  },
-  "prose-0b6f4d25f932": {
-   "type": "advice",
-   "kind": "prose",
-   "claim": "Pró-forma e fatura",
-   "pages": [
-    "pt-PT-invoice-generator#body[0]"
-   ],
-   "checks": [
-    {
-     "checker": "AGY/gemini-4-neon-high",
-     "verdict": "advice",
-     "date": "2026-12-05",
-     "quote": "",
-     "note": "Section heading describing the page topic; states no factual claim or rule."
-    },
-    {
-     "checker": "Claude/claude-sonnet-5-5",
-     "verdict": "advice",
-     "date": "2026-12-05",
-     "quote": "Pró-forma e fatura",
-     "note": "Heading only; no rule stated."
+     "note": "Page title only."
     }
    ]
   },
@@ -256,30 +232,6 @@
      "date": "2026-12-05",
      "quote": "O que indicar",
      "note": "Heading only."
-    }
-   ]
-  },
-  "prose-0ff3265345fa": {
-   "type": "advice",
-   "kind": "prose",
-   "claim": "FATURA PRÓ-FORMA",
-   "pages": [
-    "data/law/pt-PT.json#ui.title_invoice"
-   ],
-   "checks": [
-    {
-     "checker": "AGY/gemini-4-neon-high",
-     "verdict": "advice",
-     "date": "2026-12-05",
-     "quote": "",
-     "note": "Form label naming the document type."
-    },
-    {
-     "checker": "Claude/claude-sonnet-5-5",
-     "verdict": "advice",
-     "date": "2026-12-05",
-     "quote": "",
-     "note": "Form label"
     }
    ]
   },
@@ -355,30 +307,6 @@
     }
    ]
   },
-  "prose-18d4b053480d": {
-   "type": "advice",
-   "kind": "prose",
-   "claim": "O que pôr na pró-forma",
-   "pages": [
-    "pt-PT-invoice-generator#body[5]"
-   ],
-   "checks": [
-    {
-     "checker": "AGY/gemini-4-neon-high",
-     "verdict": "advice",
-     "date": "2026-12-05",
-     "quote": "",
-     "note": "Section heading introducing instructions for the pro-forma form."
-    },
-    {
-     "checker": "Claude/claude-sonnet-5-5",
-     "verdict": "advice",
-     "date": "2026-12-05",
-     "quote": "",
-     "note": "Heading"
-    }
-   ]
-  },
   "prose-1c36970ad8cd": {
    "type": "advice",
    "kind": "prose",
@@ -405,12 +333,12 @@
     }
    ]
   },
-  "prose-21f71b45affb": {
+  "prose-214d0b13958b": {
    "type": "advice",
    "kind": "prose",
-   "claim": "N.º do documento",
+   "claim": "Organize, só para uso interno, os trabalhos feitos, os montantes e o adiantamento recebido. Confirme nas regras da AT onde deve emitir a pró-forma, o pedido de adiantamento ou a fatura.",
    "pages": [
-    "data/law/pt-PT.json#ui.inv_no"
+    "pt-PT-invoice-generator#lede"
    ],
    "checks": [
     {
@@ -418,43 +346,16 @@
      "verdict": "advice",
      "date": "2026-12-05",
      "quote": "",
-     "note": "Form field label."
+     "note": "Gives instructions for internal use and checking AT rules without stating any tax rule."
     },
     {
      "checker": "Claude/claude-sonnet-5-5",
      "verdict": "advice",
      "date": "2026-12-05",
-     "quote": "",
-     "note": "Form label"
+     "quote": "Organize, só para uso interno, os trabalhos feitos, os montantes e o adiantamento recebido.",
+     "note": "Instructions for internal organization. It states no rule and defers to AT rules."
     }
    ]
-  },
-  "prose-22730e9b61f4": {
-   "type": "fact",
-   "kind": "prose",
-   "claim": "Use o orçamento como proposta. A fatura dos trabalhos pode ter de ser emitida num programa certificado pela AT ou nas aplicações de faturação da AT; confirme as regras da AT para o seu caso.",
-   "pages": [
-    "pt-PT-estimate-generator#body[5]"
-   ],
-   "checks": [
-    {
-     "checker": "AGY/gemini-4-neon-high",
-     "verdict": "confirmed",
-     "date": "2026-12-05",
-     "quote": "estão obrigados a utilizar, exclusivamente, programas informáticos que tenham sido objeto de prévia certificação pela AT",
-     "note": "Artigo 4.º mandates certified programs in specified cases; Artigo 4.º-A allows or requires AT invoicing applications."
-    },
-    {
-     "checker": "Claude/claude-sonnet-5-5",
-     "verdict": "confirmed",
-     "date": "2026-12-05",
-     "quote": "Programas informáticos de faturação, incluindo aplicações de faturação disponibilizadas pela Autoridade Tributária e Aduaneira (AT);",
-     "note": "Invoices processed via software incl. AT apps; certified software required in some cases (art. 4). Budget-as-proposal part is instruction."
-    }
-   ],
-   "source_url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/diplomas_legislativos/Documents/Decreto_Lei_28_2019.pdf",
-   "source_fetched": "2026-12-05",
-   "source_sha256": "e1fa85d01a277b1b208f61e2204a04d8d3e63a932cb9afe58c2b31c37f9cc029"
   },
   "prose-231cd17805b7": {
    "type": "advice",
@@ -557,12 +458,12 @@
     }
    ]
   },
-  "prose-2f429bd17555": {
+  "prose-2f1136bd8e85": {
    "type": "advice",
    "kind": "prose",
-   "claim": "Orçamento e fatura",
+   "claim": "Use o orçamento como proposta e confirme as regras da AT para o seu caso.",
    "pages": [
-    "pt-PT-estimate-generator#body[4]"
+    "pt-PT-estimate-generator#body[5]"
    ],
    "checks": [
     {
@@ -570,14 +471,14 @@
      "verdict": "advice",
      "date": "2026-12-05",
      "quote": "",
-     "note": "Section heading describing the page topic; states no factual claim or rule."
+     "note": "Imperative instruction telling the reader how to use the quote and to check tax authority rules themselves."
     },
     {
      "checker": "Claude/claude-sonnet-5-5",
      "verdict": "advice",
      "date": "2026-12-05",
-     "quote": "Orçamento e fatura",
-     "note": "Page or section title; states no rule."
+     "quote": "Use o orçamento como proposta e confirme as regras da AT para o seu caso.",
+     "note": "Pure instruction to the reader; states no specific rule, amount or authority requirement."
     }
    ]
   },
@@ -674,6 +575,30 @@
      "date": "2026-12-05",
      "quote": "",
      "note": "Example label"
+    }
+   ]
+  },
+  "prose-3229b038108b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "O que pôr no resumo",
+   "pages": [
+    "pt-PT-invoice-generator#body[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading introducing instructions on what to put in the summary."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading."
     }
    ]
   },
@@ -946,32 +871,29 @@
     }
    ]
   },
-  "prose-41f12f1bf822": {
-   "type": "fact",
+  "prose-41b958ca70eb": {
+   "type": "advice",
    "kind": "prose",
-   "claim": "PDF para enviar e Word ou Excel para alterar mais tarde. Tudo o que escreve fica no seu navegador.",
+   "claim": "Rascunho interno. Este documento não serve de fatura.",
    "pages": [
-    "pt-PT-invoice-generator#body[8]"
+    "pt-PT-invoice-generator#form.sample.terms"
    ],
    "checks": [
     {
      "checker": "AGY/gemini-4-neon-high",
-     "verdict": "confirmed",
+     "verdict": "advice",
      "date": "2026-12-05",
-     "quote": "One document model feeds the live paper, PDF, Word and Excel. No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
-     "note": "Exports PDF, editable Word (.docx), and Excel (.xlsx) locally; typed values never leave the browser."
+     "quote": "",
+     "note": "Form sample disclaimer text; does not state what a law or authority requires."
     },
     {
      "checker": "Claude/claude-sonnet-5-5",
-     "verdict": "confirmed",
+     "verdict": "advice",
      "date": "2026-12-05",
-     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
-     "note": "Typed values never leave the browser. PDF, Word and Excel exports are all supported."
+     "quote": "",
+     "note": "Form sample demo text; no requirement stated."
     }
-   ],
-   "source_url": "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/038183491b24aeffa19eb5b48fd891b5c0828610/src/static/assets/tool.js",
-   "source_fetched": "2026-12-05",
-   "source_sha256": "5f9a8828f252f92369aea6099dded5b728bdc0272e81badc92a3da5f9fd2afda"
+   ]
   },
   "prose-4429bf15f34c": {
    "type": "advice",
@@ -1067,6 +989,30 @@
      "date": "2026-12-05",
      "quote": "",
      "note": "Form label"
+    }
+   ]
+  },
+  "prose-4843d2b5c895": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "RASC 2026/1",
+   "pages": [
+    "pt-PT-invoice-generator#form.sample.no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample text with invented draft number; states no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample, invented demo text."
     }
    ]
   },
@@ -1193,30 +1139,6 @@
     }
    ]
   },
-  "prose-4d6e89402381": {
-   "type": "advice",
-   "kind": "prose",
-   "claim": "Faturação e conservação depois da obra",
-   "pages": [
-    "pt-PT-plumbing-estimate#rules.heading"
-   ],
-   "checks": [
-    {
-     "checker": "AGY/gemini-4-neon-high",
-     "verdict": "advice",
-     "date": "2026-12-05",
-     "quote": "",
-     "note": "Section heading; states no specific rule or requirement."
-    },
-    {
-     "checker": "Claude/claude-sonnet-5-5",
-     "verdict": "advice",
-     "date": "2026-12-05",
-     "quote": "",
-     "note": "Heading"
-    }
-   ]
-  },
   "prose-4d7165aa2f25": {
    "type": "advice",
    "kind": "prose",
@@ -1238,6 +1160,30 @@
      "date": "2026-12-05",
      "quote": "",
      "note": "Describes fictional example"
+    }
+   ]
+  },
+  "prose-4dd0d10cb303": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Data do rascunho",
+   "pages": [
+    "data/law/pt-PT.json#ui.inv_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming the draft date field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
     }
    ]
   },
@@ -1289,6 +1235,30 @@
     }
    ]
   },
+  "prose-4ffa395fb303": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Use este resumo apenas como rascunho interno e não o envie ao cliente. Confirme nas regras da AT como deve emitir a pró-forma, o pedido de adiantamento ou a fatura.",
+   "pages": [
+    "pt-PT-invoice-generator#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Gives instructions to keep as an internal draft and check AT rules without stating a rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Use este resumo apenas como rascunho interno e não o envie ao cliente.",
+     "note": "Usage instruction plus a pointer to AT rules. It asserts no requirement itself."
+    }
+   ]
+  },
   "prose-52932871cabe": {
    "type": "advice",
    "kind": "prose",
@@ -1334,30 +1304,6 @@
      "date": "2026-12-05",
      "quote": "",
      "note": "Form label"
-    }
-   ]
-  },
-  "prose-536864bc2b00": {
-   "type": "advice",
-   "kind": "prose",
-   "claim": "Criar fatura pró-forma | InvoiceSnap",
-   "pages": [
-    "pt-PT-invoice-generator#title"
-   ],
-   "checks": [
-    {
-     "checker": "AGY/gemini-4-neon-high",
-     "verdict": "advice",
-     "date": "2026-12-05",
-     "quote": "",
-     "note": "Page title describing the pro-forma invoice tool."
-    },
-    {
-     "checker": "Claude/claude-sonnet-5-5",
-     "verdict": "advice",
-     "date": "2026-12-05",
-     "quote": "",
-     "note": "Page title"
     }
    ]
   },
@@ -1430,30 +1376,6 @@
      "date": "2026-12-05",
      "quote": "",
      "note": "Form label"
-    }
-   ]
-  },
-  "prose-588c049c5dfd": {
-   "type": "advice",
-   "kind": "prose",
-   "claim": "Envie ao cliente o valor a pagar antes ou durante a obra. Não use este documento como fatura.",
-   "pages": [
-    "pt-PT-invoice-generator#lede"
-   ],
-   "checks": [
-    {
-     "checker": "AGY/gemini-4-neon-high",
-     "verdict": "advice",
-     "date": "2026-12-05",
-     "quote": "",
-     "note": "Gives instructions to the reader on how to use the document; states no law, rule, or factual claim."
-    },
-    {
-     "checker": "Claude/claude-sonnet-5-5",
-     "verdict": "advice",
-     "date": "2026-12-05",
-     "quote": "Envie ao cliente o valor a pagar antes ou durante a obra. Não use este documento como fatura.",
-     "note": "Pure instructions to the reader; no law, rate, amount, or authority requirement stated."
     }
    ]
   },
@@ -1577,6 +1499,30 @@
     }
    ]
   },
+  "prose-5f250d3a5daa": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Data-limite prevista",
+   "pages": [
+    "data/law/pt-PT.json#ui.pay_by"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming the expected due date field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
   "prose-5f9bc5bc4d0a": {
    "type": "advice",
    "kind": "prose",
@@ -1687,30 +1633,6 @@
      "date": "2026-12-05",
      "quote": "",
      "note": "Form sample quote number."
-    },
-    {
-     "checker": "Claude/claude-sonnet-5-5",
-     "verdict": "advice",
-     "date": "2026-12-05",
-     "quote": "",
-     "note": "Demo number"
-    }
-   ]
-  },
-  "prose-65d6e585439c": {
-   "type": "advice",
-   "kind": "prose",
-   "claim": "PF 2026/1",
-   "pages": [
-    "pt-PT-invoice-generator#form.sample.no"
-   ],
-   "checks": [
-    {
-     "checker": "AGY/gemini-4-neon-high",
-     "verdict": "advice",
-     "date": "2026-12-05",
-     "quote": "",
-     "note": "Form sample pro-forma document number."
     },
     {
      "checker": "Claude/claude-sonnet-5-5",
@@ -1913,6 +1835,30 @@
     }
    ]
   },
+  "prose-753edb8fa320": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Descarregue em PDF, Word ou Excel.",
+   "pages": [
+    "pt-PT-invoice-generator#body[8]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction describing available download formats on the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Descarregue em PDF, Word ou Excel.",
+     "note": "Describes download options as an instruction. It states no law, amount or rate."
+    }
+   ]
+  },
   "prose-75b2b3c6f42a": {
    "type": "advice",
    "kind": "prose",
@@ -1934,54 +1880,6 @@
      "date": "2026-12-05",
      "quote": "",
      "note": "Heading"
-    }
-   ]
-  },
-  "prose-7cec9d1d9f5a": {
-   "type": "advice",
-   "kind": "prose",
-   "claim": "Data do documento",
-   "pages": [
-    "data/law/pt-PT.json#ui.inv_date"
-   ],
-   "checks": [
-    {
-     "checker": "AGY/gemini-4-neon-high",
-     "verdict": "advice",
-     "date": "2026-12-05",
-     "quote": "",
-     "note": "Form field label."
-    },
-    {
-     "checker": "Claude/claude-sonnet-5-5",
-     "verdict": "advice",
-     "date": "2026-12-05",
-     "quote": "",
-     "note": "Form label"
-    }
-   ]
-  },
-  "prose-7d220dc5e184": {
-   "type": "advice",
-   "kind": "prose",
-   "claim": "Use-o apenas como rascunho ou resumo informal dos trabalhos. Confirme nas regras da AT como deve emitir a pró-forma, o pedido de adiantamento e a fatura.",
-   "pages": [
-    "pt-PT-invoice-generator#body[4]"
-   ],
-   "checks": [
-    {
-     "checker": "AGY/gemini-4-neon-high",
-     "verdict": "advice",
-     "date": "2026-12-05",
-     "quote": "",
-     "note": "Instructions to use the document informally and verify issuing rules directly with AT; states no specific rule."
-    },
-    {
-     "checker": "Claude/claude-sonnet-5-5",
-     "verdict": "advice",
-     "date": "2026-12-05",
-     "quote": "Confirme nas regras da AT como deve emitir a pró-forma, o pedido de adiantamento e a fatura.",
-     "note": "Tells reader to check AT rules; states no rule itself."
     }
    ]
   },
@@ -2068,30 +1966,6 @@
    "claim": "Direitos de utilização",
    "pages": [
     "data/law/pt-PT.json#ui.rights"
-   ],
-   "checks": [
-    {
-     "checker": "AGY/gemini-4-neon-high",
-     "verdict": "advice",
-     "date": "2026-12-05",
-     "quote": "",
-     "note": "Form field label."
-    },
-    {
-     "checker": "Claude/claude-sonnet-5-5",
-     "verdict": "advice",
-     "date": "2026-12-05",
-     "quote": "",
-     "note": "Form label"
-    }
-   ]
-  },
-  "prose-82925243664e": {
-   "type": "advice",
-   "kind": "prose",
-   "claim": "Pagar até",
-   "pages": [
-    "data/law/pt-PT.json#ui.pay_by"
    ],
    "checks": [
     {
@@ -2232,6 +2106,30 @@
     }
    ]
   },
+  "prose-887a52ec8b66": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "N.º do rascunho",
+   "pages": [
+    "data/law/pt-PT.json#ui.inv_no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming the draft number field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
   "prose-89e64d5b17fa": {
    "type": "advice",
    "kind": "prose",
@@ -2352,6 +2250,30 @@
     }
    ]
   },
+  "prose-938476387ebd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Regras da AT e conservação de documentos",
+   "pages": [
+    "pt-PT-plumbing-estimate#rules.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading naming the topic without stating any specific rule or requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading only."
+    }
+   ]
+  },
   "prose-95555fd3fa86": {
    "type": "advice",
    "kind": "prose",
@@ -2448,6 +2370,30 @@
     }
    ]
   },
+  "prose-9d15b3b78b24": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Trabalho aceite? Preparar um resumo de trabalhos",
+   "pages": [
+    "pt-PT-estimate-generator#body[6]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Navigation prompt describing an action on the page; states no factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Heading prompting the reader; no factual claim."
+    }
+   ]
+  },
   "prose-9d42eef0dffc": {
    "type": "advice",
    "kind": "prose",
@@ -2493,6 +2439,30 @@
      "date": "2026-12-05",
      "quote": "",
      "note": "Heading"
+    }
+   ]
+  },
+  "prose-9dd0f5ebffff": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Rascunho interno e documentos fiscais",
+   "pages": [
+    "pt-PT-invoice-generator#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading only; makes no factual or legal claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading; no rule stated."
     }
    ]
   },
@@ -2616,6 +2586,30 @@
     }
    ]
   },
+  "prose-a43faa04c4c8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Repita as linhas que o cliente aceitou no orçamento e registe o adiantamento já recebido, para conferir o saldo em dívida. Use o resumo para preparar os dados que vai lançar no seu programa de faturação.",
+   "pages": [
+    "pt-PT-invoice-generator#body[6]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions telling the reader what to enter and how to use the summary."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions on what to put in the summary."
+    }
+   ]
+  },
   "prose-a58b359c5093": {
    "type": "advice",
    "kind": "prose",
@@ -2712,30 +2706,6 @@
     }
    ]
   },
-  "prose-a8a22fffb716": {
-   "type": "advice",
-   "kind": "prose",
-   "claim": "Trabalho aceite? Preparar uma fatura pró-forma",
-   "pages": [
-    "pt-PT-estimate-generator#body[6]"
-   ],
-   "checks": [
-    {
-     "checker": "AGY/gemini-4-neon-high",
-     "verdict": "advice",
-     "date": "2026-12-05",
-     "quote": "",
-     "note": "Navigation prompt linking to the pro-forma invoice page."
-    },
-    {
-     "checker": "Claude/claude-sonnet-5-5",
-     "verdict": "advice",
-     "date": "2026-12-05",
-     "quote": "",
-     "note": "Heading"
-    }
-   ]
-  },
   "prose-a9959d28d959": {
    "type": "advice",
    "kind": "prose",
@@ -2765,7 +2735,7 @@
    "kind": "prose",
    "claim": "Ainda sem preço fechado? Fazer orçamento de obras",
    "pages": [
-    "pt-PT-invoice-generator#body[9]"
+    "pt-PT-invoice-generator#body[10]"
    ],
    "checks": [
     {
@@ -2807,6 +2777,30 @@
      "date": "2026-12-05",
      "quote": "",
      "note": "Source title"
+    }
+   ]
+  },
+  "prose-afbbe8a8cfca": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Orçamento e documentos fiscais",
+   "pages": [
+    "pt-PT-estimate-generator#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading only; states no rule, law, or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading; states no rule or figure."
     }
    ]
   },
@@ -2980,6 +2974,33 @@
     }
    ]
   },
+  "prose-baa299889759": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Tudo o que escreve fica no seu navegador.",
+   "pages": [
+    "pt-PT-invoice-generator#body[9]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Source confirms no form data or typed values are ever sent over the network; exports run locally in browser."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Source says no form data goes over the network. Analytics sends only file type and page, never a form value."
+    }
+   ],
+   "source_url": "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/038183491b24aeffa19eb5b48fd891b5c0828610/src/static/assets/tool.js",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "5f9a8828f252f92369aea6099dded5b728bdc0272e81badc92a3da5f9fd2afda"
+  },
   "prose-bb9942ae03a0": {
    "type": "advice",
    "kind": "prose",
@@ -3049,30 +3070,6 @@
      "date": "2026-12-05",
      "quote": "",
      "note": "Form label"
-    }
-   ]
-  },
-  "prose-c01e6c7c56eb": {
-   "type": "advice",
-   "kind": "prose",
-   "claim": "Prepare uma fatura pró-forma ou um pedido de pagamento e descarregue em PDF, Word ou Excel. Não use este documento como fatura.",
-   "pages": [
-    "pt-PT-invoice-generator#description"
-   ],
-   "checks": [
-    {
-     "checker": "AGY/gemini-4-neon-high",
-     "verdict": "advice",
-     "date": "2026-12-05",
-     "quote": "",
-     "note": "Describes form download options and instructs the user not to use the generated document as an invoice."
-    },
-    {
-     "checker": "Claude/claude-sonnet-5-5",
-     "verdict": "advice",
-     "date": "2026-12-05",
-     "quote": "Não use este documento como fatura.",
-     "note": "Describes the tool and instructs the reader; no legal claim."
     }
    ]
   },
@@ -3171,6 +3168,30 @@
      "date": "2026-12-05",
      "quote": "",
      "note": "Form label"
+    }
+   ]
+  },
+  "prose-c849cf69426f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "RESUMO DE TRABALHOS (RASCUNHO)",
+   "pages": [
+    "data/law/pt-PT.json#ui.title_invoice"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming the draft work summary title."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
     }
    ]
   },
@@ -3349,6 +3370,30 @@
     }
    ]
   },
+  "prose-d47ab7131ef0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Resumo de trabalhos",
+   "pages": [
+    "data/law/pt-PT.json#ui.fieldsets.document_invoice"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming a field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
   "prose-d64ffc286df3": {
    "type": "advice",
    "kind": "prose",
@@ -3493,30 +3538,6 @@
     }
    ]
   },
-  "prose-dda675190102": {
-   "type": "advice",
-   "kind": "prose",
-   "claim": "Criar fatura pró-forma",
-   "pages": [
-    "pt-PT-invoice-generator#h1"
-   ],
-   "checks": [
-    {
-     "checker": "AGY/gemini-4-neon-high",
-     "verdict": "advice",
-     "date": "2026-12-05",
-     "quote": "",
-     "note": "Heading describing the page purpose."
-    },
-    {
-     "checker": "Claude/claude-sonnet-5-5",
-     "verdict": "advice",
-     "date": "2026-12-05",
-     "quote": "",
-     "note": "Heading"
-    }
-   ]
-  },
   "prose-df02fb623de3": {
    "type": "advice",
    "kind": "prose",
@@ -3538,6 +3559,30 @@
      "date": "2026-12-05",
      "quote": "Se o cliente pedir trabalhos a mais, apresente-lhe um novo orçamento e aguarde a aceitação antes de avançar.",
      "note": "Purely instructions to the reader about how to handle extra work."
+    }
+   ]
+  },
+  "prose-e016b9cc5ceb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Resumo de trabalhos em rascunho",
+   "pages": [
+    "pt-PT-invoice-generator#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Heading naming the draft work summary page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page heading only."
     }
    ]
   },
@@ -3717,7 +3762,6 @@
    "claim": "Este documento não serve de fatura.",
    "pages": [
     "pt-PT-estimate-generator#form.sample.terms",
-    "pt-PT-invoice-generator#form.sample.terms",
     "pt-PT-plumbing-estimate#form.sample.terms"
    ],
    "checks": [
@@ -3782,6 +3826,30 @@
      "date": "2026-12-05",
      "quote": "",
      "note": "Demo address"
+    }
+   ]
+  },
+  "prose-ee581b71936c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Prepare um resumo interno dos trabalhos e dos montantes e descarregue em PDF, Word ou Excel. Não o envie ao cliente como fatura ou pró-forma.",
+   "pages": [
+    "pt-PT-invoice-generator#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes tool export formats and instructs the reader not to send it as an invoice or pro-forma."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions on preparing and downloading an internal summary."
     }
    ]
   },

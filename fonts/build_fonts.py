@@ -57,7 +57,7 @@ def common() -> set[int]:
 
 
 EUC = (range(0xA1, 0xFF), [range(0xA1, 0xFF)])
-HAN = lambda c: 0x4E00 <= c <= 0x9FFF or 0xF900 <= c <= 0xFAFF  # KR drops the 4,888 hanja of KS X 1001: under 3 MB; tool.js takes hanja from SC/TC
+HAN = lambda c: 0x4E00 <= c <= 0x9FFF or 0xF900 <= c <= 0xFAFF  # KR drops the 4,888 hanja of KS X 1001: under 3 MB; tool.js then loads SC (or TC/JP by browser language) for hanja
 BIG5_TRAIL = [range(0x40, 0x7F), range(0xA1, 0xFF)]  # Big5 common hanzi = 0xA440-0xC67E
 SETS = {
     "JP": ("notosansjp/NotoSansJP", lambda: two_byte("euc_jp", *EUC) | set(range(0x3040, 0x3100)) | set(range(0x31F0, 0x3200))),

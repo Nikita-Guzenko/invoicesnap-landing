@@ -87,6 +87,14 @@ class LocaleReviewBoundary(unittest.TestCase):
         self.assertTrue(rc.quote_ok('應於會計年度決算程序辦理終了後，至少保存五年。', rc.norm_q(broken)))
         self.assertFalse(rc.quote_ok('應於會計年度決算程序辦理終了後，至少保存十年。', rc.norm_q(broken)))
         self.assertTrue(rc.quote_ok('keep it for 5 years', rc.norm_q('You must keep it\nfor 5 years.')))
+        # Review round 1 (5 Dec 2026): a 3-character CJK quote is in almost every source, so it confirms nothing.
+        src = rc.norm_q('消費税の適格請求書には登録番号を記載します。')
+        self.assertFalse(rc.quote_ok('消費税', src, '請求書には登録番号が必要です', 'rule'))
+        self.assertFalse(rc.quote_ok('keep records', rc.norm_q('You must keep records.'), 'Keep records for 3 years', 'law'))
+        # A short name claim may stand on a short quote that holds the name itself (real records: tax_name 消費税, Btw, IVA).
+        self.assertTrue(rc.quote_ok('対象税目 消費税', rc.norm_q('対象税目 消費税'), 'tax_name: 消費税', 'law'))
+        self.assertTrue(rc.quote_ok('Btw', rc.norm_q('Btw en facturen'), 'tax_name: Btw', 'law'))
+        self.assertFalse(rc.quote_ok('対象税目', rc.norm_q('対象税目 消費税'), 'tax_name: 消費税', 'law'))
         long_src = 'x' * 70000 + '登録番号の記載が必要です' + 'y' * 70000
         self.assertIn('登録番号', rc.trim_source(long_src, ['請求書に登録番号の記載が必要']))
         code = '/* PDF fonts header */ ' + 'var a=1;' * 12000  # English code, Chinese claim: no shared word

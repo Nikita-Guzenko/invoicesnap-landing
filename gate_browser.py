@@ -62,6 +62,22 @@ def has_amount(text: str, value, law: dict) -> bool:
     return any(a in flat for a in amount_texts(value, law))
 
 
+def flat(text: str) -> str:
+    return " ".join(text.replace("\u00a0", " ").replace("\u202f", " ").replace("\u2009", " ").split())
+
+
+def has_money(text: str, value, law: dict) -> bool:
+    """The full money text in the country's form, symbol included ("￥8", "8,42 $"). Review round 1 (5 Dec 2026): a bare "8"
+    is in every yen PDF ("8.25%", dates), and the US form let a fr-CA PDF print "110.42", so both checks could never fail."""
+    return flat(tool_pages.money(round_to(value, law), law)) in flat(text)
+
+
+def has_number(text: str, value, law: dict) -> bool:
+    """A plain number as Excel shows it (no symbol): the country's form or the US form, as before NIK-865."""
+    v = round_to(value, law)
+    return any(a in flat(text) for a in (tool_pages.local_number(v, law), f"{v:,f}"))
+
+
 def fmt_problems(page, law: dict, path: str) -> list[str]:
     """The server paper prints money with the law fmt block, the live paper with Intl: they must agree, or the paper jumps on load."""
     probe = [1234.5, 1234567.891, 60, 0.5]
@@ -162,8 +178,8 @@ def fixed_case(page, cfg: dict, base_problems: list[str], out: Path, office: boo
     text = pdf_text(pdf)
     # 5 Dec 2026: known arithmetic stays independent; PDF punctuation follows the country, not this machine's locale.
     for name, value in want.items():
-        if not has_amount(text, value, law):
-            base_problems.append(f"gate 2: fixed case: PDF lacks {name} {tool_pages.local_number(round_to(value, law), law)}")
+        if not has_money(text, value, law):
+            base_problems.append(f"gate 2: fixed case: PDF lacks {name} {tool_pages.money(round_to(value, law), law)}")
     with page.expect_download(timeout=20000) as info:
         page.click("#dl-xlsx")
     book = out / "fixed.xlsx"
@@ -171,7 +187,7 @@ def fixed_case(page, cfg: dict, base_problems: list[str], out: Path, office: boo
     if office:
         opened = office_text(strip_cache(book, out), out)
         for name, value in want.items():
-            if not has_amount(opened, value, law):
+            if not has_number(opened, value, law):
                 base_problems.append(f"gate 2: fixed case: Excel formulas give no {name} {round_to(value, law)}: {squash(opened)[-200:]}")
     # Two lines of 3 x 0.335: each rounds to 1.01, so the total is 2.02. Without ROUND per line the sum is 2.01, while the PDF says 2.02.
     if office:
@@ -186,7 +202,7 @@ def fixed_case(page, cfg: dict, base_problems: list[str], out: Path, office: boo
         info.value.save_as(out / "round.xlsx")
         total = net + 2 * round_to(Decimal("1.005"), law)
         opened = office_text(strip_cache(out / "round.xlsx", out), out)
-        if not has_amount(opened, total, law):
+        if not has_number(opened, total, law):
             base_problems.append(f"gate 2: fixed case: Excel line rounding gives no total {round_to(total, law)}")
     # A long note must reach the PDF in full, over more pages. The end word proves that nothing fell off the page.
     if page.locator('[data-f="terms"]').count():

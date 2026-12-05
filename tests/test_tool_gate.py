@@ -254,6 +254,32 @@ def pdf_fonts(path: Path) -> str:
     return subprocess.run(["pdffonts", str(path)], capture_output=True, text=True, timeout=60, check=True).stdout
 
 
+def font_failures(browser, base: str, ja: str, ja_law: dict, tmp: Path, download) -> None:
+    """A font that cannot be used: the PDF still downloads (Helvetica, "?"), and the form names the lost letters.
+    Review round 1 (5 Dec 2026): a 200 answer with an HTML body and a fetch that never answers (12 s abort) are failures too."""
+    def stall(route):  # never answers: only the abort in tool.js can end this fetch
+        pass
+    for name, handler in (("404", lambda route: route.fulfill(status=404, body="gone")),
+                          ("200 with an HTML body", lambda route: route.fulfill(status=200, body="<html><body>Please wait</body></html>", content_type="text/html")),
+                          ("a stalled fetch", stall)):
+        ctx = browser.new_context(accept_downloads=True)
+        ctx.route("**/assets/fonts/**", handler)
+        pg = ctx.new_page()
+        pg.goto(base + ja)
+        pg.wait_for_function("window.__invoice!==undefined")
+        try:
+            broken = download(pg, tmp / "no-font.pdf")
+        except Exception as err:
+            expect(f"3b font {name}: the PDF still downloads within 20 s", False, str(err)[:200])
+            ctx.close()
+            continue
+        text = gate_browser.pdf_text(broken)
+        expect(f"3b font {name}: the PDF still opens and holds the Latin text", "T1234567890123" in text and "CID" not in pdf_fonts(broken), text[:200])
+        missing = pg.inner_text("#missing")
+        expect(f"3b font {name}: the form warns about the lost letters", ja_law["ui"]["pdf_lost"].split("{chars}")[0] in missing and "請" in missing, missing)
+        ctx.close()
+
+
 def cjk_proof(base: str, data: Path, paths: dict[str, str]) -> None:
     """3b: real Chrome, real downloads, real pdftotext and pdffonts. Set CJK_PROOF_DIR to keep the PDFs (sizes print either way)."""
     from playwright.sync_api import sync_playwright
@@ -319,18 +345,7 @@ def cjk_proof(base: str, data: Path, paths: dict[str, str]) -> None:
         expect("3b a Korean name on a Japanese page reaches the PDF", "김민준 様" in gate_browser.pdf_text(mixed), gate_browser.pdf_text(mixed)[:200])
         expect("3b the mixed PDF embeds both fonts", "NotoSansJP-PDF" in pdf_fonts(mixed) and "NotoSansKR-PDF" in pdf_fonts(mixed), pdf_fonts(mixed))
         ctx.close()
-        # A failed font fetch: the PDF still downloads (Helvetica, "?"), and the form names the lost letters.
-        ctx = browser.new_context(accept_downloads=True)
-        ctx.route("**/assets/fonts/**", lambda route: route.fulfill(status=404, body="gone"))
-        pg = ctx.new_page()
-        pg.goto(base + ja)
-        pg.wait_for_function("window.__invoice!==undefined")
-        broken = download(pg, tmp / "no-font.pdf")
-        text = gate_browser.pdf_text(broken)
-        expect("3b no font: the PDF still opens and holds the Latin text", "T1234567890123" in text and "Helvetica" in pdf_fonts(broken), text[:200])
-        missing = pg.inner_text("#missing")
-        expect("3b no font: the form warns about the lost letters", ja_law["ui"]["pdf_lost"].split("{chars}")[0] in missing and "請" in missing, missing)
-        ctx.close()
+        font_failures(browser, base, ja, ja_law, tmp, download)
         # A Latin-1 page: no font request, even after an edit and a download; the PDF stays Helvetica only.
         ctx = browser.new_context(accept_downloads=True)
         pg, fonts = ctx.new_page(), []
@@ -503,6 +518,8 @@ def main() -> int:
             # NIK-865: the CJK checks can fail too.
             ("the embedded font has no ToUnicode map", "gate 3: PDF lost letters", lambda s: s.replace(" /ToUnicode '+(k+4)+' 0 R", ""), ja),
             ("yen prints cents", "server paper differs", lambda s: s.replace("var DEC=L.fmt.decimals!=null?+L.fmt.decimals:2", "var DEC=2"), ja),
+            ("the yen tax line prints a wrong amount", "fixed case: PDF lacks tax", lambda s: s.replace("+')':''),fm(t.tax)]", "+')':''),fm(t.tax+1)]"), ja),
+            ("a fr-CA PDF prints US decimal points", "fixed case: PDF lacks", lambda s: s.replace("T(x[1],R-4,y,x[2]?11:9.5,x[2],1)", "T(String(x[1]).replace(/,/g,'.'),R-4,y,x[2]?11:9.5,x[2],1)"), frca_path),
             ("a Latin-1 page fetches a font", "a Latin-1 page loaded a PDF font", lambda s: s.replace("function makePdf(d){", "function makePdf(d){load(FONTS[0]).catch(function(){});"), SOME_PATH),
         ]:
             changed = change(original)

@@ -260,6 +260,13 @@ def quote_ok(quote: str, source_norm: str, claim: str = "", kind: str = "") -> b
     q = norm_q(quote)
     if not q or q not in source_norm:
         return False
+    # Review round 1 (5 Dec 2026): a short quote is in almost every source ("消費税" has 3 characters and no word gaps), so it
+    # confirms nothing. Need 8 CJK characters, or 3 words in other scripts. Exceptions: a range (both numbers are checked
+    # below), and a short name claim ("tax_name: 消費税", "tax_name: Btw") whose quote holds that name.
+    cjk = len(re.findall(f"[{CJK}]", q))
+    value = norm_q(claim.split(": ", 1)[1]) if kind == "law" and ": " in claim else ""
+    if kind != "range" and (cjk < 8 if cjk else len(q.split()) < 3) and not (value and value in q):
+        return False
     if kind == "range":
         low_high = re.match(r".*?: (?:\$|[A-Z]{3} )([\d.]+)-(?:\$|[A-Z]{3} )([\d.]+)", claim)
         if low_high and float(low_high.group(1)) >= 1:

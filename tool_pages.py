@@ -78,7 +78,7 @@ def money(value, law: dict, unit: bool = False) -> str:
 
 
 def pct(value, law: dict) -> str:
-    """A percent in a totals line, as pct() in tool.js: the number as typed, with the law's decimal mark (14,975 in fr-CA)."""
+    """A percent in a totals line, as pct() in tool.js: the number as typed, with the law's decimal mark ("14,975%" in fr-CA)."""
     return f"{d(value).normalize():f}".replace(".", law["fmt"]["decimal"])
 
 
