@@ -30,7 +30,7 @@ class ReportingTests(unittest.TestCase):
         elif 'analyticsdata' in url:
             body = json.loads(request.data)
             filters = {part['filter']['fieldName']: part['filter']
-                       for part in body['dimensionFilter']['andGroup']['expressions']}
+                       for part in body['dimensionFilter']['andGroup']['expressions'] if 'filter' in part}
             self.assertEqual(filters['hostName'], {'fieldName': 'hostName',
                              'inListFilter': {'values': ['invoicesnap.work', 'app.invoicesnap.work']}})
             self.assertEqual(filters['eventName'], {'fieldName': 'eventName',
@@ -54,6 +54,30 @@ class ReportingTests(unittest.TestCase):
     def setUp(self):
         self.requests = []
         self.sentry_count = 0
+
+    def test_all_ga4_reports_exclude_only_marked_internal_traffic(self):
+        calls = []
+        def boundary(request, timeout):
+            if 'oauth2' in request.full_url:
+                data = {'access_token': 'test-access'}
+            else:
+                calls.append(json.loads(request.data))
+                data = {'metadata': {'timeZone': 'UTC'}, 'rows': []}
+            return contextlib.closing(io.BytesIO(json.dumps(data).encode()))
+        host = {'filter': {'fieldName': 'hostName', 'stringFilter': {'value': report.SITE_HOST}}}
+        event = {'filter': {'fieldName': 'eventName', 'stringFilter': {'value': 'tool_used'}}}
+        original = {'dimensionFilter': host, 'metrics': [{'name': 'sessions'}]}
+        with patch.dict(os.environ, ENV, clear=True), patch('urllib.request.urlopen', boundary):
+            report.ga_report(original)
+            report.ga_report({'dimensionFilter': {'andGroup': {'expressions': [host, event]}}})
+            report.ga_report({'metrics': [{'name': 'eventCount'}]})
+        self.assertEqual(original['dimensionFilter'], host)
+        for query, expected in zip(calls, [[host], [host, event], []]):
+            expressions = query['dimensionFilter']['andGroup']['expressions']
+            self.assertEqual(expressions[:-1], expected)
+            self.assertEqual(expressions[-1], {'notExpression': {'filter': {
+                'fieldName': 'customEvent:traffic_type', 'stringFilter': {
+                    'matchType': 'EXACT', 'value': 'internal'}}}})
 
     def test_provider_boundary_counts_and_missing_samples(self):
         with patch.dict(os.environ, ENV, clear=True), patch('urllib.request.urlopen', self.response):
@@ -104,7 +128,7 @@ class ReportingTests(unittest.TestCase):
                 self.assertTrue(all(m['status'] == 'unknown' for m in data.values()))
 
     def test_real_cli_offline_artifact_has_each_source(self):
-        with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory(dir=Path.home() / '.cache') as tmp:
             command = ['python3', str(Path(report.__file__)), 'invoicesnap', '--offline', '--no-sheet', '--output', tmp]
             run = subprocess.run(command, capture_output=True, text=True, check=True)
             self.assertIn('PostHog web events: unknown (offline check)', run.stdout)
