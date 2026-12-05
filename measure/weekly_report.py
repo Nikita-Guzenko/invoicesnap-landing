@@ -61,12 +61,21 @@ def google_token(prefix):
 
 
 def ga_report(body):
+    # 5 Dec 2026: production QA marks traffic_type=internal. Apply this to every GA4
+    # report, including tag-coverage probes; unmarked historical QA cannot be identified.
+    exclude_internal = {'notExpression': {'filter': {'fieldName': 'customEvent:traffic_type',
+        'stringFilter': {'matchType': 'EXACT', 'value': 'internal'}}}}
+    body = dict(body)
+    filters = body.get('dimensionFilter')
+    expressions = (list(filters['andGroup']['expressions']) if filters and 'andGroup' in filters
+                   else [filters] if filters else [])
+    body['dimensionFilter'] = {'andGroup': {'expressions': expressions + [exclude_internal]}}
     token = google_token('GOOGLE_ANALYTICS_DATA_')
     return post(f'https://analyticsdata.googleapis.com/v1beta/properties/{GA_PROPERTY}:runReport', body, token)
 
 
 def visits(start, end, offline, host=SITE_HOST):
-    source = f'GA4 property {GA_PROPERTY}; hostName={host}; property timezone'
+    source = f'GA4 property {GA_PROPERTY}; hostName={host}; marked internal traffic excluded; property timezone'
     result = {'status': 'unknown', 'source': source}
     if offline:
         return dict(result, reason='offline check')
@@ -126,7 +135,7 @@ FUNNEL_EVENTS = {  # GA4 key events (NIK-634) -> report key
 def funnel(start, end, offline):
     """GA4 funnel key events on both InvoiceSnap hosts, one metric per event."""
     source = (f'GA4 property {GA_PROPERTY} key event %s; hostName={SITE_HOST} or {APP_HOST}; '
-              'property timezone')
+              'marked internal traffic excluded; property timezone')
     out = {key: {'status': 'unknown', 'source': source % event} for event, key in FUNNEL_EVENTS.items()}
     if offline:
         return {key: dict(m, reason='offline check') for key, m in out.items()}
@@ -168,7 +177,7 @@ def web_observability(start, end, offline):
     sources = {
         'posthog_events': 'PostHog Query API; events on invoicesnap.work + app.invoicesnap.work; UTC',
         'sentry_web_errors': 'Sentry Events API; error events on app.invoicesnap.work; UTC',
-        **{f'ga4_{name.lower()}_samples': f'GA4 {GA_PROPERTY}; web_vital {name} sample count; both InvoiceSnap hosts'
+        **{f'ga4_{name.lower()}_samples': f'GA4 {GA_PROPERTY}; web_vital {name} sample count; both InvoiceSnap hosts; marked internal traffic excluded'
            for name in ('LCP', 'INP', 'CLS')},
     }
     out = {key: {'status': 'unknown', 'source': source} for key, source in sources.items()}
