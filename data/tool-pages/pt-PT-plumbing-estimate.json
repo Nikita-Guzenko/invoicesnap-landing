@@ -1,0 +1,215 @@
+{
+  "id": "pt-PT-plumbing-estimate",
+  "checked": "2026-12-05",
+  "locale": "pt-PT",
+  "law": "pt-PT",
+  "type": "trade_estimate",
+  "slug": "estimate-template/plumbing",
+  "title": "Modelo de orçamento de canalizador para preencher",
+  "description": "Faça o orçamento de canalização com trabalhos, exclusões e adiantamento. Intervalos de preços em Portugal com fonte, PDF, Word e Excel.",
+  "h1": "Modelo de orçamento de canalizador para preencher",
+  "crumb": "Orçamento de canalizador",
+  "link_text": "Modelo de orçamento de canalizador",
+  "lede_html": "Dê o preço antes de começar: torneira a pingar, autoclismo avariado, lava-loiça entupido ou fuga escondida. O formulário mostra uma obra fictícia e, mais abaixo, um segundo exemplo.",
+  "demand": [
+    "pt-PT:orçamento canalizador"
+  ],
+  "parent": null,
+  "related": [
+    "pt-PT-invoice-generator",
+    "pt-PT-estimate-generator"
+  ],
+  "form": {
+    "kind": "estimate",
+    "sample": {
+      "bizName": "Empresa Exemplo",
+      "bizAddr": "Rua do Exemplo, 12, 1000-001 Lisboa",
+      "bizId": "",
+      "bizContact": "contacto@example.com",
+      "custName": "Cliente Exemplo",
+      "custAddr": "Avenida Modelo, 34, 4000-002 Porto",
+      "siteAddr": "Avenida Modelo, 34, 2.º Esq., 4000-002 Porto",
+      "no": "ORÇ 2026/7",
+      "date": "2026-12-05",
+      "validDays": "15",
+      "start": "2027-01-11",
+      "depositPct": "",
+      "rate": "",
+      "taxOn": "all",
+      "scope": "Reparação do autoclismo da casa de banho, com teste final de fugas.",
+      "exclusions": "Substituição da sanita e trabalhos de azulejo.",
+      "terms": "Este documento não serve de fatura.",
+      "items": [
+        {
+          "d": "Substituir o mecanismo de descarga do autoclismo da casa de banho",
+          "q": 1,
+          "u": "serviço",
+          "r": 95,
+          "k": "L"
+        },
+        {
+          "d": "Trocar a torneira de segurança por baixo do lavatório",
+          "q": 1,
+          "u": "un.",
+          "r": 30,
+          "k": "L"
+        }
+      ]
+    }
+  },
+  "source_ids": [
+    "prices-pt-PT",
+    "law-pt-PT-1",
+    "law-pt-PT-2",
+    "law-pt-PT-3",
+    "product-browser-exports"
+  ],
+  "translation_group": "plumbing-estimate",
+  "must_show": {
+    "heading": "Descrever bem a intervenção",
+    "intro_html": "O cliente deve perceber o que é deslocação, o que é reparação e o que é material. Se a fuga puder estar dentro da parede, diga que essa parte fica para outro orçamento.",
+    "why_label": "O que indicar",
+    "rows": [
+      [
+        "Morada da intervenção",
+        "Identifique a casa e a divisão onde está a avaria."
+      ],
+      [
+        "Trabalhos incluídos",
+        "Distinga o diagnóstico da reparação propriamente dita."
+      ],
+      [
+        "Material",
+        "Indique quem compra a torneira ou o mecanismo."
+      ],
+      [
+        "Validade e adiantamento",
+        "Diga até quando mantém o preço e se pede adiantamento."
+      ]
+    ]
+  },
+  "example": {
+    "heading": "Outra obra fictícia: lava-loiça entupido",
+    "intro_html": "Montantes inventados, apenas para mostrar as contas de uma segunda obra.",
+    "items": [
+      {
+        "d": "Desmontar o sifão do lava-loiça e limpar o tubo de esgoto",
+        "q": 1,
+        "u": "serviço",
+        "r": 75,
+        "k": "L"
+      },
+      {
+        "d": "Aplicar vedante novo na válvula de esgoto do lava-loiça",
+        "q": 1,
+        "u": "serviço",
+        "r": 20,
+        "k": "L"
+      }
+    ],
+    "total_label": "Subtotal"
+  },
+  "line_items": {
+    "heading": "Trabalhos de canalização e intervalos de preços da fonte",
+    "intro_html": "Abra a fonte de cada intervalo. Confirme a deslocação, o material, o IVA e o acesso ao local antes de fixar o seu preço.",
+    "range_label": "EUR por intervenção · Portugal · IVA não indicado pela fonte",
+    "items": [
+      {
+        "name": "Reparação de torneira",
+        "unit": "intervenção",
+        "range_unit": "intervenção",
+        "kind": "L",
+        "low": 40,
+        "high": 80,
+        "sample": 60.0,
+        "src": "prices-pt-PT",
+        "plus": false
+      },
+      {
+        "name": "Desentupimento simples",
+        "unit": "intervenção",
+        "range_unit": "intervenção",
+        "kind": "L",
+        "low": 60,
+        "high": 120,
+        "sample": 90.0,
+        "src": "prices-pt-PT",
+        "plus": false
+      },
+      {
+        "name": "Substituição de autoclismo",
+        "unit": "intervenção",
+        "range_unit": "intervenção",
+        "kind": "L",
+        "low": 80,
+        "high": 150,
+        "sample": 115.0,
+        "src": "prices-pt-PT",
+        "plus": false
+      },
+      {
+        "name": "Deteção de fuga com câmara",
+        "unit": "intervenção",
+        "range_unit": "intervenção",
+        "kind": "L",
+        "low": 100,
+        "high": 200,
+        "sample": 150.0,
+        "src": "prices-pt-PT",
+        "plus": false
+      },
+      {
+        "name": "Exemplo: Tubo flexível de ligação",
+        "unit": "un.",
+        "kind": "M"
+      },
+      {
+        "name": "Exemplo: Fita de teflon e vedantes",
+        "unit": "conjunto",
+        "kind": "M"
+      },
+      {
+        "name": "Exemplo: Remoção do equipamento antigo",
+        "unit": "serviço",
+        "kind": "L"
+      },
+      {
+        "name": "Exemplo: Proteção e limpeza da zona de trabalho",
+        "unit": "serviço",
+        "kind": "L"
+      }
+    ]
+  },
+  "rules": {
+    "heading": "Faturação e conservação depois da obra",
+    "items": [
+      {
+        "title": "Conservação",
+        "html": "Os livros, registos e respetivos documentos de suporte devem ser conservados por um prazo de 10 anos, se outro prazo não resultar de disposição especial.",
+        "src": "law-pt-PT-1"
+      },
+      {
+        "title": "Programa certificado",
+        "html": "Os sujeitos passivos com sede, estabelecimento estável ou domicílio em território nacional estão obrigados a utilizar, exclusivamente, programas informáticos certificados pela AT sempre que: tenham tido, no ano civil anterior, um volume de negócios superior a € 50 000; utilizem programas informáticos de faturação; ou sejam obrigados a dispor de contabilidade organizada ou por ela tenham optado. Não obstante, podem utilizar as aplicações de faturação disponibilizadas pela Autoridade Tributária e Aduaneira.",
+        "src": "law-pt-PT-1"
+      },
+      {
+        "title": "Código QR e ATCUD",
+        "html": "Nas faturas e demais documentos fiscalmente relevantes deve constar um código QR e um código único de documento (ATCUD).",
+        "src": "law-pt-PT-2"
+      }
+    ]
+  },
+  "faq_heading": "Perguntas sobre o orçamento de canalização",
+  "faq": [
+    {
+      "q": "E se a reparação exigir mais trabalho do que o previsto?",
+      "a": "Explique ao cliente o que encontrou e apresente um orçamento para os trabalhos a mais. Só avance depois de ele aceitar."
+    },
+    {
+      "q": "Os intervalos da tabela são o meu preço?",
+      "a": "Não. Mostram o que uma fonte publicou. Junte a deslocação, o material, o IVA e a dificuldade do acesso antes de definir o seu valor."
+    }
+  ],
+  "body_html": ""
+}

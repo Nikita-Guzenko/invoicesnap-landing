@@ -1,0 +1,66 @@
+{
+  "id": "es-MX-invoice-generator",
+  "checked": "2026-12-05",
+  "locale": "es-MX",
+  "law": "es-MX",
+  "type": "tool",
+  "slug": "invoice-generator",
+  "title": "Hacer un documento de cobro | InvoiceSnap",
+  "description": "Escribe lo que cobras y descarga el documento en PDF, Word o Excel.",
+  "h1": "Hacer un documento de cobro",
+  "crumb": "Documento de cobro",
+  "link_text": "Documento de cobro",
+  "lede_html": "Detalla lo que hiciste, cuánto cobras y cómo te pueden pagar. Antes de usarlo, lee la sección sobre el CFDI.",
+  "demand": [
+    "es-MX:factura constructora"
+  ],
+  "parent": null,
+  "related": [
+    "es-MX-estimate-generator",
+    "es-MX-plumbing-estimate"
+  ],
+  "form": {
+    "kind": "invoice",
+    "sample": {
+      "bizName": "Servicios Ejemplo",
+      "bizAddr": "Calle Ficticia 45, Col. Muestra, Ciudad de México",
+      "bizId": "",
+      "bizContact": "contacto@example.com",
+      "custName": "Cliente Ejemplo",
+      "custAddr": "Av. Modelo 210, Col. Ejemplo, Ciudad de México",
+      "pay": "Transferencia bancaria",
+      "siteAddr": "",
+      "no": "0001",
+      "date": "2026-12-05",
+      "svc": "2026-12-05",
+      "dueDays": "15",
+      "paid": "",
+      "rate": "16",
+      "taxOn": "all",
+      "terms": "Pago a la cuenta indicada.",
+      "items": [
+        {
+          "d": "Servicio realizado según lo acordado",
+          "q": 6,
+          "u": "hora",
+          "r": 350,
+          "k": "L"
+        },
+        {
+          "d": "Material usado en el servicio",
+          "q": 1,
+          "u": "lote",
+          "r": 1200,
+          "k": "M"
+        }
+      ]
+    }
+  },
+  "body_html": "<h2>El CFDI y este PDF</h2><p>Según el Código Fiscal de la Federación, los comprobantes fiscales digitales deben llevar el número de folio y el sello digital del SAT.</p><p>Este formulario arma el archivo en tu navegador, y lo que escribes no sale de él. El PDF no lleva folio ni sello del SAT, así que no es un CFDI.</p><p>Úsalo como nota de cobro o como borrador para tu contador. Si tu cliente necesita un comprobante fiscal, pregunta a tu contador cómo emitir el CFDI.</p><h2>Datos que conviene llenar</h2><p>Escribe tu nombre o el de tu negocio, tu RFC si lo tienes, los datos del cliente, la fecha del servicio y cada concepto con su cantidad. Los importes del ejemplo solo muestran el cálculo; pon tus propios precios.</p><h2>PDF, Word y Excel</h2><p>Lo que escribes no sale de tu navegador.</p><p>¿Aún no tienes precio acordado? <a href=\"/es-mx/estimate-generator/\">Haz primero una cotización</a></p>",
+  "source_ids": [
+    "law-es-MX-1",
+    "law-es-MX-3",
+    "product-browser-exports"
+  ],
+  "translation_group": "invoice-generator"
+}

@@ -1,0 +1,216 @@
+{
+  "id": "ko-plumbing-estimate",
+  "checked": "2026-12-05",
+  "locale": "ko",
+  "law": "ko-KR",
+  "type": "trade_estimate",
+  "slug": "estimate-template/plumbing",
+  "title": "배관 공사 견적서 양식 (작성용)",
+  "description": "작업 범위, 제외 항목, 계약금을 적어 배관 공사 견적서를 작성하세요.",
+  "h1": "배관 공사 견적서 양식",
+  "crumb": "배관 공사 견적서 양식",
+  "link_text": "배관 공사 견적서 양식",
+  "lede_html": "누수, 수전, 배수 막힘 같은 작업을 시작하기 전에 금액을 제시하세요. 가상의 현장 작성 예시와 다른 현장의 계산 예시를 준비했습니다.",
+  "demand": [
+    "ko-KR:배관 공사 견적서"
+  ],
+  "parent": null,
+  "related": [
+    "ko-invoice-generator",
+    "ko-estimate-generator"
+  ],
+  "form": {
+    "kind": "estimate",
+    "sample": {
+      "bizName": "예시설비(작성 예)",
+      "bizAddr": "서울특별시 예시구 견본로 12",
+      "bizId": "",
+      "bizContact": "info@example.com",
+      "custName": "작성 예시 고객",
+      "custAddr": "서울특별시 예시구 견본로 34",
+      "siteAddr": "서울특별시 예시구 견본로 34",
+      "no": "Q-2001",
+      "date": "2026-12-05",
+      "validDays": "30",
+      "start": "2027-01-11",
+      "depositPct": "",
+      "rate": "10",
+      "taxOn": "all",
+      "scope": "견적서에 포함할 작업 범위를 적습니다.",
+      "exclusions": "견적에 포함하지 않는 작업과 자재를 적습니다.",
+      "terms": "결제 조건은 계약 내용에 따릅니다.",
+      "items": [
+        {
+          "d": "세면대 아래 앵글밸브 교체",
+          "q": 1,
+          "u": "식",
+          "r": 45000,
+          "k": "L"
+        },
+        {
+          "d": "앵글밸브 부품",
+          "q": 2,
+          "u": "개",
+          "r": 8000,
+          "k": "M"
+        }
+      ]
+    }
+  },
+  "source_ids": [
+    "prices-ko-KR",
+    "prices-ko-KR-2",
+    "law-ko-KR-1",
+    "law-ko-KR-3",
+    "law-ko-KR-4",
+    "product-browser-exports-cjk"
+  ],
+  "translation_group": "plumbing-estimate",
+  "must_show": {
+    "heading": "작업 내용을 정확히 적기",
+    "intro_html": "고객이 점검, 수리, 자재를 구분할 수 있게 적습니다. 확인한 범위와 별도 견적이 필요한 작업도 적습니다.",
+    "why_label": "적는 이유",
+    "rows": [
+      [
+        "시공 장소",
+        "누수가 있는 건물과 위치를 특정합니다."
+      ],
+      [
+        "포함 작업",
+        "점검과 수리를 나누어 적습니다."
+      ],
+      [
+        "자재",
+        "수전이나 부품을 누가 준비하는지 적습니다."
+      ],
+      [
+        "유효기간과 계약금",
+        "고객에게 제시하는 조건을 적습니다."
+      ]
+    ]
+  },
+  "example": {
+    "heading": "다른 가상 현장: 주방 배수",
+    "intro_html": "이 금액은 다른 현장의 계산을 보여 주기 위한 예시입니다.",
+    "items": [
+      {
+        "d": "주방 싱크대 배수 트랩 분리 후 청소",
+        "q": 1,
+        "u": "식",
+        "r": 60000,
+        "k": "L"
+      },
+      {
+        "d": "배수 호스 연결부 패킹 교체",
+        "q": 1,
+        "u": "개소",
+        "r": 20000,
+        "k": "L"
+      }
+    ],
+    "total_label": "소계"
+  },
+  "line_items": {
+    "heading": "배관 작업 항목과 가격 범위",
+    "intro_html": "각 금액의 출처를 확인하세요. 부가가치세, 자재, 작업 조건을 확인한 뒤 가격을 정합니다.",
+    "range_label": "원/건 · 한국 지역별 안내 글(김제·송파) · 부가가치세 포함 여부 표시 없음",
+    "items": [
+      {
+        "name": "기본 수도 수전 교체",
+        "unit": "건",
+        "range_unit": "건",
+        "kind": "L",
+        "low": 50000,
+        "high": 120000,
+        "sample": 85000.0,
+        "src": "prices-ko-KR",
+        "plus": false
+      },
+      {
+        "name": "싱크대·세면대 수전 교체",
+        "unit": "건",
+        "range_unit": "건",
+        "kind": "L",
+        "low": 70000,
+        "high": 180000,
+        "sample": 125000.0,
+        "src": "prices-ko-KR",
+        "plus": false
+      },
+      {
+        "name": "욕실 샤워수전·혼합수전 교체",
+        "unit": "건",
+        "range_unit": "건",
+        "kind": "L",
+        "low": 80000,
+        "high": 220000,
+        "sample": 150000.0,
+        "src": "prices-ko-KR",
+        "plus": false
+      },
+      {
+        "name": "하수구 뚫음 청소",
+        "unit": "건",
+        "range_unit": "건",
+        "kind": "L",
+        "low": 80000,
+        "high": 150000,
+        "sample": 115000.0,
+        "src": "prices-ko-KR-2",
+        "plus": false
+      },
+      {
+        "name": "예: 급수용 플렉시블 호스",
+        "unit": "개",
+        "kind": "M"
+      },
+      {
+        "name": "예: 연결부 패킹",
+        "unit": "개",
+        "kind": "M"
+      },
+      {
+        "name": "예: 기존 기구 철거",
+        "unit": "식",
+        "kind": "L"
+      },
+      {
+        "name": "예: 작업 구역 보양과 정리",
+        "unit": "식",
+        "kind": "L"
+      }
+    ]
+  },
+  "rules": {
+    "heading": "발급과 보관 규칙",
+    "items": [
+      {
+        "title": "전자세금계산서 발급의무",
+        "html": "법인사업자와 직전 연도 공급가액(과세·면세) 합계가 8천만원 이상인 개인사업자는 전자세금계산서 발급의무자입니다. 전자세금계산서는 홈택스나 발급대행시스템으로 발급하는 XML 파일입니다.",
+        "src": "law-ko-KR-1"
+      },
+      {
+        "title": "부가가치세 세율",
+        "html": "일반과세자의 부가가치세 세율은 모든 업종에서 과세표준의 10%입니다.",
+        "src": "law-ko-KR-3"
+      },
+      {
+        "title": "장부 보존",
+        "html": "개인사업자는 장부와 증빙서류를 소득세 확정신고기한이 지난 날부터 5년간 보존해야 합니다.",
+        "src": "law-ko-KR-4"
+      }
+    ]
+  },
+  "faq_heading": "배관 공사 견적서 질문",
+  "faq": [
+    {
+      "q": "작업 중에 추가 공사가 필요하면 어떻게 하나요?",
+      "a": "추가할 작업과 금액을 적고 고객의 동의를 받은 뒤 작업을 시작합니다."
+    },
+    {
+      "q": "가격 범위가 제 단가인가요?",
+      "a": "아닙니다. 출처를 확인하고 이동 거리, 자재, 작업 조건을 확인한 뒤 가격을 정하세요."
+    }
+  ],
+  "body_html": ""
+}

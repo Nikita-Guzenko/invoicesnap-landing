@@ -1,0 +1,211 @@
+{
+  "id": "fr-CA-plumbing-estimate",
+  "checked": "2026-12-05",
+  "locale": "fr-CA",
+  "law": "fr-CA",
+  "type": "trade_estimate",
+  "slug": "estimate-template/plumbing",
+  "title": "Modèle de soumission de plomberie à remplir",
+  "description": "Préparez votre soumission de plomberie avec matériaux, dépôt et validité, puis comparez votre prix aux fourchettes indicatives citées plus bas.",
+  "h1": "Modèle de soumission de plomberie",
+  "crumb": "Soumission de plomberie",
+  "link_text": "Modèle de soumission de plomberie",
+  "lede_html": "Toilette, lavabo, évier de cuisine ou travail à l’heure : remplissez le modèle avec vos prix. Il contient un chantier fictif et un deuxième exemple distinct.",
+  "demand": [
+    "fr-CA:soumission plomberie"
+  ],
+  "parent": null,
+  "related": [
+    "fr-CA-estimate-generator",
+    "fr-CA-invoice-generator"
+  ],
+  "form": {
+    "kind": "estimate",
+    "sample": {
+      "bizName": "Plomberie Exemple inc.",
+      "bizAddr": "123, rue Fictive, Québec (Québec)",
+      "bizId": "",
+      "bizContact": "info@example.com",
+      "custName": "Client Exemple",
+      "custAddr": "45, avenue Modèle, Québec (Québec)",
+      "siteAddr": "45, avenue Modèle, Québec (Québec)",
+      "no": "S-0102",
+      "date": "2026-12-05",
+      "validDays": "30",
+      "start": "2027-01-11",
+      "depositPct": "10",
+      "rate": "14,975",
+      "taxOn": "all",
+      "scope": "Remplacement du chauffe-eau du sous-sol et essai.",
+      "exclusions": "Le permis municipal, s’il est requis, n’est pas inclus.",
+      "terms": "Prix avant taxes.",
+      "items": [
+        {
+          "d": "Débrancher et vidanger l’ancien chauffe-eau du sous-sol",
+          "q": 1,
+          "u": "forfait",
+          "r": 180,
+          "k": "L"
+        },
+        {
+          "d": "Raccorder le nouveau chauffe-eau et vérifier la soupape",
+          "q": 1,
+          "u": "forfait",
+          "r": 320,
+          "k": "L"
+        }
+      ]
+    }
+  },
+  "source_ids": [
+    "prices-fr-CA"
+  ],
+  "translation_group": "plumbing-estimate",
+  "must_show": {
+    "heading": "Ce que la soumission doit rendre clair",
+    "intro_html": "Le client doit distinguer le diagnostic, la réparation et les matériaux. Si un problème ne se voit qu’en ouvrant, dites-le et chiffrez-le à part.",
+    "why_label": "Pour éviter les malentendus",
+    "rows": [
+      [
+        "Adresse des travaux",
+        "Indiquez la maison ou le logement visé."
+      ],
+      [
+        "Travaux inclus",
+        "Séparez la recherche de fuite, la réparation et l’essai final."
+      ],
+      [
+        "Matériaux",
+        "Précisez qui achète la toilette, le robinet ou les pièces."
+      ],
+      [
+        "Validité et dépôt",
+        "Inscrivez la durée de validité du prix et le dépôt demandé."
+      ]
+    ]
+  },
+  "example": {
+    "heading": "Autre chantier fictif : drain de douche lent",
+    "intro_html": "Ces montants servent seulement à montrer le calcul d’un deuxième chantier.",
+    "items": [
+      {
+        "d": "Nettoyer le drain de douche au furet",
+        "q": 1,
+        "u": "forfait",
+        "r": 160,
+        "k": "L"
+      },
+      {
+        "d": "Poser une nouvelle crépine de drain de douche",
+        "q": 1,
+        "u": "unité",
+        "r": 35,
+        "k": "M"
+      }
+    ],
+    "total_label": "Sous-total"
+  },
+  "line_items": {
+    "heading": "Travaux de plomberie et prix indicatifs",
+    "intro_html": "Consultez la source liée à chaque fourchette. Avant de donner votre prix, vérifiez les taxes, les matériaux et l’accès au chantier.",
+    "range_label": "CAD par forfait (ou par heure) · Québec · taxes non précisées par la source",
+    "items": [
+      {
+        "name": "Remplacer une toilette",
+        "unit": "forfait",
+        "range_unit": "forfait",
+        "kind": "L",
+        "low": 250,
+        "high": 700,
+        "sample": 450.0,
+        "src": "prices-fr-CA",
+        "plus": false
+      },
+      {
+        "name": "Remplacer un lavabo",
+        "unit": "forfait",
+        "range_unit": "forfait",
+        "kind": "L",
+        "low": 200,
+        "high": 600,
+        "sample": 400.0,
+        "src": "prices-fr-CA",
+        "plus": false
+      },
+      {
+        "name": "Installer un évier de cuisine",
+        "unit": "forfait",
+        "range_unit": "forfait",
+        "kind": "L",
+        "low": 250,
+        "high": 700,
+        "sample": 475.0,
+        "src": "prices-fr-CA",
+        "plus": false
+      },
+      {
+        "name": "Taux horaire d’un plombier",
+        "unit": "heure",
+        "range_unit": "heure",
+        "kind": "L",
+        "low": 42,
+        "high": 180,
+        "sample": 95.0,
+        "src": "prices-fr-CA",
+        "plus": false
+      },
+      {
+        "name": "Exemple : Tuyau d’alimentation flexible",
+        "unit": "unité",
+        "kind": "M"
+      },
+      {
+        "name": "Exemple : Joint de cire pour toilette",
+        "unit": "unité",
+        "kind": "M"
+      },
+      {
+        "name": "Exemple : Retrait et élimination de l’ancien appareil",
+        "unit": "forfait",
+        "kind": "L"
+      },
+      {
+        "name": "Exemple : Déplacement et protection des lieux",
+        "unit": "forfait",
+        "kind": "L"
+      }
+    ]
+  },
+  "rules": {
+    "heading": "Taxes, renseignements et conservation",
+    "items": [
+      {
+        "title": "Taux de TPS et de TVQ",
+        "html": "La TPS est calculée au taux de 5 % sur la valeur de la contrepartie d’une fourniture taxable effectuée au Canada. Au Québec, depuis le 1er janvier 2013, la TVQ de 9,975 % se calcule sur une contrepartie qui exclut la TPS (<a href=\"https://www.finances.gouv.qc.ca/documents/bulletins/fr/BULFR_2012-4-f-b.pdf\" rel=\"noopener\">Finances Québec, bulletin 2012-4</a>).",
+        "src": "law-fr-CA-1"
+      },
+      {
+        "title": "Renseignements selon le montant",
+        "html": "Pour qu’un client inscrit puisse demander un crédit de taxe sur les intrants, la pièce justificative doit contenir des renseignements qui dépendent du montant total : moins de 100 $, de 100 $ à moins de 500 $, ou 500 $ et plus. À partir de 100 $, elle indique le numéro d’inscription du fournisseur.",
+        "src": "law-fr-CA-3"
+      },
+      {
+        "title": "Conservation des registres",
+        "html": "Les registres liés à la TPS/TVH se conservent pendant six ans suivant la fin de l’année qu’ils visent, sauf autre période fixée par règlement.",
+        "src": "law-fr-CA-2"
+      }
+    ]
+  },
+  "faq_heading": "Questions sur la soumission de plomberie",
+  "faq": [
+    {
+      "q": "Que faire si je découvre d’autres travaux une fois sur place?",
+      "a": "Arrêtez-vous, expliquez au client ce que vous avez trouvé et préparez une nouvelle soumission pour l’extra. Continuez seulement après son accord."
+    },
+    {
+      "q": "Les prix indicatifs sont-ils mon tarif?",
+      "a": "Non. Consultez la source liée, puis ajustez selon la distance, l’accès, l’urgence et les matériaux."
+    }
+  ],
+  "body_html": ""
+}
