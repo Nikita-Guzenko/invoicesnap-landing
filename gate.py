@@ -230,7 +230,8 @@ def app_note_text(claims: dict, page: dict) -> str:
     """The app note of this page. A claim with only_if_field stands only on a form that has that field: "such as a service date"
     was false on estimate and freelance pages, which have no such field (review, 9 Nov 2026)."""
     sample = (page.get("form") or {}).get("sample", {})
-    return " ".join(c["text"] for c in claims.get("app_note", []) if c.get("only_if_field") is None or c["only_if_field"] in sample)
+    localized = claims.get("locales", {}).get(page.get("locale", "en"), {})
+    return " ".join(c["text"] for c in localized.get("app_note", claims.get("app_note", [])) if c.get("only_if_field") is None or c["only_if_field"] in sample)
 
 
 def html_problems(page: dict, raw: str, claims: dict) -> list[str]:
@@ -238,15 +239,19 @@ def html_problems(page: dict, raw: str, claims: dict) -> list[str]:
     problems: list[str] = []
     parsed = parse(raw)
     text = " ".join(" ".join(parsed.visible).split())
+    # 2026-12-05: locale translations are canonical claim records, never arbitrary page-supplied exemptions.
+    localized = claims.get("locales", {}).get(page.get("locale", "en"), {})
+    honest_line = localized.get("honest_line", HONEST_LINE)
+    not_advice = localized.get("not_advice", NOT_ADVICE)
     title = re.search(r"<title>(.*?)</title>", raw, re.S)
     described = re.search(r'<meta name="description" content="(.*?)"', raw, re.S)
     # The title and description are what a search result shows, so the same rule covers them.
-    for match in FORBIDDEN_TEXT.finditer(" ".join([text.replace(HONEST_LINE, ""), title.group(1) if title else "", described.group(1) if described else ""])):
+    for match in FORBIDDEN_TEXT.finditer(" ".join([text.replace(honest_line, ""), title.group(1) if title else "", described.group(1) if described else ""])):
         problems.append(f"gate 8: forbidden text {match.group(0)!r}")
         break
     visible = norm(text)
-    if NOT_ADVICE not in visible:
-        problems.append(f"gate 5: the page does not say {NOT_ADVICE!r}")
+    if not norm(not_advice) or norm(not_advice) not in visible:
+        problems.append(f"gate 5: the page does not say {not_advice!r}")
     for block in parsed.ld:
         try:
             data = json.loads(block)

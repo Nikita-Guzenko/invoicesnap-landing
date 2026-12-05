@@ -1,0 +1,3847 @@
+{
+ "locale": "es-ES",
+ "method": "Automated. Each checker model read the fetched source text on its own and did not see the other verdicts. No person reviewed these facts.",
+ "updated": "2026-12-05",
+ "checkers": [
+  "AGY/gemini-4-neon-high",
+  "Codex/gpt-6.1-sol"
+ ],
+ "statements": {
+  "law-134445abe5d3": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "e_invoice: La AEAT indica que los sistemas informáticos de facturación deben adaptarse antes del 6 de octubre de 2028 tras el Real Decreto-ley 43/2026. Este formulario descarga un archivo PDF en tu dispositivo.",
+   "pages": [
+    "data/law/es-ES.json#e_invoice"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Por lo tanto, los obligados tributarios deberán tener adaptados sus SIF antes del 6 de octubre de 2028.",
+     "note": "AEAT cites Real Decreto-ley 43/2026 for the SIF deadline; tool.js builds and downloads a local PDF via save(pdf(d),base+'.pdf')."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Por lo tanto, los obligados tributarios deberán tener adaptados sus SIF antes del 6 de octubre de 2028.",
+     "note": "AEAT links the deadline to Real Decreto-ley 43/2026; browser code generates a PDF and triggers its download."
+    }
+   ],
+   "source_url": "https://www3.agenciatributaria.gob.es/Sede/iva/sistemas-informaticos-facturacion-verifactu/preguntas-frecuentes/cuestiones-generales-objeto.html",
+   "also_sources": [
+    "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/038183491b24aeffa19eb5b48fd891b5c0828610/src/static/assets/tool.js"
+   ],
+   "source_fetched": "2026-12-05",
+   "source_sha256": "55d559b3e03b0a36b66a2bf1ca026571fe76c81b71982cef51dff9630ca9d7cb"
+  },
+  "law-2fff7a990220": {
+   "type": "advice",
+   "kind": "law",
+   "claim": "required_fields: Comprueba los datos obligatorios para tu régimen y operación antes de emitir la factura.",
+   "pages": [
+    "data/law/es-ES.json#required_fields"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to verify mandatory invoice details before issuing."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to check applicable requirements; identifies no specific mandatory fields."
+    }
+   ]
+  },
+  "law-3526a117def4": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "tax_name: IVA",
+   "pages": [
+    "data/law/es-ES.json#tax_name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Facturación IVA - Obligación de conservar las facturas",
+     "note": "Source explicitly names the tax as IVA."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Facturación IVA",
+     "note": "Source identifies the tax as IVA."
+    }
+   ],
+   "source_url": "https://sede.agenciatributaria.gob.es/Sede/iva/facturacion-registro/facturacion-iva/obligacion-conservar-facturas.html",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "da346017104478f51304247c59cfaa871f00b49dff4a1fefb52de7388b1b8399"
+  },
+  "law-56f1655045a1": {
+   "type": "advice",
+   "kind": "law",
+   "claim": "tax_rate: Introduce el tipo aplicable a tu operación.",
+   "pages": [
+    "data/law/es-ES.json#tax_rate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to enter the applicable tax rate."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to enter the applicable rate; specifies no rate or legal requirement."
+    }
+   ]
+  },
+  "law-82face9c10e4": {
+   "type": "advice",
+   "kind": "law",
+   "claim": "estimate_word_html: Presupuesto: Detalla el trabajo, el precio, la vigencia y las condiciones de aceptación.",
+   "pages": [
+    "data/law/es-ES.json#estimate_word_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction on what details to include in an estimate."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions for completing an estimate."
+    }
+   ]
+  },
+  "law-c5b3b2412cbc": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "retention: La conservación fiscal general es de cuatro años; existen plazos más largos en supuestos especiales.",
+   "pages": [
+    "data/law/es-ES.json#retention"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "conservar las facturas y justificantes que tengan relación con sus obligaciones tributarias durante el plazo de prescripción de 4 años",
+     "note": "Source confirms 4-year general tax retention, plus longer periods for VAT regularization and 5 years for investment gold."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "durante el plazo de prescripción de 4 años",
+     "note": "Special cases also require the regularization period plus four years, or five years for investment gold."
+    }
+   ],
+   "source_url": "https://sede.agenciatributaria.gob.es/Sede/iva/facturacion-registro/facturacion-iva/obligacion-conservar-facturas.html",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "da346017104478f51304247c59cfaa871f00b49dff4a1fefb52de7388b1b8399"
+  },
+  "prose-04ca6c7a841b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Materiales y gastos",
+   "pages": [
+    "data/law/es-ES.json#ui.parts_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form section label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-05b0a28ed1c5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Crear un presupuesto. Gratis y sin registro. PDF, Word y Excel. EUR, A4. Los datos del formulario permanecen en tu navegador.",
+   "pages": [
+    "es-estimate-generator#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes form features, export formats, and browser storage."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes the page, available formats, and form behavior."
+    }
+   ]
+  },
+  "prose-05cd3a17f61c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Crear una factura. Gratis y sin registro. PDF, Word y Excel. EUR, A4. Los datos del formulario permanecen en tu navegador.",
+   "pages": [
+    "es-invoice-generator#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes invoice form features, formats, and browser storage."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes the page, available formats, and form behavior."
+    }
+   ]
+  },
+  "prose-077e7de8559a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Plumbing price guide: es-ES",
+   "pages": [
+    "es-plumbing-estimate#source.prices-es-ES.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source name stating no rule."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source title without a rule."
+    }
+   ]
+  },
+  "prose-0961bf5203e1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Prepara el precio de la visita, la reparación y los materiales antes de intervenir. Los ejemplos muestran dos encargos ficticios distintos y permiten revisar qué incluye cada presupuesto.",
+   "pages": [
+    "es-plumbing-estimate#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction and description of fictional page examples."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Preparation instructions and explanation of fictional examples."
+    }
+   ]
+  },
+  "prose-0af48db40416": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Lugar del servicio, si es distinto",
+   "pages": [
+    "data/law/es-ES.json#ui.fields.siteAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-0b4aa24f9cbd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Los datos de ejemplo están rellenados. Adáptalos a tu trabajo.",
+   "pages": [
+    "data/law/es-ES.json#ui.sample_hint"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form UI notice about prefilled demo data."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form message describing sample data and instructing adaptation."
+    }
+   ]
+  },
+  "prose-0bfe93928a49": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Nombre",
+   "pages": [
+    "data/law/es-ES.json#ui.fields.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-0e9c874c4995": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "No incluido",
+   "pages": [
+    "data/law/es-ES.json#ui.fields.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-0ef984255c30": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Vista previa del documento",
+   "pages": [
+    "data/law/es-ES.json#ui.preview"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form preview label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-0f1f95c04ac8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Anota la vivienda, el problema comunicado y la solución propuesta. Separa la apertura de paredes o la reposición de acabados si no forman parte del encargo.",
+   "pages": [
+    "es-plumbing-estimate#must_show.intro"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions on documenting plumbing scope and exclusions."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions for recording the job and exclusions."
+    }
+   ]
+  },
+  "prose-11239872d178": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Total",
+   "pages": [
+    "data/law/es-ES.json#ui.total_small"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form total label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-120315c80d47": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Cantidades ficticias para explicar otro trabajo, sin presentarlas como tarifas recomendadas.",
+   "pages": [
+    "es-plumbing-estimate#example.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes fictional demo amounts on the page."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Explains that example amounts are fictional."
+    }
+   ]
+  },
+  "prose-16a76b62a4a9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Describir los trabajos incluidos en el presupuesto.",
+   "pages": [
+    "es-estimate-generator#form.sample.scope",
+    "es-plumbing-estimate#form.sample.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample placeholder text."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample."
+    }
+   ]
+  },
+  "prose-17dcda67c624": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Derechos de uso",
+   "pages": [
+    "data/law/es-ES.json#ui.rights"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-187ade9dab78": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Cliente Ejemplo",
+   "pages": [
+    "es-estimate-generator#form.sample.custName",
+    "es-invoice-generator#form.sample.custName",
+    "es-plumbing-estimate#form.sample.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample client name."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample."
+    }
+   ]
+  },
+  "prose-18bce6592a46": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tu empresa",
+   "pages": [
+    "data/law/es-ES.json#ui.your_biz"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form section label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-18cab198bc19": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Los campos principales están completos.",
+   "pages": [
+    "data/law/es-ES.json#ui.complete"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form status label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-19189ef03b60": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "N.º de factura",
+   "pages": [
+    "data/law/es-ES.json#ui.inv_no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-1abe2bd9a606": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "¿Puedo usar los importes como precio cerrado? Comprueba primero la avería y el acceso. Revisa las condiciones de la fuente y acuerda el alcance antes de fijar el precio.",
+   "pages": [
+    "es-plumbing-estimate#faq[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Pure advice instructing the reader to inspect and agree scope first."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions to inspect the fault, review conditions, and agree scope before setting a price."
+    }
+   ]
+  },
+  "prose-1b38f6cb4555": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Servicio acordado",
+   "pages": [
+    "es-estimate-generator#form.sample.items[0].d",
+    "es-invoice-generator#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample line item."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample."
+    }
+   ]
+  },
+  "prose-1d66372bb2e8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Alcance del trabajo",
+   "pages": [
+    "data/law/es-ES.json#ui.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-1f4127325651": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "¿Incluyo los trabajos de albañilería? Solo si forman parte del precio acordado. Si la apertura o reposición de acabados no está incluida, escríbelo en las exclusiones.",
+   "pages": [
+    "es-plumbing-estimate#faq[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Advice on listing masonry work in exclusions if unincluded."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions for including agreed work and documenting exclusions."
+    }
+   ]
+  },
+  "prose-21924286d4d7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Revisa con el cliente cada fase del encargo y las condiciones de acceso. Diferencia una mejora opcional del trabajo incluido en la propuesta. Señala quién compra los componentes y quién prepara la zona. Si no puedes valorar una parte hasta desmontar un elemento, explica esa condición y cómo comunicarás el coste adicional. Guarda una versión identificable de lo que has enviado. Cuando cambie el encargo, prepara una revisión que permita comparar los conceptos anteriores con los nuevos sin confundir los importes.",
+   "pages": [
+    "es-estimate-generator#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Step-by-step instructions for structuring and updating a proposal."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions for reviewing, documenting, and revising the proposal."
+    }
+   ]
+  },
+  "prose-22e285376b83": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Sujeto a impuesto",
+   "pages": [
+    "data/law/es-ES.json#ui.taxed"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form checkbox label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label; does not assert that any particular transaction is taxable."
+    }
+   ]
+  },
+  "prose-231cd17805b7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "InvoiceSnap export code",
+   "pages": [
+    "es-estimate-generator#source.product-browser-exports.short",
+    "es-invoice-generator#source.product-browser-exports.short",
+    "es-plumbing-estimate#source.product-browser-exports.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Source name title only; states no rule or factual claim."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source title; states no rule."
+    }
+   ]
+  },
+  "prose-239caeadaad4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Servicios Ejemplo",
+   "pages": [
+    "es-estimate-generator#form.sample.bizName",
+    "es-invoice-generator#form.sample.bizName",
+    "es-plumbing-estimate#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample text."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample."
+    }
+   ]
+  },
+  "prose-2410aa1984b3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Inicio previsto",
+   "pages": [
+    "data/law/es-ES.json#ui.start_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-244015197f2d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Descargar PDF",
+   "pages": [
+    "data/law/es-ES.json#ui.buttons.pdf"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form button label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-26f0976caecc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Mano de obra",
+   "pages": [
+    "data/law/es-ES.json#ui.labor_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form option label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-26f44e06479c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Cambiar mecanismo de llenado del inodoro del baño",
+   "pages": [
+    "es-plumbing-estimate#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample plumbing task."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample."
+    }
+   ]
+  },
+  "prose-28cbb6fa4c80": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "PRESUPUESTO",
+   "pages": [
+    "data/law/es-ES.json#ui.title_estimate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form document type label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-28de49fcf829": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ajustar las uniones y comprobar el vaciado",
+   "pages": [
+    "es-plumbing-estimate#example.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample plumbing task."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample."
+    }
+   ]
+  },
+  "prose-299cebf7931e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "EUR · A4 · IVA. Los datos del formulario permanecen en tu navegador.",
+   "pages": [
+    "es-invoice-generator#body[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes form settings and browser-only data storage."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes form settings and browser storage."
+    }
+   ]
+  },
+  "prose-2ac6a221c54d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Crear una factura | InvoiceSnap",
+   "pages": [
+    "es-invoice-generator#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page title describing the invoice builder."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page title."
+    }
+   ]
+  },
+  "prose-2d99aa5b386a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Crear una factura",
+   "pages": [
+    "es-invoice-generator#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Heading describing the invoice creation page."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page heading."
+    }
+   ]
+  },
+  "prose-2dcc75b63fb3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Indicar los trabajos y materiales no incluidos.",
+   "pages": [
+    "es-estimate-generator#form.sample.exclusions",
+    "es-plumbing-estimate#form.sample.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample placeholder text."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample."
+    }
+   ]
+  },
+  "prose-314df69d493e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Forma de pago",
+   "pages": [
+    "data/law/es-ES.json#ui.fields.pay"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-334f389e67ae": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Alcance del presupuesto",
+   "pages": [
+    "es-estimate-generator#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading for estimate scope."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading."
+    }
+   ]
+  },
+  "prose-349e8b3d6bb6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Descripción",
+   "pages": [
+    "data/law/es-ES.json#ui.desc"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-36c98750e800": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Precio unitario",
+   "pages": [
+    "data/law/es-ES.json#ui.price"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label; states no amount."
+    }
+   ]
+  },
+  "prose-37f00d4ca88d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ejemplo: Protección de la zona de trabajo",
+   "pages": [
+    "es-plumbing-estimate#line_items.items[7].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Example line-item wording only; states no law, rate, or world fact."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Example invoice item; states no factual rule."
+    }
+   ]
+  },
+  "prose-381c2bab5b2d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Vencimiento",
+   "pages": [
+    "data/law/es-ES.json#ui.due_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-3989d7f45291": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Qué dejar claro en el presupuesto",
+   "pages": [
+    "es-plumbing-estimate#must_show.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading for estimate tips."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading."
+    }
+   ]
+  },
+  "prose-3a9c3591fe71": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "marcoantoniofontanero.com",
+   "pages": [
+    "es-plumbing-estimate#source.prices-es-ES.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source domain name stating no rule."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source name without a rule."
+    }
+   ]
+  },
+  "prose-3b443ed9bf68": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Revisar la estanqueidad de la conexión de entrada",
+   "pages": [
+    "es-plumbing-estimate#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample plumbing task."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample."
+    }
+   ]
+  },
+  "prose-3c4b2063c406": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "FACTURA",
+   "pages": [
+    "data/law/es-ES.json#ui.title_invoice"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form document type label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-3e07f6b34384": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Plazo de pago (días)",
+   "pages": [
+    "data/law/es-ES.json#ui.fields.dueDays"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-3ea89fae9c92": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Detalla las tareas, las horas y los materiales del encargo. Puedes adaptar cada concepto a una reforma o a un servicio profesional. Los importes de ejemplo son cantidades ficticias para mostrar el cálculo, no precios de mercado.",
+   "pages": [
+    "es-invoice-generator#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions and disclaimer explaining demo amounts are fictional."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form instructions and explanation of fictional example amounts."
+    }
+   ]
+  },
+  "prose-3ebc671ac456": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Materiales / gastos",
+   "pages": [
+    "data/law/es-ES.json#ui.material"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form option label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-40f1eeae52aa": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Exclusiones: Aclara si albañilería y pintura quedan fuera.",
+   "pages": [
+    "es-plumbing-estimate#must_show[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Field guidance to state masonry and paint exclusions."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction for documenting exclusions."
+    }
+   ]
+  },
+  "prose-41cbc0ff1788": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Revisa las obligaciones que corresponden a tu actividad y a tu cliente. Este PDF no es una factura electrónica estructurada ni un sistema de envío a la Administración.",
+   "pages": [
+    "es-invoice-generator#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to check obligations and description of PDF output."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to check obligations and description of the PDF's limitations."
+    }
+   ]
+  },
+  "prose-42dc8e99fd15": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "una línea",
+   "pages": [
+    "data/law/es-ES.json#ui.required.items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-47dea98425fa": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Dirección de facturación",
+   "pages": [
+    "data/law/es-ES.json#ui.fields.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-5183557369fb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Indica qué incluye el trabajo, qué queda fuera y hasta cuándo mantienes el precio. Deja por escrito los cambios antes de ejecutar trabajos adicionales.",
+   "pages": [
+    "es-estimate-generator#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions on specifying scope, exclusions, validity, and changes."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions for documenting scope, exclusions, validity, and changes."
+    }
+   ]
+  },
+  "prose-529c71b2c418": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "PDF, Word y Excel",
+   "pages": [
+    "es-invoice-generator#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Lists supported form download formats."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Lists available document formats."
+    }
+   ]
+  },
+  "prose-55202dba25d0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "FACTURAR A",
+   "pages": [
+    "data/law/es-ES.json#ui.bill_to"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form section label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-5b0c0522a0bb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "PDF en blanco",
+   "pages": [
+    "data/law/es-ES.json#ui.buttons.blank"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form button label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-5b5ce55db0a6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Crear un presupuesto",
+   "pages": [
+    "es-estimate-generator#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Heading describing the estimate creation page."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page heading."
+    }
+   ]
+  },
+  "prose-5f6648079901": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Comprueba este número: {value}",
+   "pages": [
+    "data/law/es-ES.json#ui.bad_number"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form validation prompt label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-5fe5d73b59a5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Total estimado",
+   "pages": [
+    "data/law/es-ES.json#ui.estimate_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-602fae580f58": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Todo",
+   "pages": [
+    "data/law/es-ES.json#ui.fields.taxOn_all"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form option label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-6220ef11d412": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Añadido",
+   "pages": [
+    "data/law/es-ES.json#ui.added"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form UI label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-6370b7f67c9d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Dirección del servicio: Distingue la vivienda de la dirección de facturación.",
+   "pages": [
+    "es-plumbing-estimate#must_show[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Field guidance distinguishing service and billing addresses."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Explains how to complete the service address field."
+    }
+   ]
+  },
+  "prose-63a5723b6ef3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Proyecto o pedido",
+   "pages": [
+    "data/law/es-ES.json#ui.fields.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-66ee75ca6f1c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Empieza por el presupuesto: describe la reforma o el servicio, añade tus precios y revisa el resultado antes de enviarlo.",
+   "pages": [
+    "es-estimate-generator#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction on filling and reviewing the estimate."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions for preparing an estimate."
+    }
+   ]
+  },
+  "prose-681494ddf2f4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "materiales",
+   "pages": [
+    "data/law/es-ES.json#ui.parts_short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-6872a5ebdd18": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Falta",
+   "pages": [
+    "data/law/es-ES.json#ui.missing"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form status label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-6ad8f5368625": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "AEAT",
+   "pages": [
+    "es-estimate-generator#source.law-es-ES-1.short",
+    "es-estimate-generator#source.law-es-ES-2.short",
+    "es-invoice-generator#source.law-es-ES-1.short",
+    "es-invoice-generator#source.law-es-ES-2.short",
+    "es-plumbing-estimate#source.law-es-ES-2.short",
+    "es-plumbing-estimate#source.law-es-ES-1.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source name stating no rule."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source name without a rule."
+    }
+   ]
+  },
+  "prose-6b935f9bf6c5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Pagar antes del",
+   "pages": [
+    "data/law/es-ES.json#ui.pay_by"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label; states no actual deadline."
+    }
+   ]
+  },
+  "prose-6c0310cf553a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Anticipo en %",
+   "pages": [
+    "data/law/es-ES.json#ui.fields.depositPct"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-6c6fd84fc34e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Sustituir un tramo de desagüe bajo el fregadero",
+   "pages": [
+    "es-plumbing-estimate#example.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample plumbing task."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample."
+    }
+   ]
+  },
+  "prose-7530786e5ae5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Hacer un presupuesto: Crear un presupuesto",
+   "pages": [
+    "es-invoice-generator#body[6]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Navigation label linking to estimate creation."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Navigation or action label."
+    }
+   ]
+  },
+  "prose-7aa4b90e4acd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Calle Ejemplo 12, 28012 Madrid",
+   "pages": [
+    "es-estimate-generator#form.sample.bizAddr",
+    "es-invoice-generator#form.sample.bizAddr",
+    "es-plumbing-estimate#form.sample.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample address."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample."
+    }
+   ]
+  },
+  "prose-7d8ca77f6d3b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Fecha de factura",
+   "pages": [
+    "data/law/es-ES.json#ui.inv_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-7e3627b5127a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Saldo pendiente",
+   "pages": [
+    "data/law/es-ES.json#ui.balance_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-818f88c01a8a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Anticipo inicial",
+   "pages": [
+    "data/law/es-ES.json#ui.deposit_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-84871a760b20": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "número",
+   "pages": [
+    "data/law/es-ES.json#ui.required.no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-853b8c5f40a4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Válido hasta",
+   "pages": [
+    "data/law/es-ES.json#ui.valid_until"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label; states no actual deadline."
+    }
+   ]
+  },
+  "prose-87234c82a1ae": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Detalla una reparación de fontanería y descarga el presupuesto. Rangos citados de Barcelona, conceptos editables y condiciones del trabajo.",
+   "pages": [
+    "es-plumbing-estimate#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction and summary of the template page contents."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions and description of page contents."
+    }
+   ]
+  },
+  "prose-87c6bbd43c8e": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Consulta la guía de Barcelona enlazada. Los precios citados incluyen el 21 % de IVA. Revisa los límites de cada servicio antes de comparar.",
+   "pages": [
+    "es-plumbing-estimate#line_items.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Todos los precios incluyen IVA (21%).",
+     "note": "Source confirms all listed Barcelona guide prices include 21% IVA; other sentences are plain instructions."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Todos los precios incluyen IVA (21%).",
+     "note": "The factual VAT claim matches; the remaining text gives instructions."
+    }
+   ],
+   "source_url": "https://marcoantoniofontanero.com/blog/cuanto-cobra-fontanero-barcelona-precios-2026/",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "e8cb66935cc0366a375d0869aa70b35df99da03c353c6cf03f08b509a42e5e81"
+  },
+  "prose-9321e1213f46": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Eliminar esta línea",
+   "pages": [
+    "data/law/es-ES.json#ui.remove"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form button label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-95338be2b763": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ejemplo: Retirada de la pieza sustituida",
+   "pages": [
+    "es-plumbing-estimate#line_items.items[6].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Example line-item wording only; states no law, rate, or world fact."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Example invoice item; states no factual rule."
+    }
+   ]
+  },
+  "prose-96c39f73a933": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Trabajo",
+   "pages": [
+    "data/law/es-ES.json#ui.fieldsets.lines_plain"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-96d2a65bf333": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Calle Modelo 8, 28013 Madrid",
+   "pages": [
+    "es-estimate-generator#form.sample.custAddr",
+    "es-invoice-generator#form.sample.custAddr",
+    "es-plumbing-estimate#form.sample.custAddr",
+    "es-plumbing-estimate#form.sample.siteAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample address."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample."
+    }
+   ]
+  },
+  "prose-96e46563e6c8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "NIF",
+   "pages": [
+    "data/law/es-ES.json#ui.fields.bizId"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-98c1eb4ee934": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Word",
+   "pages": [
+    "data/law/es-ES.json#ui.buttons.docx"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form export button label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-9a667b98cf11": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Lugar del servicio",
+   "pages": [
+    "data/law/es-ES.json#ui.service_at"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-9fcf669012c7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Total a pagar",
+   "pages": [
+    "data/law/es-ES.json#ui.gross"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form total label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-a1106a7f26dd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Cantidad",
+   "pages": [
+    "data/law/es-ES.json#ui.qty"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-a1b671b732d1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Importe",
+   "pages": [
+    "data/law/es-ES.json#ui.amount"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-a35c001e34cb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Introduce el tipo aplicable a la operación. Comprueba tu régimen de IVA y las exenciones.",
+   "pages": [
+    "data/law/es-ES.json#ui.tax_hint"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form helper instruction to enter applicable VAT rate."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions to check applicable VAT treatment; states no specific rule or rate."
+    }
+   ]
+  },
+  "prose-a5bf6e350ee7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Plantilla de presupuesto de fontanería",
+   "pages": [
+    "es-plumbing-estimate#title",
+    "es-plumbing-estimate#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Title describing the plumbing estimate template."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Template title."
+    }
+   ]
+  },
+  "prose-a60b85d409a0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Cliente",
+   "pages": [
+    "data/law/es-ES.json#ui.fieldsets.customer"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form section label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-a77a87cd3457": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "nombre del cliente",
+   "pages": [
+    "data/law/es-ES.json#ui.required.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-a79a199d9e16": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Añadir una línea",
+   "pages": [
+    "data/law/es-ES.json#ui.buttons.add"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form button label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-ac661f004aa6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Segundo ejemplo: reparación bajo el fregadero",
+   "pages": [
+    "es-plumbing-estimate#example.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Heading introducing second fictional example."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes a fictional example."
+    }
+   ]
+  },
+  "prose-ad50bdb47fb6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "N.º de presupuesto",
+   "pages": [
+    "data/law/es-ES.json#ui.est_no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-afa2907b5506": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Piezas incluidas: Indica quién suministra grifos y mecanismos.",
+   "pages": [
+    "es-plumbing-estimate#must_show[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Field guidance to note who supplies parts."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction for identifying who supplies parts."
+    }
+   ]
+  },
+  "prose-afe4d4cda1e0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Teléfono o correo",
+   "pages": [
+    "data/law/es-ES.json#ui.fields.bizContact"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-b0f5184c7276": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "InvoiceSnap browser export implementation",
+   "pages": [
+    "es-estimate-generator#source.product-browser-exports.name",
+    "es-invoice-generator#source.product-browser-exports.name",
+    "es-plumbing-estimate#source.product-browser-exports.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Source name title only; states no rule or factual claim."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source title; states no rule."
+    }
+   ]
+  },
+  "prose-b28ad89a06f3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "proyecto",
+   "pages": [
+    "data/law/es-ES.json#ui.required.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-b46ae7dbd407": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ya pagado",
+   "pages": [
+    "data/law/es-ES.json#ui.paid_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-b81c6cbc15ee": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Comprueba los datos fiscales",
+   "pages": [
+    "es-invoice-generator#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to check tax details."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to check tax details."
+    }
+   ]
+  },
+  "prose-bb9942ae03a0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "IVA",
+   "pages": [
+    "data/law/es-ES.json#ui.taxLine"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label; states no VAT rule or rate."
+    }
+   ]
+  },
+  "prose-c27920419722": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Fecha",
+   "pages": [
+    "data/law/es-ES.json#ui.fields.date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-c310711d99e9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Condiciones de pago según lo acordado.",
+   "pages": [
+    "es-estimate-generator#form.sample.terms",
+    "es-invoice-generator#form.sample.terms",
+    "es-plumbing-estimate#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample payment terms."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample."
+    }
+   ]
+  },
+  "prose-c536574abbb9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Diagnóstico y reparación: Describe la avería que se va a reparar.",
+   "pages": [
+    "es-plumbing-estimate#must_show[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Pure field instruction telling the reader what to describe."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to describe the fault."
+    }
+   ]
+  },
+  "prose-c602c4ee6384": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Fecha del presupuesto",
+   "pages": [
+    "data/law/es-ES.json#ui.est_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-c7b3a71d88a3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Unidad",
+   "pages": [
+    "data/law/es-ES.json#ui.unit"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-c928f4694bba": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ejemplo: Latiguillo de alimentación",
+   "pages": [
+    "es-plumbing-estimate#line_items.items[4].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Example line-item wording only; states no law, rate, or world fact."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Example invoice item; states no factual rule."
+    }
+   ]
+  },
+  "prose-ca1c115bb66f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Dudas sobre el presupuesto de fontanería",
+   "pages": [
+    "es-plumbing-estimate#faq_heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "FAQ section heading."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading."
+    }
+   ]
+  },
+  "prose-cc76bc62c0b2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Para autónomos y pequeños negocios",
+   "pages": [
+    "es-invoice-generator#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes intended users of the form."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes the page's intended audience."
+    }
+   ]
+  },
+  "prose-cec6297fb263": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ordena la propuesta antes de compartirla",
+   "pages": [
+    "es-estimate-generator#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to organize the proposal before sharing."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to organize the proposal."
+    }
+   ]
+  },
+  "prose-d3eeb055f3d9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Fecha del servicio",
+   "pages": [
+    "data/law/es-ES.json#ui.service_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-d419e0316def": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Conceptos con referencias de Barcelona",
+   "pages": [
+    "es-plumbing-estimate#line_items.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading describing Barcelona reference items."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes a page section."
+    }
+   ]
+  },
+  "prose-d543be097929": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Preparar la factura",
+   "pages": [
+    "es-estimate-generator#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Heading or link label for preparing an invoice."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Navigation or action label."
+    }
+   ]
+  },
+  "prose-d623dc073012": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Documentación y obligaciones aplicables",
+   "pages": [
+    "es-plumbing-estimate#rules.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading for documentation and obligations."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading; states no specific obligation."
+    }
+   ]
+  },
+  "prose-d6577e95efba": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Subtotal",
+   "pages": [
+    "data/law/es-ES.json#ui.net"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-d6ee8d7f9f9e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Validez (días)",
+   "pages": [
+    "data/law/es-ES.json#ui.fields.validDays"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-d9b1612a4feb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Añadir",
+   "pages": [
+    "data/law/es-ES.json#ui.buttons.add_item"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form button label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-daa35deeecf3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Materiales del encargo",
+   "pages": [
+    "es-estimate-generator#form.sample.items[1].d",
+    "es-invoice-generator#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample line item."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample."
+    }
+   ]
+  },
+  "prose-dcf03fdc1521": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Para concretar el trabajo",
+   "pages": [
+    "es-plumbing-estimate#must_show.why_label"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading for specifying work."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading."
+    }
+   ]
+  },
+  "prose-dd617b9d61c0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Prepara tu factura en el navegador: detalla la reforma o el servicio, añade tus precios y revisa todos los datos antes de enviarla.",
+   "pages": [
+    "es-invoice-generator#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Pure user instructions for preparing an invoice in the browser."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions for preparing and reviewing an invoice."
+    }
+   ]
+  },
+  "prose-df70f08f5169": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "PRESUPUESTO PARA",
+   "pages": [
+    "data/law/es-ES.json#ui.prepared_for"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form section label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-e0ff5581ef43": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ejemplo: Junta de conexión sanitaria",
+   "pages": [
+    "es-plumbing-estimate#line_items.items[5].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Example line-item wording only; states no law, rate, or world fact."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Example invoice item; states no factual rule."
+    }
+   ]
+  },
+  "prose-e103bf13e6d9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tipo",
+   "pages": [
+    "data/law/es-ES.json#ui.kind"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-e17f8928f4ca": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "El PDF no puede imprimir estos caracteres: {chars}. Usa Word o Excel para este texto.",
+   "pages": [
+    "data/law/es-ES.json#ui.pdf_lost"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form UI warning about PDF character support."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form message describing a format limitation and alternative actions."
+    }
+   ]
+  },
+  "prose-e2f6c0d894d1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Dirección",
+   "pages": [
+    "data/law/es-ES.json#ui.fields.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-e6967a5826fe": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Notas",
+   "pages": [
+    "data/law/es-ES.json#ui.fields.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-e6afa9c29df1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Vaciar el formulario",
+   "pages": [
+    "data/law/es-ES.json#ui.buttons.clear"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form button label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-e85724dafd78": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Condiciones",
+   "pages": [
+    "data/law/es-ES.json#ui.fieldsets.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form section label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-eab2934bdb90": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Materiales y mano de obra",
+   "pages": [
+    "data/law/es-ES.json#ui.fieldsets.lines"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form section label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-ee2d6a5d9b6c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Transferencia bancaria",
+   "pages": [
+    "es-invoice-generator#form.sample.pay"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample payment method."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample."
+    }
+   ]
+  },
+  "prose-ef39e15fc3af": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Recargo por demora",
+   "pages": [
+    "data/law/es-ES.json#ui.late_fee"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-ef457176f003": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "nombre de la empresa",
+   "pages": [
+    "data/law/es-ES.json#ui.required.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-f0d0abaffb18": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Aceptado por: ______________________ Fecha: ____________",
+   "pages": [
+    "data/law/es-ES.json#ui.accept_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for signature and date."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-f2bfc8e509f6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ES official invoice guidance (1)",
+   "pages": [
+    "es-estimate-generator#source.law-es-ES-1.name",
+    "es-invoice-generator#source.law-es-ES-1.name",
+    "es-plumbing-estimate#source.law-es-ES-1.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source name stating no rule."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source title without a rule."
+    }
+   ]
+  },
+  "prose-f44f9eeed5c4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Solo materiales",
+   "pages": [
+    "data/law/es-ES.json#ui.fields.taxOn_parts"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form option label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-f534451bfea1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Crear un presupuesto | InvoiceSnap",
+   "pages": [
+    "es-estimate-generator#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page title describing the estimate builder."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page title."
+    }
+   ]
+  },
+  "prose-f69bae3f3a8a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tipo en %",
+   "pages": [
+    "data/law/es-ES.json#ui.fields.rate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-f7a496395e81": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Aplicar a",
+   "pages": [
+    "data/law/es-ES.json#ui.fields.taxOn"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-faba1e00af8e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Excel",
+   "pages": [
+    "data/law/es-ES.json#ui.buttons.xlsx"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form export button label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-fb3adec2a7d3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ES official invoice guidance (2)",
+   "pages": [
+    "es-estimate-generator#source.law-es-ES-2.name",
+    "es-invoice-generator#source.law-es-ES-2.name",
+    "es-plumbing-estimate#source.law-es-ES-2.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source name stating no rule."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source title without a rule."
+    }
+   ]
+  },
+  "range-0ebb7223731e": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Detección de fuga sin obras (Barcelona; IVA del 21 % incluido; geófono o cámara, sin picar): EUR 80-EUR 150 per servicio (column: EUR por servicio · Barcelona · IVA del 21 % incluido)",
+   "pages": [
+    "es-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Detección de fuga sin obras\n80-150€\nGeófono o cámara, sin picar",
+     "note": "Matches Barcelona table (80-150€, geophone or camera, no digging); source states all prices include 21% IVA."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Detección de fuga sin obras\n80-150€\nGeófono o cámara, sin picar",
+     "note": "The table concerns Barcelona services; the source separately states all prices include 21% VAT."
+    }
+   ],
+   "source_url": "https://marcoantoniofontanero.com/blog/cuanto-cobra-fontanero-barcelona-precios-2026/",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "e8cb66935cc0366a375d0869aa70b35df99da03c353c6cf03f08b509a42e5e81"
+  },
+  "range-4df2c9c5bc66": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Desatasco WC (Barcelona; IVA del 21 % incluido; máquina manual o eléctrica, sin obras): EUR 80-EUR 120 per servicio (column: EUR por servicio · Barcelona · IVA del 21 % incluido)",
+   "pages": [
+    "es-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Desatasco WC\n80-120€\nMáquina manual o eléctrica, sin obras",
+     "note": "Matches Barcelona table (80-120€, manual/electric machine, no works); source states all prices include 21% IVA."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Desatasco WC\n80-120€\nMáquina manual o eléctrica, sin obras",
+     "note": "The table concerns Barcelona services; the source separately states all prices include 21% VAT."
+    }
+   ],
+   "source_url": "https://marcoantoniofontanero.com/blog/cuanto-cobra-fontanero-barcelona-precios-2026/",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "e8cb66935cc0366a375d0869aa70b35df99da03c353c6cf03f08b509a42e5e81"
+  },
+  "range-6ed3df796523": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Reparar grifo (Barcelona; IVA del 21 % incluido; mano de obra y pieza): EUR 60-EUR 100 per servicio (column: EUR por servicio · Barcelona · IVA del 21 % incluido)",
+   "pages": [
+    "es-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Reparar grifo (cambio cartucho o junta)\n60-100€\nMano de obra + pieza",
+     "note": "Matches Barcelona table (60-100€, labor plus part); source states all prices include 21% IVA."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Reparar grifo (cambio cartucho o junta)\n60-100€\nMano de obra + pieza",
+     "note": "The table concerns Barcelona services; the source separately states all prices include 21% VAT."
+    }
+   ],
+   "source_url": "https://marcoantoniofontanero.com/blog/cuanto-cobra-fontanero-barcelona-precios-2026/",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "e8cb66935cc0366a375d0869aa70b35df99da03c353c6cf03f08b509a42e5e81"
+  },
+  "range-c43ed641df78": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Reparar cisterna (Barcelona; IVA del 21 % incluido; según tipo y piezas): EUR 40-EUR 130 per servicio (column: EUR por servicio · Barcelona · IVA del 21 % incluido)",
+   "pages": [
+    "es-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Reparar cisterna (mecanismo o flotador)\n40-130€\nSegún tipo cisterna y piezas",
+     "note": "Matches Barcelona table (40-130€, depending on cistern type and parts); source states all prices include 21% IVA."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Reparar cisterna (mecanismo o flotador)\n40-130€\nSegún tipo cisterna y piezas",
+     "note": "The table concerns Barcelona services; the source separately states all prices include 21% VAT."
+    }
+   ],
+   "source_url": "https://marcoantoniofontanero.com/blog/cuanto-cobra-fontanero-barcelona-precios-2026/",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "e8cb66935cc0366a375d0869aa70b35df99da03c353c6cf03f08b509a42e5e81"
+  },
+  "rule-0a1bd7000ad1": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Conservación fiscal. La conservación fiscal general es de cuatro años; existen plazos más largos en supuestos especiales.",
+   "pages": [
+    "es-plumbing-estimate#rules[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "conservar las facturas y justificantes que tengan relación con sus obligaciones tributarias durante el plazo de prescripción de 4 años",
+     "note": "Source confirms 4-year general tax retention, plus longer periods for VAT regularization and 5 years for investment gold."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "durante el plazo de prescripción de 4 años",
+     "note": "Special cases also require the regularization period plus four years, or five years for investment gold."
+    }
+   ],
+   "source_url": "https://sede.agenciatributaria.gob.es/Sede/iva/facturacion-registro/facturacion-iva/obligacion-conservar-facturas.html",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "da346017104478f51304247c59cfaa871f00b49dff4a1fefb52de7388b1b8399"
+  },
+  "rule-44feb8f2a6de": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Facturación electrónica. La AEAT indica que los sistemas informáticos de facturación deben adaptarse antes del 6 de octubre de 2028 tras el Real Decreto-ley 43/2026. Este formulario descarga un archivo PDF en tu dispositivo.",
+   "pages": [
+    "es-plumbing-estimate#rules[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Por lo tanto, los obligados tributarios deberán tener adaptados sus SIF antes del 6 de octubre de 2028.",
+     "note": "AEAT cites Real Decreto-ley 43/2026 for the SIF deadline; tool.js builds and downloads a local PDF via save(pdf(d),base+'.pdf')."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Por lo tanto, los obligados tributarios deberán tener adaptados sus SIF antes del 6 de octubre de 2028.",
+     "note": "AEAT links the deadline to Real Decreto-ley 43/2026; browser code generates a PDF and triggers its download."
+    }
+   ],
+   "source_url": "https://www3.agenciatributaria.gob.es/Sede/iva/sistemas-informaticos-facturacion-verifactu/preguntas-frecuentes/cuestiones-generales-objeto.html",
+   "also_sources": [
+    "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/038183491b24aeffa19eb5b48fd891b5c0828610/src/static/assets/tool.js"
+   ],
+   "source_fetched": "2026-12-05",
+   "source_sha256": "55d559b3e03b0a36b66a2bf1ca026571fe76c81b71982cef51dff9630ca9d7cb"
+  },
+  "rule-514e864d0ddd": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Conservación accesible. Las facturas deben conservarse de forma que la Administración tributaria pueda acceder a ellas sin demora injustificada.",
+   "pages": [
+    "es-plumbing-estimate#rules[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "así como el acceso a ellos por parte de la Administración tributaria sin demora, salvo causa debidamente justificada",
+     "note": "Source requires access by the tax authority without unjustified delay."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "el acceso a ellos por parte de la Administración tributaria sin demora, salvo causa debidamente justificada",
+     "note": "Source requires access without delay unless duly justified."
+    }
+   ],
+   "source_url": "https://sede.agenciatributaria.gob.es/Sede/iva/facturacion-registro/facturacion-iva/obligacion-conservar-facturas.html",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "da346017104478f51304247c59cfaa871f00b49dff4a1fefb52de7388b1b8399"
+  }
+ }
+}

@@ -234,17 +234,19 @@ def src_link(ctx, src_id: str, text: str | None = None) -> str:
 
 
 def crumbs(page: dict, ctx) -> tuple[str, list[tuple[str, str]]]:
-    trail = [("Home", "/")]
+    ui = ctx.ui(page)
+    prefix = ctx.locales[page.get("locale", "en")]["prefix"]
+    trail = [(ui.get("home", "Home"), f"/{prefix}/" if prefix else "/")]
     parent = page.get("parent")
     if parent and parent in ctx.pages_by_id and parent not in ctx.blocked:
         p = ctx.pages_by_id[parent]
-        trail.append((p["crumb"], f"/{p['slug']}/"))
+        trail.append((p["crumb"], ctx.url_path(p)))
     trail.append((page["crumb"], ""))
     # 2026-12-05: Origin UI breadcrumb (#440) keeps the existing slash trail and schema order.
     links = ' <li role="presentation" aria-hidden="true">/</li> '.join(
         f'<li><a href="{e(h)}">{e(n)}</a></li>' if h else f'<li><span aria-current="page">{e(n)}</span></li>'
         for n, h in trail)
-    return f'<nav class="breadcrumb crumbs" aria-label="Breadcrumb" data-shared><ol>{links}</ol></nav>', trail
+    return f'<nav class="breadcrumb crumbs" aria-label="{e(ui.get("breadcrumb", "Breadcrumb"))}" data-shared><ol>{links}</ol></nav>', trail
 
 
 def table_html(headers: list[str], rows: list[list[str]], cls: str = "") -> str:
@@ -261,21 +263,21 @@ def example_html(page: dict, law: dict) -> str:
         amount = cents(d(it["q"]) * d(it["r"]))
         total += amount
         rows.append([e(it["d"]), thousands(it["q"], law), e(it.get("u")), money(it["r"], law), money(amount, law)])
-    rows.append([f"<b>{e(ex.get('total_label', 'Total before tax'))}</b>", "", "", "", f"<b>{money(total, law)}</b>"])
+    rows.append([f"<b>{e(ex.get('total_label', law['ui']['net']))}</b>", "", "", "", f"<b>{money(total, law)}</b>"])
     return (f'<section id="example"><h2>{e(ex["heading"])}</h2><div class="prose"><p>{ex["intro_html"]}</p></div>'
-            + table_html(["Description", "Qty", "Unit", "Unit price", "Amount"], rows)
+            + table_html([law["ui"][k] for k in ("desc", "qty", "unit", "price", "amount")], rows)
             + (f'<div class="prose"><p>{ex["after_html"]}</p></div>' if ex.get("after_html") else "") + "</section>")
 
 
 def range_text(it: dict, law: dict) -> str:
     if it.get("low") is None:
-        return "Your price"
+        return law["ui"]["price"]
     def m(v):
         if d(v) != cents(d(v)):  # EFA gives 87.5 cents a word. Rounding to $0.88 would print a number that the source does not hold.
             return f"{law['fmt']['symbol']}{d(v).normalize():f}"
         text = money(v, law)
         return text[:-3] if text.endswith(".00") else text
-    unit = f" per {it['range_unit']}" if it.get("range_unit") else ""
+    unit = f" / {it['range_unit']}" if it.get("range_unit") else ""
     return f"{m(it['low'])}–{m(it['high'])}{'+' if it.get('plus') else ''}{unit}"
 
 
@@ -286,20 +288,22 @@ def line_items_html(page: dict, ctx, law: dict) -> str:
     rows = []
     for it in block["items"]:
         payload = json.dumps([it["name"], 1, it["unit"], it.get("sample", ""), it.get("kind", "L") if split else "L"], ensure_ascii=False)
-        source = src_link(ctx, it["src"], ctx.sources.get(it["src"], {}).get("short")) if it.get("src") else "No source: use your own price"
+        source = src_link(ctx, it["src"], ctx.sources.get(it["src"], {}).get("short")) if it.get("src") else e(ctx.ui(page).get("own_price", law["ui"]["price"]))
         rows.append([e(it["name"]), range_text(it, law), source, f'<button type="button" class="btn sm" aria-label="{e(add)}: {e(it["name"])}" data-add="{e(payload)}">{e(add)}</button>'])
     return (f'<section id="line-items"><h2>{e(block["heading"])}</h2><div class="prose"><p>{block["intro_html"]}</p></div>'
-            + table_html(["Line item", block.get("range_label", "Typical range (US)"), "Source", ""], rows)
+            + table_html([law["ui"]["desc"], block.get("range_label", law["ui"]["price"]), ctx.ui(page).get("source", "Source"), ""], rows)
             + (f'<div class="prose"><p>{block["after_html"]}</p></div>' if block.get("after_html") else "") + "</section>")
 
 
 def app_note(ctx, page: dict) -> str:
     claims = gate.app_note_text(ctx.claims, page)
-    return (f'<section id="app" class="prose" data-shared><h2>When a form is not enough</h2><p>{e(claims)}</p>'
-            f'<ul class="links"><li><a href="{WEB_APP}">Open the web app</a></li><li><a href="{APP_STORE}">App Store</a></li></ul></section>')
+    return (f'<section id="app" class="prose" data-shared><h2>{e(ctx.ui(page).get("app_heading", "When a form is not enough"))}</h2><p>{e(claims)}</p>'
+            f'<ul class="links"><li><a href="{WEB_APP}">{e(ctx.ui(page).get("open_web_app", "Open the web app"))}</a></li><li><a href="{APP_STORE}">App Store</a></li></ul></section>')
 
 
-def privacy_line() -> str:
+def privacy_line(page: dict, ctx) -> str:
+    if ctx.ui(page).get("privacy_note"):
+        return f'<p class="note-law" data-shared>{e(ctx.ui(page)["privacy_note"])}</p>'
     return ('<p class="note-law" data-shared>What you type stays in your browser. The form runs in your browser and makes the files on your device. '
             'It does not send form values to us. We count page visits and downloads with Google Analytics. If you close the page, the form data is gone. '
             'The files are PDF, Word and Excel, not an e-invoice format.</p>')
@@ -311,8 +315,8 @@ def related_html(page: dict, ctx) -> str:
     for rid in ids:
         if rid in ctx.pages_by_id and rid not in ctx.blocked:
             r = ctx.pages_by_id[rid]
-            links.append(f'<li><a href="/{r["slug"]}/">{e(r.get("link_text") or r["h1"])}</a></li>')
-    return f'<section id="related" class="prose" data-shared><h2>Related pages</h2><ul class="links">{"".join(links)}</ul></section>'
+            links.append(f'<li><a href="{ctx.url_path(r)}">{e(r.get("link_text") or r["h1"])}</a></li>')
+    return f'<section id="related" class="prose" data-shared><h2>{e(ctx.ui(page).get("related_pages", "Related pages"))}</h2><ul class="links">{"".join(links)}</ul></section>'
 
 
 def sources_html(page: dict, ctx, law: dict) -> str:
@@ -320,12 +324,18 @@ def sources_html(page: dict, ctx, law: dict) -> str:
     # Every source that a range or a rule cites stands in the list, also when the page data forgot it.
     cited = [i.get("src") for i in (page.get("line_items") or {}).get("items", [])] + [r.get("src") for r in (page.get("rules") or {}).get("items", [])]
     used = [i for i in dict.fromkeys(page.get("source_ids", []) + cited) if i in ctx.sources]
-    items = "".join(f'<li>{src_link(ctx, i)}{(", " + e(ctx.sources[i]["page_date"])) if ctx.sources[i].get("page_date") else ""}. Checked {e(date(ctx.sources[i]["checked"], law))}.</li>' for i in used)
+    ui = ctx.ui(page)
+    items = "".join(f'<li>{src_link(ctx, i)}{(", " + e(ctx.sources[i]["page_date"])) if ctx.sources[i].get("page_date") else ""}. {e(ui.get("checked", "Checked"))} {e(date(ctx.sources[i]["checked"], law))}.</li>' for i in used)
     checked = date(page["checked"], law)
-    # Nikita's order, 9 Nov 2026: never a human name, and an honest word on how the page was checked. gate.py enforces both.
-    return (f'<section id="sources" class="prose"><h2>Sources and how this page was checked</h2><p data-shared>Published by 731labs, the maker of InvoiceSnap. Last checked {e(checked)}. '
-            f'An AI tool helped draft this page. An automated check compared the legal facts and price ranges with their sources, using two AI models. No person reviewed this page. '
-            f'The sources are listed below. This page is general information. It is not tax or legal advice.</p><ul class="src">{items}</ul></section>')
+    # Canonical translated disclosures are checked by gate.py, never inferred from locale names (NIK-864, 2026-12-05).
+    canonical = ctx.claims.get("locales", {}).get(page.get("locale", "en"), {})
+    note = ui.get("review_note", "Published by 731labs, the maker of InvoiceSnap. An AI tool helped draft this page. An automated check compared the legal facts and price ranges with their sources, using two AI models.")
+    honest = canonical.get("honest_line", "No person reviewed this page.")
+    advice = canonical.get("not_advice", "This page is general information. It is not tax or legal advice.")
+    return (f'<section id="sources" class="prose"><h2>{e(ui.get("sources_heading", "Sources and how this page was checked"))}</h2>'
+            f'<p data-shared>{e(note)} {e(honest)} {e(advice)} {e(ui.get("checked", "Last checked"))} {e(checked)}.</p>'
+            f'<ul class="src">{items}</ul></section>')
+
 
 
 def rules_html(page: dict, ctx) -> str:
@@ -343,10 +353,12 @@ def faq_html(page: dict) -> str:
 def must_show_html(page: dict, law: dict) -> str:
     block = page["must_show"]
     rows = [[e(a), b] for a, b in block["rows"]]
+    # 2026-12-05 NIK-864: required is a field-validation map; reuse reviewed native scalar copy for the column heading.
+    field_label = block.get("field_label") or ("Field" if law["locale"] == "en-US" else block["heading"])
     # Blueprint: an estimate page states the local word and its legal meaning. The words differ per country, so the law record holds them.
     word = f'<p data-shared>{law["estimate_word_html"]}</p>' if page["type"] == "trade_estimate" and law.get("estimate_word_html") else ""
     return (f'<section id="must-include" class="prose"><h2>{e(block["heading"])}</h2><p>{block["intro_html"]}</p>'
-            + table_html(["Field", block.get("why_label", "Why it matters")], rows) + word + "</section>")
+            + table_html([e(field_label), block.get("why_label", "Why it matters")], rows) + word + "</section>")
 
 
 def bar_html(law: dict) -> str:
@@ -363,7 +375,7 @@ def render_body(page: dict, ctx, law: dict) -> tuple[str, str, list[tuple[str, s
     if typ in FORM_TYPES:
         block, cfg = tool_block(page, law)
         out.append(block)
-        out.append(privacy_line())
+        out.append(privacy_line(page, ctx))
         cfg_json = json.dumps(cfg, ensure_ascii=False).replace("<", "\\u003c")
         after = bar_html(law) + f'<script type="application/json" id="tool-cfg">{cfg_json}</script><script src="/assets/tool.js" defer></script>'
     if typ in ("trade_invoice", "trade_estimate", "freelancer_invoice"):
@@ -377,7 +389,7 @@ def render_body(page: dict, ctx, law: dict) -> tuple[str, str, list[tuple[str, s
         for row in page["rows"]:
             target = ctx.pages_by_id.get(row["page"])
             if target and row["page"] not in ctx.blocked:
-                rows.append([f'<a href="/{target["slug"]}/">{e(target.get("link_text") or target["h1"])}</a>', row["html"]])
+                rows.append([f'<a href="{ctx.url_path(target)}">{e(target.get("link_text") or target["h1"])}</a>', row["html"]])
         out.append('<section id="pages">' + f'<h2>{e(page["table_heading"])}</h2>' + table_html(page["table_headers"], rows, "hub") + "</section>")
         out.append(f'<section class="prose">{page["body_html"]}</section>')
         out += [related_html(page, ctx), sources_html(page, ctx, law)]
@@ -402,6 +414,7 @@ def schema_graph(page: dict, url: str, origin: str, trail: list[tuple[str, str]]
 class Context:
     def __init__(self, data_dir: Path) -> None:
         self.dir = data_dir / "tool-pages"
+        self.locales = json.loads((data_dir / "locales.json").read_text(encoding="utf-8"))
         self.sources = json.loads((data_dir / "sources.json").read_text(encoding="utf-8")) if (data_dir / "sources.json").exists() else {}
         # verify_sources.py writes the status and the real date that it looked at each source. Gate 4 reads both.
         check_file = data_dir / "source-check.json"
@@ -417,3 +430,20 @@ class Context:
         self.pages = [json.loads(f.read_text(encoding="utf-8")) for f in sorted(self.dir.glob("*.json"))] if self.dir.exists() else []
         self.pages_by_id = {p["id"]: p for p in self.pages}
         self.blocked: dict[str, list[str]] = {}
+
+
+    def url_path(self, page: dict) -> str:
+        """2026-12-05 NIK-864: tool slugs are local; prefixes come only from the locale registry."""
+        prefix = self.locales[page.get("locale", "en")]["prefix"]
+        return "/" + "/".join(p for p in (prefix, page["slug"].strip("/")) if p) + "/"
+
+    def ui(self, page: dict) -> dict:
+        return {**self.locales["en"].get("ui", {}), **self.locales[page.get("locale", "en")].get("ui", {})}
+
+    def target_path(self, page: dict, english_id: str) -> str:
+        tag = page.get("locale", "en")
+        for candidate in self.pages:
+            if candidate.get("translation_group", candidate["id"]) == english_id and candidate.get("locale", "en") == tag and candidate["id"] not in self.blocked:
+                return self.url_path(candidate)
+        default = self.pages_by_id.get(english_id)
+        return self.url_path(default) if default and default["id"] not in self.blocked else "/"

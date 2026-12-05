@@ -1,0 +1,3933 @@
+{
+ "locale": "en-AU",
+ "method": "Automated. Each checker model read the fetched source text on its own and did not see the other verdicts. No person reviewed these facts.",
+ "updated": "2026-12-05",
+ "checkers": [
+  "AGY/gemini-4-neon-high",
+  "Codex/gpt-6.1-sol"
+ ],
+ "statements": {
+  "law-06ac1cffcf53": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "retention: Keep most business records for five years from receipt or completion of the relevant transaction, whichever is later; some records require longer.",
+   "pages": [
+    "data/law/en-AU.json#retention"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "You need to keep most business records for 5 years. This period starts from when you either got the records or completed the transactions or actions they relate to, whichever is later.",
+     "note": "Matches 5-year retention from receipt or completion; the following sentence states some records must be kept longer."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "You need to keep most business records for 5 years. This period starts from when you either got the records or completed the transactions or actions they relate to, whichever is later.",
+     "note": "The following sentence requires keeping some records longer than five years."
+    }
+   ],
+   "source_url": "https://business.gov.au/finance/payments-and-invoicing/record-keeping",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "254bee10aeb7438aaa32273c7f9fae384f76ddc75495357fdf988fe210b58ff7"
+  },
+  "law-992af169a3fa": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "e_invoice: Australian Government guidance covers invoices and tax invoices and links to eInvoicing information. This browser PDF does not create or transmit a Peppol eInvoice.",
+   "pages": [
+    "data/law/en-AU.json#e_invoice"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Many software packages now offer\nsecure eInvoicing\nbetween businesses using the Peppol network",
+     "note": "business.gov.au covers regular/tax invoices and links to Peppol eInvoicing; tool.js only builds local PDF-1.4 files without network transmission."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "secure eInvoicing\nbetween businesses using the Peppol network",
+     "note": "Government guidance covers both invoice types; export code creates local PDF Blobs without Peppol creation or transmission."
+    }
+   ],
+   "source_url": "https://business.gov.au/finance/payments-and-invoicing/how-to-invoice",
+   "also_sources": [
+    "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/038183491b24aeffa19eb5b48fd891b5c0828610/src/static/assets/tool.js"
+   ],
+   "source_fetched": "2026-12-05",
+   "source_sha256": "2755420a41442039454c73858bc684bc6711e26c9549d2111588daba1f9e99b0"
+  },
+  "law-9edf167be4c0": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "tax_name: GST",
+   "pages": [
+    "data/law/en-AU.json#tax_name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "goods and services tax (GST)",
+     "note": "Source names the tax GST."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Register for goods and services tax (GST)",
+     "note": "The source identifies GST as goods and services tax."
+    }
+   ],
+   "source_url": "https://business.gov.au/finance/payments-and-invoicing/how-to-invoice",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "2755420a41442039454c73858bc684bc6711e26c9549d2111588daba1f9e99b0"
+  },
+  "law-acbbb5923956": {
+   "type": "advice",
+   "kind": "law",
+   "claim": "tax_rate: Enter the GST rate that applies to your supply and registration.",
+   "pages": [
+    "data/law/en-AU.json#tax_rate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to enter the applicable GST rate; states no rate."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to enter an applicable rate; specifies no rate or registration rule."
+    }
+   ]
+  },
+  "law-eb815715d51e": {
+   "type": "advice",
+   "kind": "law",
+   "claim": "estimate_word_html: Quote: Set out the work, AUD price, GST treatment, validity and acceptance conditions. State clearly if the price is only an estimate.",
+   "pages": [
+    "data/law/en-AU.json#estimate_word_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions on what details to include in a quote."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions for preparing a quote; no legal requirement stated."
+    }
+   ]
+  },
+  "law-fe970460501e": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "required_fields: Invoice wording and required details depend on GST registration. Do not label an invoice a tax invoice if you are not registered for GST.",
+   "pages": [
+    "data/law/en-AU.json#required_fields"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "There’s no law that sets out what to put in a regular invoice. But common practice is to include:\nthe word ‘invoice’ – you must not use ‘tax invoice’",
+     "note": "Source confirms required details depend on GST registration and forbids 'tax invoice' on regular invoices."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "the word ‘invoice’ – you must not use ‘tax invoice’",
+     "note": "The source distinguishes invoice details by GST registration and prohibits tax-invoice wording for regular invoices."
+    }
+   ],
+   "source_url": "https://business.gov.au/finance/payments-and-invoicing/how-to-invoice",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "2755420a41442039454c73858bc684bc6711e26c9549d2111588daba1f9e99b0"
+  },
+  "prose-00e13ed7af55": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Work",
+   "pages": [
+    "data/law/en-AU.json#ui.fieldsets.lines_plain"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-019bf8c9730c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Australian Government: record keeping",
+   "pages": [
+    "en-AU-plumbing-estimate#source.law-en-AU-3.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Title of a cited source stating no rule."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source title without a rule."
+    }
+   ]
+  },
+  "prose-04935f88a539": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "State the work and supplies outside the quoted price.",
+   "pages": [
+    "en-AU-estimate-generator#form.sample.exclusions",
+    "en-AU-plumbing-estimate#form.sample.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample placeholder instruction."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample containing an instruction."
+    }
+   ]
+  },
+  "prose-0637f3e89e96": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Service address, if different",
+   "pages": [
+    "data/law/en-AU.json#ui.fields.siteAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-0d469a0ba0ce": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Create an Australian invoice",
+   "pages": [
+    "en-AU-invoice-generator#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page heading for creating an invoice."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to create an invoice."
+    }
+   ]
+  },
+  "prose-0e87632cd46b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Date",
+   "pages": [
+    "data/law/en-AU.json#ui.fields.date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-11239872d178": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Total",
+   "pages": [
+    "data/law/en-AU.json#ui.total_small"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-11c95efec2d7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "8 Sample Street, Sydney NSW 2010",
+   "pages": [
+    "en-AU-estimate-generator#form.sample.custAddr",
+    "en-AU-invoice-generator#form.sample.custAddr",
+    "en-AU-plumbing-estimate#form.sample.custAddr",
+    "en-AU-plumbing-estimate#form.sample.siteAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample fictional client address."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample."
+    }
+   ]
+  },
+  "prose-12886f9d0005": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "number",
+   "pages": [
+    "data/law/en-AU.json#ui.required.no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-1303c06b0b01": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Type",
+   "pages": [
+    "data/law/en-AU.json#ui.kind"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-143aea545b01": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Price your next job in Australian dollars and send a clear quote before you book the work.",
+   "pages": [
+    "en-AU-estimate-generator#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to the reader on creating a quote."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions for preparing and sending a quote."
+    }
+   ]
+  },
+  "prose-14a72f69ae7d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Australian Government: how to invoice",
+   "pages": [
+    "en-AU-estimate-generator#source.law-en-AU-1.name",
+    "en-AU-estimate-generator#source.law-en-AU-2.name",
+    "en-AU-invoice-generator#source.law-en-AU-1.name",
+    "en-AU-invoice-generator#source.law-en-AU-2.name",
+    "en-AU-plumbing-estimate#source.law-en-AU-1.name",
+    "en-AU-plumbing-estimate#source.law-en-AU-2.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Title of a cited source stating no rule."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source title without a rule."
+    }
+   ]
+  },
+  "prose-14dc5febf33a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Example: Replacement sealing washer",
+   "pages": [
+    "en-AU-plumbing-estimate#line_items.items[5].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Sample line-item description only; states no rule, rate, or factual claim."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Example: Replacement sealing washer",
+     "note": "Illustrative invoice description."
+    }
+   ]
+  },
+  "prose-15eec9984e79": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Create an Australian invoice. Free to use, no sign-up. PDF, Word and Excel. AUD, A4. Details you enter remain in your browser.",
+   "pages": [
+    "en-AU-invoice-generator#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes the invoice form and browser storage."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes the form and its features."
+    }
+   ]
+  },
+  "prose-1727748b9e7d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Accepted by: ______________________ Date: ____________",
+   "pages": [
+    "data/law/en-AU.json#ui.accept_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for signature and date."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-18c61ba04ab6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Quote date",
+   "pages": [
+    "data/law/en-AU.json#ui.est_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-194d97e40882": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Plan the site visit before agreeing a price",
+   "pages": [
+    "en-AU-estimate-generator#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructional heading for quoting workflow."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to plan a site visit."
+    }
+   ]
+  },
+  "prose-1a535962105b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Replace outdoor garden tap on existing outlet",
+   "pages": [
+    "en-AU-plumbing-estimate#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample demo job line item."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample."
+    }
+   ]
+  },
+  "prose-2044d04c0dba": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Parts and fees",
+   "pages": [
+    "data/law/en-AU.json#ui.parts_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-231cd17805b7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "InvoiceSnap export code",
+   "pages": [
+    "en-AU-estimate-generator#source.product-browser-exports.short",
+    "en-AU-invoice-generator#source.product-browser-exports.short",
+    "en-AU-plumbing-estimate#source.product-browser-exports.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Source title label; states no law, rule, rate, or factual claim about the world."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "InvoiceSnap export code",
+     "note": "Cited source title; states no rule."
+    }
+   ]
+  },
+  "prose-238b3136f260": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Already paid",
+   "pages": [
+    "data/law/en-AU.json#ui.paid_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-244210e48437": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "project",
+   "pages": [
+    "data/law/en-AU.json#ui.required.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-274a27749ec2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Deposit to start",
+   "pages": [
+    "data/law/en-AU.json#ui.deposit_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-278c968acf4d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Test shower outlet connection and clean the recess",
+   "pages": [
+    "en-AU-plumbing-estimate#example.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample demo job line item."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample."
+    }
+   ]
+  },
+  "prose-279b8a60f444": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Added",
+   "pages": [
+    "data/law/en-AU.json#ui.added"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label indicating item added."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-29c5124012d2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Remove this line",
+   "pages": [
+    "data/law/en-AU.json#ui.remove"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form button label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form control label."
+    }
+   ]
+  },
+  "prose-2bcdd6523b65": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Separate example: shower outlet replacement",
+   "pages": [
+    "en-AU-plumbing-estimate#example.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Heading introducing a fictional example on the page."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes a separate example."
+    }
+   ]
+  },
+  "prose-2e1466889f95": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Valid until",
+   "pages": [
+    "data/law/en-AU.json#ui.valid_until"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label; no expiry date specified."
+    }
+   ]
+  },
+  "prose-2e1fa3da37ec": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Total due",
+   "pages": [
+    "data/law/en-AU.json#ui.gross"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-2f83feb914c8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Check this number: {value}",
+   "pages": [
+    "data/law/en-AU.json#ui.bad_number"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form validation prompt label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-317810fa8dd1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Australian plumbing guide ranges",
+   "pages": [
+    "en-AU-plumbing-estimate#line_items.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Descriptive section heading."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading without amounts or rates."
+    }
+   ]
+  },
+  "prose-3180e071136c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Project or PO",
+   "pages": [
+    "data/law/en-AU.json#ui.fields.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-32e8369a9c4f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Qty",
+   "pages": [
+    "data/law/en-AU.json#ui.qty"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form column label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-37256f6b90bb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Do these examples prove a GST rate applies? No. They only show arithmetic with fictional amounts. Check registration and the tax treatment of your actual supply before preparing an invoice.",
+   "pages": [
+    "en-AU-plumbing-estimate#faq[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Clarifies fictional page examples and gives checking instructions."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Explains fictional arithmetic and instructs the reader to check actual tax treatment."
+    }
+   ]
+  },
+  "prose-377a963361f6": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Hipages gives indicative Australian ranges in an article updated 24 July 2026. Location and experience affect its hourly figures. GST treatment is not explicit in these entries; check it and the supply inclusions before using any comparison.",
+   "pages": [
+    "en-AU-plumbing-estimate#line_items.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Hourly rate: The hourly rate for plumber in Australia can be anything from $80 to $200 per hour, depending on where you live and the plumber’s experience.",
+     "note": "Updated 24 Jul 2026; prices are indicative, hourly rates vary by location/experience, and price entries omit GST status."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "The hourly rate for plumber in Australia can be anything from $80 to $200 per hour, depending on where you live and the plumber’s experience.",
+     "note": "Updated 24 Jul 2026; prices are labelled indicative; these price entries do not specify GST treatment."
+    }
+   ],
+   "source_url": "https://hipages.com.au/article/how_much_does_a_plumber_cost",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "b8edf98f0ecab4ee6feed01b1423251e63ec9df4e08e2891989269f14b6eb05d"
+  },
+  "prose-37bb3bcf8588": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Give the site address and the fitting to be repaired. Say whether your quote includes travel, the first assessment and replacement products rather than leaving those assumptions unstated.",
+   "pages": [
+    "en-AU-plumbing-estimate#must_show.intro"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions on details to include in a quote."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions for specifying the quote's scope."
+    }
+   ]
+  },
+  "prose-385cfdbc00ec": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Unit",
+   "pages": [
+    "data/law/en-AU.json#ui.unit"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form column label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-38c72d80a15a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Create a job quote. Free to use, no sign-up. PDF, Word and Excel. AUD, A4. Details you enter remain in your browser.",
+   "pages": [
+    "en-AU-estimate-generator#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes the page and browser tool features."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes the form and its features."
+    }
+   ]
+  },
+  "prose-38f0266fb446": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Site location: Record the travel and access arrangements for this site.",
+   "pages": [
+    "en-AU-plumbing-estimate#must_show[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction explaining what site travel and access details to record in the field."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Site location: Record the travel and access arrangements for this site.",
+     "note": "Instruction about completing a field."
+    }
+   ]
+  },
+  "prose-3f0a21499aeb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "a line item",
+   "pages": [
+    "data/law/en-AU.json#ui.required.items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form placeholder label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-420943d4b2d7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Create a job quote",
+   "pages": [
+    "en-AU-estimate-generator#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page heading and action prompt."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to create a quote."
+    }
+   ]
+  },
+  "prose-427e96a79313": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "The PDF cannot print these letters: {chars}. Use the Word or Excel file for this text.",
+   "pages": [
+    "data/law/en-AU.json#ui.pdf_lost"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form warning message describing PDF tool limitation."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form message describing an export limitation and alternative formats."
+    }
+   ]
+  },
+  "prose-4740daacfb62": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "GST treatment: Enter the tax that applies to your business and supply.",
+   "pages": [
+    "en-AU-plumbing-estimate#must_show[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to enter the applicable tax rate."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to enter applicable tax; states no tax rule."
+    }
+   ]
+  },
+  "prose-4997d25397b7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Pay by",
+   "pages": [
+    "data/law/en-AU.json#ui.pay_by"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label; no deadline specified."
+    }
+   ]
+  },
+  "prose-4a07cd6d7aeb": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "The form does not decide whether you must register for GST or whether a supply is taxable. Check your circumstances before labelling a document a tax invoice. Files are created locally without Peppol delivery.",
+   "pages": [
+    "en-AU-invoice-generator#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "tool.js exports PDF/DOCX/XLSX locally with no Peppol or GST eligibility logic; business.gov.au ties tax-invoice use to GST registration."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Code calculates configured tax and downloads local Blobs; it contains no GST eligibility determination or Peppol delivery."
+    }
+   ],
+   "source_url": "https://business.gov.au/finance/payments-and-invoicing/how-to-invoice",
+   "also_sources": [
+    "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/038183491b24aeffa19eb5b48fd891b5c0828610/src/static/assets/tool.js"
+   ],
+   "source_fetched": "2026-12-05",
+   "source_sha256": "2755420a41442039454c73858bc684bc6711e26c9549d2111588daba1f9e99b0"
+  },
+  "prose-4b87fa7fb91f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Example Client",
+   "pages": [
+    "en-AU-estimate-generator#form.sample.custName",
+    "en-AU-invoice-generator#form.sample.custName",
+    "en-AU-plumbing-estimate#form.sample.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample demo client name."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample."
+    }
+   ]
+  },
+  "prose-4eaa1e2da2c2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Remove shower rose and fit replacement outlet",
+   "pages": [
+    "en-AU-plumbing-estimate#example.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample demo job line item."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample."
+    }
+   ]
+  },
+  "prose-518e69183a75": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Talk through the job sequence and the condition of the work area. Note who clears access, supplies replacement products and organises any separate work. Put optional upgrades outside the base scope. Where you cannot assess a hidden connection until inspection, explain the assumption and the process for discussing additional work. Keep the version supplied to the customer, including its job reference. If you revise the proposal, identify the new version and describe the changes so both parties can see which work and price are being discussed.",
+   "pages": [
+    "en-AU-estimate-generator#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions for planning site visits and tracking quote revisions."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions for discussing, documenting and revising a proposal."
+    }
+   ]
+  },
+  "prose-51d2361f4fae": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Terms",
+   "pages": [
+    "data/law/en-AU.json#ui.fieldsets.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-52d6e3de4fa0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "INVOICE",
+   "pages": [
+    "data/law/en-AU.json#ui.title_invoice"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form document heading label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-55f05f32b4b0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Live preview of your document",
+   "pages": [
+    "data/law/en-AU.json#ui.preview"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form UI preview label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label describing the preview."
+    }
+   ]
+  },
+  "prose-5b058cf65341": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Call-out charge: State whether it is additional to labour.",
+   "pages": [
+    "en-AU-plumbing-estimate#must_show[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction on stating call-out charge terms."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to clarify the call-out charge."
+    }
+   ]
+  },
+  "prose-5ecdf1204d82": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Describe the installation and work covered by this quote.",
+   "pages": [
+    "en-AU-estimate-generator#form.sample.scope",
+    "en-AU-plumbing-estimate#form.sample.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample placeholder instruction."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample containing an instruction."
+    }
+   ]
+  },
+  "prose-5ef5ef0364b6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "All",
+   "pages": [
+    "data/law/en-AU.json#ui.fields.taxOn_all"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form option label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-6327245c3a45": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "QUOTE",
+   "pages": [
+    "data/law/en-AU.json#ui.title_estimate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form document heading label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-63768d4beda8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "PDF, Word and Excel",
+   "pages": [
+    "en-AU-invoice-generator#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes available download file formats."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes available document formats."
+    }
+   ]
+  },
+  "prose-63bff13fdc93": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Labour",
+   "pages": [
+    "data/law/en-AU.json#ui.labor_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form option label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-67a13945d5f4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Still missing",
+   "pages": [
+    "data/law/en-AU.json#ui.missing"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form status label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form status label."
+    }
+   ]
+  },
+  "prose-69844ef27bd8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Not included",
+   "pages": [
+    "data/law/en-AU.json#ui.fields.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-69b9c83196c9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Sample data is filled in. Change it to your job.",
+   "pages": [
+    "data/law/en-AU.json#ui.sample_hint"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form instruction label about sample data."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form message and instruction to replace sample data."
+    }
+   ]
+  },
+  "prose-6cf45be081a3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Billing address",
+   "pages": [
+    "data/law/en-AU.json#ui.fields.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-6f9f51ab196a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Deposit in %",
+   "pages": [
+    "data/law/en-AU.json#ui.fields.depositPct"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label; no percentage specified."
+    }
+   ]
+  },
+  "prose-71bdd372fc93": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Due date",
+   "pages": [
+    "data/law/en-AU.json#ui.due_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label; no deadline specified."
+    }
+   ]
+  },
+  "prose-75ad4ff3b032": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Invoice no.",
+   "pages": [
+    "data/law/en-AU.json#ui.inv_no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-75fa211eca88": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Example: Flexible hose supplied for the connection",
+   "pages": [
+    "en-AU-plumbing-estimate#line_items.items[4].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Sample line-item description only; states no rule, rate, or factual claim."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Example: Flexible hose supplied for the connection",
+     "note": "Illustrative invoice description; asserts no general business practice or rule."
+    }
+   ]
+  },
+  "prose-76f9e37ca38a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Service address",
+   "pages": [
+    "data/law/en-AU.json#ui.service_at"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-77fb6b8e00a2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "your business name",
+   "pages": [
+    "data/law/en-AU.json#ui.required.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form placeholder label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-78a249530d4f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Bill your completed job in Australian dollars and send a clear invoice with your ABN and GST details where applicable.",
+   "pages": [
+    "en-AU-invoice-generator#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to the reader on billing; hedges with 'where applicable' and states no legal rule."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Bill your completed job in Australian dollars and send a clear invoice with your ABN and GST details where applicable.",
+     "note": "Instruction to the reader; asserts no tax requirement."
+    }
+   ]
+  },
+  "prose-7afca922c431": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Create an Australian invoice | InvoiceSnap",
+   "pages": [
+    "en-AU-invoice-generator#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page title describing the invoice tool."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page title."
+    }
+   ]
+  },
+  "prose-7b95b07a1b0d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Agreed site labour",
+   "pages": [
+    "en-AU-estimate-generator#form.sample.items[0].d",
+    "en-AU-invoice-generator#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample demo line item."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample."
+    }
+   ]
+  },
+  "prose-7caebde200e3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Payment conditions as agreed for this job.",
+   "pages": [
+    "en-AU-estimate-generator#form.sample.terms",
+    "en-AU-invoice-generator#form.sample.terms",
+    "en-AU-plumbing-estimate#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample demo payment terms text."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample."
+    }
+   ]
+  },
+  "prose-7d0a5b14efc9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Plumber quote template for Australian jobs",
+   "pages": [
+    "en-AU-plumbing-estimate#title",
+    "en-AU-plumbing-estimate#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page title describing the template."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes the page's template."
+    }
+   ]
+  },
+  "prose-7e01f269fbe4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "For Australian sole traders and small businesses",
+   "pages": [
+    "en-AU-invoice-generator#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes the intended users of the page."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes the page's intended audience."
+    }
+   ]
+  },
+  "prose-7e9e5ac30f22": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Add",
+   "pages": [
+    "data/law/en-AU.json#ui.buttons.add_item"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form button label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-7ea41372be60": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Include the site work, exclusions, expiry date and any agreed deposit. Document a variation before extra work starts, including its effect on the price.",
+   "pages": [
+    "en-AU-estimate-generator#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Practical instructions on what to write in quotes and variations."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions for documenting scope and variations."
+    }
+   ]
+  },
+  "prose-8263a91865e1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Price a job with a quote: Create a job quote",
+   "pages": [
+    "en-AU-invoice-generator#body[6]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Navigation prompt describing another page."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction and link to create a quote."
+    }
+   ]
+  },
+  "prose-82836bf37459": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Explain the proposed plumbing work",
+   "pages": [
+    "en-AU-plumbing-estimate#must_show.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructional section heading."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to explain proposed work."
+    }
+   ]
+  },
+  "prose-82a3537ff0db": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Name",
+   "pages": [
+    "data/law/en-AU.json#ui.fields.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-83c1834a54fa": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Parts / fee",
+   "pages": [
+    "data/law/en-AU.json#ui.material"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form option label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-85896dab519a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Example Trade Services",
+   "pages": [
+    "en-AU-estimate-generator#form.sample.bizName",
+    "en-AU-invoice-generator#form.sample.bizName",
+    "en-AU-plumbing-estimate#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample demo business name."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample."
+    }
+   ]
+  },
+  "prose-8897e54a7c07": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Decide whether GST applies",
+   "pages": [
+    "en-AU-invoice-generator#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructional heading with no tax rule stated."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to assess GST applicability."
+    }
+   ]
+  },
+  "prose-88a946a76845": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "How the job is defined",
+   "pages": [
+    "en-AU-plumbing-estimate#must_show.why_label"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Descriptive section heading."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading."
+    }
+   ]
+  },
+  "prose-8c659fe8cb2e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Rights",
+   "pages": [
+    "data/law/en-AU.json#ui.rights"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label; no rights rule stated."
+    }
+   ]
+  },
+  "prose-8dbf27917ba3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Rate in %",
+   "pages": [
+    "data/law/en-AU.json#ui.fields.rate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label; no rate specified."
+    }
+   ]
+  },
+  "prose-901046e9033f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "All the main fields are filled in.",
+   "pages": [
+    "data/law/en-AU.json#ui.complete"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form status message label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form status label."
+    }
+   ]
+  },
+  "prose-9431f20ee0ea": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Days to pay",
+   "pages": [
+    "data/law/en-AU.json#ui.fields.dueDays"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label; no payment deadline specified."
+    }
+   ]
+  },
+  "prose-948fe603f61d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Client",
+   "pages": [
+    "data/law/en-AU.json#ui.fieldsets.client"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-967c7fd5dc88": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "BILL TO",
+   "pages": [
+    "data/law/en-AU.json#ui.bill_to"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form section label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-96c802fa18c4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Add an ABN if applicable and separate the labour and materials you supply. The example uses an Australian address and A4 paper. All sample amounts are fictional calculation examples, not estimates of local tradie rates.",
+   "pages": [
+    "en-AU-invoice-generator#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions and description of fictional form examples."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions and descriptions of fictional examples; no specific tax rule or real rate."
+    }
+   ]
+  },
+  "prose-97f0a134e201": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Example: Access preparation allowed in the quote",
+   "pages": [
+    "en-AU-plumbing-estimate#line_items.items[7].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Sample line-item description only; states no rule, rate, or factual claim."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Example: Access preparation allowed in the quote",
+     "note": "Illustrative invoice description; asserts no general business practice."
+    }
+   ]
+  },
+  "prose-98c1eb4ee934": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Word",
+   "pages": [
+    "data/law/en-AU.json#ui.buttons.docx"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form download format label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-9b27354ccbf7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Planned start",
+   "pages": [
+    "data/law/en-AU.json#ui.start_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-a26381d54aa3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Plumbing price guide: en-AU",
+   "pages": [
+    "en-AU-plumbing-estimate#source.prices-en-AU.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Title of a cited source stating no rule."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source title without a rule."
+    }
+   ]
+  },
+  "prose-a7600ab6edf7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Your business",
+   "pages": [
+    "data/law/en-AU.json#ui.your_biz"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form section label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-aa788ecdc7fe": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "customer name",
+   "pages": [
+    "data/law/en-AU.json#ui.required.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form placeholder label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-ab5aa97074c4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Notes",
+   "pages": [
+    "data/law/en-AU.json#ui.fields.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-ab5d60732a32": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "hipages.com.au",
+   "pages": [
+    "en-AU-plumbing-estimate#source.prices-en-AU.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Domain name of a cited source."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source name without a rule."
+    }
+   ]
+  },
+  "prose-ad5c69152e66": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Service date",
+   "pages": [
+    "data/law/en-AU.json#ui.service_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-add129cc00d8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Put the proposed plumbing work in writing before arranging the visit. The first example covers an outdoor tap; the second describes a shower fitting. Both use fictional figures that you must replace.",
+   "pages": [
+    "en-AU-plumbing-estimate#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions and description of fictional page examples."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions and descriptions of fictional examples."
+    }
+   ]
+  },
+  "prose-ae30da00ef3f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "The figures illustrate another proposed job; they are invented calculation examples.",
+   "pages": [
+    "en-AU-plumbing-estimate#example.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes the page's fictional calculation examples."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes fictional calculation examples."
+    }
+   ]
+  },
+  "prose-b0f5184c7276": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "InvoiceSnap browser export implementation",
+   "pages": [
+    "en-AU-estimate-generator#source.product-browser-exports.name",
+    "en-AU-invoice-generator#source.product-browser-exports.name",
+    "en-AU-plumbing-estimate#source.product-browser-exports.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Source title label; states no law, rule, rate, or factual claim about the world."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "InvoiceSnap browser export implementation",
+     "note": "Cited source title; states no rule."
+    }
+   ]
+  },
+  "prose-b408f4a34b41": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "GST",
+   "pages": [
+    "data/law/en-AU.json#ui.taxLine"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label; no tax rule stated."
+    }
+   ]
+  },
+  "prose-b4be0b2ddfe7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Download PDF",
+   "pages": [
+    "data/law/en-AU.json#ui.buttons.pdf"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form button label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-b563118e2f8c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Australian plumbing quote questions",
+   "pages": [
+    "en-AU-plumbing-estimate#faq_heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Descriptive FAQ section heading."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading."
+    }
+   ]
+  },
+  "prose-b6c45863875e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Customer",
+   "pages": [
+    "data/law/en-AU.json#ui.fieldsets.customer"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-b7fbed2a7bcb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Materials for the installation",
+   "pages": [
+    "en-AU-estimate-generator#form.sample.items[1].d",
+    "en-AU-invoice-generator#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample demo line item."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample."
+    }
+   ]
+  },
+  "prose-b96b8b7e93fd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Blank PDF",
+   "pages": [
+    "data/law/en-AU.json#ui.buttons.blank"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form download button label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-b97789a24938": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Taxed",
+   "pages": [
+    "data/law/en-AU.json#ui.taxed"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form column or checkbox label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label; no tax rule stated."
+    }
+   ]
+  },
+  "prose-bd7d2c2dd11e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "AUD · A4 · GST. Details you enter remain in your browser.",
+   "pages": [
+    "en-AU-invoice-generator#body[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes form settings and local browser handling."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes form settings and browser storage."
+    }
+   ]
+  },
+  "prose-c237e2aa350c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Inspect garden supply connection for seepage",
+   "pages": [
+    "en-AU-plumbing-estimate#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample demo job line item."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample."
+    }
+   ]
+  },
+  "prose-c4b5409f0688": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Quote no.",
+   "pages": [
+    "data/law/en-AU.json#ui.est_no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-c5b666d28d1b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Applies to",
+   "pages": [
+    "data/law/en-AU.json#ui.fields.taxOn"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-c62eff0887f1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "PREPARED FOR",
+   "pages": [
+    "data/law/en-AU.json#ui.prepared_for"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form section label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-c85faf693f34": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Business name",
+   "pages": [
+    "data/law/en-AU.json#ui.fields.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-c88890414dda": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Phone or email",
+   "pages": [
+    "data/law/en-AU.json#ui.fields.bizContact"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-c8e30ee30227": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Invoice date",
+   "pages": [
+    "data/law/en-AU.json#ui.inv_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-c9046f7a37ad": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Description",
+   "pages": [
+    "data/law/en-AU.json#ui.desc"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form column label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-c95bba4ab315": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "business.gov.au",
+   "pages": [
+    "en-AU-estimate-generator#source.law-en-AU-1.short",
+    "en-AU-estimate-generator#source.law-en-AU-2.short",
+    "en-AU-invoice-generator#source.law-en-AU-1.short",
+    "en-AU-invoice-generator#source.law-en-AU-2.short",
+    "en-AU-plumbing-estimate#source.law-en-AU-3.short",
+    "en-AU-plumbing-estimate#source.law-en-AU-1.short",
+    "en-AU-plumbing-estimate#source.law-en-AU-2.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Domain name of a cited source."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source name without a rule."
+    }
+   ]
+  },
+  "prose-cbd32ee22bb2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Price an Australian plumbing job in AUD. Add scope, exclusions and deposit, with cited national guide ranges and clear GST limitations.",
+   "pages": [
+    "en-AU-plumbing-estimate#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions and description of page contents."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions and description of page content."
+    }
+   ]
+  },
+  "prose-cd335eacaaa0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Late fee",
+   "pages": [
+    "data/law/en-AU.json#ui.late_fee"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label; no fee amount or rule stated."
+    }
+   ]
+  },
+  "prose-ce61035bf5a0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Explain what the job quote covers",
+   "pages": [
+    "en-AU-estimate-generator#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructional heading for filling out a quote."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to explain the scope."
+    }
+   ]
+  },
+  "prose-cf38d95c9c6b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Amount",
+   "pages": [
+    "data/law/en-AU.json#ui.amount"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-d6577e95efba": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Subtotal",
+   "pages": [
+    "data/law/en-AU.json#ui.net"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-d7363c46c6c2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Valid for (days)",
+   "pages": [
+    "data/law/en-AU.json#ui.fields.validDays"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label; no validity period specified."
+    }
+   ]
+  },
+  "prose-d80c9bf910f1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Address",
+   "pages": [
+    "data/law/en-AU.json#ui.fields.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-d80ed9c45078": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Scope of work",
+   "pages": [
+    "data/law/en-AU.json#ui.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-d887db09649d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "parts",
+   "pages": [
+    "data/law/en-AU.json#ui.parts_short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-da2b981997f3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Example: Agreed removal of damaged fitting",
+   "pages": [
+    "en-AU-plumbing-estimate#line_items.items[6].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Sample line-item description only; states no rule, rate, or factual claim."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Example: Agreed removal of damaged fitting",
+     "note": "Illustrative invoice description; states no rule."
+    }
+   ]
+  },
+  "prose-da4d4e883a46": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Products supplied: Identify customer-supplied taps and shower fittings.",
+   "pages": [
+    "en-AU-plumbing-estimate#must_show[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction on identifying customer-supplied items."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to identify customer-supplied products."
+    }
+   ]
+  },
+  "prose-da5db6ff80ae": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Rights or ownership",
+   "pages": [
+    "data/law/en-AU.json#ui.fields.rights"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label; no ownership rule stated."
+    }
+   ]
+  },
+  "prose-ddf02bda9a62": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Unit price",
+   "pages": [
+    "data/law/en-AU.json#ui.price"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form column label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label; no price specified."
+    }
+   ]
+  },
+  "prose-e079b141493c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Add a line",
+   "pages": [
+    "data/law/en-AU.json#ui.buttons.add"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form button label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-e304e3ed7010": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Business invoice and GST records",
+   "pages": [
+    "en-AU-plumbing-estimate#rules.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Descriptive section heading."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading without a tax rule."
+    }
+   ]
+  },
+  "prose-e530902536e4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ABN (Australian Business Number)",
+   "pages": [
+    "data/law/en-AU.json#ui.fields.bizId"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label naming ABN without stating any legal requirement."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "ABN (Australian Business Number)",
+     "note": "Form label; states no authority requirement."
+    }
+   ]
+  },
+  "prose-e53cba57fbf7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Enter the GST rate that applies to your supply and registration.",
+   "pages": [
+    "data/law/en-AU.json#ui.tax_hint"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form helper instruction to enter applicable GST rate."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form instruction; specifies no GST rate or registration requirement."
+    }
+   ]
+  },
+  "prose-e7543ed63635": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "12 Example Street, Sydney NSW 2000",
+   "pages": [
+    "en-AU-estimate-generator#form.sample.bizAddr",
+    "en-AU-invoice-generator#form.sample.bizAddr",
+    "en-AU-plumbing-estimate#form.sample.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample fictional street address."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample."
+    }
+   ]
+  },
+  "prose-e769d0d935bd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Prepare an invoice",
+   "pages": [
+    "en-AU-estimate-generator#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Short action instruction or navigation label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to prepare an invoice."
+    }
+   ]
+  },
+  "prose-e9567429225a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Parts only",
+   "pages": [
+    "data/law/en-AU.json#ui.fields.taxOn_parts"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form option label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-eb8322a2a7f4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Clear the form",
+   "pages": [
+    "data/law/en-AU.json#ui.buttons.clear"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form button label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-ec0e40d5b9b9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Quoted total",
+   "pages": [
+    "data/law/en-AU.json#ui.estimate_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-f09845341207": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Bank transfer to the agreed account",
+   "pages": [
+    "en-AU-invoice-generator#form.sample.pay"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample demo payment method."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample."
+    }
+   ]
+  },
+  "prose-fa9530e07913": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Balance due",
+   "pages": [
+    "data/law/en-AU.json#ui.balance_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-faba1e00af8e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Excel",
+   "pages": [
+    "data/law/en-AU.json#ui.buttons.xlsx"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form download format label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-fb915bb2db79": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Parts and labour",
+   "pages": [
+    "data/law/en-AU.json#ui.fieldsets.lines"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form section or option label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-fc0e3ea83016": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Should the call-out sit beside the labour charge? State the arrangement clearly. The guide says a call-out may be charged in addition to labour, so explain your own terms before the customer books.",
+   "pages": [
+    "en-AU-plumbing-estimate#faq[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "This usually ranges from $60 to $250, on top of the hourly or fixed rate although some plumbers will include work within the call out fee if it falls into the first hour.",
+     "note": "Guide states call-out fees usually apply on top of hourly/fixed rates, though some plumbers include first-hour work."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "This usually ranges from $60 to $250, on top of the hourly or fixed rate although some plumbers will include work within the call out fee if it falls into the first hour.",
+     "note": "The guide permits an additional call-out charge and notes that some plumbers include first-hour work."
+    }
+   ],
+   "source_url": "https://hipages.com.au/article/how_much_does_a_plumber_cost",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "b8edf98f0ecab4ee6feed01b1423251e63ec9df4e08e2891989269f14b6eb05d"
+  },
+  "prose-fc13ef23b652": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Create a job quote | InvoiceSnap",
+   "pages": [
+    "en-AU-estimate-generator#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page title describing the quote tool."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page title."
+    }
+   ]
+  },
+  "prose-ffc677bc32db": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "How the customer pays",
+   "pages": [
+    "data/law/en-AU.json#ui.fields.pay"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "range-15c7ac639145": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Small leak repair (Australia indicative guide; GST inclusion unspecified; toilet/tap repair or simple burst pipe): AUD 80-AUD 150 per job (column: AUD · Australia guide · GST inclusion unspecified)",
+   "pages": [
+    "en-AU-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "$80 to $150: For plumbing repairs like a small leak repair such as a toilet, tap repair or simple burst pipe",
+     "note": "Matches $80-$150 for small leak repair including toilet, tap, or simple burst pipe."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "$80 to $150: For plumbing repairs like a small leak repair such as a toilet, tap repair or simple burst pipe",
+     "note": "Range and repair examples match; the source presents indicative job estimates without explicit GST inclusion."
+    }
+   ],
+   "source_url": "https://hipages.com.au/article/how_much_does_a_plumber_cost",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "b8edf98f0ecab4ee6feed01b1423251e63ec9df4e08e2891989269f14b6eb05d"
+  },
+  "range-5da5dcac0c6a": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Plumber hourly rate (Australia indicative guide; GST inclusion unspecified; varies by location and experience): AUD 80-AUD 200 per hour (column: AUD · Australia guide · GST inclusion unspecified)",
+   "pages": [
+    "en-AU-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "The hourly rate for plumber in Australia can be anything from $80 to $200 per hour, depending on where you live and the plumber’s experience.",
+     "note": "Matches $80-$200/hr Australia indicative guide varying by location and experience; GST unspecified."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "The hourly rate for plumber in Australia can be anything from $80 to $200 per hour, depending on where you live and the plumber’s experience.",
+     "note": "Hourly range and variation factors match; GST inclusion is unspecified for these figures."
+    }
+   ],
+   "source_url": "https://hipages.com.au/article/how_much_does_a_plumber_cost",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "b8edf98f0ecab4ee6feed01b1423251e63ec9df4e08e2891989269f14b6eb05d"
+  },
+  "range-d35ab5a9bcdb": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Shower head or tap installation (Australia indicative guide; GST inclusion unspecified; shower head or bath/basin taps): AUD 80-AUD 350 per job (column: AUD · Australia guide · GST inclusion unspecified)",
+   "pages": [
+    "en-AU-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "$80 to $350: For shower head installation or to replace and fit bath or basin taps",
+     "note": "Matches $80-$350 for shower head installation or bath/basin tap fitting."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "$80 to $350: For shower head installation or to replace and fit bath or basin taps",
+     "note": "Range and installation examples match; the source presents indicative job estimates without explicit GST inclusion."
+    }
+   ],
+   "source_url": "https://hipages.com.au/article/how_much_does_a_plumber_cost",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "b8edf98f0ecab4ee6feed01b1423251e63ec9df4e08e2891989269f14b6eb05d"
+  },
+  "range-d7e4468611b9": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Call-out fee (Australia indicative guide; GST inclusion unspecified; travel/initial assessment; may be additional to labour): AUD 60-AUD 250 per call-out (column: AUD · Australia guide · GST inclusion unspecified)",
+   "pages": [
+    "en-AU-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "a call-out fee, which covers their travel and initial assessment. This usually ranges from $60 to $250, on top of the hourly or fixed rate",
+     "note": "Matches $60-$250 call-out fee covering travel/assessment, usually additional to labour; GST unspecified."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "This usually ranges from $60 to $250, on top of the hourly or fixed rate",
+     "note": "Range matches; travel, initial assessment and possible additional charging are supported. GST inclusion is unspecified."
+    }
+   ],
+   "source_url": "https://hipages.com.au/article/how_much_does_a_plumber_cost",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "b8edf98f0ecab4ee6feed01b1423251e63ec9df4e08e2891989269f14b6eb05d"
+  },
+  "rule-27a9391354a4": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Invoice formats. Australian Government guidance covers invoices and tax invoices and links to eInvoicing information. This browser PDF does not create or transmit a Peppol eInvoice.",
+   "pages": [
+    "en-AU-plumbing-estimate#rules[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Many software packages now offer\nsecure eInvoicing\nbetween businesses using the Peppol network",
+     "note": "business.gov.au covers regular/tax invoices and links to Peppol eInvoicing; tool.js only builds local PDF-1.4 files without network transmission."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "secure eInvoicing\nbetween businesses using the Peppol network",
+     "note": "Government guidance covers both invoice types; export code creates local PDF Blobs without Peppol creation or transmission."
+    }
+   ],
+   "source_url": "https://business.gov.au/finance/payments-and-invoicing/how-to-invoice",
+   "also_sources": [
+    "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/038183491b24aeffa19eb5b48fd891b5c0828610/src/static/assets/tool.js"
+   ],
+   "source_fetched": "2026-12-05",
+   "source_sha256": "2755420a41442039454c73858bc684bc6711e26c9549d2111588daba1f9e99b0"
+  },
+  "rule-7e32512cad55": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Record retention. Keep most business records for five years from receipt or completion of the relevant transaction, whichever is later; some records require longer.",
+   "pages": [
+    "en-AU-plumbing-estimate#rules[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "You need to keep most business records for 5 years. This period starts from when you either got the records or completed the transactions or actions they relate to, whichever is later.",
+     "note": "Matches 5-year retention from receipt or completion; the following sentence states some records must be kept longer."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "You need to keep most business records for 5 years. This period starts from when you either got the records or completed the transactions or actions they relate to, whichever is later.",
+     "note": "The following sentence requires keeping some records longer than five years."
+    }
+   ],
+   "source_url": "https://business.gov.au/finance/payments-and-invoicing/record-keeping",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "254bee10aeb7438aaa32273c7f9fae384f76ddc75495357fdf988fe210b58ff7"
+  },
+  "rule-8a811baf05cd": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "GST registration. If your business is not registered for GST, issue a standard invoice rather than a tax invoice.",
+   "pages": [
+    "en-AU-plumbing-estimate#rules[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "businesses that aren’t registered for GST use invoices that don’t show any tax.",
+     "note": "Source confirms non-GST-registered businesses use regular invoices, not tax invoices."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "businesses that aren’t registered for GST use invoices that don’t show any tax.",
+     "note": "The source supports using regular invoices when unregistered."
+    }
+   ],
+   "source_url": "https://business.gov.au/finance/payments-and-invoicing/how-to-invoice",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "2755420a41442039454c73858bc684bc6711e26c9549d2111588daba1f9e99b0"
+  }
+ }
+}

@@ -67,6 +67,30 @@ def fixture_row(url: str, claim: str) -> dict:
 def make_data(tmp: Path) -> Path:
     data = tmp / "data"
     shutil.copytree(ROOT / "data", data)
+    # NIK-864, 2026-12-05: fixture controls its locales; production launch gates validate every real page separately.
+    for tool_file in (data / "tool-pages").glob("*.json"):
+        if json.loads(tool_file.read_text(encoding="utf-8")).get("locale", "en") != "en":
+            tool_file.unlink()
+    for page_file in (data / "pages").glob("*.json"):
+        value = json.loads(page_file.read_text(encoding="utf-8"))
+        value["locales"] = {"en": value["locales"]["en"]}
+        if value["id"] == "home":
+            # Native tool breadcrumbs need real sitemap roots; fixture links target only its own pages (5 Dec 2026).
+            for tag, title, path, introduction in (
+                ("de", "Rechnungen: Teststartseite", "/de/rechnung-vorlage/sanitaer/",
+                 "Diese Startseite gehört zur Prüfung des Rechnungsformulars. Öffnen Sie das Beispiel für Sanitärarbeiten, "
+                 "tragen Sie die Angaben zum Auftrag ein und prüfen Sie die Vorschau. Die Beispielwerte dienen nur zur "
+                 "Kontrolle der Berechnung. Laden Sie danach das Dokument als PDF, Word oder Excel herunter."),
+                ("ar", "صفحة الفواتير التجريبية", "/ar/fatura/sibaka/",
+                 "هذه الصفحة الرئيسية مخصصة لاختبار نموذج الفاتورة. افتح مثال أعمال السباكة ثم أدخل بيانات العمل والعميل "
+                 "وراجع تفاصيل البنود في المعاينة. الأسماء والمبالغ الموجودة في المثال بيانات تجريبية للتحقق من الحساب "
+                 "وليست أسعار خدمات مقترحة. بعد مراجعة البيانات يمكنك تنزيل المستند بصيغة PDF أو Word أو Excel."),
+            ):
+                value["locales"][tag] = {
+                    "slug": "", "title": title, "description": title, "h1": title,
+                    "body_html": f'<p>{introduction}</p><p><a href="{path}">{title}</a></p>',
+                }
+        page_file.write_text(json.dumps(value, ensure_ascii=False), encoding="utf-8")
     locales = load(data / "locales.json")
     for tag in ("de", "ar"):
         locales[tag]["ui"] = locales["en"]["ui"]
@@ -87,6 +111,7 @@ def make_data(tmp: Path) -> Path:
     demand["fixture demand row"] = {"volume": None, "source": "fixture"}
     save(data / "demand.json", demand)
     page = load(FIX / "de-plumbing.page.json")
+    page["translation_group"] = SOME_PAGE
     save(data / "tool-pages/fixture-de.json", page)
     # The freelancer page may be blocked for its own data; these tests are about the fixture pages and SOME_PAGE.
     arabic = copy.deepcopy(page)
@@ -107,10 +132,11 @@ def make_data(tmp: Path) -> Path:
     arabic["form"]["sample"]["items"] = [{"d": "عمل السباكة", "q": 2, "u": "ساعة", "r": 90, "k": "L"}]
     arabic["example"]["items"] = [{"d": "صيانة السخان", "q": 1, "u": "وحدة", "r": 150, "k": "L"}]
     save(data / "tool-pages/fixture-ar.json", arabic)
-    # Throwaway records, so that the fixture pages reach the browser gate. The failures of gate 5 are tested on en-US.
+    # Throwaway records use each law currency, matching the claims checked at the real build boundary.
+    # The failures of gate 5 are tested on en-US.
     for law_id, fixture in (("de-DE", page), ("ar-SA", arabic)):
         record = load(data / f"law/{law_id}.json")
-        rows = fact_review.law_statements(record) + fact_review.page_statements(fixture, sources)
+        rows = fact_review.law_statements(record) + fact_review.page_statements(fixture, sources, record["currency"])
         save(data / f"law/{law_id}.review.json", {"statements": {r["id"]: fixture_row(sources[fixture["source_ids"][0]]["url"], r["claim"]) for r in rows}})
     return data
 
@@ -178,6 +204,15 @@ def main() -> int:
         de_path, ar_path = "/de/rechnung-vorlage/sanitaer/", "/ar/fatura/sibaka/"
         noindex, listed = blocked(out, de_path)
         expect("1 German page is live and in the sitemap", not noindex and listed, res.stderr[-600:])
+        en_html = (out / SOME_PATH.strip("/") / "index.html").read_text(encoding="utf-8")
+        de_html = (out / de_path.strip("/") / "index.html").read_text(encoding="utf-8")
+        for raw in (en_html, de_html):
+            expect("translation cluster has reciprocal en/de and English x-default",
+                   f'hreflang="de" href="https://invoicesnap.work{de_path}"' in raw and
+                   f'hreflang="en" href="https://invoicesnap.work{SOME_PATH}"' in raw and
+                   f'hreflang="x-default" href="https://invoicesnap.work{SOME_PATH}"' in raw)
+        expect("language switcher marks the current locale", 'hreflang="de" href="https://invoicesnap.work' + de_path + '" aria-current="page"' in de_html)
+
         server, base = serve(out)
         results = gate_browser.run(base, [de_path, ar_path, SOME_PATH])
         expect("1 German page passes the browser gate", results[de_path] == [], results[de_path])
@@ -224,6 +259,9 @@ def main() -> int:
         record_de.write_text(kept_de, encoding="utf-8")
         noindex, listed = blocked(tmp / "bad", de_path)
         expect("5 gate fails: no check record on another locale", "law record de-DE has no check record" in res.stderr and noindex and not listed, res.stderr[-500:])
+        live_en = (tmp / "bad" / SOME_PATH.strip("/") / "index.html").read_text(encoding="utf-8")
+        expect("blocked translation leaves the live alternate cluster", f'hreflang="de" href="https://invoicesnap.work{de_path}"' not in live_en)
+
         sources_now = load(data / "sources.json")
         plumbing = load(data / "tool-pages" / f"{SOME_PAGE}.json")
         rule_id = next(s["id"] for s in fact_review.page_statements(plumbing, sources_now) if s["kind"] == "rule")
@@ -332,6 +370,19 @@ def main() -> int:
                 pg.click("#dl-xlsx")
             d.value.save_as(tmp / "ctrl.xlsx")
             expect("a control character does not break Excel", bool(gate_browser.xlsx_values(tmp / "ctrl.xlsx")), "")
+            pg.goto(base + de_path)
+            summary = pg.locator(".languages summary")
+            summary.focus()
+            pg.keyboard.press("Enter")
+            expect("language switcher opens with keyboard", pg.locator(".languages").evaluate("e=>e.open"))
+            pg.keyboard.press("Tab")
+            expect("language links receive keyboard focus", pg.evaluate("document.activeElement.matches('.languages a')"))
+            for width in (320, 390, 1440):
+                pg.set_viewport_size({"width": width, "height": 844})
+                expect(f"language switcher fits viewport {width}", pg.locator(".languages ul").evaluate("e=>{const r=e.getBoundingClientRect();return r.left>=0 && r.right<=innerWidth}"))
+            pg.set_viewport_size({"width": 390, "height": 844})
+            pg.locator(".languages").scroll_into_view_if_needed()
+            pg.screenshot(path=str(Path.home()/".cache/nik-864-engine-mobile.png"))
             browser.close()
         server.shutdown()
 

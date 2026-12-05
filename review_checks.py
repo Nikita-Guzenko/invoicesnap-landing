@@ -11,7 +11,10 @@ Steps (cache in ~/.cache/invoicesnap-facts; /tmp is RAM on this machine):
 Results: results/<checker>/<packet>.json = [{"id", "verdict": "confirmed|refuted|not_found|advice", "quote", "note"}]. Any checker that
 writes this format counts (a Claude subagent does). Input to a checker is the packet only: a checker never sees another checker's verdict.
 
-data/law/en-US.fact-sources.json maps a statement with no link in its text to its source id, or to "advice".
+Select a country with --law de-DE. Non-US runs use isolated cache subdirectories;
+--cache DIR selects an explicit cache. The en-US default keeps its original cache.
+
+data/law/<locale>.fact-sources.json maps a statement with no link in its text to its source id, or to "advice".
 Gotchas:
 - A "confirmed" verdict whose quote is not in the fetched source text becomes "not_found" at merge: free models can invent quotes.
 - Each pi run has no tools, so a checker can read only its packet.
@@ -56,7 +59,10 @@ def load(law_id: str = "en-US"):
     pages = [json.loads(f.read_text("utf-8")) for f in sorted((data / "tool-pages").glob("*.json"))]
     seen: dict[str, dict] = {}
     for page in pages:
-        for st in fr.page_statements(page, sources):
+        # 2026-12-05: foreign pages must never enter a country's independent review packet.
+        if page.get("law", "en-US") != law_id:
+            continue
+        for st in fr.page_statements(page, sources, law.get("currency", "USD")):
             seen.setdefault(st["id"], {**st, "pages": []})["pages"].append(f"{page['id']}#{st['place']}")
     for st in fr.law_statements(law):
         seen[st["id"]] = {**st, "pages": [f"data/law/{law_id}.json#{st['place']}"]}
@@ -68,9 +74,9 @@ def load(law_id: str = "en-US"):
     return sources, seen, mapping
 
 
-def fetch(only: set[str]) -> int:
+def fetch(only: set[str], law_id: str = "en-US") -> int:
     from playwright.sync_api import sync_playwright
-    sources, _, _ = load()
+    sources, _, _ = load(law_id)
     out = CACHE / "src"
     out.mkdir(parents=True, exist_ok=True)
     bad = 0
@@ -181,8 +187,8 @@ def form_mark(st: dict) -> str:
     return " [form label]" if "#form.labels." in place or "#ui." in place else " [form sample]" if "#form.sample." in place or "#example.items" in place else ""
 
 
-def packets(retry: str = "") -> int:
-    sources, seen, _ = load()
+def packets(retry: str = "", law_id: str = "en-US") -> int:
+    sources, seen, _ = load(law_id)
     out = CACHE / "packets"
     out.mkdir(parents=True, exist_ok=True)
     for old in out.glob("*"):
@@ -191,7 +197,7 @@ def packets(retry: str = "") -> int:
     groups: dict[str, list[dict]] = {}
     orphans = []
     # A rerun packet (name~rN) holds only what still fails or changed: earlier verdicts of the other statements stay valid.
-    record_file = ROOT / "data/law/en-US.review.json"
+    record_file = ROOT / "data/law" / f"{law_id}.review.json"
     fails_file = CACHE / "fails.json"
     todo = None
     if retry:
@@ -239,7 +245,7 @@ def quote_ok(quote: str, source_norm: str, claim: str = "", kind: str = "") -> b
     if not q or q not in source_norm:
         return False
     if kind == "range":
-        low_high = re.match(r".*?: \$([\d.]+)-\$([\d.]+)", claim)
+        low_high = re.match(r".*?: (?:\$|[A-Z]{3} )([\d.]+)-(?:\$|[A-Z]{3} )([\d.]+)", claim)
         if low_high and float(low_high.group(1)) >= 1:
             # As numbers, not text: the page says $1.5 where a source says $1.50.
             found = {float(n) for n in re.findall(r"\d+(?:\.\d+)?", quote.replace(",", ""))}
@@ -371,20 +377,28 @@ def merge(law_id: str = "en-US", write: bool = True) -> int:
 
 
 def main() -> int:
+    global CACHE
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("step", choices=["fetch", "packets", "run", "merge"])
     ap.add_argument("checker", nargs="?", choices=list(MODELS))
     ap.add_argument("--retry", default="", help="with packets: rerun name, for example r2. Packets hold only failed or changed statements")
     ap.add_argument("--only", default="", help="comma-separated source ids or packet names")
+    ap.add_argument("--law", default="en-US", help="law record id; packets and results stay isolated by locale")
+    ap.add_argument("--cache", type=Path, help="explicit packet/source/result cache directory")
     args = ap.parse_args()
+    if args.cache:
+        CACHE = args.cache.expanduser().resolve()
+    elif args.law != "en-US":
+        CACHE = CACHE / args.law
+    CACHE.mkdir(parents=True, exist_ok=True)
     only = set(filter(None, args.only.split(",")))
     if args.step == "fetch":
-        return fetch(only)
+        return fetch(only, args.law)
     if args.step == "packets":
-        return packets(args.retry)
+        return packets(args.retry, args.law)
     if args.step == "run":
         return run_model(args.checker, only)
-    return merge()
+    return merge(args.law)
 
 
 if __name__ == "__main__":

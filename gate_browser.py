@@ -104,9 +104,12 @@ def fixed_case(page, cfg: dict, base_problems: list[str], out: Path, office: boo
     pdf = out / "fixed.pdf"
     info.value.save_as(pdf)
     text = pdf_text(pdf)
+    # 5 Dec 2026: known arithmetic stays independent; PDF punctuation follows the country, not this machine's locale.
+    fmt = cfg["law"]["fmt"]
+    local = lambda value: value.replace(",", "\0").replace(".", fmt["decimal"]).replace("\0", fmt["thousands"])
     for name, value in want.items():
-        if value not in text:
-            base_problems.append(f"gate 2: fixed case: PDF lacks {name} {value}")
+        if local(value) not in text:
+            base_problems.append(f"gate 2: fixed case: PDF lacks {name} {local(value)}")
     with page.expect_download(timeout=20000) as info:
         page.click("#dl-xlsx")
     book = out / "fixed.xlsx"
@@ -114,7 +117,7 @@ def fixed_case(page, cfg: dict, base_problems: list[str], out: Path, office: boo
     if office:
         opened = office_text(strip_cache(book, out), out)
         for name, value in want.items():
-            if value not in opened:
+            if value not in opened and local(value) not in opened:
                 base_problems.append(f"gate 2: fixed case: Excel formulas give no {name} {value}: {squash(opened)[-200:]}")
     # Two lines of 3 x 0.335: each rounds to 1.01, so the total is 2.02. Without ROUND per line the sum is 2.01, while the PDF says 2.02.
     if office:
@@ -128,7 +131,8 @@ def fixed_case(page, cfg: dict, base_problems: list[str], out: Path, office: boo
             page.click("#dl-xlsx")
         info.value.save_as(out / "round.xlsx")
         total = f"{net + 2.02:,.2f}"
-        if total not in office_text(strip_cache(out / "round.xlsx", out), out):
+        opened = office_text(strip_cache(out / "round.xlsx", out), out)
+        if total not in opened and local(total) not in opened:
             base_problems.append(f"gate 2: fixed case: Excel line rounding gives no total {total}")
     # A long note must reach the PDF in full, over more pages. The end word proves that nothing fell off the page.
     if page.locator('[data-f="terms"]').count():
