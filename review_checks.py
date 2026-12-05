@@ -31,6 +31,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import unicodedata
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -124,7 +125,15 @@ def fetch(only: set[str], law_id: str = "en-US") -> int:
 
 
 def norm_q(s: str) -> str:
-    return re.sub(r"[^a-z0-9$%]+", " ", s.casefold()).strip()
+    # 2026-12-05 NIK-865: keep letters of every script. The old [a-z0-9] class turned a Japanese quote into "" and
+    # "Retenção" into "reten o", so a real CJK quote could never match its source and every confirmed verdict became not_found.
+    out = " ".join(re.sub(r"[^\w$%]+", " ", unicodedata.normalize("NFKC", s).casefold()).replace("_", " ").split())
+    # Sources break lines inside CJK sentences ("應於\n會計年度", zh-TW law text, 5 Dec 2026) and CJK has no word spaces,
+    # so a gap between two CJK characters carries no meaning: drop it on both sides of the comparison.
+    return re.sub(rf"(?<=[{CJK}]) (?=[{CJK}])", "", out)
+
+
+CJK = "぀-ヿ㐀-鿿가-힯豈-﫿"
 
 
 def trim_source(text: str, claims: list[str]) -> str:
@@ -132,6 +141,10 @@ def trim_source(text: str, claims: list[str]) -> str:
         return text
     # Only long PDFs (EY tracker, statutes) reach this. Windows around numbers and rare words of the claims.
     words = {w for c in claims for w in re.findall(r"[A-Za-z$0-9][\w,.$-]{4,}", c)}
+    # CJK text has no spaces, so a "word" would be a whole clause: use 4-character pieces of each CJK run instead (NIK-865, 5 Dec 2026).
+    for c in claims:
+        for run in re.findall(r"[぀-ヿ㐀-鿿가-힯]{4,}", c):
+            words |= {run[i:i + 4] for i in range(0, len(run) - 3, 2)}
     keep: list[tuple[int, int]] = []
     low = text.casefold()
     for w in words:

@@ -67,6 +67,29 @@ class LocaleReviewBoundary(unittest.TestCase):
         broken = json.loads(json.dumps(claims)); broken['locales']['de']['not_advice'] = ''
         self.assertTrue(any('gate 5' in p for p in gate.html_problems(page, raw, broken)))
 
+    def test_native_script_quotes_match_only_their_source(self):
+        """NIK-865: a real Japanese/Korean/Chinese/Portuguese quote confirms; an invented one still becomes not_found."""
+        cases = [
+            ('適格請求書には、適格請求書発行事業者の氏名又は名称及び登録番号を記載します。', '登録番号を記載します', '登録番号は不要です'),
+            ('전자세금계산서는 법인사업자가 의무적으로 발급해야 합니다.', '법인사업자가 의무적으로 발급', '모든 사업자가 면제됩니다'),
+            ('数电票由税务机关统一赋码。', '税务机关统一赋码', '企业自行赋码'),
+            ('O prazo de guarda é de 5 anos.', 'prazo de guarda é de 5 anos', 'prazo de guarda é de 10 anos'),
+        ]
+        for source, real, invented in cases:
+            norm = rc.norm_q(source)
+            self.assertTrue(rc.quote_ok(real, norm), real)
+            self.assertFalse(rc.quote_ok(invented, norm), invented)
+        self.assertFalse(rc.quote_ok('、。', rc.norm_q(cases[0][0])))  # punctuation alone is no quote
+        rng = 'Reparo: JPY 8000-JPY 15000 per visit (column: x)'
+        self.assertTrue(rc.quote_ok('8,000円～15,000円', rc.norm_q('修理 8,000円～15,000円 です'), rng, 'range'))
+        self.assertFalse(rc.quote_ok('8,000円', rc.norm_q('修理 8,000円～15,000円 です'), rng, 'range'))
+        broken = '營利事業之各項會計憑證，應於\n會計年度決算程序辦理終了後，至少保存五年。'  # real zh-TW source line break
+        self.assertTrue(rc.quote_ok('應於會計年度決算程序辦理終了後，至少保存五年。', rc.norm_q(broken)))
+        self.assertFalse(rc.quote_ok('應於會計年度決算程序辦理終了後，至少保存十年。', rc.norm_q(broken)))
+        self.assertTrue(rc.quote_ok('keep it for 5 years', rc.norm_q('You must keep it\nfor 5 years.')))
+        long_src = 'x' * 70000 + '登録番号の記載が必要です' + 'y' * 70000
+        self.assertIn('登録番号', rc.trim_source(long_src, ['請求書に登録番号の記載が必要']))
+
 
 if __name__ == '__main__':
     unittest.main()

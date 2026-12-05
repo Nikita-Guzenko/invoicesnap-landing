@@ -5,7 +5,10 @@ Usage: python3 tests/test_tool_gate.py     (about 3 minutes; needs Google Chrome
 
 1. A German page on a de-DE law record builds live and passes the browser gate. Proof that a country is data, not code.
 2. Gate 5 passes on the record data/law/<locale>.review.json. With the record missing, or with one fact unchecked, the page is blocked with noindex.
-3. An Arabic page keeps dir="rtl" and fails gate 3, because the PDF font has no Arabic letters.
+3. An Arabic page keeps dir="rtl" and fails gate 3, because no PDF font has Arabic letters yet.
+3b. Japanese, Korean, Simplified and Traditional Chinese pages pass the browser gate on an embedded font subset (NIK-865, 5 Dec 2026):
+    pdftotext finds the native customer, line and total, pdffonts shows an embedded subset, a Latin-1 page fetches no font,
+    a failed font fetch still gives a PDF and a warning, and yen and won round to whole units in the PDF, Excel and paper.
 4. Each data gate can fail, and the failed page leaves the sitemap and gets noindex.
 5. Breaking the served tool makes the browser gate fail: wrong PDF, form data on the network, a broken Excel file.
 6. check_site.py fails on bytes from the server that the gate forbids.
@@ -85,14 +88,14 @@ def make_data(tmp: Path) -> Path:
                  "هذه الصفحة الرئيسية مخصصة لاختبار نموذج الفاتورة. افتح مثال أعمال السباكة ثم أدخل بيانات العمل والعميل "
                  "وراجع تفاصيل البنود في المعاينة. الأسماء والمبالغ الموجودة في المثال بيانات تجريبية للتحقق من الحساب "
                  "وليست أسعار خدمات مقترحة. بعد مراجعة البيانات يمكنك تنزيل المستند بصيغة PDF أو Word أو Excel."),
-            ):
+            ) + CJK_ROOTS + (tuple(FRCA["root"][:2]) + (f"/fr-ca/{FRCA['slug']}/", FRCA["root"][2]),):
                 value["locales"][tag] = {
                     "slug": "", "title": title, "description": title, "h1": title,
                     "body_html": f'<p>{introduction}</p><p><a href="{path}">{title}</a></p>',
                 }
         page_file.write_text(json.dumps(value, ensure_ascii=False), encoding="utf-8")
     locales = load(data / "locales.json")
-    for tag in ("de", "ar"):
+    for tag in ("de", "ar", "fr-CA", *CJK_PAGES):
         locales[tag]["ui"] = locales["en"]["ui"]
     save(data / "locales.json", locales)
     en = load(data / "law/en-US.json")  # en-US keeps its real check record: the tests below prove that it opens the real pages.
@@ -132,13 +135,66 @@ def make_data(tmp: Path) -> Path:
     arabic["form"]["sample"]["items"] = [{"d": "عمل السباكة", "q": 2, "u": "ساعة", "r": 90, "k": "L"}]
     arabic["example"]["items"] = [{"d": "صيانة السخان", "q": 1, "u": "وحدة", "r": 150, "k": "L"}]
     save(data / "tool-pages/fixture-ar.json", arabic)
+    cjk = []
+    for tag, spec in [*CJK_PAGES.items(), ("fr-CA", FRCA)]:
+        record = load(FIX / f"{spec['law']}.law.json")
+        record.pop("_note")
+        record["ui"] = {**copy.deepcopy(en["ui"]), **record.pop("ui_overrides")}
+        save(data / f"law/{spec['law']}.json", record)
+        cjk.append((spec["law"], cjk_page(page, tag, spec)))
+        save(data / f"tool-pages/fixture-{tag}.json", cjk[-1][1])
     # Throwaway records use each law currency, matching the claims checked at the real build boundary.
     # The failures of gate 5 are tested on en-US.
-    for law_id, fixture in (("de-DE", page), ("ar-SA", arabic)):
+    for law_id, fixture in (("de-DE", page), ("ar-SA", arabic), *cjk):
         record = load(data / f"law/{law_id}.json")
         rows = fact_review.law_statements(record) + fact_review.page_statements(fixture, sources, record["currency"])
         save(data / f"law/{law_id}.review.json", {"statements": {r["id"]: fixture_row(sources[fixture["source_ids"][0]]["url"], r["claim"]) for r in rows}})
     return data
+
+
+CJK_PAGES = load(FIX / "cjk.pages.json")["pages"]
+FRCA = load(FIX / "fr-CA.page.json")  # 5 Dec 2026: a tax rate typed "14,975" must print "14,975%" on the server paper and the live paper.
+# Native roots, so the fixture breadcrumbs have real sitemap roots (as de/ar above). Each says what the test page is for.
+ROOT_TITLES = {"ja": "請求書テストのトップ", "ko": "청구서 테스트 첫 화면", "zh-Hans": "收款单测试首页", "zh-Hant": "請款單測試首頁"}
+CJK_ROOTS = tuple((tag, ROOT_TITLES[tag], f"/{tag.lower()}/{spec['slug']}/", text) for (tag, spec), text in zip(CJK_PAGES.items(), (
+    "このページは請求書フォームの動作確認のためのテスト用トップページです。水道工事の見本を開き、作業内容とお客様の情報を入力して、"
+    "プレビューで明細と金額を確かめてください。見本の名前と金額は計算の確認用で、実在の会社や料金の目安ではありません。"
+    "内容を確認したら、書類をPDF、Word、Excelのいずれかの形式で保存できます。"
+    "入力した内容はブラウザーの中だけで扱われ、テストが終わると消えます。このページは公開されません。",
+    "이 페이지는 청구서 양식을 확인하기 위한 테스트용 첫 화면입니다. 설비 공사 예시를 열고 작업 내용과 고객 정보를 입력한 뒤 "
+    "미리 보기에서 품목과 금액을 확인하십시오. 예시의 이름과 금액은 계산 확인용이며 실제 회사나 요금 기준이 아닙니다. "
+    "내용을 확인한 후 문서를 PDF, Word 또는 Excel 형식으로 저장할 수 있습니다.",
+    "本页面是用于检查收款单表格的测试首页。请打开水电维修示例，填写施工内容和客户信息，然后在预览中核对各项明细和金额。"
+    "示例中的名称和金额仅用于检查计算，不代表真实公司或收费标准。核对完成后，可以将文件保存为PDF、Word或Excel格式。"
+    "这些内容只在测试中使用，不会发布到网站上。"
+    "输入的数据只在浏览器中处理，测试结束后就会清除。每一行的数量、单价和金额都可以随时修改，预览会立即更新。",
+    "本頁面是用來檢查請款單表格的測試首頁。請開啟水電維修範例，填寫施工內容與客戶資料，然後在預覽中核對各項明細與金額。"
+    "範例中的名稱與金額僅供檢查計算，並不代表真實公司或收費標準。核對完成後，可以將文件儲存為PDF、Word或Excel格式。"
+    "這些內容只在測試中使用，不會發布到網站上。"
+    "輸入的資料只在瀏覽器中處理，測試結束後就會清除。每一行的數量、單價與金額都可以隨時修改，預覽會立即更新。")))
+
+
+def cjk_page(german: dict, tag: str, spec: dict) -> dict:
+    """A CJK page from the German fixture: native sample, native filled job, and own text in every block (gate 6)."""
+    out = copy.deepcopy(german)
+    out.update(id=f"fixture-{tag}", locale=tag, law=spec["law"], slug=spec["slug"], title=spec["title"], h1=spec["h1"], crumb=spec["crumb"],
+               link_text=spec["crumb"], description=spec["title"], lede_html=spec["title"] + "。" + spec["pool"])
+    n = [0]
+    def own(node, key=""):
+        if isinstance(node, dict):
+            return {k: own(v, k) if k in ("heading", "intro_html", "why_label", "rows", "items", "html", "title", "q", "a", "name", "faq_heading") else v for k, v in node.items()}
+        if isinstance(node, list):
+            return [own(v, key) for v in node]
+        n[0] += 1
+        return " ".join(f"{spec['pool']}{n[0]}{i}" for i in range(8)) if isinstance(node, str) else node
+    for part in ("must_show", "line_items", "rules", "faq"):
+        out[part] = own(out[part])
+    out["faq_heading"] = spec["pool"][:4]
+    out["example"] = {**out["example"], "heading": spec["crumb"] + spec["pool"][:2], "intro_html": spec["pool"], "items": spec["example"]}
+    sample = {**out["form"]["sample"], **spec["sample"], "mode": "", "rate": spec.get("rate", "10"), "taxOn": "all", "paid": ""}
+    sample.pop("kind", None)
+    out["form"] = {**out["form"], "sample": sample}
+    return out
 
 
 def build(data: Path, out: Path) -> subprocess.CompletedProcess:
@@ -194,6 +250,101 @@ def check_merge() -> None:
             rc.ROOT, rc.CACHE = kept
 
 
+def pdf_fonts(path: Path) -> str:
+    return subprocess.run(["pdffonts", str(path)], capture_output=True, text=True, timeout=60, check=True).stdout
+
+
+def cjk_proof(base: str, data: Path, paths: dict[str, str]) -> None:
+    """3b: real Chrome, real downloads, real pdftotext and pdffonts. Set CJK_PROOF_DIR to keep the PDFs (sizes print either way)."""
+    from playwright.sync_api import sync_playwright
+    keep = Path(os.environ["CJK_PROOF_DIR"]) if os.environ.get("CJK_PROOF_DIR") else None
+    if keep:
+        keep.mkdir(parents=True, exist_ok=True)
+    font_id = {"ja": "JP", "ko": "KR", "zh-Hans": "SC", "zh-Hant": "TC"}
+
+    def download(pg, out: Path) -> Path:
+        with pg.expect_download(timeout=20000) as info:
+            pg.click("#dl-pdf")
+        info.value.save_as(out)
+        if keep:
+            shutil.copy(out, keep / out.name)
+        return out
+
+    with sync_playwright() as pw, tempfile.TemporaryDirectory(dir=Path.home() / ".cache", prefix="invoicesnap-cjk-") as t:
+        tmp = Path(t)
+        browser = pw.chromium.launch(headless=True, channel="chrome")
+        for tag, path in paths.items():
+            spec, law = CJK_PAGES[tag], load(data / f"law/{CJK_PAGES[tag]['law']}.json")
+            ctx = browser.new_context(accept_downloads=True)
+            pg, fonts = ctx.new_page(), []
+            pg.on("request", lambda r, fonts=fonts: fonts.append(r.url) if "/assets/fonts/" in r.url else None)
+            pg.goto(base + path)
+            pg.wait_for_function("window.__invoice!==undefined")
+            expect(f"3b {tag}: no font is fetched before an edit or a download", fonts == [], fonts)
+            sample = download(pg, tmp / f"sample-{tag}.pdf")
+            text, info = gate_browser.pdf_text(sample), pdf_fonts(sample)
+            native = [spec["sample"]["custName"], spec["sample"]["bizName"]] + [i["d"] for i in spec["sample"]["items"]] + [law["ui"]["title_invoice"], law["ui"]["gross"]]
+            expect(f"3b {tag}: pdftotext finds the native customer, lines and labels", all(n in text for n in native), [n for n in native if n not in text])
+            lost = sorted({c for n in native for c in n if not c.isspace() and c not in text})
+            expect(f"3b {tag}: zero lost glyphs", not lost and "?" not in text, lost)
+            total = pg.evaluate("window.__invoice.totals().gross")
+            expect(f"3b {tag}: pdftotext finds the total", gate_browser.has_amount(text, total, law), (total, text[-300:]))
+            expect(f"3b {tag}: pdffonts shows an embedded subset CID font", re.search(r"[A-Z]{6}\+NotoSans" + font_id[tag] + r"-PDF\s+CID TrueType\s+Identity-H\s+yes yes yes", info) is not None, info)
+            expect(f"3b {tag}: only its own font file was fetched", fonts == [f"{base}/assets/fonts/NotoSans{font_id[tag]}-PDF.ttf"], fonts)
+            size = sample.stat().st_size
+            print(f"     3b {tag}: sample PDF {size:,} bytes", flush=True)
+            expect(f"3b {tag}: the PDF stays under 300 KB", size < 300_000, size)
+            # Typed native text, after the edit has already fetched the font.
+            pg.click("#clear")
+            pg.fill('[data-f="custName"]', spec["typed"]["custName"])
+            row = pg.locator("#items .row").first
+            row.locator('[data-i="d"]').fill(spec["typed"]["line"])
+            row.locator('[data-i="q"]').fill("2")
+            row.locator('[data-i="r"]').fill("1250")
+            warning = law["ui"]["pdf_lost"].split("{chars}")[0]
+            pg.wait_for_timeout(300)
+            expect(f"3b {tag}: no lost-letter warning for letters the font has", warning not in pg.inner_text("#missing"), pg.inner_text("#missing"))
+            typed = gate_browser.pdf_text(download(pg, tmp / f"typed-{tag}.pdf"))
+            expect(f"3b {tag}: typed native text reaches the PDF", spec["typed"]["custName"] in typed and spec["typed"]["line"] in typed, typed[:300])
+            expect(f"3b {tag}: typed total 2 x 1250", gate_browser.has_amount(typed, 2500, law), typed[-300:])
+            ctx.close()
+        ja_law, ja = load(data / "law/ja-JP.json"), paths["ja"]
+        # A Korean name on a Japanese page: the Korean font joins the Japanese one.
+        ctx = browser.new_context(accept_downloads=True)
+        pg = ctx.new_page()
+        pg.goto(base + ja)
+        pg.wait_for_function("window.__invoice!==undefined")
+        pg.fill('[data-f="custName"]', "김민준 様")
+        mixed = download(pg, tmp / "mixed-ja-ko.pdf")
+        expect("3b a Korean name on a Japanese page reaches the PDF", "김민준 様" in gate_browser.pdf_text(mixed), gate_browser.pdf_text(mixed)[:200])
+        expect("3b the mixed PDF embeds both fonts", "NotoSansJP-PDF" in pdf_fonts(mixed) and "NotoSansKR-PDF" in pdf_fonts(mixed), pdf_fonts(mixed))
+        ctx.close()
+        # A failed font fetch: the PDF still downloads (Helvetica, "?"), and the form names the lost letters.
+        ctx = browser.new_context(accept_downloads=True)
+        ctx.route("**/assets/fonts/**", lambda route: route.fulfill(status=404, body="gone"))
+        pg = ctx.new_page()
+        pg.goto(base + ja)
+        pg.wait_for_function("window.__invoice!==undefined")
+        broken = download(pg, tmp / "no-font.pdf")
+        text = gate_browser.pdf_text(broken)
+        expect("3b no font: the PDF still opens and holds the Latin text", "T1234567890123" in text and "Helvetica" in pdf_fonts(broken), text[:200])
+        missing = pg.inner_text("#missing")
+        expect("3b no font: the form warns about the lost letters", ja_law["ui"]["pdf_lost"].split("{chars}")[0] in missing and "請" in missing, missing)
+        ctx.close()
+        # A Latin-1 page: no font request, even after an edit and a download; the PDF stays Helvetica only.
+        ctx = browser.new_context(accept_downloads=True)
+        pg, fonts = ctx.new_page(), []
+        pg.on("request", lambda r: fonts.append(r.url) if "/assets/fonts/" in r.url else None)
+        pg.goto(base + SOME_PATH)
+        pg.wait_for_function("window.__invoice!==undefined")
+        pg.fill('[data-f="custName"]', "Café Müller – Ørsted & Søn")
+        latin = download(pg, tmp / "latin.pdf")
+        expect("3b a Latin-1 page fetches no font", fonts == [], fonts)
+        expect("3b a Latin-1 PDF is Helvetica only", "CID" not in pdf_fonts(latin) and "Café Müller – Ørsted & Søn" in gate_browser.pdf_text(latin), pdf_fonts(latin))
+        ctx.close()
+        browser.close()
+
+
 def main() -> int:
     check_merge()
     with tempfile.TemporaryDirectory(dir=Path.home() / ".cache", prefix="invoicesnap-test-") as t:
@@ -214,7 +365,15 @@ def main() -> int:
         expect("language switcher marks the current locale", 'hreflang="de" href="https://invoicesnap.work' + de_path + '" aria-current="page"' in de_html)
 
         server, base = serve(out)
-        results = gate_browser.run(base, [de_path, ar_path, SOME_PATH])
+        cjk_paths = {tag: f"/{tag.lower()}/{spec['slug']}/" for tag, spec in CJK_PAGES.items()}
+        frca_path = f"/fr-ca/{FRCA['slug']}/"
+        results = gate_browser.run(base, [de_path, ar_path, SOME_PATH, frca_path, *cjk_paths.values()])
+        expect("fr-CA page with tax rate 14,975 passes the browser gate (server paper = live paper)", results[frca_path] == [], results[frca_path])
+        frca_html = (out / frca_path.strip("/") / "index.html").read_text(encoding="utf-8")
+        expect("fr-CA server paper prints the rate with a decimal comma", "Taxes 14,975%" in frca_html, re.findall(r"Taxes[^<]{0,20}", frca_html))
+        for tag, path in cjk_paths.items():
+            expect(f"3b {tag} page passes the browser gate on an embedded font", results[path] == [], results[path])
+        cjk_proof(base, data, cjk_paths)
         expect("1 German page passes the browser gate", results[de_path] == [], results[de_path])
         raw = (out / de_path.strip("/") / "index.html").read_text(encoding="utf-8")
         expect("1 German page carries the record: tax modes and A4", "§ 13b UStG" in raw and "595" in raw and "EUR" in raw, "")
@@ -331,20 +490,25 @@ def main() -> int:
         # 5: break the served tool. If the gate stays green here, it measures nothing.
         js = out / "assets/tool.js"
         original = js.read_text(encoding="utf-8")
-        for name, reason, change in [
-            ("PDF download writes empty text", "gate 2: PDF lacks", lambda s: s.replace("function pdf(d){", "function pdf(d){d=doc(blank());")),
-            ("form data goes on the network", "privacy: a request holds", lambda s: s.replace("function render(){", "function render(){try{fetch('/x?c='+encodeURIComponent(S.custName))}catch(e){}")),
-            ("Excel formula is wrong under a right cached value", "Excel formulas give no", lambda s: s.replace("'ROUND(B'+n+'*D'+n+',2)'", "'ROUND(B'+n+'*D'+n+'*3,2)'")),
-            ("Excel line does not round", "Excel line rounding", lambda s: s.replace("'ROUND(B'+n+'*D'+n+',2)'", "'B'+n+'*D'+n")),
-            ("tax rounds down on a half cent", "fixed case: PDF lacks tax", lambda s: s.replace("(n*100).toPrecision(12)", "n*100")),
-            ("long text falls off the page", "long note did not reach", lambda s: s.replace("function para(s){wrap(s,8.5,R-M).forEach(function(l){need(11);T(l,M,y,8.5);y-=11});y-=5}", "function para(s){var ls=wrap(s,8.5,R-M).slice(0,50);ls.forEach(function(l){need(11);T(l,M,y,8.5);y-=11});y-=5}")),
-            ("blank PDF prints zero amounts", "the blank PDF prints zero", lambda s: s.replace("d=src?blankDoc(src):doc(s)", "d=doc(s)")),
-            ("Excel file is broken", "gate 2: Excel file", lambda s: s.replace("function xlsx(d,s){", "function xlsx(d,s){return ['not a zip'];")),
+        ja = cjk_paths["ja"]
+        for name, reason, change, path in [
+            ("PDF download writes empty text", "gate 2: PDF lacks", lambda s: s.replace("function pdf(d,fonts){", "function pdf(d,fonts){d=doc(blank());"), SOME_PATH),
+            ("form data goes on the network", "privacy: a request holds", lambda s: s.replace("function render(){", "function render(){try{fetch('/x?c='+encodeURIComponent(S.custName))}catch(e){}"), SOME_PATH),
+            ("Excel formula is wrong under a right cached value", "Excel formulas give no", lambda s: s.replace("'ROUND(B'+n+'*D'+n+','+DEC+')'", "'ROUND(B'+n+'*D'+n+'*3,'+DEC+')'"), SOME_PATH),
+            ("Excel line does not round", "Excel line rounding", lambda s: s.replace("'ROUND(B'+n+'*D'+n+','+DEC+')'", "'B'+n+'*D'+n"), SOME_PATH),
+            ("tax rounds down on a half cent", "fixed case: PDF lacks tax", lambda s: s.replace("(n*UNIT).toPrecision(12)", "n*UNIT"), SOME_PATH),
+            ("long text falls off the page", "long note did not reach", lambda s: s.replace("function para(s){wrap(s,8.5,R-M).forEach(function(l){need(11);T(l,M,y,8.5);y-=11});y-=5}", "function para(s){var ls=wrap(s,8.5,R-M).slice(0,50);ls.forEach(function(l){need(11);T(l,M,y,8.5);y-=11});y-=5}"), SOME_PATH),
+            ("blank PDF prints zero amounts", "the blank PDF prints zero", lambda s: s.replace("d=src?blankDoc(src):doc(s)", "d=doc(s)"), SOME_PATH),
+            ("Excel file is broken", "gate 2: Excel file", lambda s: s.replace("function xlsx(d,s){", "function xlsx(d,s){return ['not a zip'];"), SOME_PATH),
+            # NIK-865: the CJK checks can fail too.
+            ("the embedded font has no ToUnicode map", "gate 3: PDF lost letters", lambda s: s.replace(" /ToUnicode '+(k+4)+' 0 R", ""), ja),
+            ("yen prints cents", "server paper differs", lambda s: s.replace("var DEC=L.fmt.decimals!=null?+L.fmt.decimals:2", "var DEC=2"), ja),
+            ("a Latin-1 page fetches a font", "a Latin-1 page loaded a PDF font", lambda s: s.replace("function makePdf(d){", "function makePdf(d){load(FONTS[0]).catch(function(){});"), SOME_PATH),
         ]:
             changed = change(original)
             expect(f"test can break: {name}", changed != original, "")
             js.write_text(changed, encoding="utf-8")
-            result = gate_browser.run(base, [SOME_PATH])[SOME_PATH]
+            result = gate_browser.run(base, [path])[path]
             expect(f"browser gate fails: {name}", any(reason in p for p in result), result)
         js.write_text(original, encoding="utf-8")
         server.shutdown()
