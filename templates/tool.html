@@ -15,13 +15,13 @@
   $seo_block
 </head>
 <body><div class="wrap">
-<header class="site-header"><a class="brand" href="/"><img src="/assets/invoicesnap-icon-64.png" width="32" height="32" alt=""><b style="font-weight:inherit">Invoice<span>Snap</span></b></a><nav class="nav"><a href="/invoice-template/">Invoice templates</a><a href="/estimate-template/">Estimate templates</a><a href="/invoice-generator/">Invoice generator</a><a href="https://app.invoicesnap.work/sign-in?destination=invoices">Web app</a></nav></header>
+<header class="site-header"><a class="brand" href="$home_path"><img src="/assets/invoicesnap-icon-64.png" width="32" height="32" alt=""><b style="font-weight:inherit">Invoice<span>Snap</span></b></a><nav class="nav"><a href="$invoice_templates_path">$ui_invoice_templates</a><a href="$estimate_templates_path">$ui_estimate_templates</a><a href="$invoice_generator_path">$ui_invoice_generator</a><a href="https://app.invoicesnap.work/sign-in?destination=invoices">$ui_web_app</a></nav></header>
 <main>
 $body
 </main>
 <!-- 2026-12-05: metadata stays outside main so displaying lastmod cannot change its content hash. -->
-<p class="updated" data-shared>Updated: <time datetime="__DATE_MODIFIED__">__DATE_MODIFIED__</time></p>
-<footer class="site-footer"><span>© 2026 InvoiceSnap · 731labs</span><nav><a href="/">$ui_home</a><a href="/invoice-template/">Invoice templates</a><a href="/estimate-template/">Estimate templates</a><a href="/privacy/">$ui_privacy</a><a href="/terms/">$ui_terms</a><a href="/support/">$ui_support</a></nav></footer>
+<p class="updated" data-shared>$ui_updated: <time datetime="__DATE_MODIFIED__">__DATE_MODIFIED__</time></p>
+<footer class="site-footer"><span>© 2026 InvoiceSnap · 731labs</span><nav><a href="$home_path">$ui_home</a><a href="$invoice_templates_path">$ui_invoice_templates</a><a href="$estimate_templates_path">$ui_estimate_templates</a><a href="/privacy/">$ui_privacy</a><a href="/terms/">$ui_terms</a><a href="/support/">$ui_support</a></nav>$languages</footer>
 </div>
 $after_wrap
 </body></html>

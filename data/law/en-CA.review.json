@@ -1,0 +1,3925 @@
+{
+ "locale": "en-CA",
+ "method": "Automated. Each checker model read the fetched source text on its own and did not see the other verdicts. No person reviewed these facts.",
+ "updated": "2026-12-05",
+ "checkers": [
+  "AGY/gemini-4-neon-high",
+  "Codex/gpt-6.1-sol"
+ ],
+ "statements": {
+  "law-2654e00cab9d": {
+   "type": "advice",
+   "kind": "law",
+   "claim": "tax_rate: Enter the tax rate you have confirmed for this job.",
+   "pages": [
+    "data/law/en-CA.json#tax_rate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Field instruction asking the user to enter a confirmed tax rate; states no specific rate or legal rule."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "tax_rate: Enter the tax rate you have confirmed for this job.",
+     "note": "An instruction to enter a confirmed rate; it states no rate or tax requirement."
+    }
+   ]
+  },
+  "law-aa8b8082f4d8": {
+   "type": "advice",
+   "kind": "law",
+   "claim": "estimate_word_html: Estimate or quote: State the CAD price, scope, validity and applicable GST/HST. Identify any provincial taxes separately.",
+   "pages": [
+    "data/law/en-CA.json#estimate_word_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions on what details to include on an estimate or quote."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions for documenting price, scope, validity and taxes."
+    }
+   ]
+  },
+  "law-c04ba29318c7": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "retention: Usually keep GST/HST records for six years from the end of the year concerned; the CRA may require a longer period.",
+   "pages": [
+    "data/law/en-CA.json#retention"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Usually, you must keep your records for 6 years from the end of the year to which they relate.\n\nHowever, we may ask you to keep the invoices longer than 6 years.",
+     "note": "CRA page states GST/HST records are usually kept 6 years from year-end, and CRA may ask longer."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Usually, you must keep your records for 6 years from the end of the year to which they relate.\n\nHowever, we may ask you to keep the invoices longer than 6 years.",
+     "note": "Both the usual retention period and possible extension are stated."
+    }
+   ],
+   "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/calculate-prepare-report/gst-hst-records-keep.html",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "8c00d6b0810548ec63c306fc3903f816943f9e90d956e08c7f64bfecdc00078c"
+  },
+  "law-c701eac3c717": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "tax_name: GST/HST",
+   "pages": [
+    "data/law/en-CA.json#tax_name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "You must keep certain records to support your GST/HST returns and claims.",
+     "note": "CRA guidance uses GST/HST; included RC4022 excerpt defines goods and services tax (GST) and harmonized sales tax (HST)."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "goods and services tax (GST) and the harmonized sales tax (HST)",
+     "note": "The source identifies both taxes and uses GST/HST."
+    }
+   ],
+   "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/calculate-prepare-report/gst-hst-records-keep.html",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "8c00d6b0810548ec63c306fc3903f816943f9e90d956e08c7f64bfecdc00078c"
+  },
+  "law-edcd13307bb4": {
+   "type": "advice",
+   "kind": "law",
+   "claim": "required_fields: Check your invoice details against the linked CRA guidance before sending the document.",
+   "pages": [
+    "data/law/en-CA.json#required_fields"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to check invoice details against linked CRA guidance; states no rule."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to check invoice details; does not assert required fields."
+    }
+   ]
+  },
+  "law-fa2a723371ec": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "e_invoice: CRA guidance requires adequate business and GST/HST records. This browser PDF is not a structured e-invoicing service.",
+   "pages": [
+    "data/law/en-CA.json#e_invoice"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "You must keep certain records to support your GST/HST returns and claims.",
+     "note": "CRA requires business and GST/HST records; tool.js only exports local plain PDF/DOCX/XLSX with no network e-invoicing service."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "You must keep certain records to support your GST/HST returns and claims.",
+     "note": "CRA lists invoices and business records; implementation generates a local PDF without structured e-invoicing transmission."
+    }
+   ],
+   "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4022/general-information-gst-hst-registrants.html",
+   "also_sources": [
+    "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/038183491b24aeffa19eb5b48fd891b5c0828610/src/static/assets/tool.js"
+   ],
+   "source_fetched": "2026-12-05",
+   "source_sha256": "11df3ec84cdf9380b91a3da1c3bc65b19325b6c79fb1c7fbe899270e617a1d06"
+  },
+  "prose-00e13ed7af55": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Work",
+   "pages": [
+    "data/law/en-CA.json#ui.fieldsets.lines_plain"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-0251f3a29ffa": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "For independent businesses across Canada",
+   "pages": [
+    "en-CA-invoice-generator#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes the intended audience of the page."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes the page's intended audience."
+    }
+   ]
+  },
+  "prose-0301b2711c0c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Toronto and Oakville provider ranges",
+   "pages": [
+    "en-CA-plumbing-estimate#line_items.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading introducing provider price ranges."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading without amounts or substantive claims."
+    }
+   ]
+  },
+  "prose-04b6c9d092ba": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "These are fictional CAD amounts for a different project, not Toronto provider prices.",
+   "pages": [
+    "en-CA-plumbing-estimate#example.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes the page's demo figures as fictional CAD amounts."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes the page's fictional example amounts."
+    }
+   ]
+  },
+  "prose-04db99778a57": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Create a Canadian invoice",
+   "pages": [
+    "en-CA-invoice-generator#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page heading naming the invoice tool."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to create an invoice."
+    }
+   ]
+  },
+  "prose-0637f3e89e96": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Service address, if different",
+   "pages": [
+    "data/law/en-CA.json#ui.fields.siteAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-0bf29aaf0dd9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Create an invoice in Canadian dollars for completed renovation or professional work, with line items, payment details and applicable GST/HST.",
+   "pages": [
+    "en-CA-invoice-generator#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes the invoice form and gives general usage instructions without stating tax rules."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Invoice creation instruction; states no tax requirement or rate."
+    }
+   ]
+  },
+  "prose-0c225361d935": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Use Canadian dollars and describe the actual services supplied to your customer. Letter paper is the default for these examples. The fictional amounts show the arithmetic; set your own prices rather than treating them as provincial market rates.",
+   "pages": [
+    "en-CA-invoice-generator#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions and description of the page's fictional examples and defaults."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions and descriptions of page defaults and fictional examples."
+    }
+   ]
+  },
+  "prose-0c6506357437": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Materials supplied for this project",
+   "pages": [
+    "en-CA-estimate-generator#form.sample.items[1].d",
+    "en-CA-invoice-generator#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample materials line item description."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample."
+    }
+   ]
+  },
+  "prose-0e87632cd46b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Date",
+   "pages": [
+    "data/law/en-CA.json#ui.fields.date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-11239872d178": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Total",
+   "pages": [
+    "data/law/en-CA.json#ui.total_small"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form summary label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-12886f9d0005": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "number",
+   "pages": [
+    "data/law/en-CA.json#ui.required.no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-1303c06b0b01": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Type",
+   "pages": [
+    "data/law/en-CA.json#ui.kind"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-1727748b9e7d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Accepted by: ______________________ Date: ____________",
+   "pages": [
+    "data/law/en-CA.json#ui.accept_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for signature and date."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-17555068adb2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Estimate date",
+   "pages": [
+    "data/law/en-CA.json#ui.est_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-1faf8378139e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Bank transfer or agreed payment method",
+   "pages": [
+    "en-CA-invoice-generator#form.sample.pay"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample payment method text."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample."
+    }
+   ]
+  },
+  "prose-2044d04c0dba": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Parts and fees",
+   "pages": [
+    "data/law/en-CA.json#ui.parts_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-231396c1c686": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Questions about a Canadian plumbing estimate",
+   "pages": [
+    "en-CA-plumbing-estimate#faq_heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "FAQ section heading."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading."
+    }
+   ]
+  },
+  "prose-231cd17805b7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "InvoiceSnap export code",
+   "pages": [
+    "en-CA-estimate-generator#source.product-browser-exports.short",
+    "en-CA-invoice-generator#source.product-browser-exports.short",
+    "en-CA-plumbing-estimate#source.product-browser-exports.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source name stating no legal rule or factual claim."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source title; states no rule."
+    }
+   ]
+  },
+  "prose-238b3136f260": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Already paid",
+   "pages": [
+    "data/law/en-CA.json#ui.paid_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-244210e48437": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "project",
+   "pages": [
+    "data/law/en-CA.json#ui.required.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-2527acfc1da7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Can I use a Toronto price in another province? Compare the linked regional source with your project. Check access, travel and supplies, then document your own price.",
+   "pages": [
+    "en-CA-plumbing-estimate#faq[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Question and instructions on comparing regional sources and documenting your own price."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Question followed by instructions; makes no regional pricing claim."
+    }
+   ]
+  },
+  "prose-274a27749ec2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Deposit to start",
+   "pages": [
+    "data/law/en-CA.json#ui.deposit_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-279b8a60f444": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Added",
+   "pages": [
+    "data/law/en-CA.json#ui.added"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form UI status label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-29c5124012d2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Remove this line",
+   "pages": [
+    "data/law/en-CA.json#ui.remove"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form action button label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-2e1466889f95": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Valid until",
+   "pages": [
+    "data/law/en-CA.json#ui.valid_until"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-2e1fa3da37ec": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Total due",
+   "pages": [
+    "data/law/en-CA.json#ui.gross"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form summary label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-2e7487afc4bd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "CA official invoice guidance (1)",
+   "pages": [
+    "en-CA-estimate-generator#source.law-en-CA-1.name",
+    "en-CA-invoice-generator#source.law-en-CA-1.name",
+    "en-CA-plumbing-estimate#source.law-en-CA-1.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source title stating no rule."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source title without a rule."
+    }
+   ]
+  },
+  "prose-2f83feb914c8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Check this number: {value}",
+   "pages": [
+    "data/law/en-CA.json#ui.bad_number"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form validation prompt label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-3180e071136c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Project or PO",
+   "pages": [
+    "data/law/en-CA.json#ui.fields.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-323b5f735e5a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "8 Sample Avenue, Toronto ON M5V 3A8",
+   "pages": [
+    "en-CA-estimate-generator#form.sample.custAddr",
+    "en-CA-invoice-generator#form.sample.custAddr",
+    "en-CA-plumbing-estimate#form.sample.custAddr",
+    "en-CA-plumbing-estimate#form.sample.siteAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample fictional customer address."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample."
+    }
+   ]
+  },
+  "prose-32e8369a9c4f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Qty",
+   "pages": [
+    "data/law/en-CA.json#ui.qty"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form column label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-385cfdbc00ec": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Unit",
+   "pages": [
+    "data/law/en-CA.json#ui.unit"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form column label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-3f0a21499aeb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "a line item",
+   "pages": [
+    "data/law/en-CA.json#ui.required.items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form placeholder label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-411493b5a006": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Check the tax for your transaction",
+   "pages": [
+    "en-CA-invoice-generator#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to verify applicable tax."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to check transaction taxes."
+    }
+   ]
+  },
+  "prose-427e96a79313": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "The PDF cannot print these letters: {chars}. Use the Word or Excel file for this text.",
+   "pages": [
+    "data/law/en-CA.json#ui.pdf_lost"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form UI warning about PDF character support."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label describing tool limitations and instructions."
+    }
+   ]
+  },
+  "prose-42de984e4dbf": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Create an estimate with clear line items, customer details and payment terms. Review your amounts before sending the document.",
+   "pages": [
+    "en-CA-estimate-generator#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Pure user instructions for creating and reviewing an estimate; states no law, rate, amount, or factual claim."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Create an estimate with clear line items, customer details and payment terms.",
+     "note": "Instructions for creating and reviewing an estimate; no factual rule or amount."
+    }
+   ]
+  },
+  "prose-473b0f1615d9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Enter the tax rate you have confirmed for this job.",
+   "pages": [
+    "data/law/en-CA.json#ui.tax_hint"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label instructing the user to enter a confirmed tax rate; states no law or authority requirement."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Enter the tax rate you have confirmed for this job.",
+     "note": "A form label giving an instruction; it states no legal or authority requirement."
+    }
+   ]
+  },
+  "prose-49834196e49c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "What the homeowner can compare",
+   "pages": [
+    "en-CA-plumbing-estimate#must_show.why_label"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading describing page content."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Heading describing the estimate's usefulness."
+    }
+   ]
+  },
+  "prose-4997d25397b7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Pay by",
+   "pages": [
+    "data/law/en-CA.json#ui.pay_by"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-4ac47ae91b2a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Create a project estimate",
+   "pages": [
+    "en-CA-estimate-generator#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page heading naming the estimate tool."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to create an estimate."
+    }
+   ]
+  },
+  "prose-4fdf6694c416": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Canadian plumbing estimate template",
+   "pages": [
+    "en-CA-plumbing-estimate#title",
+    "en-CA-plumbing-estimate#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page heading naming the plumbing estimate template."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Template title."
+    }
+   ]
+  },
+  "prose-51d2361f4fae": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Terms",
+   "pages": [
+    "data/law/en-CA.json#ui.fieldsets.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-52d6e3de4fa0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "INVOICE",
+   "pages": [
+    "data/law/en-CA.json#ui.title_invoice"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Document header label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-534b7098b1c6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Create a Canadian invoice | InvoiceSnap",
+   "pages": [
+    "en-CA-invoice-generator#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page title for the Canadian invoice tool."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page title."
+    }
+   ]
+  },
+  "prose-55f05f32b4b0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Live preview of your document",
+   "pages": [
+    "data/law/en-CA.json#ui.preview"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form preview area label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-5698663da5da": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Record the property, fixture and access conditions. Explain whether a fixture is supplied by the homeowner and whether opening walls, permits or finishing work is outside your estimate.",
+   "pages": [
+    "en-CA-plumbing-estimate#must_show.intro"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions on documenting property, fixture, access, and exclusions."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions for recording project conditions and exclusions."
+    }
+   ]
+  },
+  "prose-5ef5ef0364b6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "All",
+   "pages": [
+    "data/law/en-CA.json#ui.fields.taxOn_all"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form option label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-62b17d928ab5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Explain the estimated work, exclusions, validity period and any deposit. Agree on changes to the scope and price before additional work begins.",
+   "pages": [
+    "en-CA-estimate-generator#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions on documenting estimate terms and scope changes."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions for documenting and agreeing on project terms."
+    }
+   ]
+  },
+  "prose-63768d4beda8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "PDF, Word and Excel",
+   "pages": [
+    "en-CA-invoice-generator#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Lists file export formats supported by the tool."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes available document formats."
+    }
+   ]
+  },
+  "prose-63bff13fdc93": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Labour",
+   "pages": [
+    "data/law/en-CA.json#ui.labor_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label stating no legal or regulatory requirement."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-65fc3e87f779": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Canadian invoice and GST/HST documentation",
+   "pages": [
+    "en-CA-plumbing-estimate#rules.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading describing documentation topic."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading without a tax rule."
+    }
+   ]
+  },
+  "prose-679b27085793": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Prepare the final invoice",
+   "pages": [
+    "en-CA-estimate-generator#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Short heading or instruction to prepare an invoice."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to prepare an invoice."
+    }
+   ]
+  },
+  "prose-67a13945d5f4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Still missing",
+   "pages": [
+    "data/law/en-CA.json#ui.missing"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form status label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-68bf4ab35abe": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Create an invoice with clear line items, customer details and payment terms. Review your amounts before sending the document.",
+   "pages": [
+    "en-CA-invoice-generator#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Pure user instructions for creating and reviewing an invoice; states no law, rate, amount, or factual claim."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Create an invoice with clear line items, customer details and payment terms.",
+     "note": "Instructions for creating and reviewing an invoice; no factual rule or amount."
+    }
+   ]
+  },
+  "prose-68dda80dd3df": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "List supplies and work excluded from the estimate.",
+   "pages": [
+    "en-CA-estimate-generator#form.sample.exclusions",
+    "en-CA-plumbing-estimate#form.sample.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample placeholder instruction."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample."
+    }
+   ]
+  },
+  "prose-69844ef27bd8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Not included",
+   "pages": [
+    "data/law/en-CA.json#ui.fields.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-69b9c83196c9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Sample data is filled in. Change it to your job.",
+   "pages": [
+    "data/law/en-CA.json#ui.sample_hint"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form helper message telling users to replace sample data."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label describing sample data and instructions."
+    }
+   ]
+  },
+  "prose-6c492ba66460": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Create a project estimate | InvoiceSnap",
+   "pages": [
+    "en-CA-estimate-generator#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page title describing the estimate tool."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page title."
+    }
+   ]
+  },
+  "prose-6cf45be081a3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Billing address",
+   "pages": [
+    "data/law/en-CA.json#ui.fields.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-6e25b7a5d6bf": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Example Project Services",
+   "pages": [
+    "en-CA-estimate-generator#form.sample.bizName",
+    "en-CA-invoice-generator#form.sample.bizName",
+    "en-CA-plumbing-estimate#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample fictional business name."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample."
+    }
+   ]
+  },
+  "prose-6f9f51ab196a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Deposit in %",
+   "pages": [
+    "data/law/en-CA.json#ui.fields.depositPct"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-70beefa3d9d9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Record the project assumptions",
+   "pages": [
+    "en-CA-estimate-generator#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to record project assumptions."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to record assumptions."
+    }
+   ]
+  },
+  "prose-71bdd372fc93": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Due date",
+   "pages": [
+    "data/law/en-CA.json#ui.due_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-73889e67ea66": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "ANTA Plumbing lists these Toronto and Oakville ranges. Installation and replacement figures are labour only and exclude the new fixture. Check tax, materials and other exclusions with the provider before agreeing your price.",
+   "pages": [
+    "en-CA-plumbing-estimate#line_items.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Estimate is for labour in Toronto & Oakville. Materials, permits, and site conditions may affect final price.",
+     "note": "ANTA Plumbing's page lists Toronto & Oakville ranges; Toilet Installation and Faucet Replacement state labour only, fixture excluded."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Faucet Replacement\n$150\n$150 — $400\nLabour only; faucet not included",
+     "note": "Toilet installation likewise excludes the fixture; calculator context specifies Toronto and Oakville. Remaining wording gives instructions."
+    }
+   ],
+   "source_url": "https://www.antaplumbing.com/pricing/",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "2875a3aeb3a78c25e5c285fee0a67934721ac54eeb813caa1841eee8d1a7cf66"
+  },
+  "prose-75ad4ff3b032": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Invoice no.",
+   "pages": [
+    "data/law/en-CA.json#ui.inv_no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-76f9e37ca38a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Service address",
+   "pages": [
+    "data/law/en-CA.json#ui.service_at"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-77fb6b8e00a2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "your business name",
+   "pages": [
+    "data/law/en-CA.json#ui.required.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field placeholder label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-79e1d925e79c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ESTIMATE",
+   "pages": [
+    "data/law/en-CA.json#ui.title_estimate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Document header label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-7bf8e63f11fa": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Agreed project labour",
+   "pages": [
+    "en-CA-estimate-generator#form.sample.items[0].d",
+    "en-CA-invoice-generator#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample line item description."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample."
+    }
+   ]
+  },
+  "prose-7e9e5ac30f22": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Add",
+   "pages": [
+    "data/law/en-CA.json#ui.buttons.add_item"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form button label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-7ea16905c14e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Describe the work covered by this project estimate.",
+   "pages": [
+    "en-CA-estimate-generator#form.sample.scope",
+    "en-CA-plumbing-estimate#form.sample.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample placeholder instruction."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample."
+    }
+   ]
+  },
+  "prose-7ee097a1bb6b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Second project example: kitchen drain connection",
+   "pages": [
+    "en-CA-plumbing-estimate#example.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Heading introducing a second example on the page."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page example heading."
+    }
+   ]
+  },
+  "prose-815d946fd8a5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Business number / GST/HST account",
+   "pages": [
+    "data/law/en-CA.json#ui.fields.bizId"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-82a3537ff0db": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Name",
+   "pages": [
+    "data/law/en-CA.json#ui.fields.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-83c1834a54fa": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Parts / fee",
+   "pages": [
+    "data/law/en-CA.json#ui.material"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form option label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-874407af548f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "CAD · Letter · GST/HST. The information you type stays on your device.",
+   "pages": [
+    "en-CA-invoice-generator#body[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes form defaults and local data handling."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes form settings and data handling."
+    }
+   ]
+  },
+  "prose-89239eb3b0ed": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Estimate no.",
+   "pages": [
+    "data/law/en-CA.json#ui.est_no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-8934b35f2bda": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "GST/HST",
+   "pages": [
+    "data/law/en-CA.json#ui.taxLine"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-8c659fe8cb2e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Rights",
+   "pages": [
+    "data/law/en-CA.json#ui.rights"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-8d15bcc6cd72": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Make project assumptions easy to compare",
+   "pages": [
+    "en-CA-estimate-generator#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Heading advising clear project assumptions."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Explains the purpose of documenting assumptions."
+    }
+   ]
+  },
+  "prose-8dbf27917ba3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Rate in %",
+   "pages": [
+    "data/law/en-CA.json#ui.fields.rate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-901046e9033f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "All the main fields are filled in.",
+   "pages": [
+    "data/law/en-CA.json#ui.complete"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form status message."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-9314dc6593cc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Document the assumptions behind the estimate",
+   "pages": [
+    "en-CA-plumbing-estimate#must_show.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Heading instructing the reader to document estimate assumptions."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to document estimate assumptions."
+    }
+   ]
+  },
+  "prose-93d60a9cd328": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Plan the project estimate: Create a project estimate",
+   "pages": [
+    "en-CA-invoice-generator#body[6]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Navigation link and instruction to create a project estimate."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction and page link title."
+    }
+   ]
+  },
+  "prose-9431f20ee0ea": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Days to pay",
+   "pages": [
+    "data/law/en-CA.json#ui.fields.dueDays"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-948fe603f61d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Client",
+   "pages": [
+    "data/law/en-CA.json#ui.fieldsets.client"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form section label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-967c7fd5dc88": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "BILL TO",
+   "pages": [
+    "data/law/en-CA.json#ui.bill_to"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form section label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-96e97adc3ddd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Example: Protection of the finished floor",
+   "pages": [
+    "en-CA-plumbing-estimate#line_items.items[7].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Sample line-item description with no price, rate, law, or factual claim."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Example line item; states no factual business practice or rule."
+    }
+   ]
+  },
+  "prose-982b561ee4e8": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Prepare a plumbing estimate in CAD on Letter paper. Toronto and Oakville source ranges note labour limits and fixture exclusions, with tax unspecified.",
+   "pages": [
+    "en-CA-plumbing-estimate#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Estimate is for labour in Toronto & Oakville. Materials, permits, and site conditions may affect final price.",
+     "note": "Source lists CAD ranges for Toronto & Oakville, notes labour-only fixture exclusions, and does not specify tax."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Estimate is for labour in Toronto & Oakville. Materials, permits, and site conditions may affect final price.",
+     "note": "Tables specify CAD and fixture exclusions; tax is unspecified. Letter paper is an instruction."
+    }
+   ],
+   "source_url": "https://www.antaplumbing.com/pricing/",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "2875a3aeb3a78c25e5c285fee0a67934721ac54eeb813caa1841eee8d1a7cf66"
+  },
+  "prose-98341eb55de7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "www.antaplumbing.com",
+   "pages": [
+    "en-CA-plumbing-estimate#source.prices-en-CA.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source domain name stating no rule."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source name without a rule."
+    }
+   ]
+  },
+  "prose-98c1eb4ee934": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Word",
+   "pages": [
+    "data/law/en-CA.json#ui.buttons.docx"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form export button label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-99ac47e1066e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Plumbing price guide: en-CA",
+   "pages": [
+    "en-CA-plumbing-estimate#source.prices-en-CA.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source title stating no rule."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source title without a rule."
+    }
+   ]
+  },
+  "prose-99e168dcf61f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Example: Removal of damaged connection pieces",
+   "pages": [
+    "en-CA-plumbing-estimate#line_items.items[6].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Sample line-item description with no price, rate, law, or factual claim."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Example line item; states no factual business practice or rule."
+    }
+   ]
+  },
+  "prose-9b27354ccbf7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Planned start",
+   "pages": [
+    "data/law/en-CA.json#ui.start_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-9f9e275d3221": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Secure laundry supply valves and test connections",
+   "pages": [
+    "en-CA-plumbing-estimate#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample plumbing line item."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample."
+    }
+   ]
+  },
+  "prose-a3a3f7b6caa0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Access and permits: State whether unusual access or permit costs are included.",
+   "pages": [
+    "en-CA-plumbing-estimate#must_show[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to state whether access or permit costs are included."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to describe included costs."
+    }
+   ]
+  },
+  "prose-a7600ab6edf7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Your business",
+   "pages": [
+    "data/law/en-CA.json#ui.your_biz"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form section label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-a97903c2d0e4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Example: Supply connector for the laundry installation",
+   "pages": [
+    "en-CA-plumbing-estimate#line_items.items[4].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Sample line-item description with no price, rate, law, or factual claim."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Example line item; states no factual business practice or rule."
+    }
+   ]
+  },
+  "prose-aa788ecdc7fe": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "customer name",
+   "pages": [
+    "data/law/en-CA.json#ui.required.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field placeholder label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-ab5aa97074c4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Notes",
+   "pages": [
+    "data/law/en-CA.json#ui.fields.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-ab874965c9dd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "CRA",
+   "pages": [
+    "en-CA-estimate-generator#source.law-en-CA-1.short",
+    "en-CA-estimate-generator#source.law-en-CA-2.short",
+    "en-CA-invoice-generator#source.law-en-CA-1.short",
+    "en-CA-invoice-generator#source.law-en-CA-2.short",
+    "en-CA-plumbing-estimate#source.law-en-CA-2.short",
+    "en-CA-plumbing-estimate#source.law-en-CA-1.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source name stating no rule."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source name without a rule."
+    }
+   ]
+  },
+  "prose-ad5c69152e66": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Service date",
+   "pages": [
+    "data/law/en-CA.json#ui.service_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-adf9ff34a89a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Fixture supply: Separate a new faucet from installation labour.",
+   "pages": [
+    "en-CA-plumbing-estimate#must_show[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to separate faucet cost from installation labour."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to separate fixture supply from labour."
+    }
+   ]
+  },
+  "prose-b0f5184c7276": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "InvoiceSnap browser export implementation",
+   "pages": [
+    "en-CA-estimate-generator#source.product-browser-exports.name",
+    "en-CA-invoice-generator#source.product-browser-exports.name",
+    "en-CA-plumbing-estimate#source.product-browser-exports.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source name stating no legal rule or factual claim."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source title; states no rule."
+    }
+   ]
+  },
+  "prose-b4be0b2ddfe7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Download PDF",
+   "pages": [
+    "data/law/en-CA.json#ui.buttons.pdf"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form export button label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-b6c45863875e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Customer",
+   "pages": [
+    "data/law/en-CA.json#ui.fieldsets.customer"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form section label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-b8ce6cc7ed1b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Adjust drain trap alignment and test discharge",
+   "pages": [
+    "en-CA-plumbing-estimate#example.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample plumbing line item."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample."
+    }
+   ]
+  },
+  "prose-b96b8b7e93fd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Blank PDF",
+   "pages": [
+    "data/law/en-CA.json#ui.buttons.blank"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form export button label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-b97789a24938": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Taxed",
+   "pages": [
+    "data/law/en-CA.json#ui.taxed"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form column label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-c5b666d28d1b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Applies to",
+   "pages": [
+    "data/law/en-CA.json#ui.fields.taxOn"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-c62eff0887f1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "PREPARED FOR",
+   "pages": [
+    "data/law/en-CA.json#ui.prepared_for"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form section label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-c85faf693f34": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Business name",
+   "pages": [
+    "data/law/en-CA.json#ui.fields.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-c88890414dda": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Phone or email",
+   "pages": [
+    "data/law/en-CA.json#ui.fields.bizContact"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-c8e30ee30227": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Invoice date",
+   "pages": [
+    "data/law/en-CA.json#ui.inv_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-c9046f7a37ad": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Description",
+   "pages": [
+    "data/law/en-CA.json#ui.desc"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-cd335eacaaa0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Late fee",
+   "pages": [
+    "data/law/en-CA.json#ui.late_fee"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-cdf6bb9f1379": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Estimate period: Give a date for the proposed price and terms.",
+   "pages": [
+    "en-CA-plumbing-estimate#must_show[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to date the proposed price and terms."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to specify an estimate date."
+    }
+   ]
+  },
+  "prose-cf38d95c9c6b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Amount",
+   "pages": [
+    "data/law/en-CA.json#ui.amount"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-cfcb6c4a48e5": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Does the replacement faucet range include the faucet? No. The provider identifies it as labour only. List the fixture separately if you supply it and explain other exclusions in your estimate.",
+   "pages": [
+    "en-CA-plumbing-estimate#faq[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Faucet Replacement\n$150\n$150 — $400\nLabour only; faucet not included",
+     "note": "Table explicitly states Faucet Replacement is labour only with faucet not included."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Faucet Replacement\n$150\n$150 — $400\nLabour only; faucet not included",
+     "note": "The faucet is explicitly excluded. Remaining wording gives estimate preparation instructions."
+    }
+   ],
+   "source_url": "https://www.antaplumbing.com/pricing/",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "2875a3aeb3a78c25e5c285fee0a67934721ac54eeb813caa1841eee8d1a7cf66"
+  },
+  "prose-d6577e95efba": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Subtotal",
+   "pages": [
+    "data/law/en-CA.json#ui.net"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form summary label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-d6f75018b00c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Review the proposed project stages with the property owner. Identify preparation, access and responsibility for supplying fixtures before calculating the estimate. Separate an optional improvement from the work currently described. Explain any condition that cannot be assessed until an existing fitting is opened, including how you will discuss a revised amount. Retain the proposal sent to the customer and its identifying reference. For a changed project, document the revised scope and identify the replacement version so that earlier estimates do not cause confusion.",
+   "pages": [
+    "en-CA-estimate-generator#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Practical instructions for documenting project scope, revisions, and assumptions."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions for reviewing, documenting and revising estimates."
+    }
+   ]
+  },
+  "prose-d7363c46c6c2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Valid for (days)",
+   "pages": [
+    "data/law/en-CA.json#ui.fields.validDays"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-d73a79608f37": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "CA official invoice guidance (2)",
+   "pages": [
+    "en-CA-estimate-generator#source.law-en-CA-2.name",
+    "en-CA-invoice-generator#source.law-en-CA-2.name",
+    "en-CA-plumbing-estimate#source.law-en-CA-2.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source title stating no rule."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source title without a rule."
+    }
+   ]
+  },
+  "prose-d80c9bf910f1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Address",
+   "pages": [
+    "data/law/en-CA.json#ui.fields.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-d80ed9c45078": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Scope of work",
+   "pages": [
+    "data/law/en-CA.json#ui.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-d887db09649d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "parts",
+   "pages": [
+    "data/law/en-CA.json#ui.parts_short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-d9f59874619e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Build a written estimate for a Canadian renovation or professional project, with the scope and exclusions beside your prices.",
+   "pages": [
+    "en-CA-estimate-generator#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction describing how to build an estimate on the page."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions for preparing an estimate."
+    }
+   ]
+  },
+  "prose-da5db6ff80ae": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Rights or ownership",
+   "pages": [
+    "data/law/en-CA.json#ui.fields.rights"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-ddf02bda9a62": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Unit price",
+   "pages": [
+    "data/law/en-CA.json#ui.price"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form column label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-e079b141493c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Add a line",
+   "pages": [
+    "data/law/en-CA.json#ui.buttons.add"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form button label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-e120f7fc93c3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Estimated total",
+   "pages": [
+    "data/law/en-CA.json#ui.estimate_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-e442e6f464d6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Replace kitchen basket strainer connection",
+   "pages": [
+    "en-CA-plumbing-estimate#example.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample plumbing line item."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample."
+    }
+   ]
+  },
+  "prose-e6713fd32256": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "12 Example Street, Toronto ON M5V 2T6",
+   "pages": [
+    "en-CA-estimate-generator#form.sample.bizAddr",
+    "en-CA-invoice-generator#form.sample.bizAddr",
+    "en-CA-plumbing-estimate#form.sample.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample fictional address."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample."
+    }
+   ]
+  },
+  "prose-e6dcc1d915b9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Describe the planned plumbing repair and the assumptions behind the estimate. A laundry connection and a separate kitchen repair demonstrate two fictional jobs with editable prices.",
+   "pages": [
+    "en-CA-plumbing-estimate#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction and description of two fictional jobs on the page."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions and descriptions of fictional page examples."
+    }
+   ]
+  },
+  "prose-e9567429225a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Parts only",
+   "pages": [
+    "data/law/en-CA.json#ui.fields.taxOn_parts"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form option label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-eaf8216b39c4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Payment terms under the project agreement.",
+   "pages": [
+    "en-CA-estimate-generator#form.sample.terms",
+    "en-CA-invoice-generator#form.sample.terms",
+    "en-CA-plumbing-estimate#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample payment terms placeholder."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample."
+    }
+   ]
+  },
+  "prose-eb8322a2a7f4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Clear the form",
+   "pages": [
+    "data/law/en-CA.json#ui.buttons.clear"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form action button label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-ec4332a4071d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Example: Replacement compression fitting",
+   "pages": [
+    "en-CA-plumbing-estimate#line_items.items[5].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Sample line-item description with no price, rate, law, or factual claim."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Example line item; states no factual business practice or rule."
+    }
+   ]
+  },
+  "prose-edfeb170b2fa": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Check GST/HST with the linked CRA guidance. Enter your chosen rate and review the calculation before sending the document.",
+   "pages": [
+    "en-CA-invoice-generator#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Pure user instructions to check CRA guidance and review entered rates."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions to check guidance, choose a rate and review calculations."
+    }
+   ]
+  },
+  "prose-fa9530e07913": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Balance due",
+   "pages": [
+    "data/law/en-CA.json#ui.balance_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-faba1e00af8e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Excel",
+   "pages": [
+    "data/law/en-CA.json#ui.buttons.xlsx"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form export button label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-fb915bb2db79": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Parts and labour",
+   "pages": [
+    "data/law/en-CA.json#ui.fieldsets.lines"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label stating no legal or regulatory requirement."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-fd60f7335c9b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Example Customer",
+   "pages": [
+    "en-CA-estimate-generator#form.sample.custName",
+    "en-CA-invoice-generator#form.sample.custName",
+    "en-CA-plumbing-estimate#form.sample.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample fictional customer name."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample."
+    }
+   ]
+  },
+  "prose-fdba92dde79c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Property and province: Identify the work location before considering tax.",
+   "pages": [
+    "en-CA-plumbing-estimate#must_show[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to identify work location before considering tax."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to identify the work location."
+    }
+   ]
+  },
+  "prose-fdf94fb47c72": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Connect laundry sink to existing rough-in fittings",
+   "pages": [
+    "en-CA-plumbing-estimate#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample plumbing line item."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample."
+    }
+   ]
+  },
+  "prose-ffc677bc32db": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "How the customer pays",
+   "pages": [
+    "data/law/en-CA.json#ui.fields.pay"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "range-04c8bff350c7": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Faucet repair (dripping, loose or low pressure): CAD 100-CAD 250 per fixture (column: CAD · Toronto/Oakville · tax unspecified; verify exclusions)",
+   "pages": [
+    "en-CA-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Faucet Repair\n$100\n$100 — $250\nDripping, loose, or low-pressure faucets",
+     "note": "Table lists CAD typical range; page states Toronto & Oakville, per-fixture pricing, and does not specify tax."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Faucet Repair\n$100\n$100 — $250\nDripping, loose, or low-pressure faucets",
+     "note": "Page supplies CAD, fixture pricing, and Toronto/Oakville context; tax is unspecified."
+    }
+   ],
+   "source_url": "https://www.antaplumbing.com/pricing/",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "2875a3aeb3a78c25e5c285fee0a67934721ac54eeb813caa1841eee8d1a7cf66"
+  },
+  "range-928dbd72cca4": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Toilet installation (labour only; toilet excluded): CAD 200-CAD 450 per fixture (column: CAD · Toronto/Oakville · tax unspecified; verify exclusions)",
+   "pages": [
+    "en-CA-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Toilet Installation\n$200\n$200 — $450\nLabour only; toilet not included",
+     "note": "Table lists CAD typical range; page states Toronto & Oakville, per-fixture pricing, and does not specify tax."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Toilet Installation\n$200\n$200 — $450\nLabour only; toilet not included",
+     "note": "Page supplies CAD, fixture pricing, and Toronto/Oakville context; tax is unspecified."
+    }
+   ],
+   "source_url": "https://www.antaplumbing.com/pricing/",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "2875a3aeb3a78c25e5c285fee0a67934721ac54eeb813caa1841eee8d1a7cf66"
+  },
+  "range-d8d58e1cbc72": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Toilet repair (flapper, fill valve or seal): CAD 120-CAD 280 per fixture (column: CAD · Toronto/Oakville · tax unspecified; verify exclusions)",
+   "pages": [
+    "en-CA-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Toilet Repair\n$120\n$120 — $280\nFlapper, fill valve, seal issues",
+     "note": "Table lists CAD typical range; page states Toronto & Oakville, per-fixture pricing, and does not specify tax."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Toilet Repair\n$120\n$120 — $280\nFlapper, fill valve, seal issues",
+     "note": "Page supplies CAD, fixture pricing, and Toronto/Oakville context; tax is unspecified."
+    }
+   ],
+   "source_url": "https://www.antaplumbing.com/pricing/",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "2875a3aeb3a78c25e5c285fee0a67934721ac54eeb813caa1841eee8d1a7cf66"
+  },
+  "range-fe88e9b3250d": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Faucet replacement (labour only; faucet excluded): CAD 150-CAD 400 per fixture (column: CAD · Toronto/Oakville · tax unspecified; verify exclusions)",
+   "pages": [
+    "en-CA-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Faucet Replacement\n$150\n$150 — $400\nLabour only; faucet not included",
+     "note": "Table lists CAD typical range; page states Toronto & Oakville, per-fixture pricing, and does not specify tax."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Faucet Replacement\n$150\n$150 — $400\nLabour only; faucet not included",
+     "note": "Page supplies CAD, fixture pricing, and Toronto/Oakville context; tax is unspecified."
+    }
+   ],
+   "source_url": "https://www.antaplumbing.com/pricing/",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "2875a3aeb3a78c25e5c285fee0a67934721ac54eeb813caa1841eee8d1a7cf66"
+  },
+  "rule-5b51d6a49475": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Record retention. Usually keep GST/HST records for six years from the end of the year concerned; the CRA may require a longer period.",
+   "pages": [
+    "en-CA-plumbing-estimate#rules[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Usually, you must keep your records for 6 years from the end of the year to which they relate.\n\nHowever, we may ask you to keep the invoices longer than 6 years.",
+     "note": "CRA page states GST/HST records are usually kept 6 years from year-end, and CRA may ask longer."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Usually, you must keep your records for 6 years from the end of the year to which they relate.\n\nHowever, we may ask you to keep the invoices longer than 6 years.",
+     "note": "Both the usual retention period and possible extension are stated."
+    }
+   ],
+   "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/calculate-prepare-report/gst-hst-records-keep.html",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "8c00d6b0810548ec63c306fc3903f816943f9e90d956e08c7f64bfecdc00078c"
+  },
+  "rule-9b2f7cd89591": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Electronic records. CRA guidance requires adequate business and GST/HST records. This browser PDF is not a structured e-invoicing service.",
+   "pages": [
+    "en-CA-plumbing-estimate#rules[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "You must keep certain records to support your GST/HST returns and claims.",
+     "note": "CRA requires business and GST/HST records; tool.js only exports local plain PDF/DOCX/XLSX with no network e-invoicing service."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "You must keep certain records to support your GST/HST returns and claims.",
+     "note": "CRA lists invoices and business records; implementation generates a local PDF without structured e-invoicing transmission."
+    }
+   ],
+   "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4022/general-information-gst-hst-registrants.html",
+   "also_sources": [
+    "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/038183491b24aeffa19eb5b48fd891b5c0828610/src/static/assets/tool.js"
+   ],
+   "source_fetched": "2026-12-05",
+   "source_sha256": "11df3ec84cdf9380b91a3da1c3bc65b19325b6c79fb1c7fbe899270e617a1d06"
+  },
+  "rule-fb164cb28767": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Supporting records. Sales and purchase invoices form part of the records that support GST/HST returns and claims.",
+   "pages": [
+    "en-CA-plumbing-estimate#rules[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "You must keep certain records to support your GST/HST returns and claims. These records include:\n\n  * Sales and purchase invoices",
+     "note": "Source explicitly lists sales and purchase invoices as records supporting GST/HST returns and claims."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Sales and purchase invoices",
+     "note": "These appear in the list of records required to support GST/HST returns and claims."
+    }
+   ],
+   "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/calculate-prepare-report/gst-hst-records-keep.html",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "8c00d6b0810548ec63c306fc3903f816943f9e90d956e08c7f64bfecdc00078c"
+  }
+ }
+}

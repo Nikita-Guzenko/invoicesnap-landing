@@ -1,0 +1,216 @@
+{
+  "id": "fr-plumbing-estimate",
+  "checked": "2026-12-05",
+  "locale": "fr",
+  "law": "fr-FR",
+  "type": "trade_estimate",
+  "slug": "estimate-template/plumbing",
+  "title": "Modèle de devis de plomberie à remplir",
+  "description": "Préparez un devis de plomberie avec travaux, exclusions et acompte. Repères de prix français cités, téléchargement PDF, Word et Excel.",
+  "h1": "Modèle de devis de plomberie à remplir",
+  "crumb": "Modèle de devis de plomberie à remplir",
+  "link_text": "Modèle de devis de plomberie à remplir",
+  "lede_html": "Chiffrez une intervention avant de commencer : recherche de fuite, robinetterie ou évacuation. Le formulaire présente un chantier fictif et un second exemple distinct pour préparer votre propre devis.",
+  "demand": [
+    "fr-FR:devis plombier"
+  ],
+  "parent": null,
+  "related": [
+    "fr-invoice-generator",
+    "fr-estimate-generator"
+  ],
+  "form": {
+    "kind": "estimate",
+    "sample": {
+      "bizName": "Entreprise Exemple",
+      "bizAddr": "12 rue Exemple, 75011 Paris",
+      "bizId": "",
+      "bizContact": "contact@example.com",
+      "custName": "Client Exemple",
+      "custAddr": "8 avenue Modèle, 75012 Paris",
+      "siteAddr": "8 avenue Modèle, 75012 Paris",
+      "no": "D-1001",
+      "date": "2026-12-05",
+      "validDays": "30",
+      "start": "2027-01-11",
+      "depositPct": "10",
+      "rate": "",
+      "taxOn": "all",
+      "scope": "Décrire les prestations prévues au devis.",
+      "exclusions": "Indiquer les prestations et fournitures exclues.",
+      "terms": "Conditions de règlement selon le contrat.",
+      "items": [
+        {
+          "d": "Remplacer le groupe de sécurité du ballon du logement",
+          "q": 1,
+          "u": "forfait",
+          "r": 120,
+          "k": "L"
+        },
+        {
+          "d": "Raccorder la sortie du groupe au réseau d’évacuation",
+          "q": 1,
+          "u": "forfait",
+          "r": 35,
+          "k": "L"
+        }
+      ]
+    }
+  },
+  "source_ids": [
+    "prices-fr-FR",
+    "law-fr-FR-2",
+    "law-fr-FR-1",
+    "law-fr-FR-3",
+    "product-browser-exports",
+    "law-fr-FR-pdf-definition"
+  ],
+  "translation_group": "plumbing-estimate",
+  "must_show": {
+    "heading": "Décrire précisément l’intervention",
+    "intro_html": "Le client doit pouvoir distinguer le diagnostic, la réparation et les fournitures. Précisez les éléments accessibles et les travaux qui nécessiteraient un autre devis.",
+    "why_label": "Pour éviter les ambiguïtés",
+    "rows": [
+      [
+        "Adresse d’intervention",
+        "Identifiez le logement où se trouve la fuite."
+      ],
+      [
+        "Travaux inclus",
+        "Distinguez le diagnostic de la remise en état."
+      ],
+      [
+        "Fournitures",
+        "Précisez qui achète le robinet ou le mécanisme."
+      ],
+      [
+        "Validité et acompte",
+        "Renseignez les conditions que vous proposez au client."
+      ]
+    ]
+  },
+  "example": {
+    "heading": "Autre chantier fictif : évacuation de cuisine",
+    "intro_html": "Ces montants servent uniquement à montrer le calcul d’un second chantier.",
+    "items": [
+      {
+        "d": "Déposer le siphon de cuisine et nettoyer la liaison",
+        "q": 1,
+        "u": "forfait",
+        "r": 95,
+        "k": "L"
+      },
+      {
+        "d": "Poser un nouveau joint de raccordement sous évier",
+        "q": 1,
+        "u": "forfait",
+        "r": 25,
+        "k": "L"
+      }
+    ],
+    "total_label": "Sous-total"
+  },
+  "line_items": {
+    "heading": "Postes de plomberie et repères du guide",
+    "intro_html": "Consultez la source liée à chaque montant. Vérifiez la TVA, les fournitures et les conditions de l’intervention avant de proposer votre prix.",
+    "range_label": "EUR par intervention · France · TVA non précisée pour ces lignes",
+    "items": [
+      {
+        "name": "Réparation de fuite",
+        "unit": "intervention",
+        "range_unit": "intervention",
+        "kind": "L",
+        "low": 150,
+        "high": 450,
+        "sample": 300.0,
+        "src": "prices-fr-FR",
+        "plus": false
+      },
+      {
+        "name": "Remplacement d’un robinet",
+        "unit": "intervention",
+        "range_unit": "intervention",
+        "kind": "L",
+        "low": 150,
+        "high": 220,
+        "sample": 185.0,
+        "src": "prices-fr-FR",
+        "plus": false
+      },
+      {
+        "name": "Réparation de chasse d’eau",
+        "unit": "intervention",
+        "range_unit": "intervention",
+        "kind": "L",
+        "low": 100,
+        "high": 150,
+        "sample": 125.0,
+        "src": "prices-fr-FR",
+        "plus": false
+      },
+      {
+        "name": "Débouchage de canalisation",
+        "unit": "intervention",
+        "range_unit": "intervention",
+        "kind": "L",
+        "low": 100,
+        "high": 180,
+        "sample": 140.0,
+        "src": "prices-fr-FR",
+        "plus": false
+      },
+      {
+        "name": "Exemple : Flexible de raccordement sanitaire",
+        "unit": "forfait",
+        "kind": "M"
+      },
+      {
+        "name": "Exemple : Joint fibre adapté au raccord",
+        "unit": "forfait",
+        "kind": "M"
+      },
+      {
+        "name": "Exemple : Dépose de l’ancien équipement",
+        "unit": "forfait",
+        "kind": "L"
+      },
+      {
+        "name": "Exemple : Protection et nettoyage de la zone",
+        "unit": "forfait",
+        "kind": "L"
+      }
+    ]
+  },
+  "rules": {
+    "heading": "Facturation et conservation après le chantier",
+    "items": [
+      {
+        "title": "Conservation",
+        "html": "Les factures émises ou reçues doivent être conservées pendant dix ans.",
+        "src": "law-fr-FR-2"
+      },
+      {
+        "title": "Facturation électronique",
+        "html": "Depuis le 1er septembre 2026, les entreprises concernées doivent pouvoir recevoir des factures électroniques; les grandes entreprises et ETI doivent aussi en émettre. Les PME et microentreprises sont concernées par l’émission à partir du 1er septembre 2027. Ce PDF ne remplace pas une facture électronique transmise par une plateforme agréée.",
+        "src": "law-fr-FR-1"
+      },
+      {
+        "title": "Mentions de la facture",
+        "html": "La facture doit comporter les mentions obligatoires applicables à votre opération et à votre statut.",
+        "src": "law-fr-FR-3"
+      }
+    ]
+  },
+  "faq_heading": "Questions sur le devis plomberie",
+  "faq": [
+    {
+      "q": "Que faire si la fuite impose des travaux supplémentaires ?",
+      "a": "Décrivez le nouveau périmètre et son prix. Faites accepter cette modification avant d’engager les prestations supplémentaires."
+    },
+    {
+      "q": "Les prix du guide sont-ils mon tarif ?",
+      "a": "Non. Consultez la source liée, puis vérifiez l’accès, le matériel, la zone et les conditions avant de fixer votre prix."
+    }
+  ],
+  "body_html": ""
+}

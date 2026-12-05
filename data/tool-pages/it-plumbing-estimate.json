@@ -1,0 +1,215 @@
+{
+  "id": "it-plumbing-estimate",
+  "checked": "2026-12-05",
+  "locale": "it",
+  "law": "it-IT",
+  "type": "trade_estimate",
+  "slug": "estimate-template/plumbing",
+  "title": "Modello di preventivo per lavori idraulici",
+  "description": "Compila un preventivo idraulico con lavorazioni, esclusioni e acconto. Scarica PDF, Word o Excel. Nessun invio al Sistema di Interscambio.",
+  "h1": "Modello di preventivo per lavori idraulici",
+  "crumb": "Modello di preventivo per lavori idraulici",
+  "link_text": "Modello di preventivo per lavori idraulici",
+  "lede_html": "Concorda il prezzo prima dell’intervento. Separa lavorazioni e materiali nella descrizione del lavoro. Personalizza gli esempi prima di inviarli. Il preventivo non è una fattura elettronica e non viene inviato allo SdI.",
+  "demand": [
+    "it-IT:preventivo idraulico"
+  ],
+  "parent": null,
+  "related": [
+    "it-invoice-generator",
+    "it-estimate-generator"
+  ],
+  "form": {
+    "kind": "estimate",
+    "sample": {
+      "bizName": "Impresa Esempio",
+      "bizAddr": "Via Esempio 12, 20121 Milano",
+      "bizId": "",
+      "bizContact": "contact@example.com",
+      "custName": "Cliente Esempio",
+      "custAddr": "Via Modello 8, 20122 Milano",
+      "siteAddr": "Via Modello 8, 20122 Milano",
+      "no": "P-1001",
+      "date": "2026-12-05",
+      "validDays": "30",
+      "start": "2027-01-11",
+      "depositPct": "10",
+      "rate": "",
+      "taxOn": "all",
+      "scope": "Descrivere le attività comprese nel preventivo.",
+      "exclusions": "Elencare le attività e i materiali esclusi.",
+      "terms": "Condizioni di pagamento come da accordi.",
+      "items": [
+        {
+          "d": "Sostituire il galleggiante della cassetta del bagno",
+          "q": 1,
+          "u": "forfait",
+          "r": 120,
+          "k": "L"
+        },
+        {
+          "d": "Controllare la tenuta dell’alimentazione del sanitario",
+          "q": 1,
+          "u": "forfait",
+          "r": 35,
+          "k": "L"
+        }
+      ]
+    }
+  },
+  "source_ids": [
+    "prices-it-IT",
+    "law-it-IT-2",
+    "law-it-IT-1",
+    "product-browser-exports",
+    "law-it-IT-iva"
+  ],
+  "translation_group": "plumbing-estimate",
+  "must_show": {
+    "heading": "Specificare il lavoro da eseguire",
+    "intro_html": "Descrivi il guasto, i punti accessibili e le parti da sostituire. Indica se muratura, ripristini e smaltimento sono compresi oppure esclusi.",
+    "why_label": "Per chiarire il perimetro",
+    "rows": [
+      [
+        "Indirizzo dell’intervento",
+        "Identifica l’immobile dove si svolgeranno i lavori."
+      ],
+      [
+        "Lavorazioni previste",
+        "Separa ricerca del guasto e riparazione."
+      ],
+      [
+        "Materiali",
+        "Elenca componenti e fornitore previsto."
+      ],
+      [
+        "Validità del prezzo",
+        "Scrivi il periodo entro cui il cliente può accettare."
+      ]
+    ]
+  },
+  "example": {
+    "heading": "Secondo esempio: collegamento della lavatrice",
+    "intro_html": "Importi inventati per illustrare un incarico diverso, non tariffe di mercato.",
+    "items": [
+      {
+        "d": "Predisporre il raccordo di carico della lavatrice",
+        "q": 1,
+        "u": "forfait",
+        "r": 95,
+        "k": "L"
+      },
+      {
+        "d": "Collegare lo scarico e verificare il funzionamento",
+        "q": 1,
+        "u": "forfait",
+        "r": 25,
+        "k": "L"
+      }
+    ],
+    "total_label": "Subtotale"
+  },
+  "line_items": {
+    "heading": "Lavorazioni e prezzi indicativi documentati",
+    "intro_html": "Confronta gli importi con la guida collegata. Conferma IVA, materiali e lavorazioni prima di concordare il prezzo.",
+    "range_label": "EUR per intervento · Italia · uscita compresa, materiali esclusi; verificare IVA",
+    "items": [
+      {
+        "name": "Cassetta del WC: meccanismo o galleggiante",
+        "unit": "intervento",
+        "range_unit": "intervento",
+        "kind": "L",
+        "low": 80,
+        "high": 180,
+        "sample": 130.0,
+        "src": "prices-it-IT",
+        "plus": false
+      },
+      {
+        "name": "Disostruzione di uno scarico",
+        "unit": "intervento",
+        "range_unit": "intervento",
+        "kind": "L",
+        "low": 80,
+        "high": 250,
+        "sample": 165.0,
+        "src": "prices-it-IT",
+        "plus": false
+      },
+      {
+        "name": "Riparazione di una perdita a vista",
+        "unit": "intervento",
+        "range_unit": "intervento",
+        "kind": "L",
+        "low": 80,
+        "high": 200,
+        "sample": 140.0,
+        "src": "prices-it-IT",
+        "plus": false
+      },
+      {
+        "name": "Sostituzione di un sanitario (WC o bidet)",
+        "unit": "intervento",
+        "range_unit": "intervento",
+        "kind": "L",
+        "low": 120,
+        "high": 250,
+        "sample": 185.0,
+        "src": "prices-it-IT",
+        "plus": false
+      },
+      {
+        "name": "Esempio: Flessibile di collegamento",
+        "unit": "forfait",
+        "kind": "M"
+      },
+      {
+        "name": "Esempio: Guarnizione per raccordo sanitario",
+        "unit": "forfait",
+        "kind": "M"
+      },
+      {
+        "name": "Esempio: Rimozione del componente sostituito",
+        "unit": "forfait",
+        "kind": "L"
+      },
+      {
+        "name": "Esempio: Protezione dell’area di intervento",
+        "unit": "forfait",
+        "kind": "L"
+      }
+    ]
+  },
+  "rules": {
+    "heading": "Documenti fiscali dopo il lavoro",
+    "items": [
+      {
+        "title": "Conservazione",
+        "html": "Conserva le fatture elettroniche con un servizio di conservazione a norma; salvare il PDF non sostituisce tale processo.",
+        "src": "law-it-IT-2"
+      },
+      {
+        "title": "Fatturazione elettronica",
+        "html": "L’obbligo di fatturazione elettronica tramite Sistema di Interscambio è attivo dal 2019 per le operazioni rientranti nel suo ambito, con eccezioni specifiche. Questo PDF è un preventivo commerciale, non una fattura elettronica FatturaPA e non viene trasmesso allo SdI.",
+        "src": "law-it-IT-1"
+      },
+      {
+        "title": "Trasmissione tramite SdI",
+        "html": "La trasmissione e la ricezione delle fatture elettroniche avvengono tramite il Sistema di Interscambio.",
+        "src": "law-it-IT-1"
+      }
+    ]
+  },
+  "faq_heading": "Domande sul preventivo idraulico",
+  "faq": [
+    {
+      "q": "Il preventivo sostituisce la fattura elettronica?",
+      "a": "No. Questo strumento non produce FatturaPA e non invia documenti allo SdI. Usa il canale fiscale richiesto per la tua operazione."
+    },
+    {
+      "q": "Come gestisco un intervento non previsto?",
+      "a": "Descrivi il lavoro aggiuntivo, il prezzo e l’eventuale effetto sui tempi. Chiedi l’accordo del cliente prima di procedere."
+    }
+  ],
+  "body_html": ""
+}

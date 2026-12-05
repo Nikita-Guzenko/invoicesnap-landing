@@ -1,0 +1,217 @@
+{
+  "id": "de-plumbing-invoice",
+  "checked": "2026-12-05",
+  "locale": "de",
+  "law": "de-DE",
+  "type": "trade_invoice",
+  "slug": "invoice-template/plumbing",
+  "title": "Rechnungsvorlage für Sanitärarbeiten",
+  "description": "Rechnung für Sanitärarbeiten mit getrennten Arbeits- und Materialpositionen. Regionale Preisspannen aus Nordrhein-Westfalen und Hinweise zu E-Rechnung und Aufbewahrung.",
+  "h1": "Rechnungsvorlage für Sanitärarbeiten",
+  "crumb": "Rechnungsvorlage für Sanitärarbeiten",
+  "link_text": "Rechnungsvorlage für Sanitärarbeiten",
+  "lede_html": "Erstellen Sie eine Rechnung für die ausgeführten Arbeiten. Tragen Sie Arbeitszeit, Material und die für Ihren Auftrag geltende Umsatzsteuer ein.",
+  "demand": [
+    "de-DE:rechnung klempner"
+  ],
+  "parent": null,
+  "related": [
+    "de-invoice-generator",
+    "de-estimate-generator"
+  ],
+  "form": {
+    "kind": "invoice",
+    "sample": {
+      "bizName": "Musterbetrieb",
+      "bizAddr": "Musterstraße 12, 10115 Berlin",
+      "bizId": "",
+      "bizContact": "contact@example.com",
+      "pay": "Banküberweisung",
+      "custName": "Beispielkunde",
+      "custAddr": "Beispielweg 8, 10245 Berlin",
+      "siteAddr": "Beispielweg 8, 10245 Berlin",
+      "no": "1001",
+      "date": "2026-12-05",
+      "svc": "2026-12-05",
+      "dueDays": "30",
+      "paid": "",
+      "rate": "",
+      "taxOn": "all",
+      "terms": "Zahlungsbedingungen gemäß Vereinbarung.",
+      "items": [
+        {
+          "d": "Durchlauferhitzer im Gäste-WC montieren und prüfen",
+          "q": 1,
+          "u": "pauschal",
+          "r": 120,
+          "k": "L"
+        },
+        {
+          "d": "Wasseranschluss am Montageort abdichten",
+          "q": 1,
+          "u": "pauschal",
+          "r": 35,
+          "k": "L"
+        },
+        {
+          "d": "Anschluss- und Dichtungsmaterial",
+          "q": 1,
+          "u": "pauschal",
+          "r": 25,
+          "k": "M"
+        }
+      ]
+    }
+  },
+  "source_ids": [
+    "prices-de-DE",
+    "law-de-DE-3",
+    "law-de-DE-1",
+    "law-de-DE-2",
+    "product-browser-exports"
+  ],
+  "translation_group": "plumbing-invoice",
+  "must_show": {
+    "heading": "Angaben zum Sanitärauftrag",
+    "intro_html": "Halten Sie Auftraggeber, Einsatzort, Leistungsdatum und jede Arbeit nachvollziehbar fest. Trennen Sie gelieferte Bauteile vom Arbeitsaufwand.",
+    "why_label": "Wozu die Angabe dient",
+    "rows": [
+      [
+        "Einsatzort",
+        "Tragen Sie den tatsächlichen Einsatzort ein."
+      ],
+      [
+        "Leistungsdatum",
+        "Tragen Sie den Tag der ausgeführten Arbeiten ein."
+      ],
+      [
+        "Material und Montage",
+        "Beschreiben Sie Gerät, Ersatzteile und Einbau getrennt."
+      ],
+      [
+        "Abschlag und Restbetrag",
+        "Weisen Sie bereits bezahlte Beträge bzw. Abschläge gesondert aus."
+      ]
+    ]
+  },
+  "example": {
+    "heading": "Zweites Beispiel: Wartung der Kücheninstallation",
+    "intro_html": "Frei gewählte Musterbeträge für einen anderen Auftrag; keine Marktpreisangaben.",
+    "items": [
+      {
+        "d": "Kücheninstallation prüfen und Eckventile warten",
+        "q": 1,
+        "u": "pauschal",
+        "r": 95,
+        "k": "L"
+      },
+      {
+        "d": "Dichtung am Geräteanschluss erneuern",
+        "q": 1,
+        "u": "pauschal",
+        "r": 25,
+        "k": "L"
+      }
+    ],
+    "total_label": "Zwischensumme"
+  },
+  "line_items": {
+    "heading": "Sanitärpositionen mit regionalen Richtwerten",
+    "intro_html": "Vergleichen Sie die Beträge mit der verlinkten Quelle. Prüfen Sie Steuer, Material und Leistungsumfang mit Ihrem Kunden.",
+    "range_label": "EUR NRW · Steuerstatus nicht ausgewiesen",
+    "items": [
+      {
+        "name": "Abfluss reinigen (pauschal)",
+        "unit": "pauschal",
+        "kind": "L",
+        "low": 84,
+        "high": 210,
+        "sample": 147.0,
+        "src": "prices-de-DE",
+        "plus": false,
+        "range_unit": "pauschal"
+      },
+      {
+        "name": "WC austauschen (ohne Keramik)",
+        "unit": "ohne Keramik",
+        "kind": "L",
+        "low": 158,
+        "high": 368,
+        "sample": 263.0,
+        "src": "prices-de-DE",
+        "plus": false
+      },
+      {
+        "name": "Waschbecken montieren (ohne Becken)",
+        "unit": "ohne Becken",
+        "kind": "L",
+        "low": 105,
+        "high": 262,
+        "sample": 183.5,
+        "src": "prices-de-DE",
+        "plus": false
+      },
+      {
+        "name": "Durchlauferhitzer tauschen (ohne Gerät)",
+        "unit": "ohne Gerät",
+        "kind": "L",
+        "low": 210,
+        "high": 472,
+        "sample": 341.0,
+        "src": "prices-de-DE",
+        "plus": false
+      },
+      {
+        "name": "Beispiel: Kupferrohr und passende Verbinder",
+        "unit": "pauschal",
+        "kind": "M"
+      },
+      {
+        "name": "Beispiel: Absperrventil für den Anschluss",
+        "unit": "pauschal",
+        "kind": "M"
+      },
+      {
+        "name": "Beispiel: Dichtungsset für Küchenarmatur",
+        "unit": "pauschal",
+        "kind": "M"
+      },
+      {
+        "name": "Beispiel: Altteilentsorgung nach Absprache",
+        "unit": "pauschal",
+        "kind": "M"
+      }
+    ]
+  },
+  "rules": {
+    "heading": "Regeln für die Rechnung",
+    "items": [
+      {
+        "title": "Aufbewahrung",
+        "html": "Rechnungen sind nach § 14b UStG acht Jahre aufzubewahren.",
+        "src": "law-de-DE-3"
+      },
+      {
+        "title": "E-Rechnung",
+        "html": "Seit 2025 müssen inländische Unternehmen E-Rechnungen empfangen können. Für die Ausstellung gelten Übergangsfristen bis Ende 2026 bzw. bei Vorjahresumsatz bis 800.000 Euro bis Ende 2027. Dieses PDF ist keine strukturierte E-Rechnung.",
+        "src": "law-de-DE-1"
+      },
+      {
+        "title": "Rechnungsangaben",
+        "html": "§ 14 Abs. 4 UStG nennt unter anderem Namen und Anschriften, Steuernummer oder Umsatzsteuer-Identifikationsnummer, Rechnungsdatum und Rechnungsnummer.",
+        "src": "law-de-DE-2"
+      }
+    ]
+  },
+  "faq_heading": "Fragen zur Rechnung für Sanitärarbeiten",
+  "faq": [
+    {
+      "q": "Wie erfasse ich nicht vorhersehbare Zusatzarbeiten?",
+      "a": "Beschreiben Sie die zusätzliche Leistung und die vereinbarte Preisänderung getrennt. Bewahren Sie die Freigabe mit dem Auftrag auf."
+    },
+    {
+      "q": "Ist der PDF-Download eine E-Rechnung?",
+      "a": "Nein. Die Ausgabe ist keine strukturierte E-Rechnung. Prüfen Sie die in den Quellen genannten Anforderungen für Ihre Rechnung."
+    }
+  ]
+}

@@ -151,6 +151,7 @@ class Site:
         self.lock = load_json(self.lock_path) if self.lock_path.exists() else {}
         self.templates: dict[str, Template] = {}
         self.warnings: list[str] = []
+        self.page_paths: set[str] = set()
 
     def url_path(self, tag: str, slug: str) -> str:
         if tag not in self.locales:
@@ -177,7 +178,13 @@ class Site:
                 if path in seen:
                     raise BuildError(f"URL {path} is used by pages {seen[path]} and {page['id']}")
                 seen[path] = page["id"]
+        self.page_paths = set(seen)
         return pages
+
+    def home_path(self, tag: str) -> str:
+        # A translated guide does not imply a localized homepage exists (NIK-864, 2026-12-05).
+        path = self.url_path(tag, "")
+        return path if path in self.page_paths else self.url_path(self.config["default_locale"], "")
 
     def alternates(self, page: dict) -> dict[str, str]:
         result = {tag: self.origin + self.url_path(tag, e["slug"]) for tag, e in page["locales"].items()}
@@ -210,6 +217,10 @@ class Site:
         if not parsed.title.strip() or not parsed.description.strip():
             raise BuildError(f"{where}: title and meta description are required")
         block = [self.seo_links(alternates)]
+        if page["id"] == "home" and len(alternates) > 2:
+            # The source homepage has its own CSS; import only the scoped language component (NIK-864, 2026-12-05).
+            component_css = (ROOT / "src/static/assets/site.css").read_text(encoding="utf-8").split("/* NIK-864, 2026-12-05:", 1)[1]
+            block.append("<style>/* NIK-864, 2026-12-05:" + component_css + "</style>")
         if "application/ld+json" not in text:
             graph = [self.web_page_node(url, tag, html.unescape(parsed.title).strip(), parsed.description)]
             if page["id"] == "support":
@@ -229,7 +240,10 @@ class Site:
             block.append(json_ld(graph))
         if text.count("</head>") != 1:
             raise BuildError(f"{where}: expected exactly one </head>")
-        return text.replace("</head>", "  " + "\n  ".join(block) + "\n</head>")
+        text = text.replace("</head>", "  " + "\n  ".join(block) + "\n</head>")
+        if page["id"] == "home":
+            text = text.replace("</footer>", self.language_menu(tag, alternates) + "</footer>", 1)
+        return text
 
     def render_template(self, page: dict, tag: str, entry: dict, url: str, alternates: dict[str, str]) -> str:
         for key in ("title", "description", "h1", "body_html"):
@@ -257,7 +271,7 @@ class Site:
                 for t in page["locales"])
             languages = f'<details class="languages"><summary>{html.escape(ui["languages"])}</summary><ul>{links}</ul></details>'
         return self.templates[name].substitute(
-            lang=tag, dir=self.locales[tag]["dir"], title=html.escape(entry["title"]),
+            lang=tag, dir=self.locales[tag]["dir"], home_path=html.escape(self.home_path(tag)), title=html.escape(entry["title"]),
             description=html.escape(entry["description"]), canonical=html.escape(url), h1=html.escape(entry["h1"]),
             seo_block=self.seo_links(alternates) + "\n  " + json_ld(graph), body=entry["body_html"], faq=faq_html,
             languages=languages, **{f"ui_{k}": html.escape(v) for k, v in ui.items()})
@@ -270,6 +284,32 @@ class Site:
                 pattern = rf'<a [^>]*href="{re.escape(self.url_path(other.get("locale", "en"), other["slug"]))}"[^>]*>(.*?)</a>'
                 text = re.sub(pattern, lambda m: "" if "footer-link" in m.group(0) else m.group(1), text, flags=re.S)
         return text
+
+    def language_menu(self, tag: str, alternates: dict[str, str]) -> str:
+        if len([t for t in alternates if t != "x-default"]) < 2:
+            return ""
+        ui = self.locales[tag]["ui"]
+        # 21st.dev #7450 disclosure/list interaction, adapted to InvoiceSnap CSS (NIK-864, 2026-12-05).
+        links = "".join(f'<li><a lang="{t}" hreflang="{t}" href="{html.escape(u)}"' +
+                        (' aria-current="page"' if t == tag else '') + f'>{html.escape(self.locales[t]["name"])}</a></li>'
+                        for t, u in alternates.items() if t != "x-default")
+        return f'<details class="languages"><summary>{html.escape(ui["languages"])}</summary><ul>{links}</ul></details>'
+
+    def tool_alternates(self, page: dict) -> dict[str, str]:
+        if page["id"] in self.tools.blocked:
+            return {}
+        group = page.get("translation_group", page["id"])
+        targets = {}
+        for sibling in self.tools.pages:
+            if sibling.get("translation_group", sibling["id"]) != group or sibling["id"] in self.tools.blocked:
+                continue
+            tag = sibling.get("locale", "en")
+            if tag in targets:
+                raise BuildError(f"translation_group {group}: duplicate locale {tag}")
+            targets[tag] = self.origin + self.url_path(tag, sibling["slug"])
+        if targets:
+            targets["x-default"] = targets.get(self.config["default_locale"], targets[sorted(targets)[0]])
+        return targets
 
     def render_tool(self, page: dict, url: str, noindex: bool) -> str:
         ctx = self.tools
@@ -295,8 +335,13 @@ class Site:
         return self.templates["tool"].substitute(
             lang=tag, dir=law["dir"], title=html.escape(page["title"]), description=html.escape(page["description"]),
             canonical=html.escape(url), robots='<meta name="robots" content="noindex">' if noindex else "",
-            seo_block=self.seo_links({tag: url, "x-default": url}) + "\n  " + json_ld(graph), body=body, after_wrap=after,
-            **{f"ui_{k}": html.escape(v) for k, v in ui.items()})
+            seo_block=self.seo_links(self.tool_alternates(page)) + "\n  " + json_ld(graph), body=body, after_wrap=after,
+            languages=self.language_menu(tag, self.tool_alternates(page)),
+            home_path=html.escape(self.home_path(tag)),
+            invoice_templates_path=ctx.target_path(page, "invoice-hub"),
+            estimate_templates_path=ctx.target_path(page, "estimate-hub"),
+            invoice_generator_path=ctx.target_path(page, "invoice-generator"),
+            **{f"ui_{k}": html.escape(v) for k, v in {"invoice_templates": "Invoice templates", "estimate_templates": "Estimate templates", "invoice_generator": "Invoice generator", "web_app": "Web app", "updated": "Updated", **ui}.items()})
 
     def gate_tools(self) -> None:
         """Fill self.tools.blocked: page id -> problems. Two passes, because a blocked page must leave the links of the others."""

@@ -1,0 +1,3956 @@
+{
+ "locale": "en-GB",
+ "method": "Automated. Each checker model read the fetched source text on its own and did not see the other verdicts. No person reviewed these facts.",
+ "updated": "2026-12-05",
+ "checkers": [
+  "AGY/gemini-4-neon-high",
+  "Codex/gpt-6.1-sol"
+ ],
+ "statements": {
+  "law-1aa6da2fcfad": {
+   "type": "advice",
+   "kind": "law",
+   "claim": "tax_rate: Enter the VAT rate that applies to your supply and registration.",
+   "pages": [
+    "data/law/en-GB.json#tax_rate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to enter applicable VAT rate without stating any rate."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to enter the applicable rate; specifies no tax rule or rate."
+    }
+   ]
+  },
+  "law-56960046d40a": {
+   "type": "advice",
+   "kind": "law",
+   "claim": "estimate_word_html: Quote or estimate: State whether the price is fixed or approximate. Include the scope, validity period and VAT treatment.",
+   "pages": [
+    "data/law/en-GB.json#estimate_word_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions on what to state on a quote or estimate."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions for describing price and quotation terms."
+    }
+   ]
+  },
+  "law-701895c2320c": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "tax_name: VAT",
+   "pages": [
+    "data/law/en-GB.json#tax_name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "VAT amount if applicable",
+     "note": "Source confirms the UK tax name is VAT."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "VAT amount if applicable",
+     "note": "The source identifies VAT as the applicable tax."
+    }
+   ],
+   "source_url": "https://www.gov.uk/invoicing-and-taking-payment-from-customers/invoices-what-they-must-include",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "8f4180341f3ea15061aec81bf1813702e014293e20feaef3a7a34f39b1eb987c"
+  },
+  "law-ab0f0538947c": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "retention: Keep VAT records for at least six years, or ten years for the specified OSS/MOSS cases.",
+   "pages": [
+    "data/law/en-GB.json#retention"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "You must keep\nVAT\nrecords for at least 6 years (or 10 years if you are using the\nVAT\nOne Stop Shop (\nOSS\n) scheme\nor used the\nVAT\nMini One Stop Shop (\nMOSS\n) scheme\n).",
+     "note": "Source confirms 6-year retention minimum, or 10 years for VAT OSS or MOSS schemes."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "records for at least 6 years (or 10 years if you are using the\nVAT\nOne Stop Shop (\nOSS\n) scheme\nor used the\nVAT\nMini One Stop Shop (\nMOSS\n) scheme\n).",
+     "note": "Both retention periods and the OSS/MOSS conditions match."
+    }
+   ],
+   "source_url": "https://www.gov.uk/charge-reclaim-record-vat/keeping-vat-records",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "ed82c7bcbdf03c0fa07e8987cf1cf323ecb11e146acaebf79974f8d70b241f75"
+  },
+  "law-abdb6b1db68b": {
+   "type": "advice",
+   "kind": "law",
+   "claim": "required_fields: Check the invoice details required for your business type and VAT status.",
+   "pages": [
+    "data/law/en-GB.json#required_fields"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to check required details without stating a specific rule."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to check requirements; states no specific required details."
+    }
+   ]
+  },
+  "law-e4ae19b718be": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "e_invoice: The UK requires VAT invoices in a specified electronic format from 1 April 2029. This browser PDF does not create or transmit a structured e-invoice.",
+   "pages": [
+    "data/law/en-GB.json#e_invoice"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "support the introduction of e-invoicing requirements for VAT registered persons (including public bodies) from 1 April 2029.",
+     "note": "GOV.UK sets 1 April 2029 UK VAT e-invoicing format rules; tool.js creates local PDF with no network transmission."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "e-invoicing requirements for VAT registered persons (including public bodies) from 1 April 2029.",
+     "note": "Policy announces the mandate and prescribed invoice structure; browser code creates local document downloads without structured invoice transmission."
+    }
+   ],
+   "source_url": "https://www.gov.uk/government/publications/vat-electronic-invoicing/e-invoicing-requirements",
+   "also_sources": [
+    "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/038183491b24aeffa19eb5b48fd891b5c0828610/src/static/assets/tool.js"
+   ],
+   "source_fetched": "2026-12-05",
+   "source_sha256": "0ce39bae9b918a548fb61f1b6b4d6783d0dea33ff6fdc5c1b579b754f61e5e1c"
+  },
+  "prose-00a1f898f6ef": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Create a quote | InvoiceSnap",
+   "pages": [
+    "en-GB-estimate-generator#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page title describing the quote tool."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page title."
+    }
+   ]
+  },
+  "prose-00e13ed7af55": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Work",
+   "pages": [
+    "data/law/en-GB.json#ui.fieldsets.lines_plain"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming a field."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-02e336dbd3eb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Enter the VAT rate that applies to your supply and registration.",
+   "pages": [
+    "data/law/en-GB.json#ui.tax_hint"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label instructing user to enter applicable VAT rate."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to enter the applicable VAT rate; no specific rate or requirement stated."
+    }
+   ]
+  },
+  "prose-030da25c70ff": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Example: Basin waste fitting supplied for the visit",
+   "pages": [
+    "en-GB-plumbing-estimate#line_items.items[4].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Example line-item description only; makes no factual claim."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Example invoice description; states no general business practice or legal rule."
+    }
+   ]
+  },
+  "prose-0637f3e89e96": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Service address, if different",
+   "pages": [
+    "data/law/en-GB.json#ui.fields.siteAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming a field."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-0ab547ac32aa": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Plumber quote template for UK jobs",
+   "pages": [
+    "en-GB-plumbing-estimate#title",
+    "en-GB-plumbing-estimate#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page heading describing the template."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Template title."
+    }
+   ]
+  },
+  "prose-0e87632cd46b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Date",
+   "pages": [
+    "data/law/en-GB.json#ui.fields.date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming a field."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-0f32f91e8522": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Bank transfer",
+   "pages": [
+    "en-GB-invoice-generator#form.sample.pay"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample demo text."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked fictional form sample."
+    }
+   ]
+  },
+  "prose-11239872d178": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Total",
+   "pages": [
+    "data/law/en-GB.json#ui.total_small"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming a field."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-12886f9d0005": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "number",
+   "pages": [
+    "data/law/en-GB.json#ui.required.no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming a field."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-1303c06b0b01": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Type",
+   "pages": [
+    "data/law/en-GB.json#ui.kind"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming a field."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-1727748b9e7d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Accepted by: ______________________ Date: ____________",
+   "pages": [
+    "data/law/en-GB.json#ui.accept_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for signature and date."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-18c61ba04ab6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Quote date",
+   "pages": [
+    "data/law/en-GB.json#ui.est_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming a field."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-1b907ab46379": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Which? surveyed 25 Trusted Traders in November 2025; its article is dated 1 May 2026. These ranges exclude VAT. Higher figures often reflect London and the South East. The conditions beside each job are part of the range.",
+   "pages": [
+    "en-GB-plumbing-estimate#line_items.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Prices based on a survey of 25 Which? Trusted Traders, gathered in November 2025. Prices include labour and materials but exclude VAT, unless otherwise specified.",
+     "note": "Matches 25 Trusted Traders (Nov 2025), 01 May 2026 date, VAT exclusion, London/South East note, and table job conditions."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Prices based on a survey of 25 Which? Trusted Traders, gathered in November 2025. Prices include labour and materials but exclude VAT, unless otherwise specified.",
+     "note": "Article date is 01 May 2026; source also supports London, South East and job-specific conditions."
+    }
+   ],
+   "source_url": "https://www.which.co.uk/reviews/finding-a-tradesperson/article/how-much-do-plumbers-cost-awJxi6S98hqB",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "c47d1ffcde4663037b166d63cca171980cfb912044dff82b6b6044428d4d096d"
+  },
+  "prose-2044d04c0dba": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Parts and fees",
+   "pages": [
+    "data/law/en-GB.json#ui.parts_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming a field."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-231cd17805b7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "InvoiceSnap export code",
+   "pages": [
+    "en-GB-estimate-generator#source.product-browser-exports.short",
+    "en-GB-invoice-generator#source.product-browser-exports.short",
+    "en-GB-plumbing-estimate#source.product-browser-exports.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Source name citation only; states no rule or fact."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source title; states no rule."
+    }
+   ]
+  },
+  "prose-238b3136f260": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Already paid",
+   "pages": [
+    "data/law/en-GB.json#ui.paid_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming a field."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-244210e48437": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "project",
+   "pages": [
+    "data/law/en-GB.json#ui.required.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form option label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-2698d4db3c6f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Make the quote clear",
+   "pages": [
+    "en-GB-estimate-generator#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading giving general instruction."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction about clarity."
+    }
+   ]
+  },
+  "prose-274a27749ec2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Deposit to start",
+   "pages": [
+    "data/law/en-GB.json#ui.deposit_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming a field."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-279b8a60f444": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Added",
+   "pages": [
+    "data/law/en-GB.json#ui.added"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label indicating added state."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-29c5124012d2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Remove this line",
+   "pages": [
+    "data/law/en-GB.json#ui.remove"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form button label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-2b265f857fa8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Property address: Separate the work location from the billing address.",
+   "pages": [
+    "en-GB-plumbing-estimate#must_show[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction explaining a quotation field."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction explaining an address field."
+    }
+   ]
+  },
+  "prose-2baad02560d8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Describe the works included in this quotation.",
+   "pages": [
+    "en-GB-estimate-generator#form.sample.scope",
+    "en-GB-plumbing-estimate#form.sample.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample placeholder text."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked fictional form sample."
+    }
+   ]
+  },
+  "prose-2e1466889f95": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Valid until",
+   "pages": [
+    "data/law/en-GB.json#ui.valid_until"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming a field."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label; no deadline specified."
+    }
+   ]
+  },
+  "prose-2e1fa3da37ec": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Total due",
+   "pages": [
+    "data/law/en-GB.json#ui.gross"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming a field."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-2f83feb914c8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Check this number: {value}",
+   "pages": [
+    "data/law/en-GB.json#ui.bad_number"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form validation prompt label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-3180e071136c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Project or PO",
+   "pages": [
+    "data/law/en-GB.json#ui.fields.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming a field."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-31e55be21e84": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Walk through the proposed works before setting the price. Identify access arrangements, customer preparation and responsibility for supplied goods. Keep optional improvements separate from the work you are offering now. Where a hidden condition cannot be assessed until a fitting is removed, explain that assumption and how a variation will be priced. Save the version you send, together with the customer’s questions. When the scope changes, issue a clearly identified revision so that the original quotation and the replacement cannot be confused.",
+   "pages": [
+    "en-GB-estimate-generator#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions on preparing, documenting, and revising a quotation."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions for preparing and revising quotations."
+    }
+   ]
+  },
+  "prose-32e8369a9c4f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Qty",
+   "pages": [
+    "data/law/en-GB.json#ui.qty"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form column label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-366ec16df778": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Create a quote",
+   "pages": [
+    "en-GB-estimate-generator#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page heading naming the action."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to create a quote."
+    }
+   ]
+  },
+  "prose-373690d63385": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Prepare a quotation: Create a quote",
+   "pages": [
+    "en-GB-invoice-generator#body[6]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Link label and instruction."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction and navigation text."
+    }
+   ]
+  },
+  "prose-385cfdbc00ec": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Unit",
+   "pages": [
+    "data/law/en-GB.json#ui.unit"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form column label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-39a491cd731e": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Does the survey price include a new tap? For the mixer replacement range shown here, the customer supplies the tap. Read the conditions beside every range before making a comparison.",
+   "pages": [
+    "en-GB-plumbing-estimate#faq[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Remove old tap and fit a standard chrome mixer tap, assuming isolation valves are present and easy to access. Customer supplies tap.",
+     "note": "Both kitchen mixer tap replacement ranges specify customer supplies tap; closing sentence is reader advice."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Remove old tap and fit a standard chrome mixer tap. No isolation valves present, so drain of entire system required. Customer supplies tap.",
+     "note": "Both mixer replacement entries specify that the customer supplies the tap."
+    }
+   ],
+   "source_url": "https://www.which.co.uk/reviews/finding-a-tradesperson/article/how-much-do-plumbers-cost-awJxi6S98hqB",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "c47d1ffcde4663037b166d63cca171980cfb912044dff82b6b6044428d4d096d"
+  },
+  "prose-3c1306ae9868": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Fictional figures show a second job rather than a forecast of the price you should charge.",
+   "pages": [
+    "en-GB-plumbing-estimate#example.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes fictional example figures on the page."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Explains the purpose of fictional page examples."
+    }
+   ]
+  },
+  "prose-3f0a21499aeb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "a line item",
+   "pages": [
+    "data/law/en-GB.json#ui.required.items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form placeholder label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-427e96a79313": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "The PDF cannot print these letters: {chars}. Use the Word or Excel file for this text.",
+   "pages": [
+    "data/law/en-GB.json#ui.pdf_lost"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form notice and instruction about PDF character limits."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label describing a format limitation and alternative downloads."
+    }
+   ]
+  },
+  "prose-479ae2d31595": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Example: Additional copper tube and connectors",
+   "pages": [
+    "en-GB-plumbing-estimate#line_items.items[5].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Example line-item description only; makes no factual claim."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Example invoice description; states no general business practice or legal rule."
+    }
+   ]
+  },
+  "prose-4997d25397b7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Pay by",
+   "pages": [
+    "data/law/en-GB.json#ui.pay_by"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming a field."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label; no deadline specified."
+    }
+   ]
+  },
+  "prose-4a710b9e1382": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "GOV.UK",
+   "pages": [
+    "en-GB-estimate-generator#source.law-en-GB-1.short",
+    "en-GB-estimate-generator#source.law-en-GB-2.short",
+    "en-GB-invoice-generator#source.law-en-GB-1.short",
+    "en-GB-invoice-generator#source.law-en-GB-2.short",
+    "en-GB-plumbing-estimate#source.law-en-GB-3.short",
+    "en-GB-plumbing-estimate#source.law-en-GB-1.short",
+    "en-GB-plumbing-estimate#source.law-en-GB-2.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source name stating no rule."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source name without a rule."
+    }
+   ]
+  },
+  "prose-4deb0cf5e7da": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Invoice records after a UK plumbing job",
+   "pages": [
+    "en-GB-plumbing-estimate#rules.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading on the page."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading without a retention rule."
+    }
+   ]
+  },
+  "prose-4f64bcd4d868": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Example Building Services",
+   "pages": [
+    "en-GB-estimate-generator#form.sample.bizName",
+    "en-GB-invoice-generator#form.sample.bizName",
+    "en-GB-plumbing-estimate#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample demo text stating no legal rule."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked fictional form sample."
+    }
+   ]
+  },
+  "prose-51d2361f4fae": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Terms",
+   "pages": [
+    "data/law/en-GB.json#ui.fieldsets.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming a field."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-52d6e3de4fa0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "INVOICE",
+   "pages": [
+    "data/law/en-GB.json#ui.title_invoice"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form document heading label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-55f05f32b4b0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Live preview of your document",
+   "pages": [
+    "data/law/en-GB.json#ui.preview"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form preview label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-5ef5ef0364b6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "All",
+   "pages": [
+    "data/law/en-GB.json#ui.fields.taxOn_all"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form option label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-6327245c3a45": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "QUOTE",
+   "pages": [
+    "data/law/en-GB.json#ui.title_estimate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form document heading label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-63768d4beda8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "PDF, Word and Excel",
+   "pages": [
+    "en-GB-invoice-generator#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Lists the page's document export formats."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Lists document formats."
+    }
+   ]
+  },
+  "prose-63bff13fdc93": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Labour",
+   "pages": [
+    "data/law/en-GB.json#ui.labor_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form option label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-65acb15bff17": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Prepare a quote for a UK building job or freelance commission, then record the agreed work on an invoice.",
+   "pages": [
+    "en-GB-estimate-generator#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction describing how to use the quote and invoice tool."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions for preparing documents."
+    }
+   ]
+  },
+  "prose-67a13945d5f4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Still missing",
+   "pages": [
+    "data/law/en-GB.json#ui.missing"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form status label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-69844ef27bd8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Not included",
+   "pages": [
+    "data/law/en-GB.json#ui.fields.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming a field."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-69b9c83196c9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Sample data is filled in. Change it to your job.",
+   "pages": [
+    "data/law/en-GB.json#ui.sample_hint"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form notice instructing user to replace sample data."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label describing sample data and instructing replacement."
+    }
+   ]
+  },
+  "prose-6cf45be081a3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Billing address",
+   "pages": [
+    "data/law/en-GB.json#ui.fields.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming a field."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-6e35d0e459c7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Another worked job: upstairs cistern",
+   "pages": [
+    "en-GB-plumbing-estimate#example.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Heading introducing a worked example on the page."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Worked-example heading."
+    }
+   ]
+  },
+  "prose-6f9f51ab196a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Deposit in %",
+   "pages": [
+    "data/law/en-GB.json#ui.fields.depositPct"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming a field."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label; no deposit percentage specified."
+    }
+   ]
+  },
+  "prose-71bdd372fc93": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Due date",
+   "pages": [
+    "data/law/en-GB.json#ui.due_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming a field."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label; no deadline specified."
+    }
+   ]
+  },
+  "prose-7236ae9c8189": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "What the customer needs to understand",
+   "pages": [
+    "en-GB-plumbing-estimate#must_show.why_label"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading for quotation guidance."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading about quotation clarity."
+    }
+   ]
+  },
+  "prose-727f3c0fe838": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Replace upstairs cistern inlet valve assembly",
+   "pages": [
+    "en-GB-plumbing-estimate#example.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample demo line item."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked fictional form sample."
+    }
+   ]
+  },
+  "prose-75ad4ff3b032": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Invoice no.",
+   "pages": [
+    "data/law/en-GB.json#ui.inv_no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming a field."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-76f9e37ca38a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Service address",
+   "pages": [
+    "data/law/en-GB.json#ui.service_at"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming a field."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-77fb6b8e00a2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "your business name",
+   "pages": [
+    "data/law/en-GB.json#ui.required.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form placeholder label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-7c512b48ba8a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "VAT",
+   "pages": [
+    "data/law/en-GB.json#ui.taxLine"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming a field."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label; no tax rule stated."
+    }
+   ]
+  },
+  "prose-7c6b49c92b7b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "List works and materials excluded from this price.",
+   "pages": [
+    "en-GB-estimate-generator#form.sample.exclusions",
+    "en-GB-plumbing-estimate#form.sample.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample placeholder text."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked fictional form sample."
+    }
+   ]
+  },
+  "prose-7d62906c7fda": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "GB official invoice guidance (1)",
+   "pages": [
+    "en-GB-estimate-generator#source.law-en-GB-1.name",
+    "en-GB-invoice-generator#source.law-en-GB-1.name",
+    "en-GB-plumbing-estimate#source.law-en-GB-1.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source name stating no rule."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source title without a rule."
+    }
+   ]
+  },
+  "prose-7d8a778cad91": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Test refill operation and check overflow level",
+   "pages": [
+    "en-GB-plumbing-estimate#example.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample demo line item."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked fictional form sample."
+    }
+   ]
+  },
+  "prose-7e9e5ac30f22": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Add",
+   "pages": [
+    "data/law/en-GB.json#ui.buttons.add_item"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form button label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-82a3537ff0db": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Name",
+   "pages": [
+    "data/law/en-GB.json#ui.fields.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming a field."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-83c1834a54fa": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Parts / fee",
+   "pages": [
+    "data/law/en-GB.json#ui.material"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form option label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-84e0f6396658": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Price validity: State how long the quotation remains open.",
+   "pages": [
+    "en-GB-plumbing-estimate#must_show[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction explaining a quotation field."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to specify quotation validity; no deadline stated."
+    }
+   ]
+  },
+  "prose-8602a68f2f7c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "From the quotation to the completed job",
+   "pages": [
+    "en-GB-invoice-generator#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading describing page workflow."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading."
+    }
+   ]
+  },
+  "prose-8811b586b9c3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Write the invoice",
+   "pages": [
+    "en-GB-estimate-generator#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Short heading and instruction."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to write an invoice."
+    }
+   ]
+  },
+  "prose-8a314a1a162b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "12 Example Road, London SW1A 1AA",
+   "pages": [
+    "en-GB-estimate-generator#form.sample.bizAddr",
+    "en-GB-invoice-generator#form.sample.bizAddr",
+    "en-GB-plumbing-estimate#form.sample.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample demo address stating no legal rule."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked fictional form sample."
+    }
+   ]
+  },
+  "prose-8c5cb13b70c5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "GB official invoice guidance (3)",
+   "pages": [
+    "en-GB-plumbing-estimate#source.law-en-GB-3.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source name stating no rule."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source title without a rule."
+    }
+   ]
+  },
+  "prose-8c659fe8cb2e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Rights",
+   "pages": [
+    "data/law/en-GB.json#ui.rights"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming a field."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-8dbf27917ba3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Rate in %",
+   "pages": [
+    "data/law/en-GB.json#ui.fields.rate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming a field."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label; no rate specified."
+    }
+   ]
+  },
+  "prose-901046e9033f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "All the main fields are filled in.",
+   "pages": [
+    "data/law/en-GB.json#ui.complete"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form status message label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label describing completion status."
+    }
+   ]
+  },
+  "prose-93e3afca1a71": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Plumbing price guide: en-GB",
+   "pages": [
+    "en-GB-plumbing-estimate#source.prices-en-GB.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source name stating no rule."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source title without a rule."
+    }
+   ]
+  },
+  "prose-9431f20ee0ea": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Days to pay",
+   "pages": [
+    "data/law/en-GB.json#ui.fields.dueDays"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming a field."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label; no payment deadline specified."
+    }
+   ]
+  },
+  "prose-948fe603f61d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Client",
+   "pages": [
+    "data/law/en-GB.json#ui.fieldsets.client"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming a field."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-960b725196bc": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Write a plumbing quotation in pounds with scope, exclusions and deposit. Cited Which? price ranges exclude VAT and show their survey limits.",
+   "pages": [
+    "en-GB-plumbing-estimate#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Prices based on a survey of 25 Which? Trusted Traders, gathered in November 2025. Prices include labour and materials but exclude VAT, unless otherwise specified.",
+     "note": "Which? ranges exclude VAT and disclose survey size, date, and limits; first sentence is user instruction."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Prices based on a survey of 25 Which? Trusted Traders, gathered in November 2025. Prices include labour and materials but exclude VAT, unless otherwise specified.",
+     "note": "Source gives survey limits and job conditions; quotation wording is instruction."
+    }
+   ],
+   "source_url": "https://www.which.co.uk/reviews/finding-a-tradesperson/article/how-much-do-plumbers-cost-awJxi6S98hqB",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "c47d1ffcde4663037b166d63cca171980cfb912044dff82b6b6044428d4d096d"
+  },
+  "prose-967c7fd5dc88": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "BILL TO",
+   "pages": [
+    "data/law/en-GB.json#ui.bill_to"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming a section."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-98c1eb4ee934": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Word",
+   "pages": [
+    "data/law/en-GB.json#ui.buttons.docx"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form export button label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-9989010d7e5c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Details to settle before the visit",
+   "pages": [
+    "en-GB-plumbing-estimate#must_show.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading for quotation tips."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading."
+    }
+   ]
+  },
+  "prose-9b27354ccbf7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Planned start",
+   "pages": [
+    "data/law/en-GB.json#ui.start_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming a field."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-9c120fe3c2ae": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Company / VAT registration number",
+   "pages": [
+    "data/law/en-GB.json#ui.fields.bizId"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming a field."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label; no registration requirement stated."
+    }
+   ]
+  },
+  "prose-9e414568e23f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "UK plumbing survey ranges",
+   "pages": [
+    "en-GB-plumbing-estimate#line_items.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading describing the price table."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading without specific prices."
+    }
+   ]
+  },
+  "prose-a0b6fbb056ce": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "8 Sample Lane, London SW1A 2AA",
+   "pages": [
+    "en-GB-estimate-generator#form.sample.custAddr",
+    "en-GB-invoice-generator#form.sample.custAddr",
+    "en-GB-plumbing-estimate#form.sample.custAddr",
+    "en-GB-plumbing-estimate#form.sample.siteAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample demo customer address."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked fictional form sample."
+    }
+   ]
+  },
+  "prose-a19a85e2357f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Check the details for your business",
+   "pages": [
+    "en-GB-invoice-generator#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Short instruction to the reader."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to check business details."
+    }
+   ]
+  },
+  "prose-a560f563fe89": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Example: Agreed disposal of the old fitting",
+   "pages": [
+    "en-GB-plumbing-estimate#line_items.items[6].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Example line-item description only; makes no factual claim."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Example invoice description; states no general business practice or legal rule."
+    }
+   ]
+  },
+  "prose-a5f1eb73c275": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Questions about a plumber’s quotation",
+   "pages": [
+    "en-GB-plumbing-estimate#faq_heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "FAQ section heading."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading."
+    }
+   ]
+  },
+  "prose-a7600ab6edf7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Your business",
+   "pages": [
+    "data/law/en-GB.json#ui.your_biz"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form section label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-aa788ecdc7fe": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "customer name",
+   "pages": [
+    "data/law/en-GB.json#ui.required.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form placeholder label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-ab5aa97074c4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Notes",
+   "pages": [
+    "data/law/en-GB.json#ui.fields.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming a field."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-ac035e4e7ad6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "GBP · A4 · VAT. Your form entries stay in your browser.",
+   "pages": [
+    "en-GB-invoice-generator#body[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes form defaults and browser-only entry storage."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes form settings and storage."
+    }
+   ]
+  },
+  "prose-acffafd9a97f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "www.which.co.uk",
+   "pages": [
+    "en-GB-plumbing-estimate#source.prices-en-GB.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source domain stating no rule."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source name without a rule."
+    }
+   ]
+  },
+  "prose-ad5c69152e66": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Service date",
+   "pages": [
+    "data/law/en-GB.json#ui.service_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming a field."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-b05c27fcb23a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "What if the stop valve cannot isolate the supply? Record the access assumption before quoting. If the work changes, explain the revised scope and agree the extra charge before proceeding.",
+   "pages": [
+    "en-GB-plumbing-estimate#faq[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Question and practical instructions to the reader."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Hypothetical question followed by instructions."
+    }
+   ]
+  },
+  "prose-b0f5184c7276": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "InvoiceSnap browser export implementation",
+   "pages": [
+    "en-GB-estimate-generator#source.product-browser-exports.name",
+    "en-GB-invoice-generator#source.product-browser-exports.name",
+    "en-GB-plumbing-estimate#source.product-browser-exports.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Source name citation only; states no rule or fact."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source title; states no rule."
+    }
+   ]
+  },
+  "prose-b1eee7bd94ba": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Prepare a quotation your customer can compare",
+   "pages": [
+    "en-GB-estimate-generator#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading giving advice to the reader."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to prepare a comparable quotation."
+    }
+   ]
+  },
+  "prose-b4be0b2ddfe7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Download PDF",
+   "pages": [
+    "data/law/en-GB.json#ui.buttons.pdf"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form export button label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-b6c45863875e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Customer",
+   "pages": [
+    "data/law/en-GB.json#ui.fieldsets.customer"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming a field."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-b96b8b7e93fd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Blank PDF",
+   "pages": [
+    "data/law/en-GB.json#ui.buttons.blank"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form button label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-b97789a24938": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Taxed",
+   "pages": [
+    "data/law/en-GB.json#ui.taxed"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming a field."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-c0d95f2e6122": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Customer-supplied fittings: Say whether the tap or toilet comes from the customer.",
+   "pages": [
+    "en-GB-plumbing-estimate#must_show[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction explaining a quotation field."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to identify who supplies fittings."
+    }
+   ]
+  },
+  "prose-c4b5409f0688": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Quote no.",
+   "pages": [
+    "data/law/en-GB.json#ui.est_no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming a field."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-c4cd581cec2a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Create a quote. Free, with no account. PDF, Word and Excel. GBP, A4. Your form entries stay in your browser.",
+   "pages": [
+    "en-GB-estimate-generator#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes the website's form formats and browser-only storage."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes the page and its features."
+    }
+   ]
+  },
+  "prose-c4fe0d947c19": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Materials supplied for the works",
+   "pages": [
+    "en-GB-estimate-generator#form.sample.items[1].d",
+    "en-GB-invoice-generator#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample demo line item."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked fictional form sample."
+    }
+   ]
+  },
+  "prose-c5b666d28d1b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Applies to",
+   "pages": [
+    "data/law/en-GB.json#ui.fields.taxOn"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming a field."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-c62eff0887f1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "PREPARED FOR",
+   "pages": [
+    "data/law/en-GB.json#ui.prepared_for"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form section label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-c85faf693f34": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Business name",
+   "pages": [
+    "data/law/en-GB.json#ui.fields.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming a field."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-c88890414dda": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Phone or email",
+   "pages": [
+    "data/law/en-GB.json#ui.fields.bizContact"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming a field."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-c8e30ee30227": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Invoice date",
+   "pages": [
+    "data/law/en-GB.json#ui.inv_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming a field."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-c9046f7a37ad": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Description",
+   "pages": [
+    "data/law/en-GB.json#ui.desc"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming a field."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-cb72f4075fc4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Create a UK invoice",
+   "pages": [
+    "en-GB-invoice-generator#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page heading naming the action."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to create an invoice."
+    }
+   ]
+  },
+  "prose-cd335eacaaa0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Late fee",
+   "pages": [
+    "data/law/en-GB.json#ui.late_fee"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming a field."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label; no fee amount or rule stated."
+    }
+   ]
+  },
+  "prose-cf38d95c9c6b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Amount",
+   "pages": [
+    "data/law/en-GB.json#ui.amount"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming a field."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-d056f5cf5676": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Set out the plumbing work before your customer accepts the quotation. This sample covers a basin connection; a separate worked example deals with a cistern repair. Replace every fictional example price.",
+   "pages": [
+    "en-GB-plumbing-estimate#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions and description of fictional page examples."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions and description of fictional worked examples."
+    }
+   ]
+  },
+  "prose-d19cea2862f9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Access assumptions: Describe isolation valves and accessible pipework.",
+   "pages": [
+    "en-GB-plumbing-estimate#must_show[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction explaining a quotation field."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to describe access assumptions."
+    }
+   ]
+  },
+  "prose-d6577e95efba": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Subtotal",
+   "pages": [
+    "data/law/en-GB.json#ui.net"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming a field."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-d7363c46c6c2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Valid for (days)",
+   "pages": [
+    "data/law/en-GB.json#ui.fields.validDays"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming a field."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label; no validity period specified."
+    }
+   ]
+  },
+  "prose-d80c9bf910f1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Address",
+   "pages": [
+    "data/law/en-GB.json#ui.fields.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming a field."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-d80ed9c45078": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Scope of work",
+   "pages": [
+    "data/law/en-GB.json#ui.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming a field."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-d887db09649d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "parts",
+   "pages": [
+    "data/law/en-GB.json#ui.parts_short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form option label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-da5db6ff80ae": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Rights or ownership",
+   "pages": [
+    "data/law/en-GB.json#ui.fields.rights"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming a field."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label; no ownership rule stated."
+    }
+   ]
+  },
+  "prose-dad1d0826ef4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "GB official invoice guidance (2)",
+   "pages": [
+    "en-GB-estimate-generator#source.law-en-GB-2.name",
+    "en-GB-invoice-generator#source.law-en-GB-2.name",
+    "en-GB-plumbing-estimate#source.law-en-GB-2.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source name stating no rule."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source title without a rule."
+    }
+   ]
+  },
+  "prose-dbd42a5d5ded": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Agreed labour for the job",
+   "pages": [
+    "en-GB-estimate-generator#form.sample.items[0].d",
+    "en-GB-invoice-generator#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample demo line item."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked fictional form sample."
+    }
+   ]
+  },
+  "prose-ddf02bda9a62": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Unit price",
+   "pages": [
+    "data/law/en-GB.json#ui.price"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form column label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label; no price specified."
+    }
+   ]
+  },
+  "prose-dffba34ceb81": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Enter the VAT treatment that applies to your transaction. This tool creates document files in your browser; it does not submit a tax return or transmit a structured electronic invoice.",
+   "pages": [
+    "en-GB-invoice-generator#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "One document model feeds the live paper, PDF, Word and Excel.\n   No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "tool.js generates local PDF, Word, and Excel blobs with no form data sent over the network."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "One document model feeds the live paper, PDF, Word and Excel.\n   No libraries and no form data on the network",
+     "note": "Code creates browser downloads; it contains no tax-return submission or structured electronic invoice transmission."
+    }
+   ],
+   "source_url": "https://www.gov.uk/government/publications/vat-electronic-invoicing/e-invoicing-requirements",
+   "also_sources": [
+    "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/038183491b24aeffa19eb5b48fd891b5c0828610/src/static/assets/tool.js"
+   ],
+   "source_fetched": "2026-12-05",
+   "source_sha256": "0ce39bae9b918a548fb61f1b6b4d6783d0dea33ff6fdc5c1b579b754f61e5e1c"
+  },
+  "prose-e079b141493c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Add a line",
+   "pages": [
+    "data/law/en-GB.json#ui.buttons.add"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form button label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-e143045fdeb1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Create a UK invoice. Free, with no account. PDF, Word and Excel. GBP, A4. Your form entries stay in your browser.",
+   "pages": [
+    "en-GB-invoice-generator#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes the page's formats and browser-only storage."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes the page and its features."
+    }
+   ]
+  },
+  "prose-e64dd5601e14": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Identify the property, the faulty fitting and who supplies replacement goods. A quotation should make the limits clear before the plumber starts work.",
+   "pages": [
+    "en-GB-plumbing-estimate#must_show.intro"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions and advice on writing a clear quotation."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions about quotation contents and clarity."
+    }
+   ]
+  },
+  "prose-e75d4ff04a67": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Payment terms as agreed in the contract.",
+   "pages": [
+    "en-GB-estimate-generator#form.sample.terms",
+    "en-GB-invoice-generator#form.sample.terms",
+    "en-GB-plumbing-estimate#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample demo payment terms text."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked fictional form sample."
+    }
+   ]
+  },
+  "prose-e9567429225a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Parts only",
+   "pages": [
+    "data/law/en-GB.json#ui.fields.taxOn_parts"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form option label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-eb2cee31da5a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Fit customer-supplied cloakroom basin mixer",
+   "pages": [
+    "en-GB-plumbing-estimate#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample demo line item."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked fictional form sample."
+    }
+   ]
+  },
+  "prose-eb8322a2a7f4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Clear the form",
+   "pages": [
+    "data/law/en-GB.json#ui.buttons.clear"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form button label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-ec0e40d5b9b9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Quoted total",
+   "pages": [
+    "data/law/en-GB.json#ui.estimate_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming a field."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-ede4e85d1762": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Reconnect basin supplies and check isolation valves",
+   "pages": [
+    "en-GB-plumbing-estimate#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample demo line item."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked fictional form sample."
+    }
+   ]
+  },
+  "prose-ee93223027cb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Use pounds sterling and describe labour, materials and any agreed call-out charge on separate lines. The sample figures demonstrate the calculation; they are not recommended rates for a UK trade.",
+   "pages": [
+    "en-GB-invoice-generator#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions and description of sample figures on the page."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Document instructions and explanation of fictional sample figures."
+    }
+   ]
+  },
+  "prose-f1c46efa9435": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Create a UK invoice | InvoiceSnap",
+   "pages": [
+    "en-GB-invoice-generator#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page title describing the UK invoice tool."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page title."
+    }
+   ]
+  },
+  "prose-f6e1bbf9a2c2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Example: Parking charge agreed before attendance",
+   "pages": [
+    "en-GB-plumbing-estimate#line_items.items[7].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Example line-item description only; makes no factual claim."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Example invoice description; states no amount, general business practice or legal rule."
+    }
+   ]
+  },
+  "prose-f7cf15cd0c40": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Set out the specification, exclusions, validity period and any deposit. Record variations before carrying out extra work so your customer can see how the price changes.",
+   "pages": [
+    "en-GB-estimate-generator#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions to the reader on writing a clear quote."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions for documenting scope and variations."
+    }
+   ]
+  },
+  "prose-fa9530e07913": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Balance due",
+   "pages": [
+    "data/law/en-GB.json#ui.balance_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming a field."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-faba1e00af8e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Excel",
+   "pages": [
+    "data/law/en-GB.json#ui.buttons.xlsx"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form export button label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-fb915bb2db79": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Parts and labour",
+   "pages": [
+    "data/law/en-GB.json#ui.fieldsets.lines"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form option label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "prose-fd60f7335c9b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Example Customer",
+   "pages": [
+    "en-GB-estimate-generator#form.sample.custName",
+    "en-GB-invoice-generator#form.sample.custName",
+    "en-GB-plumbing-estimate#form.sample.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample demo customer name."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked fictional form sample."
+    }
+   ]
+  },
+  "prose-fdd4490bc59b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Create a UK invoice for completed building work or a freelance commission, listing labour, materials and any VAT that applies.",
+   "pages": [
+    "en-GB-invoice-generator#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction for creating an invoice; states no tax rule or rate."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions for creating an invoice; states no specific VAT rule."
+    }
+   ]
+  },
+  "prose-ffc677bc32db": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "How the customer pays",
+   "pages": [
+    "data/law/en-GB.json#ui.fields.pay"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming a field."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Marked form label."
+    }
+   ]
+  },
+  "range-11ee53584606": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Fit a new toilet (UK survey of 25 traders, November 2025; excluding VAT; same position, no new pipework; customer supplies toilet): GBP 80-GBP 600 per job (column: GBP per job · UK survey · excluding VAT)",
+   "pages": [
+    "en-GB-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Fit a new toilet\nInstall a new toilet in the same position, assuming that no new pipework is needed. Customer supplies their own toilet.\n£80-£600",
+     "note": "Matches £80-£600, Nov 2025 survey of 25 traders, excl. VAT, same position, customer supplies toilet."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Install a new toilet in the same position, assuming that no new pipework is needed. Customer supplies their own toilet.\n£80-£600",
+     "note": "Range, position, pipework condition, customer supply, survey details and VAT exclusion match."
+    }
+   ],
+   "source_url": "https://www.which.co.uk/reviews/finding-a-tradesperson/article/how-much-do-plumbers-cost-awJxi6S98hqB",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "c47d1ffcde4663037b166d63cca171980cfb912044dff82b6b6044428d4d096d"
+  },
+  "range-1c38d83a6eac": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Replace kitchen mixer tap (UK survey of 25 traders, November 2025; excluding VAT; isolation valves present/easy access; customer supplies tap): GBP 50-GBP 200 per job (column: GBP per job · UK survey · excluding VAT)",
+   "pages": [
+    "en-GB-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Replace kitchen mixer tap (isolation valves present)\nRemove old tap and fit a standard chrome mixer tap, assuming isolation valves are present and easy to access. Customer supplies tap.\n£50-£200",
+     "note": "Matches £50-£200, Nov 2025 survey of 25 traders, excl. VAT, valves present, customer supplies tap."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Remove old tap and fit a standard chrome mixer tap, assuming isolation valves are present and easy to access. Customer supplies tap.\n£50-£200",
+     "note": "Range, access conditions, customer supply, survey details and VAT exclusion match."
+    }
+   ],
+   "source_url": "https://www.which.co.uk/reviews/finding-a-tradesperson/article/how-much-do-plumbers-cost-awJxi6S98hqB",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "c47d1ffcde4663037b166d63cca171980cfb912044dff82b6b6044428d4d096d"
+  },
+  "range-2bf206517ed2": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Fix/unblock toilet (UK survey of 25 traders, November 2025; excluding VAT; call-out, labour and materials included; above-ground pipework): GBP 80-GBP 300 per job (column: GBP per job · UK survey · excluding VAT)",
+   "pages": [
+    "en-GB-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Fix/unblock toilet*\nIncludes call-out fee, labour and materials.\n£80-£300",
+     "note": "Matches £80-£300, Nov 2025 survey of 25 traders, excl. VAT, call-out/labour/materials, above-ground pipework footnote."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Fix/unblock toilet*\nIncludes call-out fee, labour and materials.\n£80-£300",
+     "note": "Range and inclusions match; the footnote supports above-ground pipework. Survey details and VAT exclusion also match."
+    }
+   ],
+   "source_url": "https://www.which.co.uk/reviews/finding-a-tradesperson/article/how-much-do-plumbers-cost-awJxi6S98hqB",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "c47d1ffcde4663037b166d63cca171980cfb912044dff82b6b6044428d4d096d"
+  },
+  "range-67cb32a52614": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Fix leaky kitchen tap (UK survey of 25 traders, November 2025; excluding VAT; standard spindle mixer, isolation valves present): GBP 45-GBP 200 per job (column: GBP per job · UK survey · excluding VAT)",
+   "pages": [
+    "en-GB-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Fix leaky kitchen tap\nFix a standard mixer tap (spindle tap with washers*) that is dripping constantly. Assumes isolation valves are present.\n£45-£200",
+     "note": "Matches £45-£200, Nov 2025 survey of 25 traders, excl. VAT, spindle mixer, isolation valves present."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Fix a standard mixer tap (spindle tap with washers*) that is dripping constantly. Assumes isolation valves are present.\n£45-£200",
+     "note": "Range, tap type, isolation condition, survey details and VAT exclusion match."
+    }
+   ],
+   "source_url": "https://www.which.co.uk/reviews/finding-a-tradesperson/article/how-much-do-plumbers-cost-awJxi6S98hqB",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "c47d1ffcde4663037b166d63cca171980cfb912044dff82b6b6044428d4d096d"
+  },
+  "rule-410a8e813bb3": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Invoice details. An invoice must include a unique identification number, your business details, the customer details, a description and the amount charged.",
+   "pages": [
+    "en-GB-plumbing-estimate#rules[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Your invoice must include:\na unique identification number\nyour company name, address and contact information\nthe company name and address of the customer you’re invoicing",
+     "note": "Source lists all stated required invoice details alongside dates, VAT if applicable, and total owed."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Your invoice must include:\na unique identification number\nyour company name, address and contact information\nthe company name and address of the customer you’re invoicing",
+     "note": "The source also lists a clear description and amounts charged. The statement does not claim an exhaustive list."
+    }
+   ],
+   "source_url": "https://www.gov.uk/invoicing-and-taking-payment-from-customers/invoices-what-they-must-include",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "8f4180341f3ea15061aec81bf1813702e014293e20feaef3a7a34f39b1eb987c"
+  },
+  "rule-6ad06bb41c12": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "E-invoicing. The UK requires VAT invoices in a specified electronic format from 1 April 2029. This browser PDF does not create or transmit a structured e-invoice.",
+   "pages": [
+    "en-GB-plumbing-estimate#rules[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "support the introduction of e-invoicing requirements for VAT registered persons (including public bodies) from 1 April 2029.",
+     "note": "GOV.UK sets 1 April 2029 UK VAT e-invoicing format rules; tool.js creates local PDF with no network transmission."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "e-invoicing requirements for VAT registered persons (including public bodies) from 1 April 2029.",
+     "note": "Policy announces the mandate and prescribed invoice structure; browser code creates local document downloads without structured invoice transmission."
+    }
+   ],
+   "source_url": "https://www.gov.uk/government/publications/vat-electronic-invoicing/e-invoicing-requirements",
+   "also_sources": [
+    "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/038183491b24aeffa19eb5b48fd891b5c0828610/src/static/assets/tool.js"
+   ],
+   "source_fetched": "2026-12-05",
+   "source_sha256": "0ce39bae9b918a548fb61f1b6b4d6783d0dea33ff6fdc5c1b579b754f61e5e1c"
+  },
+  "rule-d64290ee3127": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Record retention. Keep VAT records for at least six years, or ten years for the specified OSS/MOSS cases.",
+   "pages": [
+    "en-GB-plumbing-estimate#rules[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "You must keep\nVAT\nrecords for at least 6 years (or 10 years if you are using the\nVAT\nOne Stop Shop (\nOSS\n) scheme\nor used the\nVAT\nMini One Stop Shop (\nMOSS\n) scheme\n).",
+     "note": "Source confirms 6-year retention minimum, or 10 years for VAT OSS or MOSS schemes."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "records for at least 6 years (or 10 years if you are using the\nVAT\nOne Stop Shop (\nOSS\n) scheme\nor used the\nVAT\nMini One Stop Shop (\nMOSS\n) scheme\n).",
+     "note": "Both retention periods and the OSS/MOSS conditions match."
+    }
+   ],
+   "source_url": "https://www.gov.uk/charge-reclaim-record-vat/keeping-vat-records",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "ed82c7bcbdf03c0fa07e8987cf1cf323ecb11e146acaebf79974f8d70b241f75"
+  }
+ }
+}

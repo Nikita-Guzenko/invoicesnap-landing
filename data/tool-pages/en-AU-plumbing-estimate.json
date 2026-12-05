@@ -1,0 +1,215 @@
+{
+  "id": "en-AU-plumbing-estimate",
+  "checked": "2026-12-05",
+  "locale": "en-AU",
+  "law": "en-AU",
+  "type": "trade_estimate",
+  "slug": "estimate-template/plumbing",
+  "title": "Plumber quote template for Australian jobs",
+  "description": "Price an Australian plumbing job in AUD. Add scope, exclusions and deposit, with cited national guide ranges and clear GST limitations.",
+  "h1": "Plumber quote template for Australian jobs",
+  "crumb": "Plumber quote template for Australian jobs",
+  "link_text": "Plumber quote template for Australian jobs",
+  "lede_html": "Put the proposed plumbing work in writing before arranging the visit. The first example covers an outdoor tap; the second describes a shower fitting. Both use fictional figures that you must replace.",
+  "demand": [
+    "en-AU:plumber quote template"
+  ],
+  "parent": null,
+  "related": [
+    "en-AU-invoice-generator",
+    "en-AU-estimate-generator"
+  ],
+  "form": {
+    "kind": "estimate",
+    "sample": {
+      "bizName": "Example Trade Services",
+      "bizAddr": "12 Example Street, Sydney NSW 2000",
+      "bizId": "",
+      "bizContact": "contact@example.com",
+      "custName": "Example Client",
+      "custAddr": "8 Sample Street, Sydney NSW 2010",
+      "siteAddr": "8 Sample Street, Sydney NSW 2010",
+      "no": "Q-1001",
+      "date": "2026-12-05",
+      "validDays": "30",
+      "start": "2027-01-11",
+      "depositPct": "10",
+      "rate": "",
+      "taxOn": "all",
+      "scope": "Describe the installation and work covered by this quote.",
+      "exclusions": "State the work and supplies outside the quoted price.",
+      "terms": "Payment conditions as agreed for this job.",
+      "items": [
+        {
+          "d": "Replace outdoor garden tap on existing outlet",
+          "q": 1,
+          "u": "item",
+          "r": 120,
+          "k": "L"
+        },
+        {
+          "d": "Inspect garden supply connection for seepage",
+          "q": 1,
+          "u": "item",
+          "r": 35,
+          "k": "L"
+        }
+      ]
+    }
+  },
+  "source_ids": [
+    "prices-en-AU",
+    "law-en-AU-3",
+    "law-en-AU-1",
+    "law-en-AU-2",
+    "product-browser-exports"
+  ],
+  "translation_group": "plumbing-estimate",
+  "must_show": {
+    "heading": "Explain the proposed plumbing work",
+    "intro_html": "Give the site address and the fitting to be repaired. Say whether your quote includes travel, the first assessment and replacement products rather than leaving those assumptions unstated.",
+    "why_label": "How the job is defined",
+    "rows": [
+      [
+        "Site location",
+        "Record the travel and access arrangements for this site."
+      ],
+      [
+        "Call-out charge",
+        "State whether it is additional to labour."
+      ],
+      [
+        "Products supplied",
+        "Identify customer-supplied taps and shower fittings."
+      ],
+      [
+        "GST treatment",
+        "Enter the tax that applies to your business and supply."
+      ]
+    ]
+  },
+  "example": {
+    "heading": "Separate example: shower outlet replacement",
+    "intro_html": "The figures illustrate another proposed job; they are invented calculation examples.",
+    "items": [
+      {
+        "d": "Remove shower rose and fit replacement outlet",
+        "q": 1,
+        "u": "item",
+        "r": 95,
+        "k": "L"
+      },
+      {
+        "d": "Test shower outlet connection and clean the recess",
+        "q": 1,
+        "u": "item",
+        "r": 25,
+        "k": "L"
+      }
+    ],
+    "total_label": "Subtotal"
+  },
+  "line_items": {
+    "heading": "Australian plumbing guide ranges",
+    "intro_html": "Hipages gives indicative Australian ranges in an article updated 24 July 2026. Location and experience affect its hourly figures. GST treatment is not explicit in these entries; check it and the supply inclusions before using any comparison.",
+    "range_label": "AUD · Australia guide · GST inclusion unspecified",
+    "items": [
+      {
+        "name": "Plumber hourly rate (Australia indicative guide; GST inclusion unspecified; varies by location and experience)",
+        "unit": "hour",
+        "range_unit": "hour",
+        "kind": "L",
+        "low": 80,
+        "high": 200,
+        "sample": 140.0,
+        "src": "prices-en-AU",
+        "plus": false
+      },
+      {
+        "name": "Call-out fee (Australia indicative guide; GST inclusion unspecified; travel/initial assessment; may be additional to labour)",
+        "unit": "call-out",
+        "range_unit": "call-out",
+        "kind": "L",
+        "low": 60,
+        "high": 250,
+        "sample": 155.0,
+        "src": "prices-en-AU",
+        "plus": false
+      },
+      {
+        "name": "Small leak repair (Australia indicative guide; GST inclusion unspecified; toilet/tap repair or simple burst pipe)",
+        "unit": "job",
+        "range_unit": "job",
+        "kind": "L",
+        "low": 80,
+        "high": 150,
+        "sample": 115.0,
+        "src": "prices-en-AU",
+        "plus": false
+      },
+      {
+        "name": "Shower head or tap installation (Australia indicative guide; GST inclusion unspecified; shower head or bath/basin taps)",
+        "unit": "job",
+        "range_unit": "job",
+        "kind": "L",
+        "low": 80,
+        "high": 350,
+        "sample": 215.0,
+        "src": "prices-en-AU",
+        "plus": false
+      },
+      {
+        "name": "Example: Flexible hose supplied for the connection",
+        "unit": "item",
+        "kind": "M"
+      },
+      {
+        "name": "Example: Replacement sealing washer",
+        "unit": "item",
+        "kind": "M"
+      },
+      {
+        "name": "Example: Agreed removal of damaged fitting",
+        "unit": "item",
+        "kind": "L"
+      },
+      {
+        "name": "Example: Access preparation allowed in the quote",
+        "unit": "item",
+        "kind": "L"
+      }
+    ]
+  },
+  "rules": {
+    "heading": "Business invoice and GST records",
+    "items": [
+      {
+        "title": "Record retention",
+        "html": "Keep most business records for five years from receipt or completion of the relevant transaction, whichever is later; some records require longer.",
+        "src": "law-en-AU-3"
+      },
+      {
+        "title": "Invoice formats",
+        "html": "Australian Government guidance covers invoices and tax invoices and links to eInvoicing information. This browser PDF does not create or transmit a Peppol eInvoice.",
+        "src": "law-en-AU-1"
+      },
+      {
+        "title": "GST registration",
+        "html": "If your business is not registered for GST, issue a standard invoice rather than a tax invoice.",
+        "src": "law-en-AU-2"
+      }
+    ]
+  },
+  "faq_heading": "Australian plumbing quote questions",
+  "faq": [
+    {
+      "q": "Should the call-out sit beside the labour charge?",
+      "a": "State the arrangement clearly. The guide says a call-out may be charged in addition to labour, so explain your own terms before the customer books."
+    },
+    {
+      "q": "Do these examples prove a GST rate applies?",
+      "a": "No. They only show arithmetic with fictional amounts. Check registration and the tax treatment of your actual supply before preparing an invoice."
+    }
+  ],
+  "body_html": ""
+}

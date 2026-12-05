@@ -1,0 +1,72 @@
+#!/usr/bin/env python3
+"""NIK-864: actual packet/cache boundary and exact native gate text (2026-12-05)."""
+import contextlib
+import io
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+import fact_review as fr
+import review_checks as rc
+import gate
+
+
+class LocaleReviewBoundary(unittest.TestCase):
+    def test_packets_and_merge_exclude_foreign_pages(self):
+        with tempfile.TemporaryDirectory(dir=Path.home() / '.cache') as name:
+            tmp = Path(name)
+            data = tmp / 'data'
+            (data / 'law').mkdir(parents=True)
+            (data / 'tool-pages').mkdir()
+            (data / 'sources.json').write_text('{}')
+            for law in ('en-US', 'de-DE'):
+                (data / 'law' / f'{law}.json').write_text('{}')
+                page = {'id': law, 'law': law, 'title': f'{law} marker text', 'h1': f'{law} marker text'}
+                (data / 'tool-pages' / f'{law}.json').write_text(json.dumps(page))
+                mapping = {s['id']: 'advice' for s in fr.page_statements(page, {})}
+                (data / 'law' / f'{law}.fact-sources.json').write_text(json.dumps(mapping))
+            kept = rc.ROOT, rc.CACHE
+            rc.ROOT, rc.CACHE = tmp, tmp / 'cache'
+            try:
+                _, seen, _ = rc.load('de-DE')
+                self.assertTrue(seen)
+                self.assertTrue(all('en-US' not in s['claim'] for s in seen.values()))
+                with contextlib.redirect_stdout(io.StringIO()):
+                    self.assertEqual(rc.packets(law_id='de-DE'), 0)
+                    self.assertEqual(rc.merge('de-DE'), 1)  # No fabricated verdicts => fail closed.
+                packets = '\n'.join(p.read_text() for p in (rc.CACHE / 'packets').glob('*.txt'))
+                self.assertIn('de-DE marker text', packets)
+                self.assertNotIn('en-US marker text', packets)
+                self.assertTrue((data / 'law/de-DE.review.json').exists())
+                self.assertFalse((data / 'law/en-US.review.json').exists())
+            finally:
+                rc.ROOT, rc.CACHE = kept
+
+    def test_cli_selects_isolated_law(self):
+        with tempfile.TemporaryDirectory(dir=Path.home() / '.cache') as name:
+            result = subprocess.run([sys.executable, str(ROOT / 'review_checks.py'), 'merge', '--law', 'missing-law', '--cache', name], capture_output=True, text=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn('missing-law.json', result.stderr)
+            self.assertFalse((ROOT / 'data/law/missing-law.review.json').exists())
+
+    def test_native_gate_requires_canonical_exact_text(self):
+        page = {'locale': 'de', 'h1': 'Rechnung', 'form': {'sample': {}}}
+        claims = {'app_note': [{'text': 'English proof-backed claim.'}], 'locales': {'de': {
+            'not_advice': 'Keine Steuer- oder Rechtsberatung.', 'honest_line': 'Kein Mensch hat diese Seite geprüft.',
+            'app_note': [{'text': 'Die App speichert Kunden.'}, {'text': 'Bedingter Hinweis.', 'only_if_field': 'svc'}]}}}
+        raw = '<main><h1>Rechnung</h1><p>Keine Steuer- oder Rechtsberatung.</p><aside id="app"><p>Die App speichert Kunden.</p></aside></main>'
+        self.assertEqual(gate.app_note_text(claims, page), 'Die App speichert Kunden.')
+        self.assertEqual(gate.html_problems(page, raw, claims), [])
+        self.assertTrue(any('gate 5' in p for p in gate.html_problems(page, raw.replace('Keine Steuer- oder Rechtsberatung.', ''), claims)))
+        self.assertTrue(any('gate 9' in p for p in gate.html_problems(page, raw.replace('Die App speichert Kunden.', 'Andere Behauptung.'), claims)))
+        broken = json.loads(json.dumps(claims)); broken['locales']['de']['not_advice'] = ''
+        self.assertTrue(any('gate 5' in p for p in gate.html_problems(page, raw, broken)))
+
+
+if __name__ == '__main__':
+    unittest.main()

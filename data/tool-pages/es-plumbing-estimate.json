@@ -1,0 +1,214 @@
+{
+  "id": "es-plumbing-estimate",
+  "checked": "2026-12-05",
+  "locale": "es",
+  "law": "es-ES",
+  "type": "trade_estimate",
+  "slug": "estimate-template/plumbing",
+  "title": "Plantilla de presupuesto de fontanería",
+  "description": "Detalla una reparación de fontanería y descarga el presupuesto. Rangos citados de Barcelona, conceptos editables y condiciones del trabajo.",
+  "h1": "Plantilla de presupuesto de fontanería",
+  "crumb": "Plantilla de presupuesto de fontanería",
+  "link_text": "Plantilla de presupuesto de fontanería",
+  "lede_html": "Prepara el precio de la visita, la reparación y los materiales antes de intervenir. Los ejemplos muestran dos encargos ficticios distintos y permiten revisar qué incluye cada presupuesto.",
+  "demand": [
+    "es-ES:presupuesto fontanero"
+  ],
+  "parent": null,
+  "related": [
+    "es-invoice-generator",
+    "es-estimate-generator"
+  ],
+  "form": {
+    "kind": "estimate",
+    "sample": {
+      "bizName": "Servicios Ejemplo",
+      "bizAddr": "Calle Ejemplo 12, 28012 Madrid",
+      "bizId": "",
+      "bizContact": "contact@example.com",
+      "custName": "Cliente Ejemplo",
+      "custAddr": "Calle Modelo 8, 28013 Madrid",
+      "siteAddr": "Calle Modelo 8, 28013 Madrid",
+      "no": "P-1001",
+      "date": "2026-12-05",
+      "validDays": "30",
+      "start": "2027-01-11",
+      "depositPct": "10",
+      "rate": "",
+      "taxOn": "all",
+      "scope": "Describir los trabajos incluidos en el presupuesto.",
+      "exclusions": "Indicar los trabajos y materiales no incluidos.",
+      "terms": "Condiciones de pago según lo acordado.",
+      "items": [
+        {
+          "d": "Cambiar mecanismo de llenado del inodoro del baño",
+          "q": 1,
+          "u": "servicio",
+          "r": 120,
+          "k": "L"
+        },
+        {
+          "d": "Revisar la estanqueidad de la conexión de entrada",
+          "q": 1,
+          "u": "servicio",
+          "r": 35,
+          "k": "L"
+        }
+      ]
+    }
+  },
+  "source_ids": [
+    "prices-es-ES",
+    "law-es-ES-2",
+    "law-es-ES-1",
+    "product-browser-exports"
+  ],
+  "translation_group": "plumbing-estimate",
+  "must_show": {
+    "heading": "Qué dejar claro en el presupuesto",
+    "intro_html": "Anota la vivienda, el problema comunicado y la solución propuesta. Separa la apertura de paredes o la reposición de acabados si no forman parte del encargo.",
+    "why_label": "Para concretar el trabajo",
+    "rows": [
+      [
+        "Dirección del servicio",
+        "Distingue la vivienda de la dirección de facturación."
+      ],
+      [
+        "Diagnóstico y reparación",
+        "Describe la avería que se va a reparar."
+      ],
+      [
+        "Piezas incluidas",
+        "Indica quién suministra grifos y mecanismos."
+      ],
+      [
+        "Exclusiones",
+        "Aclara si albañilería y pintura quedan fuera."
+      ]
+    ]
+  },
+  "example": {
+    "heading": "Segundo ejemplo: reparación bajo el fregadero",
+    "intro_html": "Cantidades ficticias para explicar otro trabajo, sin presentarlas como tarifas recomendadas.",
+    "items": [
+      {
+        "d": "Sustituir un tramo de desagüe bajo el fregadero",
+        "q": 1,
+        "u": "servicio",
+        "r": 95,
+        "k": "L"
+      },
+      {
+        "d": "Ajustar las uniones y comprobar el vaciado",
+        "q": 1,
+        "u": "servicio",
+        "r": 25,
+        "k": "L"
+      }
+    ],
+    "total_label": "Subtotal"
+  },
+  "line_items": {
+    "heading": "Conceptos con referencias de Barcelona",
+    "intro_html": "Consulta la guía de Barcelona enlazada. Los precios citados incluyen el 21 % de IVA. Revisa los límites de cada servicio antes de comparar.",
+    "range_label": "EUR por servicio · Barcelona · IVA del 21 % incluido",
+    "items": [
+      {
+        "name": "Desatasco WC (Barcelona; IVA del 21 % incluido; máquina manual o eléctrica, sin obras)",
+        "unit": "servicio",
+        "range_unit": "servicio",
+        "kind": "L",
+        "low": 80,
+        "high": 120,
+        "sample": 100.0,
+        "src": "prices-es-ES",
+        "plus": false
+      },
+      {
+        "name": "Reparar grifo (Barcelona; IVA del 21 % incluido; mano de obra y pieza)",
+        "unit": "servicio",
+        "range_unit": "servicio",
+        "kind": "L",
+        "low": 60,
+        "high": 100,
+        "sample": 80.0,
+        "src": "prices-es-ES",
+        "plus": false
+      },
+      {
+        "name": "Reparar cisterna (Barcelona; IVA del 21 % incluido; según tipo y piezas)",
+        "unit": "servicio",
+        "range_unit": "servicio",
+        "kind": "L",
+        "low": 40,
+        "high": 130,
+        "sample": 85.0,
+        "src": "prices-es-ES",
+        "plus": false
+      },
+      {
+        "name": "Detección de fuga sin obras (Barcelona; IVA del 21 % incluido; geófono o cámara, sin picar)",
+        "unit": "servicio",
+        "range_unit": "servicio",
+        "kind": "L",
+        "low": 80,
+        "high": 150,
+        "sample": 115.0,
+        "src": "prices-es-ES",
+        "plus": false
+      },
+      {
+        "name": "Ejemplo: Latiguillo de alimentación",
+        "unit": "ud.",
+        "kind": "M"
+      },
+      {
+        "name": "Ejemplo: Junta de conexión sanitaria",
+        "unit": "ud.",
+        "kind": "M"
+      },
+      {
+        "name": "Ejemplo: Retirada de la pieza sustituida",
+        "unit": "ud.",
+        "kind": "M"
+      },
+      {
+        "name": "Ejemplo: Protección de la zona de trabajo",
+        "unit": "ud.",
+        "kind": "M"
+      }
+    ]
+  },
+  "rules": {
+    "heading": "Documentación y obligaciones aplicables",
+    "items": [
+      {
+        "title": "Conservación fiscal",
+        "html": "La conservación fiscal general es de cuatro años; existen plazos más largos en supuestos especiales.",
+        "src": "law-es-ES-2"
+      },
+      {
+        "title": "Facturación electrónica",
+        "html": "La AEAT indica que los sistemas informáticos de facturación deben adaptarse antes del 6 de octubre de 2028 tras el Real Decreto-ley 43/2026. Este formulario descarga un archivo PDF en tu dispositivo.",
+        "src": "law-es-ES-1"
+      },
+      {
+        "title": "Conservación accesible",
+        "html": "Las facturas deben conservarse de forma que la Administración tributaria pueda acceder a ellas sin demora injustificada.",
+        "src": "law-es-ES-2"
+      }
+    ]
+  },
+  "faq_heading": "Dudas sobre el presupuesto de fontanería",
+  "faq": [
+    {
+      "q": "¿Incluyo los trabajos de albañilería?",
+      "a": "Solo si forman parte del precio acordado. Si la apertura o reposición de acabados no está incluida, escríbelo en las exclusiones."
+    },
+    {
+      "q": "¿Puedo usar los importes como precio cerrado?",
+      "a": "Comprueba primero la avería y el acceso. Revisa las condiciones de la fuente y acuerda el alcance antes de fijar el precio."
+    }
+  ],
+  "body_html": ""
+}

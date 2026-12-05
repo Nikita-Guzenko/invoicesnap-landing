@@ -2,16 +2,497 @@
   "_doc": "Product claims that pages may make (blueprint gate 9). Each claim maps to a line in the app repo at the pinned commit. gate.py checks that the file line holds the proof when the app repo is on this machine. Reason for no prices: offerings.ts holds only the offering id; amounts live in RevenueCat, so pages say 'Plans and prices are in the app'.",
   "app_repo_commit": "12deafb8",
   "app_note": [
-    {"text": "The InvoiceSnap app saves customers and past invoices.", "file": "src/db/schema.ts", "line": 84, "proof": "export const clients"},
-    {"text": "It records payments that you get outside the app.", "file": "src/features/invoices/recordPayment.ts", "line": 16, "proof": "export function recordPayment"},
-    {"text": "It drafts estimate lines from a job description with optional online AI, and you review each draft.", "file": "src/features/invoices/aiEstimate.ts", "line": 65, "proof": "export interface AiPreviewItem"},
-    {"text": "The free plan has 3 invoices and 3 estimates in total, not per month.", "file": "src/features/paywall/featureGate.ts", "line": 126, "proof": "FREE_INVOICE_LIMIT = 3", "also": [{"file": "src/features/paywall/featureGate.ts", "line": 136, "proof": "FREE_ESTIMATE_LIMIT = 3"}]},
-    {"text": "The app has 19 invoice designs.", "dir": "src/templates/html", "count": 19},
-    {"text": "Plans and prices are in the app.", "file": "src/features/paywall/offerings.ts", "line": 25, "proof": "MAIN_OFFERING_ID = 'v2'"},
-    {"text": "The form on this page has fields that the app does not have, such as a service date.", "only_if_field": "svc", "absent_in": "src/db/schema.ts", "absent": "service_date"}
+    {
+      "text": "The InvoiceSnap app saves customers and past invoices.",
+      "file": "src/db/schema.ts",
+      "line": 84,
+      "proof": "export const clients"
+    },
+    {
+      "text": "It records payments that you get outside the app.",
+      "file": "src/features/invoices/recordPayment.ts",
+      "line": 16,
+      "proof": "export function recordPayment"
+    },
+    {
+      "text": "It drafts estimate lines from a job description with optional online AI, and you review each draft.",
+      "file": "src/features/invoices/aiEstimate.ts",
+      "line": 65,
+      "proof": "export interface AiPreviewItem"
+    },
+    {
+      "text": "The free plan has 3 invoices and 3 estimates in total, not per month.",
+      "file": "src/features/paywall/featureGate.ts",
+      "line": 126,
+      "proof": "FREE_INVOICE_LIMIT = 3",
+      "also": [
+        {
+          "file": "src/features/paywall/featureGate.ts",
+          "line": 136,
+          "proof": "FREE_ESTIMATE_LIMIT = 3"
+        }
+      ]
+    },
+    {
+      "text": "The app has 19 invoice designs.",
+      "dir": "src/templates/html",
+      "count": 19
+    },
+    {
+      "text": "Plans and prices are in the app.",
+      "file": "src/features/paywall/offerings.ts",
+      "line": 25,
+      "proof": "MAIN_OFFERING_ID = 'v2'"
+    },
+    {
+      "text": "The form on this page has fields that the app does not have, such as a service date.",
+      "only_if_field": "svc",
+      "absent_in": "src/db/schema.ts",
+      "absent": "service_date"
+    }
   ],
   "tool_facts": [
-    {"text": "The form runs in your browser and makes the files on your device.", "proof": "src/static/assets/tool.js and the gate_browser.py network check"},
-    {"text": "The files are PDF, Word and Excel, not an e-invoice format.", "proof": "src/static/assets/tool.js functions pdf, docx, xlsx"}
-  ]
+    {
+      "text": "The form runs in your browser and makes the files on your device.",
+      "proof": "src/static/assets/tool.js and the gate_browser.py network check"
+    },
+    {
+      "text": "The files are PDF, Word and Excel, not an e-invoice format.",
+      "proof": "src/static/assets/tool.js functions pdf, docx, xlsx"
+    }
+  ],
+  "locales": {
+    "de": {
+      "not_advice": "Keine Steuer- oder Rechtsberatung.",
+      "honest_line": "Kein Mensch hat diese Seite geprüft.",
+      "app_note": [
+        {
+          "text": "Die InvoiceSnap-App speichert Kunden und frühere Rechnungen.",
+          "file": "src/db/schema.ts",
+          "line": 84,
+          "proof": "export const clients"
+        },
+        {
+          "text": "Sie erfasst Zahlungen, die Sie außerhalb der App erhalten.",
+          "file": "src/features/invoices/recordPayment.ts",
+          "line": 16,
+          "proof": "export function recordPayment"
+        },
+        {
+          "text": "Mit optionaler Online-KI erstellt sie Entwürfe für Angebotspositionen aus einer Auftragsbeschreibung. Sie prüfen jeden Entwurf.",
+          "file": "src/features/invoices/aiEstimate.ts",
+          "line": 65,
+          "proof": "export interface AiPreviewItem"
+        },
+        {
+          "text": "Der kostenlose Tarif umfasst insgesamt 3 Rechnungen und 3 Kostenvoranschläge, nicht pro Monat.",
+          "file": "src/features/paywall/featureGate.ts",
+          "line": 126,
+          "proof": "FREE_INVOICE_LIMIT = 3",
+          "also": [
+            {
+              "file": "src/features/paywall/featureGate.ts",
+              "line": 136,
+              "proof": "FREE_ESTIMATE_LIMIT = 3"
+            }
+          ]
+        },
+        {
+          "text": "Die App bietet 19 Rechnungsdesigns.",
+          "dir": "src/templates/html",
+          "count": 19
+        },
+        {
+          "text": "Tarife und Preise stehen in der App.",
+          "file": "src/features/paywall/offerings.ts",
+          "line": 25,
+          "proof": "MAIN_OFFERING_ID = 'v2'"
+        },
+        {
+          "text": "Das Formular auf dieser Seite enthält Felder, die die App nicht hat, zum Beispiel das Leistungsdatum.",
+          "only_if_field": "svc",
+          "absent_in": "src/db/schema.ts",
+          "absent": "service_date"
+        }
+      ]
+    },
+    "fr": {
+      "not_advice": "Ces informations ne constituent pas un conseil fiscal ou juridique.",
+      "honest_line": "Cette page n’a pas fait l’objet d’une vérification humaine.",
+      "app_note": [
+        {
+          "text": "L’application InvoiceSnap enregistre les clients et les factures précédentes.",
+          "file": "src/db/schema.ts",
+          "line": 84,
+          "proof": "export const clients"
+        },
+        {
+          "text": "Elle enregistre les paiements reçus en dehors de l’application.",
+          "file": "src/features/invoices/recordPayment.ts",
+          "line": 16,
+          "proof": "export function recordPayment"
+        },
+        {
+          "text": "Une IA en ligne facultative propose des lignes de devis à partir d’une description du travail. Vous vérifiez chaque proposition.",
+          "file": "src/features/invoices/aiEstimate.ts",
+          "line": 65,
+          "proof": "export interface AiPreviewItem"
+        },
+        {
+          "text": "L’offre gratuite comprend 3 factures et 3 devis au total, et non par mois.",
+          "file": "src/features/paywall/featureGate.ts",
+          "line": 126,
+          "proof": "FREE_INVOICE_LIMIT = 3",
+          "also": [
+            {
+              "file": "src/features/paywall/featureGate.ts",
+              "line": 136,
+              "proof": "FREE_ESTIMATE_LIMIT = 3"
+            }
+          ]
+        },
+        {
+          "text": "L’application propose 19 présentations de facture.",
+          "dir": "src/templates/html",
+          "count": 19
+        },
+        {
+          "text": "Les offres et les prix figurent dans l’application.",
+          "file": "src/features/paywall/offerings.ts",
+          "line": 25,
+          "proof": "MAIN_OFFERING_ID = 'v2'"
+        },
+        {
+          "text": "Le formulaire de cette page contient des champs absents de l’application, comme la date de prestation.",
+          "only_if_field": "svc",
+          "absent_in": "src/db/schema.ts",
+          "absent": "service_date"
+        }
+      ]
+    },
+    "es": {
+      "not_advice": "Esta información no constituye asesoramiento fiscal ni legal.",
+      "honest_line": "Ninguna persona ha revisado esta página.",
+      "app_note": [
+        {
+          "text": "La app InvoiceSnap guarda los clientes y las facturas anteriores.",
+          "file": "src/db/schema.ts",
+          "line": 84,
+          "proof": "export const clients"
+        },
+        {
+          "text": "Registra los pagos que recibes fuera de la app.",
+          "file": "src/features/invoices/recordPayment.ts",
+          "line": 16,
+          "proof": "export function recordPayment"
+        },
+        {
+          "text": "Una IA en línea opcional propone conceptos de presupuesto a partir de la descripción del trabajo. Tú revisas cada borrador.",
+          "file": "src/features/invoices/aiEstimate.ts",
+          "line": 65,
+          "proof": "export interface AiPreviewItem"
+        },
+        {
+          "text": "El plan gratuito incluye 3 facturas y 3 presupuestos en total, no al mes.",
+          "file": "src/features/paywall/featureGate.ts",
+          "line": 126,
+          "proof": "FREE_INVOICE_LIMIT = 3",
+          "also": [
+            {
+              "file": "src/features/paywall/featureGate.ts",
+              "line": 136,
+              "proof": "FREE_ESTIMATE_LIMIT = 3"
+            }
+          ]
+        },
+        {
+          "text": "La app ofrece 19 diseños de factura.",
+          "dir": "src/templates/html",
+          "count": 19
+        },
+        {
+          "text": "Los planes y precios están en la app.",
+          "file": "src/features/paywall/offerings.ts",
+          "line": 25,
+          "proof": "MAIN_OFFERING_ID = 'v2'"
+        },
+        {
+          "text": "El formulario de esta página tiene campos que no están en la app, como la fecha del servicio.",
+          "only_if_field": "svc",
+          "absent_in": "src/db/schema.ts",
+          "absent": "service_date"
+        }
+      ]
+    },
+    "it": {
+      "not_advice": "Queste informazioni non costituiscono consulenza fiscale o legale.",
+      "honest_line": "Nessuna persona ha verificato questa pagina.",
+      "app_note": [
+        {
+          "text": "L’app InvoiceSnap salva i clienti e le fatture precedenti.",
+          "file": "src/db/schema.ts",
+          "line": 84,
+          "proof": "export const clients"
+        },
+        {
+          "text": "Registra i pagamenti che ricevi al di fuori dell’app.",
+          "file": "src/features/invoices/recordPayment.ts",
+          "line": 16,
+          "proof": "export function recordPayment"
+        },
+        {
+          "text": "Un’IA online facoltativa propone voci di preventivo a partire dalla descrizione del lavoro. Tu verifichi ogni bozza.",
+          "file": "src/features/invoices/aiEstimate.ts",
+          "line": 65,
+          "proof": "export interface AiPreviewItem"
+        },
+        {
+          "text": "Il piano gratuito comprende 3 fatture e 3 preventivi in totale, non al mese.",
+          "file": "src/features/paywall/featureGate.ts",
+          "line": 126,
+          "proof": "FREE_INVOICE_LIMIT = 3",
+          "also": [
+            {
+              "file": "src/features/paywall/featureGate.ts",
+              "line": 136,
+              "proof": "FREE_ESTIMATE_LIMIT = 3"
+            }
+          ]
+        },
+        {
+          "text": "L’app offre 19 modelli grafici di fattura.",
+          "dir": "src/templates/html",
+          "count": 19
+        },
+        {
+          "text": "Piani e prezzi sono indicati nell’app.",
+          "file": "src/features/paywall/offerings.ts",
+          "line": 25,
+          "proof": "MAIN_OFFERING_ID = 'v2'"
+        },
+        {
+          "text": "Il modulo di questa pagina contiene campi assenti nell’app, come la data della prestazione.",
+          "only_if_field": "svc",
+          "absent_in": "src/db/schema.ts",
+          "absent": "service_date"
+        }
+      ]
+    },
+    "nl": {
+      "not_advice": "Dit is geen fiscaal of juridisch advies.",
+      "honest_line": "Deze pagina is niet door een mens gecontroleerd.",
+      "app_note": [
+        {
+          "text": "De InvoiceSnap-app bewaart klanten en eerdere facturen.",
+          "file": "src/db/schema.ts",
+          "line": 84,
+          "proof": "export const clients"
+        },
+        {
+          "text": "De app registreert betalingen die je buiten de app ontvangt.",
+          "file": "src/features/invoices/recordPayment.ts",
+          "line": 16,
+          "proof": "export function recordPayment"
+        },
+        {
+          "text": "Optionele online AI maakt conceptregels voor een offerte op basis van een werkomschrijving. Je controleert elk concept.",
+          "file": "src/features/invoices/aiEstimate.ts",
+          "line": 65,
+          "proof": "export interface AiPreviewItem"
+        },
+        {
+          "text": "Het gratis abonnement omvat in totaal 3 facturen en 3 offertes, niet per maand.",
+          "file": "src/features/paywall/featureGate.ts",
+          "line": 126,
+          "proof": "FREE_INVOICE_LIMIT = 3",
+          "also": [
+            {
+              "file": "src/features/paywall/featureGate.ts",
+              "line": 136,
+              "proof": "FREE_ESTIMATE_LIMIT = 3"
+            }
+          ]
+        },
+        {
+          "text": "De app heeft 19 factuurontwerpen.",
+          "dir": "src/templates/html",
+          "count": 19
+        },
+        {
+          "text": "Abonnementen en prijzen staan in de app.",
+          "file": "src/features/paywall/offerings.ts",
+          "line": 25,
+          "proof": "MAIN_OFFERING_ID = 'v2'"
+        },
+        {
+          "text": "Het formulier op deze pagina heeft velden die de app niet heeft, zoals de datum van de prestatie.",
+          "only_if_field": "svc",
+          "absent_in": "src/db/schema.ts",
+          "absent": "service_date"
+        }
+      ]
+    },
+    "en-GB": {
+      "not_advice": "This is not tax or legal advice.",
+      "honest_line": "No person reviewed this page.",
+      "app_note": [
+        {
+          "text": "The InvoiceSnap app saves customers and past invoices.",
+          "file": "src/db/schema.ts",
+          "line": 84,
+          "proof": "export const clients"
+        },
+        {
+          "text": "It records payments that you get outside the app.",
+          "file": "src/features/invoices/recordPayment.ts",
+          "line": 16,
+          "proof": "export function recordPayment"
+        },
+        {
+          "text": "It drafts quote lines from a job description with optional online AI, and you review each draft.",
+          "file": "src/features/invoices/aiEstimate.ts",
+          "line": 65,
+          "proof": "export interface AiPreviewItem"
+        },
+        {
+          "text": "The free plan has 3 invoices and 3 quotes in total, not per month.",
+          "file": "src/features/paywall/featureGate.ts",
+          "line": 126,
+          "proof": "FREE_INVOICE_LIMIT = 3",
+          "also": [
+            {
+              "file": "src/features/paywall/featureGate.ts",
+              "line": 136,
+              "proof": "FREE_ESTIMATE_LIMIT = 3"
+            }
+          ]
+        },
+        {
+          "text": "The app has 19 invoice designs.",
+          "dir": "src/templates/html",
+          "count": 19
+        },
+        {
+          "text": "Plans and prices are in the app.",
+          "file": "src/features/paywall/offerings.ts",
+          "line": 25,
+          "proof": "MAIN_OFFERING_ID = 'v2'"
+        },
+        {
+          "text": "The form on this page has fields that the app does not have, such as a service date.",
+          "only_if_field": "svc",
+          "absent_in": "src/db/schema.ts",
+          "absent": "service_date"
+        }
+      ]
+    },
+    "en-AU": {
+      "not_advice": "This is not tax or legal advice.",
+      "honest_line": "No person reviewed this page.",
+      "app_note": [
+        {
+          "text": "The InvoiceSnap app saves customers and past invoices.",
+          "file": "src/db/schema.ts",
+          "line": 84,
+          "proof": "export const clients"
+        },
+        {
+          "text": "It records payments that you get outside the app.",
+          "file": "src/features/invoices/recordPayment.ts",
+          "line": 16,
+          "proof": "export function recordPayment"
+        },
+        {
+          "text": "It drafts quote lines from a job description with optional online AI, and you review each draft.",
+          "file": "src/features/invoices/aiEstimate.ts",
+          "line": 65,
+          "proof": "export interface AiPreviewItem"
+        },
+        {
+          "text": "The free plan has 3 invoices and 3 quotes in total, not per month.",
+          "file": "src/features/paywall/featureGate.ts",
+          "line": 126,
+          "proof": "FREE_INVOICE_LIMIT = 3",
+          "also": [
+            {
+              "file": "src/features/paywall/featureGate.ts",
+              "line": 136,
+              "proof": "FREE_ESTIMATE_LIMIT = 3"
+            }
+          ]
+        },
+        {
+          "text": "The app has 19 invoice designs.",
+          "dir": "src/templates/html",
+          "count": 19
+        },
+        {
+          "text": "Plans and prices are in the app.",
+          "file": "src/features/paywall/offerings.ts",
+          "line": 25,
+          "proof": "MAIN_OFFERING_ID = 'v2'"
+        },
+        {
+          "text": "The form on this page has fields that the app does not have, such as a service date.",
+          "only_if_field": "svc",
+          "absent_in": "src/db/schema.ts",
+          "absent": "service_date"
+        }
+      ]
+    },
+    "en-CA": {
+      "not_advice": "This is not tax or legal advice.",
+      "honest_line": "No person reviewed this page.",
+      "app_note": [
+        {
+          "text": "The InvoiceSnap app saves customers and past invoices.",
+          "file": "src/db/schema.ts",
+          "line": 84,
+          "proof": "export const clients"
+        },
+        {
+          "text": "It records payments that you get outside the app.",
+          "file": "src/features/invoices/recordPayment.ts",
+          "line": 16,
+          "proof": "export function recordPayment"
+        },
+        {
+          "text": "It drafts estimate lines from a job description with optional online AI, and you review each draft.",
+          "file": "src/features/invoices/aiEstimate.ts",
+          "line": 65,
+          "proof": "export interface AiPreviewItem"
+        },
+        {
+          "text": "The free plan has 3 invoices and 3 estimates in total, not per month.",
+          "file": "src/features/paywall/featureGate.ts",
+          "line": 126,
+          "proof": "FREE_INVOICE_LIMIT = 3",
+          "also": [
+            {
+              "file": "src/features/paywall/featureGate.ts",
+              "line": 136,
+              "proof": "FREE_ESTIMATE_LIMIT = 3"
+            }
+          ]
+        },
+        {
+          "text": "The app has 19 invoice designs.",
+          "dir": "src/templates/html",
+          "count": 19
+        },
+        {
+          "text": "Plans and prices are in the app.",
+          "file": "src/features/paywall/offerings.ts",
+          "line": 25,
+          "proof": "MAIN_OFFERING_ID = 'v2'"
+        },
+        {
+          "text": "The form on this page has fields that the app does not have, such as a service date.",
+          "only_if_field": "svc",
+          "absent_in": "src/db/schema.ts",
+          "absent": "service_date"
+        }
+      ]
+    }
+  }
 }

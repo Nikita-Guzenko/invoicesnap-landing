@@ -1,0 +1,3797 @@
+{
+ "locale": "nl-NL",
+ "method": "Automated. Each checker model read the fetched source text on its own and did not see the other verdicts. No person reviewed these facts.",
+ "updated": "2026-12-05",
+ "checkers": [
+  "AGY/gemini-4-neon-high",
+  "Codex/gpt-6.1-sol"
+ ],
+ "statements": {
+  "law-04f0144b9490": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "e_invoice: Een digitale factuur moet voldoen aan de fiscale voorwaarden, waaronder instemming van de afnemer. Dit PDF-bestand verstuurt geen gestructureerde e-factuur via Peppol.",
+   "pages": [
+    "data/law/nl-NL.json#e_invoice"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Een digitale factuur moet voldoen aan een extra voorwaarde: uw afnemer moet ermee akkoord gaan dat u digitaal factureert.",
+     "note": "Belastingdienst states fiscal rules and buyer consent; tool.js saves a plain local PDF with no network send."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Een digitale factuur moet voldoen aan een extra voorwaarde: uw afnemer moet ermee akkoord gaan dat u digitaal factureert.",
+     "note": "Official guidance also requires authenticity, content integrity and readability. Implementation downloads a PDF without structured invoice export or Peppol transmission."
+    }
+   ],
+   "source_url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/administratie_bijhouden/facturen_maken/facturen_maken",
+   "also_sources": [
+    "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/038183491b24aeffa19eb5b48fd891b5c0828610/src/static/assets/tool.js"
+   ],
+   "source_fetched": "2026-12-05",
+   "source_sha256": "c69c607ddb40bc6091f9f42f11a085d084b2ef527e345918e242e8b3e4269a74"
+  },
+  "law-3622e0af9192": {
+   "type": "advice",
+   "kind": "law",
+   "claim": "estimate_word_html: Offerte: Leg werkzaamheden, prijs, geldigheidsduur en voorwaarden voor meerwerk vast.",
+   "pages": [
+    "data/law/nl-NL.json#estimate_word_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction on what terms to record in a quote."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions for documenting quotation terms."
+    }
+   ]
+  },
+  "law-5394b5305385": {
+   "type": "advice",
+   "kind": "law",
+   "claim": "required_fields: Controleer de verplichte factuurgegevens voor jouw situatie bij de Belastingdienst.",
+   "pages": [
+    "data/law/nl-NL.json#required_fields"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to check required invoice fields with Belastingdienst."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to consult the authority; no specific invoice requirement stated."
+    }
+   ]
+  },
+  "law-6ccdb4f7941d": {
+   "type": "advice",
+   "kind": "law",
+   "claim": "tax_rate: Vul het btw-tarief in dat bij jouw prestatie en regeling hoort.",
+   "pages": [
+    "data/law/nl-NL.json#tax_rate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to enter the applicable VAT rate."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to enter the applicable VAT rate; no specific rate or rule stated."
+    }
+   ]
+  },
+  "law-b818edf2eede": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "tax_name: Btw",
+   "pages": [
+    "data/law/nl-NL.json#tax_name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Hoe werkt de btw?",
+     "note": "Source confirms the Dutch tax name is btw."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Btw",
+     "note": "The source names the tax Btw."
+    }
+   ],
+   "source_url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/administratie_bijhouden/facturen_maken/uw_facturen_bewaren",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "3b7eb4702d5df26b00c0f47e54a965bc509ed0002e5b0fe53054fd39c49fb320"
+  },
+  "law-d10c49d1f8d4": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "retention: Bewaar facturen in beginsel zeven jaar; voor onroerende zaken en bepaalde bijzondere regelingen geldt tien jaar.",
+   "pages": [
+    "data/law/nl-NL.json#retention"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "U bewaart de facturen 7 jaar. Facturen over onroerende zaken bewaart u 10 jaar.",
+     "note": "Source states 7-year default and 10 years for real estate and Unieregeling/Invoerregeling."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "U bewaart de facturen 7 jaar. Facturen over onroerende zaken bewaart u 10 jaar.",
+     "note": "Seven years generally; ten for property and supplies covered by the Union or Import schemes."
+    }
+   ],
+   "source_url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/administratie_bijhouden/facturen_maken/uw_facturen_bewaren",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "3b7eb4702d5df26b00c0f47e54a965bc509ed0002e5b0fe53054fd39c49fb320"
+  },
+  "prose-02f8b2f97c20": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Subtotaal",
+   "pages": [
+    "data/law/nl-NL.json#ui.net"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form summary label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-03e705d92b6f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "klantnaam",
+   "pages": [
+    "data/law/nl-NL.json#ui.required.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form placeholder or label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-05d759b52d73": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Voorbeeld: Aansluitslang voor koud water",
+   "pages": [
+    "nl-plumbing-invoice#line_items.items[4].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Example line item description for the form; states no price, law, or factual claim."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Example item description; no factual rule or practice asserted."
+    }
+   ]
+  },
+  "prose-091901ea82ed": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Voorbeeld: Afvoer van het oude onderdeel",
+   "pages": [
+    "nl-plumbing-invoice#line_items.items[6].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Example line item description for the form; states no price, law, or factual claim."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Example work description; no factual rule or practice asserted."
+    }
+   ]
+  },
+  "prose-0926fc3f37f2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Controleer dit getal: {value}",
+   "pages": [
+    "data/law/nl-NL.json#ui.bad_number"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form validation label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-0ba0fd826dd4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Materiaal en kosten",
+   "pages": [
+    "data/law/nl-NL.json#ui.parts_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form summary label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-0ef6ec226337": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Alles",
+   "pages": [
+    "data/law/nl-NL.json#ui.fields.taxOn_all"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form option label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-121f27e2da12": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Kosten bij te late betaling",
+   "pages": [
+    "data/law/nl-NL.json#ui.late_fee"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for late payment fees; states no law or authority requirement."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label; no fee amount or legal requirement asserted."
+    }
+   ]
+  },
+  "prose-16998654ab5d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Regel toevoegen",
+   "pages": [
+    "data/law/nl-NL.json#ui.buttons.add"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form button label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-1787d3521fad": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Dit is een andere fictieve klus; de bedragen zijn alleen rekenvoorbeelden.",
+   "pages": [
+    "nl-plumbing-invoice#example.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes the second fictional example on the page."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes a fictional calculation example."
+    }
+   ]
+  },
+  "prose-1963a02ed40c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Voorbeeld van je document",
+   "pages": [
+    "data/law/nl-NL.json#ui.preview"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form preview label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-19b2d60ba5fb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Opdrachtgever",
+   "pages": [
+    "data/law/nl-NL.json#ui.fieldsets.client"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-1b4080778c20": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Openstaand bedrag",
+   "pages": [
+    "data/law/nl-NL.json#ui.balance_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-1c9e9469d816": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Lege PDF",
+   "pages": [
+    "data/law/nl-NL.json#ui.buttons.blank"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form button label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-218dd561c7b3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Controleer voor verzending",
+   "pages": [
+    "nl-invoice-generator#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Heading instructing the reader to review before sending."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to check before sending."
+    }
+   ]
+  },
+  "prose-231cd17805b7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "InvoiceSnap export code",
+   "pages": [
+    "nl-estimate-generator#source.product-browser-exports.short",
+    "nl-invoice-generator#source.product-browser-exports.short",
+    "nl-plumbing-invoice#source.product-browser-exports.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Title of a cited source; states no rule."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source title stating no rule."
+    }
+   ]
+  },
+  "prose-244210e48437": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "project",
+   "pages": [
+    "data/law/nl-NL.json#ui.required.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form placeholder or label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-2446c14343b1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Mag ik een richtbedrag als vaste prijs gebruiken? Controleer eerst de bereikbaarheid en benodigde onderdelen. Vergelijk de voorwaarden met de bron en leg de prijsafspraak vast.",
+   "pages": [
+    "nl-plumbing-invoice#faq[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Question followed by instructions to check site details, compare conditions, and record a price agreement."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Question followed by checking instructions; no legal or business-practice claim."
+    }
+   ]
+  },
+  "prose-251d3c524746": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Splits uren, werkzaamheden en materialen voor een verbouwing of zelfstandige opdracht. De voorbeeldbedragen laten alleen de berekening zien en zijn geen advies over marktprijzen.",
+   "pages": [
+    "nl-invoice-generator#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to split items plus disclaimer about demo amounts."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions and explanation of illustrative amounts."
+    }
+   ]
+  },
+  "prose-2741aa5c2161": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "De belangrijkste velden zijn ingevuld.",
+   "pages": [
+    "data/law/nl-NL.json#ui.complete"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form status message label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form status label."
+    }
+   ]
+  },
+  "prose-2c0d73b4a80c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Totaal te betalen",
+   "pages": [
+    "data/law/nl-NL.json#ui.gross"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form summary label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label; no amount specified."
+    }
+   ]
+  },
+  "prose-2dc91440f411": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Voorbeeldstraat 12, 1012 AB Amsterdam",
+   "pages": [
+    "nl-estimate-generator#form.sample.bizAddr",
+    "nl-invoice-generator#form.sample.bizAddr",
+    "nl-plumbing-invoice#form.sample.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample address."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample."
+    }
+   ]
+  },
+  "prose-302191016c37": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Geschat totaal",
+   "pages": [
+    "data/law/nl-NL.json#ui.estimate_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-305c7f0cdd94": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Belast",
+   "pages": [
+    "data/law/nl-NL.json#ui.taxed"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-309dd69bf7b9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Een factuur maken",
+   "pages": [
+    "nl-invoice-generator#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page heading describing the tool."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page heading."
+    }
+   ]
+  },
+  "prose-3226487fd5d1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "De PDF kan deze tekens niet afdrukken: {chars}. Gebruik Word of Excel voor deze tekst.",
+   "pages": [
+    "data/law/nl-NL.json#ui.pdf_lost"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form warning describing PDF character limitations and export instructions."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form message describing a PDF limitation and giving instructions."
+    }
+   ]
+  },
+  "prose-343948395cfa": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Vergelijk de bedragen met de gekoppelde bron. Controleer btw, materiaal, voorrijkosten en werkzaamheden voordat je een prijs afspreekt.",
+   "pages": [
+    "nl-plumbing-invoice#line_items.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions advising the reader to compare amounts and check items before agreeing on a price."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions to compare amounts and check costs before agreeing on a price."
+    }
+   ]
+  },
+  "prose-366d5bbfa99c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Factureren en administratie bewaren",
+   "pages": [
+    "nl-plumbing-invoice#rules.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading about invoicing and record keeping."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading without a retention rule."
+    }
+   ]
+  },
+  "prose-37406b52ac5b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "nummer",
+   "pages": [
+    "data/law/nl-NL.json#ui.required.no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-37888f956576": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Factuurdatum",
+   "pages": [
+    "data/law/nl-NL.json#ui.inv_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-37c95b0704ff": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Aanbetaling in %",
+   "pages": [
+    "data/law/nl-NL.json#ui.fields.depositPct"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label; no deposit percentage specified."
+    }
+   ]
+  },
+  "prose-39a323cb18db": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Btw",
+   "pages": [
+    "data/law/nl-NL.json#ui.taxLine"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label; no tax rule stated."
+    }
+   ]
+  },
+  "prose-3b73e8db533e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Vul het toepasselijke btw-tarief in. Controleer je btw-regeling en eventuele vrijstellingen.",
+   "pages": [
+    "data/law/nl-NL.json#ui.tax_hint"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form helper instruction to enter applicable VAT rate."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions to check applicable VAT treatment; no specific rule or rate stated."
+    }
+   ]
+  },
+  "prose-3c1eff509ce7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Betaaltermijn (dagen)",
+   "pages": [
+    "data/law/nl-NL.json#ui.fields.dueDays"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label; no payment deadline specified."
+    }
+   ]
+  },
+  "prose-3e5d30c539ce": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Voorbeeld: Afdichtring voor de afvoer",
+   "pages": [
+    "nl-plumbing-invoice#line_items.items[5].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Example line item description for the form; states no price, law, or factual claim."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Example item description; no factual rule or practice asserted."
+    }
+   ]
+  },
+  "prose-43298510654d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Geplande start",
+   "pages": [
+    "data/law/nl-NL.json#ui.start_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-43599f5e9062": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Lekkende wartel vervangen en waterafvoer testen",
+   "pages": [
+    "nl-plumbing-invoice#example.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample line item."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample."
+    }
+   ]
+  },
+  "prose-43930114103b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Je bedrijf",
+   "pages": [
+    "data/law/nl-NL.json#ui.your_biz"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form section label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-43b31dffddd5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Maak de factuur",
+   "pages": [
+    "nl-estimate-generator#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Action heading or link to create the invoice."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to create an invoice."
+    }
+   ]
+  },
+  "prose-474497faa90a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Materiaal voor de opdracht",
+   "pages": [
+    "nl-estimate-generator#form.sample.items[1].d",
+    "nl-invoice-generator#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample material line item."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample."
+    }
+   ]
+  },
+  "prose-4a0926fca0ce": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Maak de verwachtingen bespreekbaar",
+   "pages": [
+    "nl-estimate-generator#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading with general advice."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to discuss expectations."
+    }
+   ]
+  },
+  "prose-4cf08caadd96": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Vervaldatum",
+   "pages": [
+    "data/law/nl-NL.json#ui.due_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-4e99b365d246": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Toegevoegd",
+   "pages": [
+    "data/law/nl-NL.json#ui.added"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form status label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-505e43d24ae2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tweede voorbeeld: kleine lekkage bij de wastafel",
+   "pages": [
+    "nl-plumbing-invoice#example.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Heading introducing the second fictional example."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Heading for a fictional example."
+    }
+   ]
+  },
+  "prose-541b3b3b2c5e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Betaalwijze",
+   "pages": [
+    "data/law/nl-NL.json#ui.fields.pay"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-569d97c2c152": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Telefoon of e-mail",
+   "pages": [
+    "data/law/nl-NL.json#ui.fields.bizContact"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-57fa1b4fd950": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Betalen voor",
+   "pages": [
+    "data/law/nl-NL.json#ui.pay_by"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label; no deadline specified."
+    }
+   ]
+  },
+  "prose-5a940875eeaa": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Akkoord door: ______________________ Datum: ____________",
+   "pages": [
+    "data/law/nl-NL.json#ui.accept_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for signature and date."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-5c11d6da6b18": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Loop de geplande stappen samen met je opdrachtgever na. Noteer welke ruimten en onderdelen bij de opdracht horen en wie de voorbereiding verzorgt. Houd een mogelijke uitbreiding apart van de werkzaamheden die je nu aanbiedt. Kun je een onderdeel pas na demontage beoordelen, leg die aanname dan vooraf vast. Beschrijf hoe je een aangepaste prijs zult bespreken. Bewaar de verstuurde versie met een herkenbare datum of nummer. Maak bij latere wijzigingen zichtbaar welke werkzaamheden zijn toegevoegd en welke afspraken zijn aangepast.",
+   "pages": [
+    "nl-estimate-generator#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Practical instructions for documenting scope, assumptions, and changes."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions for discussing, recording and updating project agreements."
+    }
+   ]
+  },
+  "prose-61dd5f3a3976": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Gegevens van de uitgevoerde klus",
+   "pages": [
+    "nl-plumbing-invoice#must_show.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading for completed job details."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading."
+    }
+   ]
+  },
+  "prose-61e4ad50bfd0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Bedrag",
+   "pages": [
+    "data/law/nl-NL.json#ui.amount"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-629e7750ee30": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Btw-identificatienummer / KVK-nummer",
+   "pages": [
+    "data/law/nl-NL.json#ui.fields.bizId"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label naming VAT/KVK number input."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label; no registration requirement stated."
+    }
+   ]
+  },
+  "prose-62fc079408ef": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Totaal",
+   "pages": [
+    "data/law/nl-NL.json#ui.total_small"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form summary label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-644295bedc28": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Nog nodig",
+   "pages": [
+    "data/law/nl-NL.json#ui.missing"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form status label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-64b8e393a61a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Toepassen op",
+   "pages": [
+    "data/law/nl-NL.json#ui.fields.taxOn"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-68db68e49cd7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Uitvoerdatum: Noteer wanneer het werk is gedaan.",
+   "pages": [
+    "nl-plumbing-invoice#must_show[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Explains the execution date field with an instruction."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction for completing the execution date field."
+    }
+   ]
+  },
+  "prose-6bab7659cffa": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "PDF downloaden",
+   "pages": [
+    "data/law/nl-NL.json#ui.buttons.pdf"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form export button label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-6ded9573768f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Een offerte maken | InvoiceSnap",
+   "pages": [
+    "nl-estimate-generator#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page title describing the quote generator."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page title."
+    }
+   ]
+  },
+  "prose-7102f58320fa": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Omschrijving",
+   "pages": [
+    "data/law/nl-NL.json#ui.desc"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-72d295534396": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Maak een loodgietersfactuur met werkzaamheden en materialen. Nederlandse prijsbronnen, bewaarregels en downloads in PDF, Word en Excel.",
+   "pages": [
+    "nl-plumbing-invoice#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes the page contents and download formats."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions and description of page contents."
+    }
+   ]
+  },
+  "prose-74ab197ca406": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Werklocatie, indien anders",
+   "pages": [
+    "data/law/nl-NL.json#ui.fields.siteAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-77b5413884e7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Plumbing price guide: nl-NL",
+   "pages": [
+    "nl-plumbing-invoice#source.prices-nl-NL.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Title of a cited source without stating a rule."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source title without a rule."
+    }
+   ]
+  },
+  "prose-79a0590fa248": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Materialen en montage: Splits geleverde onderdelen en werkzaamheden.",
+   "pages": [
+    "nl-plumbing-invoice#must_show[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction explaining how to split parts and labor."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to separate parts and work."
+    }
+   ]
+  },
+  "prose-7e77e3d4baf0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Werklocatie",
+   "pages": [
+    "data/law/nl-NL.json#ui.service_at"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-805363c9d5a0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Naam",
+   "pages": [
+    "data/law/nl-NL.json#ui.fields.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-817b5be91168": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Offertedatum",
+   "pages": [
+    "data/law/nl-NL.json#ui.est_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-893f658600d0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Loodgietersklussen met Nederlandse richtbedragen",
+   "pages": [
+    "nl-plumbing-invoice#line_items.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading describing the price guide table."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading without specific amounts or rates."
+    }
+   ]
+  },
+  "prose-8cd1c514a902": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Leg de werkzaamheden en je eigen prijzen vast. Controleer het voorbeeld en download het bestand voor je klant.",
+   "pages": [
+    "nl-estimate-generator#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions on filling out and downloading the quote."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions for preparing and downloading a quotation."
+    }
+   ]
+  },
+  "prose-8fa9b41510e6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Een factuur maken. Gratis, zonder account. PDF, Word en Excel. EUR, A4. Je ingevulde gegevens blijven in je browser.",
+   "pages": [
+    "nl-invoice-generator#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes the page features, formats, and browser storage."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes the page and its features."
+    }
+   ]
+  },
+  "prose-9122f424fc59": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "OFFERTE VOOR",
+   "pages": [
+    "data/law/nl-NL.json#ui.prepared_for"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form section label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-9656fe283455": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "NL official invoice guidance (2)",
+   "pages": [
+    "nl-estimate-generator#source.law-nl-NL-2.name",
+    "nl-invoice-generator#source.law-nl-NL-2.name",
+    "nl-plumbing-invoice#source.law-nl-NL-2.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Title of a cited source without stating a rule."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source title without a rule."
+    }
+   ]
+  },
+  "prose-98b432273bed": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Afgesproken werkzaamheden",
+   "pages": [
+    "nl-estimate-generator#form.sample.items[0].d",
+    "nl-invoice-generator#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample line item description."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample."
+    }
+   ]
+  },
+  "prose-98c1eb4ee934": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Word",
+   "pages": [
+    "data/law/nl-NL.json#ui.buttons.docx"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form export button label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-9baaaed73530": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Vermeld werkzaamheden en materialen die niet zijn inbegrepen.",
+   "pages": [
+    "nl-estimate-generator#form.sample.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample instruction to list excluded work and materials; states no legal requirement."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Invented form sample giving an instruction."
+    }
+   ]
+  },
+  "prose-a003101c300e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "www.homedeal.nl",
+   "pages": [
+    "nl-plumbing-invoice#source.prices-nl-NL.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Domain name of a cited source without stating a rule."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source name without a rule."
+    }
+   ]
+  },
+  "prose-a00bea543a70": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Adres",
+   "pages": [
+    "data/law/nl-NL.json#ui.fields.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-a046c46486a4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Aansluitslangen controleren op lekkage",
+   "pages": [
+    "nl-plumbing-invoice#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample line item."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample."
+    }
+   ]
+  },
+  "prose-a474c494265c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Offertenummer",
+   "pages": [
+    "data/law/nl-NL.json#ui.est_no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-a5477f1a0524": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Modelstraat 8, 1013 AB Amsterdam",
+   "pages": [
+    "nl-estimate-generator#form.sample.custAddr",
+    "nl-invoice-generator#form.sample.custAddr",
+    "nl-plumbing-invoice#form.sample.custAddr",
+    "nl-plumbing-invoice#form.sample.siteAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample address."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample."
+    }
+   ]
+  },
+  "prose-a5a6db17e16c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Een factuur maken | InvoiceSnap",
+   "pages": [
+    "nl-invoice-generator#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page title describing the invoice generator."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page title."
+    }
+   ]
+  },
+  "prose-a88f54e2e97e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Voorwaarden",
+   "pages": [
+    "data/law/nl-NL.json#ui.fieldsets.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form section label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-ab3f39384f74": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Een offerte maken",
+   "pages": [
+    "nl-estimate-generator#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page heading describing the tool."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page heading."
+    }
+   ]
+  },
+  "prose-ad4679a9e1c4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Omschrijf wat je uitvoert, wat buiten de prijs valt en tot wanneer de offerte geldig is. Leg meerwerk vast voordat je eraan begint.",
+   "pages": [
+    "nl-estimate-generator#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions on what to include in a quote."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions for documenting scope, validity and additional work."
+    }
+   ]
+  },
+  "prose-af175d4f8dc4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "FACTUUR",
+   "pages": [
+    "data/law/nl-NL.json#ui.title_invoice"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form document title label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-b0dd64239e69": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "FACTUUR AAN",
+   "pages": [
+    "data/law/nl-NL.json#ui.bill_to"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form section label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-b0f5184c7276": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "InvoiceSnap browser export implementation",
+   "pages": [
+    "nl-estimate-generator#source.product-browser-exports.name",
+    "nl-invoice-generator#source.product-browser-exports.name",
+    "nl-plumbing-invoice#source.product-browser-exports.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Title of a cited source; states no rule."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source title stating no rule."
+    }
+   ]
+  },
+  "prose-b14f28eb2c2e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Betalingsvoorwaarden volgens afspraak.",
+   "pages": [
+    "nl-estimate-generator#form.sample.terms",
+    "nl-invoice-generator#form.sample.terms",
+    "nl-plumbing-invoice#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample payment terms text."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample."
+    }
+   ]
+  },
+  "prose-b2ed781eaa90": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Vul de gegevens in die voor jouw onderneming en opdracht nodig zijn. Deze PDF is geen gestructureerde e-factuur en wordt niet via Peppol verstuurd. Controleer de eisen van je opdrachtgever.",
+   "pages": [
+    "nl-invoice-generator#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "tool.js saves a plain visual PDF-1.4 blob locally, with no structured XML or network transmission (no Peppol)."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "if(kind==='pdf')save(pdf(d),base+'.pdf');",
+     "note": "Implementation creates and downloads a presentation PDF; it contains no structured invoice export or Peppol transmission."
+    }
+   ],
+   "source_url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/administratie_bijhouden/facturen_maken/facturen_maken",
+   "also_sources": [
+    "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/038183491b24aeffa19eb5b48fd891b5c0828610/src/static/assets/tool.js"
+   ],
+   "source_fetched": "2026-12-05",
+   "source_sha256": "c69c607ddb40bc6091f9f42f11a085d084b2ef527e345918e242e8b3e4269a74"
+  },
+  "prose-b619d7ddddc6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Niet inbegrepen",
+   "pages": [
+    "data/law/nl-NL.json#ui.fields.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-b61faee8a794": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Geldigheidsduur (dagen)",
+   "pages": [
+    "data/law/nl-NL.json#ui.fields.validDays"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for validity period in days; states no law or authority requirement."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label; no mandatory validity period asserted."
+    }
+   ]
+  },
+  "prose-b7294c8a072b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Al betaald",
+   "pages": [
+    "data/law/nl-NL.json#ui.paid_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-b840e5d48352": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Hoe vermeld ik meerwerk? Omschrijf de extra klus en de afgesproken prijs op een aparte regel. Bewaar de bevestiging van de opdrachtgever bij je administratie.",
+   "pages": [
+    "nl-plumbing-invoice#faq[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "FAQ giving instructions on listing and keeping confirmation of extra work."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions for documenting additional work and keeping confirmation."
+    }
+   ]
+  },
+  "prose-b85b4535d5ab": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Aanbetaling bij aanvang",
+   "pages": [
+    "data/law/nl-NL.json#ui.deposit_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-b94e5045c092": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Eenheidsprijs",
+   "pages": [
+    "data/law/nl-NL.json#ui.price"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form column label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label; no price specified."
+    }
+   ]
+  },
+  "prose-ba31188f8190": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Werk",
+   "pages": [
+    "data/law/nl-NL.json#ui.fieldsets.lines_plain"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form section label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-ba9eb96f872c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Waarom je dit invult",
+   "pages": [
+    "nl-plumbing-invoice#must_show.why_label"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading introducing field explanations."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading about field usefulness."
+    }
+   ]
+  },
+  "prose-bb0ef75e7d0b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Toevoegen",
+   "pages": [
+    "data/law/nl-NL.json#ui.buttons.add_item"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form button label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-bcc7a87de2fa": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Gebruiksrechten",
+   "pages": [
+    "data/law/nl-NL.json#ui.rights"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label; no licensing rule stated."
+    }
+   ]
+  },
+  "prose-bd89224ce9a6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Arbeid",
+   "pages": [
+    "data/law/nl-NL.json#ui.labor"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form option label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-bdc126acb4b8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Afspraken in de offerte",
+   "pages": [
+    "nl-estimate-generator#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading for quote agreements."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading."
+    }
+   ]
+  },
+  "prose-bfb20849b816": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Keukenkraan aansluiten op bestaande stopkranen",
+   "pages": [
+    "nl-plumbing-invoice#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample line item."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample."
+    }
+   ]
+  },
+  "prose-bfcd4dc33b13": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Afvoerverbinding onder badkamerwastafel afdichten",
+   "pages": [
+    "nl-plumbing-invoice#example.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample line item."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample."
+    }
+   ]
+  },
+  "prose-c1279c183f54": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Een offerte maken. Gratis, zonder account. PDF, Word en Excel. EUR, A4. Je ingevulde gegevens blijven in je browser.",
+   "pages": [
+    "nl-estimate-generator#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes the page features, formats, and local browser storage."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes the page and its features."
+    }
+   ]
+  },
+  "prose-c1d94f836ce7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Factuurnummer",
+   "pages": [
+    "data/law/nl-NL.json#ui.inv_no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-c26b6610cfa6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "een regel",
+   "pages": [
+    "data/law/nl-NL.json#ui.required.items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-ca84ed1fd213": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Project of bestelnummer",
+   "pages": [
+    "data/law/nl-NL.json#ui.fields.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-ce202f8f8232": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Factuuradres",
+   "pages": [
+    "data/law/nl-NL.json#ui.fields.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-cea220435759": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "PDF, Word en Excel",
+   "pages": [
+    "nl-invoice-generator#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Lists available download formats of the page."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Lists document formats."
+    }
+   ]
+  },
+  "prose-d2f6dc1153a9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "NL official invoice guidance (1)",
+   "pages": [
+    "nl-estimate-generator#source.law-nl-NL-1.name",
+    "nl-invoice-generator#source.law-nl-NL-1.name",
+    "nl-plumbing-invoice#source.law-nl-NL-1.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Title of a cited source without stating a rule."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source title without a rule."
+    }
+   ]
+  },
+  "prose-d3b4bbac4a04": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Opmerkingen",
+   "pages": [
+    "data/law/nl-NL.json#ui.fields.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-d3d3f857c72e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Geldig tot",
+   "pages": [
+    "data/law/nl-NL.json#ui.valid_until"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label; no validity deadline specified."
+    }
+   ]
+  },
+  "prose-d490c0950b53": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Maak een factuur voor het uitgevoerde werk. Vul je werkzaamheden, materialen, betaalgegevens en toepasselijke btw in.",
+   "pages": [
+    "nl-invoice-generator#lede",
+    "nl-plumbing-invoice#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions to the reader on filling out the invoice form; states no law or rate."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions to create and complete an invoice; no tax rule is asserted."
+    }
+   ]
+  },
+  "prose-d684411121d8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Beschrijf de werkzaamheden binnen de offerte.",
+   "pages": [
+    "nl-estimate-generator#form.sample.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample instruction to describe work in a quote; states no law or authority requirement."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Invented form sample giving an instruction."
+    }
+   ]
+  },
+  "prose-d6a019916e4f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Prestatiedatum",
+   "pages": [
+    "data/law/nl-NL.json#ui.service_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-d7671105ef10": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Arbeidskosten",
+   "pages": [
+    "data/law/nl-NL.json#ui.labor_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form summary label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-d8cd2672c1ee": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Materiaal en arbeid",
+   "pages": [
+    "data/law/nl-NL.json#ui.fieldsets.lines"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form option label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-da77f57f81ae": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Voorbeeldgegevens zijn ingevuld. Pas ze aan je opdracht aan.",
+   "pages": [
+    "data/law/nl-NL.json#ui.sample_hint"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form helper label instructing user to edit sample data."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form status message and instruction."
+    }
+   ]
+  },
+  "prose-dd3352ca6d78": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Werkzaamheden",
+   "pages": [
+    "data/law/nl-NL.json#ui.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-dd6647626db9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Maak onderscheid tussen de locatie van de klus, het factuuradres en de vervangen onderdelen. Vermeld eventuele extra werkzaamheden apart van de oorspronkelijke opdracht.",
+   "pages": [
+    "nl-plumbing-invoice#must_show.intro"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions on organizing job details and extra work."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions for recording job details and additional work."
+    }
+   ]
+  },
+  "prose-deb9799d5efb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Formulier wissen",
+   "pages": [
+    "data/law/nl-NL.json#ui.buttons.clear"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form button label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-df0d03131856": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "materiaal",
+   "pages": [
+    "data/law/nl-NL.json#ui.parts_short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form option label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-dfb2f4e639fb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Voorbeeld: Werkplek afdekken en opruimen",
+   "pages": [
+    "nl-plumbing-invoice#line_items.items[7].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Example line item description for the form; states no price, law, or factual claim."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Example work description; no factual rule or practice asserted."
+    }
+   ]
+  },
+  "prose-e37c53d26bf9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "OFFERTE",
+   "pages": [
+    "data/law/nl-NL.json#ui.title_estimate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form document title label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-e6e4a7bc1684": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Soort",
+   "pages": [
+    "data/law/nl-NL.json#ui.kind"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-e6edc9a46d90": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Eenheid",
+   "pages": [
+    "data/law/nl-NL.json#ui.unit"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form column label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-e80caef8d0ec": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "EUR · A4 · btw. Je ingevulde gegevens blijven in je browser.",
+   "pages": [
+    "nl-invoice-generator#body[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes form defaults and local browser data storage."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes form settings and browser storage."
+    }
+   ]
+  },
+  "prose-e82f3fa07351": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Klusadres: Laat zien op welke woning de rekening betrekking heeft.",
+   "pages": [
+    "nl-plumbing-invoice#must_show[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Explains why the job address field is useful."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Explains the job address field's purpose."
+    }
+   ]
+  },
+  "prose-e897d606b85d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Maak een offerte: Een offerte maken",
+   "pages": [
+    "nl-invoice-generator#body[6]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Navigation link to the quote page."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction and page link title."
+    }
+   ]
+  },
+  "prose-eaa7081999d9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tarief in %",
+   "pages": [
+    "data/law/nl-NL.json#ui.fields.rate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label; no rate specified."
+    }
+   ]
+  },
+  "prose-eb08c5becce5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Factuurvoorbeeld voor de loodgieter",
+   "pages": [
+    "nl-plumbing-invoice#title",
+    "nl-plumbing-invoice#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Heading describing the plumber invoice example page."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page heading."
+    }
+   ]
+  },
+  "prose-f4e167de3285": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "bedrijfsnaam",
+   "pages": [
+    "data/law/nl-NL.json#ui.required.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-f517360a1c6c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Aanbetaling: Maak duidelijk wat de klant al heeft betaald.",
+   "pages": [
+    "nl-plumbing-invoice#must_show[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Explains why the deposit field is useful."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Explains the deposit field's purpose."
+    }
+   ]
+  },
+  "prose-f5259fbfbce9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Datum",
+   "pages": [
+    "data/law/nl-NL.json#ui.fields.date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-f52e5af90040": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Vragen over een loodgietersfactuur",
+   "pages": [
+    "nl-plumbing-invoice#faq_heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "FAQ section heading."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading."
+    }
+   ]
+  },
+  "prose-f767fc1e274e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Klant",
+   "pages": [
+    "data/law/nl-NL.json#ui.fieldsets.customer"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-f8de9a847999": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Belastingdienst",
+   "pages": [
+    "nl-estimate-generator#source.law-nl-NL-1.short",
+    "nl-estimate-generator#source.law-nl-NL-2.short",
+    "nl-invoice-generator#source.law-nl-NL-1.short",
+    "nl-invoice-generator#source.law-nl-NL-2.short",
+    "nl-plumbing-invoice#source.law-nl-NL-2.short",
+    "nl-plumbing-invoice#source.law-nl-NL-1.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Name of a cited source without stating a rule."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source name without a rule."
+    }
+   ]
+  },
+  "prose-faba1e00af8e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Excel",
+   "pages": [
+    "data/law/nl-NL.json#ui.buttons.xlsx"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form export button label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-fb66b4626e7b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Aantal",
+   "pages": [
+    "data/law/nl-NL.json#ui.qty"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form column label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-fba76a1657df": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Deze regel verwijderen",
+   "pages": [
+    "data/law/nl-NL.json#ui.remove"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form button label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-fbb3d3f90f1c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Materiaal / kosten",
+   "pages": [
+    "data/law/nl-NL.json#ui.material"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-fcaebe55ec0e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Alleen materiaal",
+   "pages": [
+    "data/law/nl-NL.json#ui.fields.taxOn_parts"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form option label."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-fcc3e40fde3a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Voor zzp’ers en kleine bedrijven",
+   "pages": [
+    "nl-invoice-generator#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes the intended users of the page."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes the intended page audience."
+    }
+   ]
+  },
+  "range-486254b12723": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Sifon vervangen (Nederland; controleer btw, materiaal en voorrijkosten; kleine klus): EUR 60-EUR 90 per klus (column: EUR per klus · Nederland · controleer btw en inbegrepen kosten)",
+   "pages": [
+    "nl-plumbing-invoice#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Sifon vervangen: ± € 60 – € 90",
+     "note": "Matches small-project range of EUR 60-90 per job on Homedeal.nl."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Sifon vervangen: ± € 60 – € 90",
+     "note": "The small-project section gives this range; checking included costs is an instruction."
+    }
+   ],
+   "source_url": "https://www.homedeal.nl/loodgieter/loodgieter-kosten/",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "b68692e398066666e6602b3c2c65c23b073f06243851f5c1a98b486cc20f86ad"
+  },
+  "range-b4e7d1d86572": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Wasmachineaansluiting maken (Nederland; controleer btw, materiaal en voorrijkosten; middelgrote klus): EUR 100-EUR 200 per klus (column: EUR per klus · Nederland · controleer btw en inbegrepen kosten)",
+   "pages": [
+    "nl-plumbing-invoice#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Wasmachineaansluiting maken: ± € 100 – € 200",
+     "note": "Matches medium-project range of EUR 100-200 per job on Homedeal.nl."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Wasmachineaansluiting maken: ± € 100 – € 200",
+     "note": "The medium-project section gives this range; checking included costs is an instruction."
+    }
+   ],
+   "source_url": "https://www.homedeal.nl/loodgieter/loodgieter-kosten/",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "b68692e398066666e6602b3c2c65c23b073f06243851f5c1a98b486cc20f86ad"
+  },
+  "range-b8bf952b7fb4": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Afvoer ontstoppen (Nederland; controleer btw, materiaal en voorrijkosten; kleine klus, geen groot project): EUR 85-EUR 125 per klus (column: EUR per klus · Nederland · controleer btw en inbegrepen kosten)",
+   "pages": [
+    "nl-plumbing-invoice#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Afvoer ontstoppen: ± € 85 – € 125",
+     "note": "Matches small-project range of EUR 85-125 per job on Homedeal.nl."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Afvoer ontstoppen: ± € 85 – € 125",
+     "note": "The small-project section matches; the separate general project table gives a different range."
+    }
+   ],
+   "source_url": "https://www.homedeal.nl/loodgieter/loodgieter-kosten/",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "b68692e398066666e6602b3c2c65c23b073f06243851f5c1a98b486cc20f86ad"
+  },
+  "range-f6d3d8b0e262": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Kraan vervangen (Nederland; controleer btw, materiaal en voorrijkosten; kleine klus): EUR 75-EUR 100 per klus (column: EUR per klus · Nederland · controleer btw en inbegrepen kosten)",
+   "pages": [
+    "nl-plumbing-invoice#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Kraan vervangen: ± € 75 – € 100",
+     "note": "Matches small-project range of EUR 75-100 per job on Homedeal.nl."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Kraan vervangen: ± € 75 – € 100",
+     "note": "The small-project section gives this range; checking included costs is an instruction."
+    }
+   ],
+   "source_url": "https://www.homedeal.nl/loodgieter/loodgieter-kosten/",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "b68692e398066666e6602b3c2c65c23b073f06243851f5c1a98b486cc20f86ad"
+  },
+  "rule-30c303c41f05": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Bewaartermijn. Bewaar facturen in beginsel zeven jaar; voor onroerende zaken en bepaalde bijzondere regelingen geldt tien jaar.",
+   "pages": [
+    "nl-plumbing-invoice#rules[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "U bewaart de facturen 7 jaar. Facturen over onroerende zaken bewaart u 10 jaar.",
+     "note": "Source states 7-year default and 10 years for real estate and Unieregeling/Invoerregeling."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "U bewaart de facturen 7 jaar. Facturen over onroerende zaken bewaart u 10 jaar.",
+     "note": "Seven years generally; ten for property and supplies covered by the Union or Import schemes."
+    }
+   ],
+   "source_url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/administratie_bijhouden/facturen_maken/uw_facturen_bewaren",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "3b7eb4702d5df26b00c0f47e54a965bc509ed0002e5b0fe53054fd39c49fb320"
+  },
+  "rule-438fbaf3a7b2": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Factuurgegevens. Vermeld de verplichte gegevens op de factuur. Voor digitaal factureren moet de afnemer instemmen.",
+   "pages": [
+    "nl-plumbing-invoice#rules[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Een digitale factuur moet voldoen aan een extra voorwaarde: uw afnemer moet ermee akkoord gaan dat u digitaal factureert.",
+     "note": "Source requires mandatory invoice details and recipient consent for digital invoicing."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Een digitale factuur moet voldoen aan een extra voorwaarde: uw afnemer moet ermee akkoord gaan dat u digitaal factureert.",
+     "note": "The source requires mandatory invoice details and recipient agreement for digital invoicing."
+    }
+   ],
+   "source_url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/administratie_bijhouden/facturen_maken/facturen_maken",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "c69c607ddb40bc6091f9f42f11a085d084b2ef527e345918e242e8b3e4269a74"
+  },
+  "rule-7b9d259e26f9": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Digitale factuur. Een digitale factuur moet voldoen aan de fiscale voorwaarden, waaronder instemming van de afnemer. Dit PDF-bestand verstuurt geen gestructureerde e-factuur via Peppol.",
+   "pages": [
+    "nl-plumbing-invoice#rules[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Een digitale factuur moet voldoen aan een extra voorwaarde: uw afnemer moet ermee akkoord gaan dat u digitaal factureert.",
+     "note": "Belastingdienst states fiscal rules and buyer consent; tool.js saves a plain local PDF with no network send."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Een digitale factuur moet voldoen aan een extra voorwaarde: uw afnemer moet ermee akkoord gaan dat u digitaal factureert.",
+     "note": "Official guidance also requires authenticity, content integrity and readability. Implementation downloads a PDF without structured invoice export or Peppol transmission."
+    }
+   ],
+   "source_url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/administratie_bijhouden/facturen_maken/facturen_maken",
+   "also_sources": [
+    "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/038183491b24aeffa19eb5b48fd891b5c0828610/src/static/assets/tool.js"
+   ],
+   "source_fetched": "2026-12-05",
+   "source_sha256": "c69c607ddb40bc6091f9f42f11a085d084b2ef527e345918e242e8b3e4269a74"
+  }
+ }
+}

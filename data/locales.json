@@ -1,41 +1,444 @@
 {
-  "en": {"prefix": "", "dir": "ltr", "name": "English", "app_locale": "en-US", "ui": {"home": "Home", "privacy": "Privacy", "terms": "Terms", "support": "Support", "languages": "Languages", "get_app": "Get the app"}},
-  "ar": {"prefix": "ar", "dir": "rtl", "name": "العربية", "app_locale": "ar-SA"},
-  "ca": {"prefix": "ca", "dir": "ltr", "name": "Català", "app_locale": "ca-ES"},
-  "cs": {"prefix": "cs", "dir": "ltr", "name": "Čeština", "app_locale": "cs-CZ"},
-  "da": {"prefix": "da", "dir": "ltr", "name": "Dansk", "app_locale": "da-DK"},
-  "de": {"prefix": "de", "dir": "ltr", "name": "Deutsch", "app_locale": "de-DE"},
-  "el": {"prefix": "el", "dir": "ltr", "name": "Ελληνικά", "app_locale": "el-GR"},
-  "en-AU": {"prefix": "en-au", "dir": "ltr", "name": "English (Australia)", "app_locale": "en-AU"},
-  "en-CA": {"prefix": "en-ca", "dir": "ltr", "name": "English (Canada)", "app_locale": "en-CA"},
-  "en-GB": {"prefix": "en-gb", "dir": "ltr", "name": "English (UK)", "app_locale": "en-GB"},
-  "es": {"prefix": "es", "dir": "ltr", "name": "Español", "app_locale": "es-ES"},
-  "es-MX": {"prefix": "es-mx", "dir": "ltr", "name": "Español (México)", "app_locale": "es-MX"},
-  "fi": {"prefix": "fi", "dir": "ltr", "name": "Suomi", "app_locale": "fi-FI"},
-  "fr": {"prefix": "fr", "dir": "ltr", "name": "Français", "app_locale": "fr-FR"},
-  "fr-CA": {"prefix": "fr-ca", "dir": "ltr", "name": "Français (Canada)", "app_locale": "fr-CA"},
-  "he": {"prefix": "he", "dir": "rtl", "name": "עברית", "app_locale": "he-IL"},
-  "hi": {"prefix": "hi", "dir": "ltr", "name": "हिन्दी", "app_locale": "hi-IN"},
-  "hr": {"prefix": "hr", "dir": "ltr", "name": "Hrvatski", "app_locale": "hr-HR"},
-  "hu": {"prefix": "hu", "dir": "ltr", "name": "Magyar", "app_locale": "hu-HU"},
-  "id": {"prefix": "id", "dir": "ltr", "name": "Bahasa Indonesia", "app_locale": "id-ID"},
-  "it": {"prefix": "it", "dir": "ltr", "name": "Italiano", "app_locale": "it-IT"},
-  "ja": {"prefix": "ja", "dir": "ltr", "name": "日本語", "app_locale": "ja-JP"},
-  "ko": {"prefix": "ko", "dir": "ltr", "name": "한국어", "app_locale": "ko-KR"},
-  "ms": {"prefix": "ms", "dir": "ltr", "name": "Bahasa Melayu", "app_locale": "ms-MY"},
-  "nb": {"prefix": "nb", "dir": "ltr", "name": "Norsk bokmål", "app_locale": "nb-NO"},
-  "nl": {"prefix": "nl", "dir": "ltr", "name": "Nederlands", "app_locale": "nl-NL"},
-  "pl": {"prefix": "pl", "dir": "ltr", "name": "Polski", "app_locale": "pl-PL"},
-  "pt-BR": {"prefix": "pt-br", "dir": "ltr", "name": "Português (Brasil)", "app_locale": "pt-BR"},
-  "pt-PT": {"prefix": "pt-pt", "dir": "ltr", "name": "Português (Portugal)", "app_locale": "pt-PT"},
-  "ro": {"prefix": "ro", "dir": "ltr", "name": "Română", "app_locale": "ro-RO"},
-  "ru": {"prefix": "ru", "dir": "ltr", "name": "Русский", "app_locale": "ru-RU"},
-  "sk": {"prefix": "sk", "dir": "ltr", "name": "Slovenčina", "app_locale": "sk-SK"},
-  "sv": {"prefix": "sv", "dir": "ltr", "name": "Svenska", "app_locale": "sv-SE"},
-  "th": {"prefix": "th", "dir": "ltr", "name": "ไทย", "app_locale": "th-TH"},
-  "tr": {"prefix": "tr", "dir": "ltr", "name": "Türkçe", "app_locale": "tr-TR"},
-  "uk": {"prefix": "uk", "dir": "ltr", "name": "Українська", "app_locale": "uk-UA"},
-  "vi": {"prefix": "vi", "dir": "ltr", "name": "Tiếng Việt", "app_locale": "vi-VN"},
-  "zh-Hans": {"prefix": "zh-hans", "dir": "ltr", "name": "简体中文", "app_locale": "zh-CN"},
-  "zh-Hant": {"prefix": "zh-hant", "dir": "ltr", "name": "繁體中文", "app_locale": "zh-TW"}
+  "en": {
+    "prefix": "",
+    "dir": "ltr",
+    "name": "English",
+    "app_locale": "en-US",
+    "ui": {
+      "home": "Home",
+      "privacy": "Privacy",
+      "terms": "Terms",
+      "support": "Support",
+      "languages": "Languages",
+      "get_app": "Get the app"
+    }
+  },
+  "ar": {
+    "prefix": "ar",
+    "dir": "rtl",
+    "name": "العربية",
+    "app_locale": "ar-SA"
+  },
+  "ca": {
+    "prefix": "ca",
+    "dir": "ltr",
+    "name": "Català",
+    "app_locale": "ca-ES"
+  },
+  "cs": {
+    "prefix": "cs",
+    "dir": "ltr",
+    "name": "Čeština",
+    "app_locale": "cs-CZ"
+  },
+  "da": {
+    "prefix": "da",
+    "dir": "ltr",
+    "name": "Dansk",
+    "app_locale": "da-DK"
+  },
+  "de": {
+    "prefix": "de",
+    "dir": "ltr",
+    "name": "Deutsch",
+    "app_locale": "de-DE",
+    "ui": {
+      "home": "Startseite",
+      "privacy": "Datenschutz",
+      "terms": "Nutzungsbedingungen",
+      "support": "Hilfe",
+      "languages": "Sprachen",
+      "get_app": "Zur App",
+      "invoice_templates": "Rechnungsvorlagen",
+      "estimate_templates": "Kostenvoranschläge",
+      "invoice_generator": "Rechnung erstellen",
+      "web_app": "Web-App",
+      "free_browser_tools": "Kostenlose Browser-Werkzeuge",
+      "tool_formats": "PDF, Word und Excel",
+      "breadcrumb": "Brotkrumennavigation",
+      "related_pages": "Weitere Seiten",
+      "privacy_note": "Ihre Eingaben bleiben im Browser.",
+      "app_heading": "InvoiceSnap-App",
+      "open_web_app": "Web-App öffnen",
+      "sources_heading": "Quellen und Prüfung",
+      "review_note": "Veröffentlicht von 731labs, dem Anbieter von InvoiceSnap. KI half beim Entwurf. Eine automatisierte Prüfung verglich die rechtlichen Angaben und Preisspannen anhand der Quellen mit zwei KI-Modellen.",
+      "checked": "Geprüft",
+      "published": "Veröffentlicht",
+      "updated": "Aktualisiert",
+      "source": "Quelle"
+    }
+  },
+  "el": {
+    "prefix": "el",
+    "dir": "ltr",
+    "name": "Ελληνικά",
+    "app_locale": "el-GR"
+  },
+  "en-AU": {
+    "prefix": "en-au",
+    "dir": "ltr",
+    "name": "English (Australia)",
+    "app_locale": "en-AU",
+    "ui": {
+      "home": "Home",
+      "privacy": "Privacy",
+      "terms": "Terms",
+      "support": "Support",
+      "languages": "Languages",
+      "get_app": "Get the app",
+      "invoice_templates": "Invoice templates",
+      "estimate_templates": "Quote templates",
+      "invoice_generator": "Invoice generator",
+      "web_app": "Web app",
+      "free_browser_tools": "Free browser tools",
+      "tool_formats": "PDF, Word and Excel",
+      "breadcrumb": "Breadcrumb",
+      "related_pages": "Related pages",
+      "privacy_note": "Your entries stay in your browser.",
+      "app_heading": "The InvoiceSnap app",
+      "open_web_app": "Open the web app",
+      "sources_heading": "Sources and checks",
+      "review_note": "Published by 731labs, the maker of InvoiceSnap. AI helped draft this page. An automated check compared legal facts and price ranges with their sources using two AI models.",
+      "checked": "Checked",
+      "published": "Published",
+      "updated": "Updated",
+      "source": "Source"
+    }
+  },
+  "en-CA": {
+    "prefix": "en-ca",
+    "dir": "ltr",
+    "name": "English (Canada)",
+    "app_locale": "en-CA",
+    "ui": {
+      "home": "Home",
+      "privacy": "Privacy",
+      "terms": "Terms",
+      "support": "Support",
+      "languages": "Languages",
+      "get_app": "Get the app",
+      "invoice_templates": "Invoice templates",
+      "estimate_templates": "Estimate templates",
+      "invoice_generator": "Invoice generator",
+      "web_app": "Web app",
+      "free_browser_tools": "Free browser tools",
+      "tool_formats": "PDF, Word and Excel",
+      "breadcrumb": "Breadcrumb",
+      "related_pages": "Related pages",
+      "privacy_note": "Your entries stay in your browser.",
+      "app_heading": "The InvoiceSnap app",
+      "open_web_app": "Open the web app",
+      "sources_heading": "Sources and checks",
+      "review_note": "Published by 731labs, the maker of InvoiceSnap. AI helped draft this page. An automated check compared legal facts and price ranges with their sources using two AI models.",
+      "checked": "Checked",
+      "published": "Published",
+      "updated": "Updated",
+      "source": "Source"
+    }
+  },
+  "en-GB": {
+    "prefix": "en-gb",
+    "dir": "ltr",
+    "name": "English (UK)",
+    "app_locale": "en-GB",
+    "ui": {
+      "home": "Home",
+      "privacy": "Privacy",
+      "terms": "Terms",
+      "support": "Support",
+      "languages": "Languages",
+      "get_app": "Get the app",
+      "invoice_templates": "Invoice templates",
+      "estimate_templates": "Quote templates",
+      "invoice_generator": "Invoice generator",
+      "web_app": "Web app",
+      "free_browser_tools": "Free browser tools",
+      "tool_formats": "PDF, Word and Excel",
+      "breadcrumb": "Breadcrumb",
+      "related_pages": "Related pages",
+      "privacy_note": "Your entries stay in your browser.",
+      "app_heading": "The InvoiceSnap app",
+      "open_web_app": "Open the web app",
+      "sources_heading": "Sources and checks",
+      "review_note": "Published by 731labs, the maker of InvoiceSnap. AI helped draft this page. An automated check compared legal facts and price ranges with their sources using two AI models.",
+      "checked": "Checked",
+      "published": "Published",
+      "updated": "Updated",
+      "source": "Source"
+    }
+  },
+  "es": {
+    "prefix": "es",
+    "dir": "ltr",
+    "name": "Español",
+    "app_locale": "es-ES",
+    "ui": {
+      "home": "Inicio",
+      "privacy": "Privacidad",
+      "terms": "Condiciones",
+      "support": "Ayuda",
+      "languages": "Idiomas",
+      "get_app": "Abrir la app",
+      "invoice_templates": "Plantillas de factura",
+      "estimate_templates": "Plantillas de presupuesto",
+      "invoice_generator": "Crear una factura",
+      "web_app": "Aplicación web",
+      "free_browser_tools": "Herramientas gratuitas en el navegador",
+      "tool_formats": "PDF, Word y Excel",
+      "breadcrumb": "Ruta de navegación",
+      "related_pages": "Páginas relacionadas",
+      "privacy_note": "Los datos introducidos permanecen en el navegador.",
+      "app_heading": "La app InvoiceSnap",
+      "open_web_app": "Abrir la aplicación web",
+      "sources_heading": "Fuentes y comprobación",
+      "review_note": "Publicado por 731labs, creador de InvoiceSnap. Una IA ayudó a redactar esta página. Una comprobación automática comparó los datos legales y los intervalos de precios con las fuentes mediante dos modelos de IA.",
+      "checked": "Comprobado",
+      "published": "Publicado",
+      "updated": "Actualizado",
+      "source": "Fuente"
+    }
+  },
+  "es-MX": {
+    "prefix": "es-mx",
+    "dir": "ltr",
+    "name": "Español (México)",
+    "app_locale": "es-MX"
+  },
+  "fi": {
+    "prefix": "fi",
+    "dir": "ltr",
+    "name": "Suomi",
+    "app_locale": "fi-FI"
+  },
+  "fr": {
+    "prefix": "fr",
+    "dir": "ltr",
+    "name": "Français",
+    "app_locale": "fr-FR",
+    "ui": {
+      "home": "Accueil",
+      "privacy": "Confidentialité",
+      "terms": "Conditions",
+      "support": "Assistance",
+      "languages": "Langues",
+      "get_app": "Ouvrir l’app",
+      "invoice_templates": "Modèles de factures",
+      "estimate_templates": "Modèles de devis",
+      "invoice_generator": "Créer une facture",
+      "web_app": "Application web",
+      "free_browser_tools": "Outils gratuits dans le navigateur",
+      "tool_formats": "PDF, Word et Excel",
+      "breadcrumb": "Fil d’Ariane",
+      "related_pages": "Pages associées",
+      "privacy_note": "Vos saisies restent dans votre navigateur.",
+      "app_heading": "L’application InvoiceSnap",
+      "open_web_app": "Ouvrir l’application web",
+      "sources_heading": "Sources et vérification",
+      "review_note": "Publié par 731labs, créateur d’InvoiceSnap. Une IA a aidé à rédiger cette page. Un contrôle automatisé a comparé les informations juridiques et les fourchettes de prix aux sources avec deux modèles d’IA.",
+      "checked": "Vérifié le",
+      "published": "Publié le",
+      "updated": "Mis à jour le",
+      "source": "Source"
+    }
+  },
+  "fr-CA": {
+    "prefix": "fr-ca",
+    "dir": "ltr",
+    "name": "Français (Canada)",
+    "app_locale": "fr-CA"
+  },
+  "he": {
+    "prefix": "he",
+    "dir": "rtl",
+    "name": "עברית",
+    "app_locale": "he-IL"
+  },
+  "hi": {
+    "prefix": "hi",
+    "dir": "ltr",
+    "name": "हिन्दी",
+    "app_locale": "hi-IN"
+  },
+  "hr": {
+    "prefix": "hr",
+    "dir": "ltr",
+    "name": "Hrvatski",
+    "app_locale": "hr-HR"
+  },
+  "hu": {
+    "prefix": "hu",
+    "dir": "ltr",
+    "name": "Magyar",
+    "app_locale": "hu-HU"
+  },
+  "id": {
+    "prefix": "id",
+    "dir": "ltr",
+    "name": "Bahasa Indonesia",
+    "app_locale": "id-ID"
+  },
+  "it": {
+    "prefix": "it",
+    "dir": "ltr",
+    "name": "Italiano",
+    "app_locale": "it-IT",
+    "ui": {
+      "home": "Home",
+      "privacy": "Privacy",
+      "terms": "Condizioni",
+      "support": "Assistenza",
+      "languages": "Lingue",
+      "get_app": "Apri l’app",
+      "invoice_templates": "Modelli di fattura di cortesia",
+      "estimate_templates": "Modelli di preventivo",
+      "invoice_generator": "Bozza di fattura",
+      "web_app": "App web",
+      "free_browser_tools": "Strumenti gratuiti nel browser",
+      "tool_formats": "PDF, Word ed Excel",
+      "breadcrumb": "Percorso di navigazione",
+      "related_pages": "Pagine correlate",
+      "privacy_note": "I dati inseriti restano nel browser.",
+      "app_heading": "L’app InvoiceSnap",
+      "open_web_app": "Apri l’app web",
+      "sources_heading": "Fonti e verifica",
+      "review_note": "Pubblicato da 731labs, creatore di InvoiceSnap. Un’IA ha contribuito alla stesura. Un controllo automatico ha confrontato i dati normativi e gli intervalli di prezzo con le fonti tramite due modelli di IA.",
+      "checked": "Verificato",
+      "published": "Pubblicato",
+      "updated": "Aggiornato",
+      "source": "Fonte"
+    }
+  },
+  "ja": {
+    "prefix": "ja",
+    "dir": "ltr",
+    "name": "日本語",
+    "app_locale": "ja-JP"
+  },
+  "ko": {
+    "prefix": "ko",
+    "dir": "ltr",
+    "name": "한국어",
+    "app_locale": "ko-KR"
+  },
+  "ms": {
+    "prefix": "ms",
+    "dir": "ltr",
+    "name": "Bahasa Melayu",
+    "app_locale": "ms-MY"
+  },
+  "nb": {
+    "prefix": "nb",
+    "dir": "ltr",
+    "name": "Norsk bokmål",
+    "app_locale": "nb-NO"
+  },
+  "nl": {
+    "prefix": "nl",
+    "dir": "ltr",
+    "name": "Nederlands",
+    "app_locale": "nl-NL",
+    "ui": {
+      "home": "Home",
+      "privacy": "Privacy",
+      "terms": "Voorwaarden",
+      "support": "Ondersteuning",
+      "languages": "Talen",
+      "get_app": "Open de app",
+      "invoice_templates": "Factuursjablonen",
+      "estimate_templates": "Offertesjablonen",
+      "invoice_generator": "Een factuur maken",
+      "web_app": "Web-app",
+      "free_browser_tools": "Gratis hulpmiddelen in je browser",
+      "tool_formats": "PDF, Word en Excel",
+      "breadcrumb": "Kruimelpad",
+      "related_pages": "Gerelateerde pagina’s",
+      "privacy_note": "Je ingevulde gegevens blijven in je browser.",
+      "app_heading": "De InvoiceSnap-app",
+      "open_web_app": "Open de web-app",
+      "sources_heading": "Bronnen en controle",
+      "review_note": "Gepubliceerd door 731labs, de maker van InvoiceSnap. AI hielp bij het opstellen. Een automatische controle vergeleek wettelijke gegevens en prijsbandbreedtes met de bronnen via twee AI-modellen.",
+      "checked": "Gecontroleerd",
+      "published": "Gepubliceerd",
+      "updated": "Bijgewerkt",
+      "source": "Bron"
+    }
+  },
+  "pl": {
+    "prefix": "pl",
+    "dir": "ltr",
+    "name": "Polski",
+    "app_locale": "pl-PL"
+  },
+  "pt-BR": {
+    "prefix": "pt-br",
+    "dir": "ltr",
+    "name": "Português (Brasil)",
+    "app_locale": "pt-BR"
+  },
+  "pt-PT": {
+    "prefix": "pt-pt",
+    "dir": "ltr",
+    "name": "Português (Portugal)",
+    "app_locale": "pt-PT"
+  },
+  "ro": {
+    "prefix": "ro",
+    "dir": "ltr",
+    "name": "Română",
+    "app_locale": "ro-RO"
+  },
+  "ru": {
+    "prefix": "ru",
+    "dir": "ltr",
+    "name": "Русский",
+    "app_locale": "ru-RU"
+  },
+  "sk": {
+    "prefix": "sk",
+    "dir": "ltr",
+    "name": "Slovenčina",
+    "app_locale": "sk-SK"
+  },
+  "sv": {
+    "prefix": "sv",
+    "dir": "ltr",
+    "name": "Svenska",
+    "app_locale": "sv-SE"
+  },
+  "th": {
+    "prefix": "th",
+    "dir": "ltr",
+    "name": "ไทย",
+    "app_locale": "th-TH"
+  },
+  "tr": {
+    "prefix": "tr",
+    "dir": "ltr",
+    "name": "Türkçe",
+    "app_locale": "tr-TR"
+  },
+  "uk": {
+    "prefix": "uk",
+    "dir": "ltr",
+    "name": "Українська",
+    "app_locale": "uk-UA"
+  },
+  "vi": {
+    "prefix": "vi",
+    "dir": "ltr",
+    "name": "Tiếng Việt",
+    "app_locale": "vi-VN"
+  },
+  "zh-Hans": {
+    "prefix": "zh-hans",
+    "dir": "ltr",
+    "name": "简体中文",
+    "app_locale": "zh-CN"
+  },
+  "zh-Hant": {
+    "prefix": "zh-hant",
+    "dir": "ltr",
+    "name": "繁體中文",
+    "app_locale": "zh-TW"
+  }
 }
