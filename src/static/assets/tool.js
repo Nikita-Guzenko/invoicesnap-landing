@@ -10,6 +10,10 @@
 var C=JSON.parse(document.getElementById('tool-cfg').textContent),L=C.law,U=L.ui,TAX=L.tax;
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 var S=JSON.parse(JSON.stringify(C.sample));
+/* Fresh documents use the user's local day, once (NIK-862, 5 Dec 2026).
+   Keep this outside bind/render: edited dates, cleared fields and restored page state must stay intact. */
+var today=new Date(),localDay=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
+['date','svc','start'].forEach(function(k){if(Object.prototype.hasOwnProperty.call(S,k))S[k]=localDay});
 var money=new Intl.NumberFormat(L.locale,{style:'currency',currency:L.currency});
 var num=new Intl.NumberFormat(L.locale,{maximumFractionDigits:2});
 var unitMoney=new Intl.NumberFormat(L.locale,{style:'currency',currency:L.currency,minimumFractionDigits:2,maximumFractionDigits:4});
