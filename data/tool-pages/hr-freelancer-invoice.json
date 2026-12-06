@@ -1,0 +1,259 @@
+{
+  "id": "hr-freelancer-invoice",
+  "checked": "2026-12-06",
+  "locale": "hr",
+  "law": "hr-HR",
+  "type": "freelancer_invoice",
+  "slug": "invoice-template/freelancer",
+  "title": "Predložak nacrta računa za slobodne djelatnosti",
+  "description": "Izradite nacrt računa za dizajn, prijevode ili autorski rad u eurima i preuzmite PDF, Word ili Excel.",
+  "h1": "Predložak nacrta računa za slobodne djelatnosti",
+  "crumb": "Slobodne djelatnosti",
+  "link_text": "Predložak nacrta računa za slobodne djelatnosti",
+  "lede_html": "Pripremite pregled stavki, rokova plaćanja i prava korištenja za grafički dizajn, prijevode, uređivanje teksta ili digitalni marketing te preuzmite PDF, Word ili Excel.",
+  "demand": [
+    "hr-HR:faktura grafika",
+    "hr-HR:račun prevoditelj"
+  ],
+  "parent": null,
+  "related": [
+    "hr-estimate-generator",
+    "hr-invoice-generator",
+    "hr-plumbing-estimate"
+  ],
+  "form": {
+    "kind": "freelance",
+    "split": false,
+    "sample": {
+      "bizName": "Studio Štefančić – grafički dizajn",
+      "bizAddr": "Prilaz Gjure Deželića 31, 10000 Zagreb",
+      "bizId": "",
+      "bizContact": "studio@example.hr",
+      "pay": "Uplata na IBAN obrta",
+      "custName": "Pekarnica Žitni Klas d.o.o.",
+      "custAddr": "Ilica 118, 10000 Zagreb",
+      "no": "DR-042",
+      "date": "2026-12-06",
+      "project": "Vizualni identitet i katalog jesen 2026.",
+      "dueDays": "15",
+      "paid": "150",
+      "rate": "",
+      "rights": "Završne vektorske i tiskarske datoteke prelaze na klijenta nakon potpune uplate. Radne datoteke ostaju kod dizajnera.",
+      "lateFee": "Zatezne kamate obračunavaju se prema ugovorenim uvjetima.",
+      "terms": "Predujam od 150,00 € zaprimljen po prihvaćenoj ponudi.",
+      "items": [
+        {
+          "d": "Oblikovanje logotipa u vektorskim formatima (3 prijedloga, 2 kruga izmjena)",
+          "q": 1,
+          "u": "logotip",
+          "r": 220,
+          "k": "L"
+        },
+        {
+          "d": "Grafički prijelom brošure proizvoda od 12 stranica",
+          "q": 12,
+          "u": "stranica",
+          "r": 8,
+          "k": "L"
+        },
+        {
+          "d": "Priprema završnih datoteka za tisak i digitalnu objavu",
+          "q": 2,
+          "u": "sat",
+          "r": 35,
+          "k": "L"
+        }
+      ]
+    },
+    "labels": {
+      "bizId": "OIB ili PDV ID broj",
+      "project": "Projekt ili narudžbenica",
+      "rights": "Prava korištenja i isporuke",
+      "custName": "Naziv klijenta",
+      "pay": "Način uplate (IBAN)",
+      "paid": "Uplaćeni predujam"
+    },
+    "tax_hint": "Unesite stopu PDV-a samo ako je vaša usluga oporeziva PDV-om. Ovaj obrazac ne određuje vaš porezni status."
+  },
+  "source_ids": [
+    "prices-hr-HR-freelance",
+    "law-hr-HR-1",
+    "law-hr-HR-2",
+    "law-hr-HR-3",
+    "law-hr-HR-4",
+    "law-hr-HR-5",
+    "product-browser-exports"
+  ],
+  "translation_group": "freelancer-invoice",
+  "must_show": {
+    "heading": "Što provjeriti na nacrtu računa za dizajn ili prijevode",
+    "intro_html": "Prije nego što podatke prenesete u svoj program za fiskalizaciju ili eRačun, složite stavke, obračunske jedinice i prava korištenja na jednom mjestu.",
+    "why_label": "Zašto je korisno kod samostalnog rada",
+    "rows": [
+      [
+        "Naziv i OIB",
+        "Upišite naziv obrta ili samostalne djelatnosti i OIB na vrh dokumenta."
+      ],
+      [
+        "Konkretna isporuka",
+        "Navedite broj stranica, kartica teksta, sati ili isporučenih datoteka umjesto općenitog opisa."
+      ],
+      [
+        "Predujam i ostatak",
+        "Upišite već uplaćeni iznos kako bi saldo za uplatu bio jasan objema stranama."
+      ],
+      [
+        "Prava korištenja",
+        "Zapišite kada klijent dobiva pravo korištenja završnih materijala i jesu li radne datoteke uključene."
+      ],
+      [
+        "Rok i IBAN",
+        "Jasno označite broj dana za plaćanje i transakcijski račun za uplatu."
+      ]
+    ]
+  },
+  "example": {
+    "heading": "Drugi izmišljeni primjer: prijevod tehničkog priručnika",
+    "intro_html": "Zaseban ogledni izračun za prevoditeljsku uslugu po autorskoj kartici teksta.",
+    "items": [
+      {
+        "d": "Pisani prijevod tehničke dokumentacije s engleskog na hrvatski",
+        "q": 14,
+        "u": "kartica",
+        "r": 20,
+        "k": "L"
+      },
+      {
+        "d": "Završna jezična lektura prevedenog priručnika",
+        "q": 14,
+        "u": "kartica",
+        "r": 6,
+        "k": "L"
+      }
+    ],
+    "total_label": "Osnovica"
+  },
+  "line_items": {
+    "heading": "Stavke slobodnih djelatnosti za dodavanje",
+    "intro_html": "Kliknite <b>Dodaj</b> za dodavanje retka u obrazac. Otvorite izvor naveden uz svaki raspon i odredite vlastitu cijenu prema opsegu i roku.",
+    "range_label": "EUR bez PDV-a · Zagreb, Hrvatska · jedinica navedena u retku",
+    "items": [
+      {
+        "name": "Oblikovanje logotipa (EPS, AI, JPG, GIF)",
+        "unit": "logotip",
+        "range_unit": "logotip",
+        "kind": "L",
+        "low": 150,
+        "high": 300,
+        "sample": 220,
+        "src": "prices-hr-HR-freelance",
+        "plus": false
+      },
+      {
+        "name": "Oblikovanje jednostavnih oglasa i reklama",
+        "unit": "oglas",
+        "range_unit": "oglas",
+        "kind": "L",
+        "low": 40,
+        "high": 100,
+        "sample": 65,
+        "src": "prices-hr-HR-freelance",
+        "plus": false
+      },
+      {
+        "name": "Grafički prijelom časopisa, udžbenika i priručnika",
+        "unit": "stranica",
+        "range_unit": "stranica",
+        "kind": "L",
+        "low": 2,
+        "high": 15,
+        "sample": 8,
+        "src": "prices-hr-HR-freelance",
+        "plus": false
+      },
+      {
+        "name": "Dorade i uređivanje radova u Wordu",
+        "unit": "rad",
+        "range_unit": "rad",
+        "kind": "L",
+        "low": 50,
+        "high": 150,
+        "sample": 90,
+        "src": "prices-hr-HR-freelance",
+        "plus": false
+      },
+      {
+        "name": "Prijepis teksta iz otisnutog predloška",
+        "unit": "kartica",
+        "range_unit": "kartica",
+        "kind": "L",
+        "low": 2,
+        "high": 4,
+        "sample": 3,
+        "src": "prices-hr-HR-freelance",
+        "plus": false
+      },
+      {
+        "name": "Primjer: Pisani neovjereni prijevod",
+        "unit": "kartica",
+        "kind": "L"
+      },
+      {
+        "name": "Primjer: Dodatni krug grafičkih izmjena",
+        "unit": "sat",
+        "kind": "L"
+      },
+      {
+        "name": "Primjer: Vođenje kampanje na društvenim mrežama",
+        "unit": "mjesec",
+        "kind": "L"
+      },
+      {
+        "name": "Primjer: Montaža kratkog promotivnog videa",
+        "unit": "video",
+        "kind": "L"
+      }
+    ]
+  },
+  "rules": {
+    "heading": "Propisi za račune, PDV i eRačun u Hrvatskoj",
+    "items": [
+      {
+        "title": "Obveza eRačuna i Fiskalizacija 2.0",
+        "html": "Prema Vodiču kroz Fiskalizaciju 2.0 Porezne uprave, eRačun je elektronički račun u strukturiranom obliku i nije PDF te se ne može poslati mailom; od 1. siječnja 2026. obvezan je za izdavanje i zaprimanje poreznim obveznicima u sustavu PDV-a, a od 1. siječnja 2027. i za izdavanje ostalim obveznicima. Porezna uprava pruža besplatnu aplikaciju MIKROeRAČUN za male ili srednje poduzetnike koji nisu u sustavu PDV-a.",
+        "src": "law-hr-HR-1"
+      },
+      {
+        "title": "Stope PDV-a u Hrvatskoj",
+        "html": "Prema podacima Porezne uprave za porez na dodanu vrijednost (PDV), primjenjuju se stope 0%, 5%, 13% i 25% prema Zakonu o porezu na dodanu vrijednost.",
+        "src": "law-hr-HR-3"
+      },
+      {
+        "title": "Podaci na računu iz članka 79. Zakona o PDV-u",
+        "html": "Prema uputi Porezne uprave, račun temeljem kojeg porezni obveznik ostvaruje pravo na odbitak pretporeza treba sadržavati podatke propisane člankom 79. Zakona o PDV-u; bez tih podataka ne postoji pravo na odbitak pretporeza.",
+        "src": "law-hr-HR-5"
+      },
+      {
+        "title": "Čuvanje knjigovodstvenih isprava",
+        "html": "Prema članku 10. Zakona o računovodstvu (NN 85/24), isprave na temelju kojih su podaci uneseni u dnevnik, glavnu knjigu ili pomoćne knjige čuvaju se najmanje 11 godina.",
+        "src": "law-hr-HR-4"
+      }
+    ]
+  },
+  "faq_heading": "Pitanja o nacrtu računa za slobodne djelatnosti",
+  "faq": [
+    {
+      "q": "Šalju li se podaci upisani u obrazac na poslužitelj?",
+      "a": "Ne. Podaci koje upišete u obrazac ne šalju se mrežom, a datoteke PDF, Word i Excel izrađuju se u pregledniku."
+    },
+    {
+      "q": "Kako prikazati već uplaćeni predujam?",
+      "a": "Upišite primljeni iznos u polje za uplaćeni predujam. Dokument automatski prikazuje ukupni iznos, uplaćeni dio i preostali saldo."
+    },
+    {
+      "q": "Zašto u tablici stoje cijene iz navedenog izvora?",
+      "a": "Rasponi služe samo kao primjer s navedenim izvorom. Upišite vlastitu satnicu ili cijenu po kartici i projektu."
+    }
+  ],
+  "body_html": ""
+}

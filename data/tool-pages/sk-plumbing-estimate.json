@@ -1,0 +1,242 @@
+{
+  "id": "sk-plumbing-estimate",
+  "checked": "2026-12-06",
+  "locale": "sk",
+  "law": "sk-SK",
+  "type": "trade_estimate",
+  "slug": "estimate-template/plumbing",
+  "title": "Šablóna cenovej ponuky pre inštalatéra v EUR",
+  "description": "Vyplňte cenovú ponuku na vodoinštalatérske a remeselné práce v eurách a stiahnite si PDF, Word alebo Excel.",
+  "h1": "Šablóna cenovej ponuky pre inštalatéra",
+  "crumb": "Ponuka pre inštalatéra",
+  "link_text": "Šablóna cenovej ponuky pre inštalatéra",
+  "lede_html": "Pripravte jasnú cenovú ponuku pred výmenou batérie, opravou splachovača, výmenou sifónu alebo montážou bojlera. Formulár obsahuje jeden vymyslený príklad a nižšie nájdete druhý samostatný výpočet.",
+  "demand": [
+    "sk-SK:inštalatér cena"
+  ],
+  "parent": null,
+  "related": [
+    "sk-estimate-generator",
+    "sk-invoice-generator",
+    "sk-freelancer-invoice"
+  ],
+  "form": {
+    "kind": "estimate",
+    "sample": {
+      "bizName": "Vodoinštalácie Róbert Ďurica",
+      "bizAddr": "Hlavná 44, 040 01 Košice",
+      "bizId": "",
+      "bizContact": "servis@example.sk",
+      "custName": "Mária Šťastná",
+      "custAddr": "Komenského 19, 040 01 Košice",
+      "siteAddr": "Komenského 19, byt 6, 040 01 Košice",
+      "no": "INS-2001",
+      "date": "2026-12-06",
+      "validDays": "10",
+      "start": "2027-01-11",
+      "depositPct": "20",
+      "rate": "",
+      "taxOn": "all",
+      "scope": "Demontáž pôvodnej batérie, osadenie novej kuchynskej batérie, pripojenie k rohovým ventilom a kontrola tesnosti.",
+      "exclusions": "Sekanie steny, výmena poškodeného potrubia v murive a dodávka samotnej batérie pri nákupe odberateľom.",
+      "terms": "Doplatok po dokončení montáže a kontrole tesnosti.",
+      "items": [
+        {
+          "d": "Výmena stojankovej batérie na kuchynskom dreze so skúškou tesnosti",
+          "q": 1,
+          "u": "kus",
+          "r": 65,
+          "k": "L"
+        },
+        {
+          "d": "Pancierové pripojovacie hadičky a tesniaca páska",
+          "q": 1,
+          "u": "komplet",
+          "r": 18,
+          "k": "M"
+        }
+      ]
+    }
+  },
+  "source_ids": [
+    "prices-sk-SK",
+    "law-sk-SK-1",
+    "law-sk-SK-2",
+    "law-sk-SK-3",
+    "product-browser-exports"
+  ],
+  "translation_group": "plumbing-estimate",
+  "must_show": {
+    "heading": "Čo uviesť v cenovej ponuke pre inštalatérske a remeselné práce",
+    "intro_html": "Tieto zásady využijete pri vodoinštaláciách aj iných remeselných zákazkách. Oddeľte výjazd a obhliadku od samotnej montáže a presne napíšte, kto zabezpečuje sanitu alebo náhradné diely.",
+    "why_label": "Prečo to zapísať dopredu",
+    "rows": [
+      [
+        "Presné miesto zásahu",
+        "Uveďte adresu nehnuteľnosti, poschodie a miestnosť, kde budete pracovať, aby bol zrejmý prístup k rozvodom."
+      ],
+      [
+        "Práca a materiál osobitne",
+        "Rozdeľte cenu montáže a cenu ventilov, sifónov či hadičiek na samostatné riadky."
+      ],
+      [
+        "Skryté poruchy pod obkladom",
+        "Zapíšte do vylúčení, že prípadné búranie obkladu alebo oprava stúpačky sa naceňuje osobitným dodatkom."
+      ],
+      [
+        "Platnosť a výjazd",
+        "Zadajte počet dní platnosti ponuky, plánovaný termín nástupu a dopravu mimo mesta, ak ju účtujete."
+      ]
+    ]
+  },
+  "example": {
+    "heading": "Druhý vymyslený príklad: oprava WC nádržky a sifónu",
+    "intro_html": "Ukážkový výpočet s vymyslenými sumami pre drobnú údržbu v kúpeľni.",
+    "items": [
+      {
+        "d": "Oprava napúšťacieho mechanizmu WC nádržky v kúpeľni",
+        "q": 1,
+        "u": "kus",
+        "r": 60,
+        "k": "L"
+      },
+      {
+        "d": "Výmena umývadlového sifónu a kontrola odtoku",
+        "q": 1,
+        "u": "kus",
+        "r": 65,
+        "k": "L"
+      }
+    ],
+    "total_label": "Základ dane"
+  },
+  "line_items": {
+    "heading": "Bežné inštalatérske položky a cenové rozpätia zo zdroja",
+    "intro_html": "Kliknutím na <b>Pridať</b> vložíte položku priamo do formulára. Otvorte uvedený zdroj a pred stanovením vlastnej ceny zohľadnite dopravu, prístup a materiál.",
+    "range_label": "EUR za kus · Slovensko · zdroj neuvádza, či je DPH zahrnutá",
+    "items": [
+      {
+        "name": "Oprava kvapkajúcej batérie",
+        "unit": "kus",
+        "range_unit": "kus",
+        "kind": "L",
+        "low": 30,
+        "high": 80,
+        "sample": 50,
+        "src": "prices-sk-SK",
+        "plus": false
+      },
+      {
+        "name": "Oprava splachovacieho zariadenia",
+        "unit": "kus",
+        "range_unit": "kus",
+        "kind": "L",
+        "low": 40,
+        "high": 80,
+        "sample": 60,
+        "src": "prices-sk-SK",
+        "plus": false
+      },
+      {
+        "name": "Výmena sifónu",
+        "unit": "kus",
+        "range_unit": "kus",
+        "kind": "L",
+        "low": 40,
+        "high": 90,
+        "sample": 65,
+        "src": "prices-sk-SK",
+        "plus": false
+      },
+      {
+        "name": "Inštalácia alebo výmena batérie (montáž)",
+        "unit": "kus",
+        "range_unit": "kus",
+        "kind": "L",
+        "low": 45,
+        "high": 90,
+        "sample": 65,
+        "src": "prices-sk-SK",
+        "plus": false
+      },
+      {
+        "name": "Inštalácia bojlera 50 – 80 L",
+        "unit": "kus",
+        "range_unit": "kus",
+        "kind": "L",
+        "low": 60,
+        "high": 130,
+        "sample": 95,
+        "src": "prices-sk-SK",
+        "plus": false
+      },
+      {
+        "name": "Oprava úniku potrubia",
+        "unit": "kus",
+        "range_unit": "kus",
+        "kind": "L",
+        "low": 100,
+        "high": 300,
+        "sample": 180,
+        "src": "prices-sk-SK",
+        "plus": false
+      },
+      {
+        "name": "Príklad: Rohový ventil 1/2\" – 3/8\"",
+        "unit": "kus",
+        "kind": "M"
+      },
+      {
+        "name": "Príklad: Silikónovanie okolia umývadla",
+        "unit": "bm",
+        "kind": "L"
+      },
+      {
+        "name": "Príklad: Odvoz demontovanej sanity",
+        "unit": "služba",
+        "kind": "L"
+      },
+      {
+        "name": "Príklad: Drobný tesniaci a spojovací materiál",
+        "unit": "komplet",
+        "kind": "M"
+      }
+    ]
+  },
+  "rules": {
+    "heading": "DPH, náležitosti faktúry a archivácia po zákazke",
+    "items": [
+      {
+        "title": "Sadzby dane od 1. 1. 2025",
+        "html": "V zmysle § 27 zákona o DPH sú v Slovenskej republike od 1. 1. 2025 ustanovené tri sadzby dane: základná sadzba dane 23 % a dve znížené sadzby dane 19 % a 5 %.",
+        "src": "law-sk-SK-1"
+      },
+      {
+        "title": "Náležitosti faktúry podľa § 74 ods. 1",
+        "html": "Náležitosti, ktoré musí obsahovať faktúra, stanovuje § 74 ods. 1 zákona o DPH. Pri doklade za tovar alebo službu do 100 eur vrátane dane alebo z pokladnice e-kasa klient do 400 eur vrátane dane platiteľ nemusí uviesť identifikačné údaje o odberateľovi a jednotkovú cenu.",
+        "src": "law-sk-SK-2"
+      },
+      {
+        "title": "Uchovávanie faktúr po dobu 10 rokov",
+        "html": "Podľa § 76 zákona o DPH je platiteľ povinný uchovávať kópie vyhotovených faktúr a prijaté faktúry po dobu 10 rokov nasledujúcich po roku, ktorého sa týkajú. Formu uchovávania si možno zvoliť listinnú alebo elektronickú.",
+        "src": "law-sk-SK-3"
+      }
+    ]
+  },
+  "faq_heading": "Časté otázky k cenovej ponuke inštalatéra",
+  "faq": [
+    {
+      "q": "Čo robiť, ak po rozobratí zistím väčšiu poruchu v stene?",
+      "a": "Zastavte práce navyše, vysvetlite odberateľovi zistený stav a pripravte osobitnú ponuku na dodatočnú opravu. Pokračujte až po schválení."
+    },
+    {
+      "q": "Sú rozpätia v tabuľke povinné ceny, ktoré musím účtovať?",
+      "a": "Nie. Zobrazujú len orientačné údaje zo zdroja. Do vlastnej ponuky započítajte svoju dopravu, náročnosť prístupu aj materiál."
+    },
+    {
+      "q": "Ako upravím cenovú ponuku pri zmene rozsahu prác?",
+      "a": "Pridajte nové položky priamo do zoznamu prác, aktualizujte platnosť ponuky a stiahnite si nové PDF, Word alebo Excel."
+    }
+  ],
+  "body_html": ""
+}

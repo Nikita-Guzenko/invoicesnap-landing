@@ -1,0 +1,242 @@
+{
+  "id": "hr-plumbing-estimate",
+  "checked": "2026-12-06",
+  "locale": "hr",
+  "law": "hr-HR",
+  "type": "trade_estimate",
+  "slug": "estimate-template/plumbing",
+  "title": "Predložak ponude za vodoinstalaterske radove",
+  "description": "Sastavite ponudu za vodoinstalacije i obrtničke radove u eurima i preuzmite PDF, Word ili Excel.",
+  "h1": "Predložak ponude za vodoinstalaterske radove",
+  "crumb": "Ponuda za vodoinstalacije",
+  "link_text": "Predložak ponude za vodoinstalaterske radove",
+  "lede_html": "Pripremite pisanu ponudu za zamjenu slavine, popravak vodokotlića, odčepljivanje odvoda ili popravak curenja cijevi prije dolaska s alatom. Obrazac donosi jedan izmišljeni primjer, a niže je drugi zasebni izračun.",
+  "demand": [
+    "hr-HR:vodoinstalacije cijena"
+  ],
+  "parent": null,
+  "related": [
+    "hr-estimate-generator",
+    "hr-invoice-generator",
+    "hr-freelancer-invoice"
+  ],
+  "form": {
+    "kind": "estimate",
+    "sample": {
+      "bizName": "Vodoinstalacije Čorak d.o.o.",
+      "bizAddr": "Zvonimirova ulica 55, 51000 Rijeka",
+      "bizId": "",
+      "bizContact": "servis@example.hr",
+      "custName": "Krešimir Đurić",
+      "custAddr": "Ulica braće Radića 12, 51000 Rijeka",
+      "siteAddr": "Ulica braće Radića 12, stan 4, 51000 Rijeka",
+      "no": "VOD-2001",
+      "date": "2026-12-06",
+      "validDays": "10",
+      "start": "2027-01-11",
+      "depositPct": "20",
+      "rate": "",
+      "taxOn": "all",
+      "scope": "Demontaža stare miješalice, ugradnja nove kuhinjske slavine, spajanje na kutne ventile i tlačna provjera spojeva.",
+      "exclusions": "Štemanje zida, zamjena oštećenih zidnih cijevi i nabava same miješalice ako je kupuje naručitelj.",
+      "terms": "Ostatak po završetku radova i ispitivanju nepropusnosti.",
+      "items": [
+        {
+          "d": "Zamjena miješalice na kuhinjskom sudoperu s ispitivanjem spojeva",
+          "q": 1,
+          "u": "kom",
+          "r": 40,
+          "k": "L"
+        },
+        {
+          "d": "Fleksibilna priključna crijeva i brtveni materijal",
+          "q": 1,
+          "u": "komplet",
+          "r": 22,
+          "k": "M"
+        }
+      ]
+    }
+  },
+  "source_ids": [
+    "prices-hr-HR",
+    "law-hr-HR-1",
+    "law-hr-HR-2",
+    "law-hr-HR-4",
+    "product-browser-exports"
+  ],
+  "translation_group": "plumbing-estimate",
+  "must_show": {
+    "heading": "Što jasno navesti u obrtničkoj i vodoinstalaterskoj ponudi",
+    "intro_html": "Ove smjernice vrijede za vodoinstalacije i druge kućne obrtničke zahvate. Odvojite dolazak i dijagnostiku od same ugradnje te jasno naznačite tko kupuje sanitarije ili rezervne dijelove.",
+    "why_label": "Zašto zapisati prije početka",
+    "rows": [
+      [
+        "Točna adresa i prostorija",
+        "Upišite kat, stan i prostoriju u kojoj izvodite zahvat kako bi pristup i vrijeme rada bili jasni."
+      ],
+      [
+        "Rad i materijal odvojeno",
+        "Navedite ugradnju u jednoj stavci, a ventile, sifone ili brtve u drugoj kako kupac vidi što plaća."
+      ],
+      [
+        "Skriveni kvarovi u zidu",
+        "Zapišite da razbijanje pločica ili zamjena cijevi u zidu zahtijeva zasebnu dodatnu ponudu."
+      ],
+      [
+        "Valjanost cijene i termin",
+        "Odredite koliko dana ponuda vrijedi, planirani dan početka i eventualni predujam za nabavu dijelova."
+      ]
+    ]
+  },
+  "example": {
+    "heading": "Drugi izmišljeni primjer: vodokotlić i začepljen odvod",
+    "intro_html": "Primjer s proizvoljnim iznosima za brzi pregled obračuna manjeg servisa u kupaonici.",
+    "items": [
+      {
+        "d": "Popravak mehanizma nadzidnog vodokotlića u kupaonici",
+        "q": 1,
+        "u": "kom",
+        "r": 40,
+        "k": "L"
+      },
+      {
+        "d": "Strojno odčepljivanje odvoda umivaonika u radnom vremenu",
+        "q": 1,
+        "u": "kom",
+        "r": 85,
+        "k": "L"
+      }
+    ],
+    "total_label": "Osnovica"
+  },
+  "line_items": {
+    "heading": "Česte vodoinstalaterske stavke i rasponi cijena iz izvora",
+    "intro_html": "Kliknite <b>Dodaj</b> za unos stavke u obrazac. Provjerite navedeni izvor, vlastiti trošak dolaska, pristup cijevima i materijal prije slanja svoje cijene.",
+    "range_label": "EUR po komadu (kom) · Hrvatska · izvor ne navodi je li PDV uključen",
+    "items": [
+      {
+        "name": "Ugradnja ili zamjena slavine (montaža)",
+        "unit": "kom",
+        "range_unit": "kom",
+        "kind": "L",
+        "low": 24,
+        "high": 50,
+        "sample": 35,
+        "src": "prices-hr-HR",
+        "plus": false
+      },
+      {
+        "name": "Popravak vodokotlića",
+        "unit": "kom",
+        "range_unit": "kom",
+        "kind": "L",
+        "low": 30,
+        "high": 50,
+        "sample": 40,
+        "src": "prices-hr-HR",
+        "plus": false
+      },
+      {
+        "name": "Zamjena sifona",
+        "unit": "kom",
+        "range_unit": "kom",
+        "kind": "L",
+        "low": 30,
+        "high": 60,
+        "sample": 45,
+        "src": "prices-hr-HR",
+        "plus": false
+      },
+      {
+        "name": "Odčepljivanje odvoda (redovna tarifa, radni dani)",
+        "unit": "kom",
+        "range_unit": "kom",
+        "kind": "L",
+        "low": 40,
+        "high": 150,
+        "sample": 80,
+        "src": "prices-hr-HR",
+        "plus": false
+      },
+      {
+        "name": "Popravak curenja cijevi",
+        "unit": "kom",
+        "range_unit": "kom",
+        "kind": "L",
+        "low": 100,
+        "high": 200,
+        "sample": 140,
+        "src": "prices-hr-HR",
+        "plus": false
+      },
+      {
+        "name": "Ugradnja bojlera 50 – 80 L",
+        "unit": "kom",
+        "range_unit": "kom",
+        "kind": "L",
+        "low": 80,
+        "high": 150,
+        "sample": 110,
+        "src": "prices-hr-HR",
+        "plus": false
+      },
+      {
+        "name": "Primjer: Kutni ventil 1/2\" – 3/8\"",
+        "unit": "kom",
+        "kind": "M"
+      },
+      {
+        "name": "Primjer: Silikonsko brtvljenje oko umivaonika",
+        "unit": "m",
+        "kind": "L"
+      },
+      {
+        "name": "Primjer: Odvoz stare sanitarije i ambalaže",
+        "unit": "usluga",
+        "kind": "L"
+      },
+      {
+        "name": "Primjer: Sitni brtveni i pričvrsni materijal",
+        "unit": "komplet",
+        "kind": "M"
+      }
+    ]
+  },
+  "rules": {
+    "heading": "Fiskalizacija, eRačun i čuvanje isprava u Hrvatskoj",
+    "items": [
+      {
+        "title": "Fiskalizacija 2.0 i eRačun u B2B poslovanju",
+        "html": "Prema Vodiču kroz Fiskalizaciju 2.0 Porezne uprave, eRačun je elektronički račun u strukturiranom obliku i nije PDF te se ne može poslati mailom; od 1. siječnja 2026. obvezan je za izdavanje i zaprimanje poreznim obveznicima u sustavu PDV-a, a od 1. siječnja 2027. i za izdavanje ostalim obveznicima.",
+        "src": "law-hr-HR-1"
+      },
+      {
+        "title": "Elementi fiskaliziranog računa u krajnjoj potrošnji (B2C)",
+        "html": "Prema Poreznoj upravi, dodatni sadržaj računa u krajnjoj potrošnji (B2C) uključuje vrijeme izdavanja (sat i minuta), oznaku operatera, oznaku načina plaćanja, Jedinstveni identifikator računa (JIR), Zaštitni kod izdavatelja (ZKI) i QR kod.",
+        "src": "law-hr-HR-2"
+      },
+      {
+        "title": "Rok čuvanja knjigovodstvenih isprava",
+        "html": "Prema članku 10. Zakona o računovodstvu (NN 85/24), isprave na temelju kojih su podaci uneseni u dnevnik, glavnu knjigu ili pomoćne knjige čuvaju se najmanje 11 godina.",
+        "src": "law-hr-HR-4"
+      }
+    ]
+  },
+  "faq_heading": "Česta pitanja o vodoinstalaterskoj ponudi",
+  "faq": [
+    {
+      "q": "Što učiniti ako tijekom radova otkrijem dodatni kvar u zidu?",
+      "a": "Zaustavite dodatni zahvat, objasnite kupcu zatečeno stanje i izradite novu ponudu za taj dio posla. Nastavite tek nakon potvrde."
+    },
+    {
+      "q": "Kako odrediti vlastite cijene u ponudi?",
+      "a": "Unesite vlastite troškove dolaska, materijala, pristupa instalaciji i hitnosti te zamijenite sve primjere u tablici vlastitim iznosima."
+    },
+    {
+      "q": "Šalje li ovaj obrazac upisane podatke putem mreže?",
+      "a": "Ne. Obrazac izrađuje PDF, Word i Excel na vašem uređaju i ne šalje upisane vrijednosti putem mreže."
+    }
+  ],
+  "body_html": ""
+}

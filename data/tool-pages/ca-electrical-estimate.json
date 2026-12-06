@@ -1,0 +1,262 @@
+{
+  "id": "ca-electrical-estimate",
+  "checked": "2026-12-06",
+  "locale": "ca",
+  "law": "ca-ES",
+  "type": "trade_estimate",
+  "slug": "estimate-template/electrical",
+  "title": "Plantilla de pressupost d'electricista | InvoiceSnap",
+  "description": "Detalla quadres elèctrics, punts de llum o butlletí BRIE i descarrega el pressupost en PDF, Word o Excel. Intervals citats de Barcelona i Espanya.",
+  "h1": "Plantilla de pressupost d'electricista",
+  "crumb": "Pressupost d'electricista",
+  "link_text": "Plantilla de pressupost d'electricista",
+  "lede_html": "Organitza el preu de la mà d'obra, els mecanismes i els butlletins elèctrics (BRIE o CIE) abans d'intervenir. Dos exemples ficticis diferents mostren com desglossar una oferta d'ofici o d'electricitat.",
+  "demand": [
+    "ca-ES:oferta electricista",
+    "ca-ES:factura electricista"
+  ],
+  "parent": null,
+  "related": [
+    "ca-estimate-generator",
+    "ca-invoice-generator",
+    "ca-freelancer-invoice"
+  ],
+  "form": {
+    "kind": "estimate",
+    "sample": {
+      "bizName": "Instal·lacions Elèctriques del Besòs",
+      "bizAddr": "Carrer de Provença 245, 08008 Barcelona",
+      "bizId": "",
+      "bizContact": "taller@exemple.cat",
+      "custName": "Núria Soler i Prat",
+      "custAddr": "Carrer del Consell de Cent 310, 08007 Barcelona",
+      "siteAddr": "Carrer del Consell de Cent 310, 08007 Barcelona",
+      "no": "OE-2026-014",
+      "date": "2026-12-06",
+      "validDays": "21",
+      "start": "2027-01-11",
+      "depositPct": "20",
+      "rate": "",
+      "taxOn": "all",
+      "scope": "Renovació del quadre general de protecció, comprovació d'aïllament i emissió del butlletí blau (BRIE) un cop verificada la instal·lació existent.",
+      "exclusions": "Obra de paleta, regates, guix, pintura i taxes administratives externes no detallades a les partides.",
+      "terms": "Qualsevol ampliació de circuits detectada durant la revisió es pressupostarà per escrit abans d'executar-la.",
+      "items": [
+        {
+          "d": "Substitució del quadre elèctric d'habitatge i verificació de circuits",
+          "q": 1,
+          "u": "servei",
+          "r": 420,
+          "k": "L"
+        },
+        {
+          "d": "Revisió d'instal·lació i emissió del butlletí blau (BRIE)",
+          "q": 1,
+          "u": "certificat",
+          "r": 65,
+          "k": "L"
+        },
+        {
+          "d": "Diferencial autorearmable, magnetotèrmics i caixa d'encastar",
+          "q": 1,
+          "u": "lot",
+          "r": 185,
+          "k": "M"
+        }
+      ]
+    }
+  },
+  "must_show": {
+    "heading": "Què convé concretar en una oferta d'electricista",
+    "intro_html": "Indica l'adreça exacta de la instal·lació, la potència o els circuits afectats i si la proposta inclou tramitació de certificats. Aquest mateix esquema serveix per a altres oficis de reforma o manteniment.",
+    "why_label": "Per evitar dubtes abans de començar",
+    "rows": [
+      [
+        "Adreça de la instal·lació",
+        "Diferencia l'habitatge o local on es fa la feina de l'adreça de facturació."
+      ],
+      [
+        "Quadre i proteccions",
+        "Especifica si s'actualitza el quadre elèctric o només un circuit concret."
+      ],
+      [
+        "Certificats BRIE o CIE",
+        "Aclareix si l'emissió del butlletí i les taxes de registre estan incloses."
+      ],
+      [
+        "Subministrament de material",
+        "Indica qui aporta lluminàries, endolls, carregadors o equips."
+      ],
+      [
+        "Obra auxiliar exclosa",
+        "Anota si regates, paleta, guix i pintura queden fora del pressupost."
+      ]
+    ]
+  },
+  "example": {
+    "heading": "Segon exemple: nous punts de llum i línia per a la cuina",
+    "intro_html": "Quantitats inventades per il·lustrar un altre encàrrec elèctric; substitueix-les sempre per les teves pròpies tarifes.",
+    "items": [
+      {
+        "d": "Muntatge de tres punts de llum encastats al sostre del menjador",
+        "q": 3,
+        "u": "servei",
+        "r": 60,
+        "k": "L"
+      },
+      {
+        "d": "Estesa de línia dedicada de 25 A per a placa d'inducció",
+        "q": 1,
+        "u": "servei",
+        "r": 145,
+        "k": "L"
+      },
+      {
+        "d": "Cablejat lliure d'halògens, endolls schuko i petit material elèctric",
+        "q": 1,
+        "u": "lot",
+        "r": 78,
+        "k": "M"
+      }
+    ],
+    "total_label": "Subtotal estimat"
+  },
+  "line_items": {
+    "heading": "Partides habituals amb intervals de Barcelona i Espanya",
+    "intro_html": "Prem <b>Afegeix</b> per portar una partida al formulari. Cada interval prové de la guia enllaçada a la mateixa fila i serveix només d'orientació, no de tarifa recomanada. Comprova a cada fila si la font indica IVA o no l'especifica.",
+    "range_label": "EUR · Espanya i Barcelona · IVA indicat per fila",
+    "items": [
+      {
+        "name": "Mà d'obra d'electricista a Barcelona, hora estàndard (IVA no especificat a la taula de la font)",
+        "unit": "hora",
+        "range_unit": "hora",
+        "kind": "L",
+        "low": 25,
+        "high": 60,
+        "sample": 45,
+        "src": "prices-ca-ES-elec",
+        "plus": false
+      },
+      {
+        "name": "Desplaçament d'electricista a Barcelona, zones amb regulació (IVA no especificat a la taula de la font)",
+        "unit": "servei",
+        "range_unit": "servei",
+        "kind": "L",
+        "low": 15,
+        "high": 50,
+        "sample": 30,
+        "src": "prices-ca-ES-elec",
+        "plus": false
+      },
+      {
+        "name": "Instal·lació de punt de llum en horari laboral a Espanya (IVA no especificat a la taula de la font)",
+        "unit": "servei",
+        "range_unit": "servei",
+        "kind": "L",
+        "low": 50,
+        "high": 70,
+        "sample": 60,
+        "src": "prices-ca-ES-elec",
+        "plus": false
+      },
+      {
+        "name": "Renovació parcial o completa de quadre elèctric a Espanya (IVA no especificat a la taula de la font)",
+        "unit": "servei",
+        "range_unit": "servei",
+        "kind": "L",
+        "low": 300,
+        "high": 600,
+        "sample": 450,
+        "src": "prices-ca-ES-elec",
+        "plus": false
+      },
+      {
+        "name": "BRIE a Catalunya, butlletí blau de reconeixement (preu orientatiu amb IVA; taxes a part)",
+        "unit": "certificat",
+        "range_unit": "certificat",
+        "kind": "L",
+        "low": 40,
+        "high": 80,
+        "sample": 60,
+        "src": "prices-ca-ES-elec-2",
+        "plus": false
+      },
+      {
+        "name": "CIE per augment de potència a Espanya (preu orientatiu amb IVA; taxes a part)",
+        "unit": "certificat",
+        "range_unit": "certificat",
+        "kind": "L",
+        "low": 90,
+        "high": 160,
+        "sample": 125,
+        "src": "prices-ca-ES-elec-2",
+        "plus": false
+      },
+      {
+        "name": "Exemple: Interruptor diferencial de 40 A i magnetotèrmics",
+        "unit": "u.",
+        "kind": "M"
+      },
+      {
+        "name": "Exemple: Cable lliure d'halògens de 2,5 mm² i tubs corrugats",
+        "unit": "lot",
+        "kind": "M"
+      },
+      {
+        "name": "Exemple: Mecanismes, endolls i marcs de paret",
+        "unit": "u.",
+        "kind": "M"
+      },
+      {
+        "name": "Exemple: Retirada del quadre antic i comprovació de presa de terra",
+        "unit": "servei",
+        "kind": "L"
+      }
+    ]
+  },
+  "rules": {
+    "heading": "Normativa fiscal i de facturació a tenir en compte",
+    "items": [
+      {
+        "title": "Conservació de factures i justificants",
+        "html": "L'AEAT indica que empresaris i professionals han de conservar factures i justificants durant el termini general de prescripció de 4 anys (article 29.2.e de la Llei 58/2003 i article 165.Uno de la Llei 37/1992), o més temps en supòsits especials.",
+        "src": "law-ca-ES-2"
+      },
+      {
+        "title": "Sistemes informàtics de facturació (VERI*FACTU)",
+        "html": "Arran del Reial Decret-llei 43/2026, l'AEAT estableix que els obligats tributaris han de tenir adaptats els seus sistemes informàtics de facturació (SIF) abans del 6 d'octubre de 2028. Aquest formulari només crea i descarrega fitxers PDF, Word o Excel al teu navegador i no envia dades a l'AEAT.",
+        "src": "law-ca-ES-1"
+      },
+      {
+        "title": "Contingut de la factura completa",
+        "html": "Segons l'AEAT, la factura completa ha d'incloure número i si escau sèrie, data d'expedició, nom i cognoms o raó social i domicili de l'expedidor i del destinatari, NIF de l'expedidor (i del destinatari en els supòsits previstos per la norma), descripció de les operacions amb preu unitari sense impost, tipus impositiu i quota tributària consignada per separat.",
+        "src": "law-ca-ES-3"
+      }
+    ]
+  },
+  "faq_heading": "Preguntes sobre pressupostos d'electricitat",
+  "faq": [
+    {
+      "q": "He d'incloure les regates i la pintura al pressupost elèctric?",
+      "a": "Només si les fas tu o les contractes dins del preu acordat. Si els treballs de paleta queden fora, escriu-ho clarament al camp de conceptes no inclosos."
+    },
+    {
+      "q": "Puc fer servir els intervals de la taula com a preu tancat?",
+      "a": "Revisa primer l'estat real del quadre, el cablejat i l'accés a la finca. Consulta les condicions de cada font i calcula els teus costos abans de confirmar un import."
+    },
+    {
+      "q": "Com puc adaptar el document si el client el prefereix en castellà?",
+      "a": "Pots modificar les descripcions de les partides directament al formulari o passar a la versió en castellà si necessites enviar un «presupuesto» o una «factura» en aquella llengua."
+    }
+  ],
+  "source_ids": [
+    "prices-ca-ES-elec",
+    "prices-ca-ES-elec-2",
+    "law-ca-ES-1",
+    "law-ca-ES-2",
+    "law-ca-ES-3",
+    "product-browser-exports"
+  ],
+  "translation_group": "electrical-estimate",
+  "body_html": ""
+}

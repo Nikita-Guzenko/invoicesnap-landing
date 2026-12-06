@@ -1,0 +1,67 @@
+{
+  "id": "hr-invoice-generator",
+  "checked": "2026-12-06",
+  "locale": "hr",
+  "law": "hr-HR",
+  "type": "tool",
+  "slug": "invoice-generator",
+  "title": "Izrada nacrta računa u pregledniku | InvoiceSnap",
+  "description": "Pripremite nacrt računa u eurima u pregledniku i preuzmite PDF, Word ili Excel.",
+  "h1": "Izrada nacrta računa",
+  "crumb": "Nacrt računa",
+  "link_text": "Izraditi nacrt računa",
+  "lede_html": "Pripremite pregled obavljenih radova, količina i iznosa za provjeru s kupcem. Preuzeti PDF nije fiskalizirani račun niti strukturirani eRačun.",
+  "demand": [
+    "hr-HR:račun elektrika"
+  ],
+  "parent": null,
+  "related": [
+    "hr-estimate-generator",
+    "hr-freelancer-invoice",
+    "hr-plumbing-estimate"
+  ],
+  "form": {
+    "kind": "invoice",
+    "sample": {
+      "bizName": "Elektroinstalacije Kovačić j.d.o.o.",
+      "bizAddr": "Ulica Ivana Gundulića 42, 21000 Split",
+      "bizId": "",
+      "bizContact": "ured@example.hr",
+      "pay": "Transakcijski račun (IBAN)",
+      "custName": "Đurđica Šarić",
+      "custAddr": "Vukovarska ulica 19, 21000 Split",
+      "siteAddr": "",
+      "no": "NAC-1001",
+      "date": "2026-12-06",
+      "svc": "2026-12-06",
+      "dueDays": "15",
+      "paid": "",
+      "rate": "",
+      "taxOn": "all",
+      "terms": "Uplata na transakcijski račun do datuma dospijeća.",
+      "items": [
+        {
+          "d": "Zamjena automatskih osigurača u razvodnom ormariću",
+          "q": 3,
+          "u": "sat",
+          "r": 50,
+          "k": "L"
+        },
+        {
+          "d": "Instalacijski kabeli i razvodne kutije",
+          "q": 1,
+          "u": "komplet",
+          "r": 95,
+          "k": "M"
+        }
+      ]
+    }
+  },
+  "body_html": "<h2>Nacrt dokumenta i podaci iz obrasca</h2><p>Upotrijebite ovaj obrazac za interni pregled stavki ili provjeru obračuna prije izdavanja službenog računa.</p><p>Prema uputama Porezne uprave o sadržaju računa, za račune u krajnjoj potrošnji (B2C) propisuju se vrijeme izdavanja (sat i minuta), oznaka operatera, oznaka načina plaćanja, Jedinstveni identifikator računa (JIR), Zaštitni kod izdavatelja (ZKI) i QR kod.</p><p>Prema Vodiču kroz Fiskalizaciju 2.0 Porezne uprave, eRačun je elektronički račun u strukturiranom obliku i nije PDF te se ne može poslati mailom.</p><p>Ono što upišete u ovaj obrazac ostaje u vašem pregledniku.</p><p>Za službeni račun u krajnjoj potrošnji (B2C) provedite fiskalizaciju pri izdavanju računa, a za B2B eRačun upotrijebite pristupnu točku, informacijskog posrednika ili aplikaciju MIKROeRAČUN kada ispunjavate uvjete.</p><h2>Provjera stavki i podataka prije izdavanja</h2><p>Uskladite opis obavljenih elektroinstalacijskih ili drugih radova s prihvaćenom ponudom, upišite već uplaćeni predujam u polje uplaćenog iznosa i provjerite IBAN te datum dospijeća. Ako ste obveznik PDV-a, provjerite primijenjenu stopu i OIB kupca prije izdavanja računa u svom računovodstvenom sustavu.</p><h2>Preuzimanje na vlastiti uređaj</h2><p>Preuzmite dokument kao PDF, Word ili Excel izravno iz preglednika.</p><p>Tek dogovarate cijenu radova? <a href=\"/hr/estimate-generator/\">Izraditi ponudu ili predračun</a></p>",
+  "source_ids": [
+    "law-hr-HR-1",
+    "law-hr-HR-2",
+    "product-browser-exports"
+  ],
+  "translation_group": "invoice-generator"
+}
