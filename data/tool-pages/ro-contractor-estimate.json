@@ -1,0 +1,262 @@
+{
+  "id": "ro-contractor-estimate",
+  "checked": "2026-12-06",
+  "locale": "ro",
+  "law": "ro-RO",
+  "type": "trade_estimate",
+  "slug": "estimate-template/contractor",
+  "title": "Model de deviz pentru construcții și renovări",
+  "description": "Întocmește un deviz de construcții și renovări în RON și descarcă PDF, Word sau Excel din browser.",
+  "h1": "Model de deviz pentru construcții și renovări",
+  "crumb": "Deviz construcții",
+  "link_text": "Model de deviz pentru construcții",
+  "lede_html": "Pentru renovări, instalații sanitare, lucrări electrice, climatizare sau finisaje: detaliază manopera, materialele și excluderile înainte de șantier. Formularul creează fișiere PDF, Word și Excel în browser și nu trimite datele completate în formular prin rețea; pentru factura fiscală oficială folosește sistemul ANAF RO e-Factura (SPV).",
+  "demand": [
+    "ro-RO:deviz instalații sanitare",
+    "ro-RO:deviz instalație electrică",
+    "ro-RO:ofertă aer condiționat"
+  ],
+  "parent": null,
+  "related": [
+    "ro-estimate-generator",
+    "ro-invoice-generator",
+    "ro-freelancer-invoice"
+  ],
+  "form": {
+    "kind": "estimate",
+    "sample": {
+      "bizName": "Amenajări Exemplu SRL",
+      "bizAddr": "Str. Meșterilor 9, Sector 4, București",
+      "bizId": "CUI RO00000000",
+      "bizContact": "oferte@example.com",
+      "custName": "Andrei Exemplu",
+      "custAddr": "Str. Teilor 24, Sector 3, București",
+      "siteAddr": "Str. Teilor 24, ap. 11, Sector 3, București",
+      "no": "DV-2026-205",
+      "date": "2026-12-06",
+      "validDays": "14",
+      "start": "2027-01-19",
+      "depositPct": "30",
+      "rate": "21",
+      "taxOn": "all",
+      "scope": "Zugrăvire cu vopsea lavabilă albă în două camere, înlocuire prize pe poziții pregătite și montaj tablou electric.",
+      "exclusions": "Gletuire completă, reparații tencuială degradată, aparatajul electric, vopseaua și evacuarea mobilierului.",
+      "terms": "Prețurile de manoperă sunt valabile pentru suport pregătit; lucrările suplimentare se ofertează separat.",
+      "items": [
+        {
+          "d": "Aplicare vopsea lavabilă albă două straturi în living și dormitor",
+          "q": 85,
+          "u": "mp",
+          "r": 29,
+          "k": "L"
+        },
+        {
+          "d": "Înlocuire prize și întrerupătoare pe doze existente",
+          "q": 14,
+          "u": "buc.",
+          "r": 45,
+          "k": "L"
+        },
+        {
+          "d": "Folie protecție, bandă mascare și materiale auxiliare șantier",
+          "q": 1,
+          "u": "set",
+          "r": 320,
+          "k": "M"
+        }
+      ]
+    },
+    "labels": {
+      "bizId": "CUI / CIF",
+      "terms": "Condiții de avans și lucrări suplimentare"
+    }
+  },
+  "must_show": {
+    "heading": "Ce trebuie clarificat într-un deviz de renovare",
+    "intro_html": "Notează distinct manopera, materialele cumpărate de beneficiar, excluderile și condițiile în care se actualizează prețul.",
+    "why_label": "De ce contează pe șantier",
+    "rows": [
+      [
+        "Adresa lucrării",
+        "Specifică imobilul, etajul și încăperile vizate de ofertă."
+      ],
+      [
+        "Manoperă versus materiale",
+        "Separă execuția de achiziția materialelor, echipamentelor și transportului."
+      ],
+      [
+        "Starea suportului",
+        "Precizează dacă tariful presupune suprafețe deja pregătite sau include decopertări."
+      ],
+      [
+        "Lucrări neincluse",
+        "Listează evacuarea molozului, reparațiile ascunse sau montajul aparatelor necuprinse în ofertă."
+      ],
+      [
+        "Valabilitate și avans",
+        "Indică numărul de zile cât menții prețul și procentul de avans la programarea echipei."
+      ]
+    ]
+  },
+  "example": {
+    "heading": "Al doilea exemplu fictiv: renovare parțială baie",
+    "intro_html": "Valori inventate exclusiv pentru a ilustra calculul unui alt tip de deviz de șantier.",
+    "items": [
+      {
+        "d": "Placare pardoseală baie cu gresie ceramică standard",
+        "q": 6,
+        "u": "mp",
+        "r": 145,
+        "k": "L"
+      },
+      {
+        "d": "Montaj și racordare vas WC pe pardoseală",
+        "q": 1,
+        "u": "buc.",
+        "r": 300,
+        "k": "L"
+      },
+      {
+        "d": "Montaj baterie lavoar baie și verificare etanșeitate",
+        "q": 1,
+        "u": "buc.",
+        "r": 150,
+        "k": "L"
+      }
+    ],
+    "total_label": "Subtotal manoperă"
+  },
+  "line_items": {
+    "heading": "Operațiuni de renovare și intervale orientative din sursă",
+    "intro_html": "Apasă <b>Adaugă</b> pentru a introduce linia în formular. Intervalele provin din sursa indicată pe rând; înainte de a stabili tariful tău, verifică materialele, transportul, suprafața și cota de TVA.",
+    "range_label": "RON (lei), exclusiv manoperă · București · TVA neprecizat de sursă",
+    "items": [
+      {
+        "name": "Vopsea lavabilă albă, două straturi, suport pregătit",
+        "unit": "mp",
+        "range_unit": "mp",
+        "kind": "L",
+        "low": 22,
+        "high": 35,
+        "sample": 28.5,
+        "src": "prices-ro-RO-contractor",
+        "plus": false
+      },
+      {
+        "name": "Montaj gresie standard, suport pregătit",
+        "unit": "mp",
+        "range_unit": "mp",
+        "kind": "L",
+        "low": 120,
+        "high": 170,
+        "sample": 145,
+        "src": "prices-ro-RO-contractor",
+        "plus": false
+      },
+      {
+        "name": "Montaj vas WC pe pardoseală",
+        "unit": "buc.",
+        "range_unit": "buc.",
+        "kind": "L",
+        "low": 200,
+        "high": 400,
+        "sample": 300,
+        "src": "prices-ro-RO-contractor",
+        "plus": false
+      },
+      {
+        "name": "Montaj baterie lavoar sau bucătărie",
+        "unit": "buc.",
+        "range_unit": "buc.",
+        "kind": "L",
+        "low": 100,
+        "high": 200,
+        "sample": 150,
+        "src": "prices-ro-RO-contractor",
+        "plus": false
+      },
+      {
+        "name": "Montaj tablou electric, până la 24 de module, fără aparataj",
+        "unit": "buc.",
+        "range_unit": "buc.",
+        "kind": "L",
+        "low": 500,
+        "high": 1000,
+        "sample": 750,
+        "src": "prices-ro-RO-contractor",
+        "plus": false
+      },
+      {
+        "name": "Montaj priză sau întrerupător simplu pe poziție pregătită",
+        "unit": "buc.",
+        "range_unit": "buc.",
+        "kind": "L",
+        "low": 30,
+        "high": 60,
+        "sample": 45,
+        "src": "prices-ro-RO-contractor",
+        "plus": false
+      },
+      {
+        "name": "Exemplu: Adeziv flexibil și chit de rosturi",
+        "unit": "sac",
+        "kind": "M"
+      },
+      {
+        "name": "Exemplu: Evacuare moloz și transport la rampă",
+        "unit": "cursă",
+        "kind": "L"
+      },
+      {
+        "name": "Exemplu: Protejare suprafețe și curățenie la final",
+        "unit": "lucrare",
+        "kind": "L"
+      }
+    ]
+  },
+  "rules": {
+    "heading": "TVA, arhivare și sistemul RO e-Factura",
+    "items": [
+      {
+        "title": "Cote de TVA aplicabile din 1 august 2025",
+        "html": "Prin Legea nr. 141/2025, începând cu 1 august 2025, cota standard de TVA este de 21 %, iar cota redusă unică de TVA este de 11 %.",
+        "src": "law-ro-RO-1"
+      },
+      {
+        "title": "Păstrarea documentelor justificative timp de 5 ani",
+        "html": "Conform Legii contabilității nr. 82/1991 modificate prin Legea nr. 36/2023, registrele de contabilitate obligatorii și documentele justificative care stau la baza înregistrărilor în contabilitatea financiară se păstrează în arhivă timp de 5 ani, calculați de la data de 1 iulie a anului următor celui încheierii exercițiului financiar în care au fost întocmite.",
+        "src": "law-ro-RO-3"
+      },
+      {
+        "title": "RO e-Factura prin SPV",
+        "html": "Începând cu 1 iulie 2024 în relația B2B și cu 1 ianuarie 2025 în relația B2C, facturile emise de persoane impozabile stabilite în România se transmit prin sistemul național RO e-Factura, prin Spațiul Privat Virtual (SPV). Acest formular creează fișiere PDF, Word și Excel în browser și nu trimite datele completate în formular prin rețea; transmite factura fiscală oficială prin ANAF RO e-Factura (SPV).",
+        "src": "law-ro-RO-4"
+      }
+    ]
+  },
+  "faq_heading": "Întrebări frecvente despre devizul de lucrări",
+  "faq": [
+    {
+      "q": "Ce fac dacă pe șantier descopăr lucrări ascunse neincluse în ofertă?",
+      "a": "Oprește operațiunea afectată, prezintă beneficiarului situația din teren și întocmește un deviz suplimentar pentru diferență. Continuă abia după aprobarea scrisă."
+    },
+    {
+      "q": "Sunt intervalele din tabel tariful pe care trebuie să îl cer?",
+      "a": "Nu. Ele redau valorile publicate de sursa citată. Calculează propriul preț adăugând materialele, transportul, dificultatea lucrării și cota de TVA aplicabilă."
+    },
+    {
+      "q": "Cum separ manopera de materiale în acest deviz?",
+      "a": "Selectează tipul Manoperă sau Materiale / cheltuieli pe fiecare linie. Totalul separat apare automat în previzualizare și în fișierele descărcate."
+    }
+  ],
+  "source_ids": [
+    "prices-ro-RO-contractor",
+    "law-ro-RO-1",
+    "law-ro-RO-3",
+    "law-ro-RO-4",
+    "law-ro-RO-6",
+    "product-browser-exports-wave3"
+  ],
+  "translation_group": "contractor-estimate",
+  "body_html": ""
+}

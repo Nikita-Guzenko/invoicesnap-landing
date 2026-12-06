@@ -1,21 +1,22 @@
 #!/usr/bin/env python3
-"""Build the CJK PDF fonts that src/static/assets/tool.js loads on demand (NIK-865, 5 Dec 2026).
+"""Build the Unicode PDF fonts that src/static/assets/tool.js loads on demand (NIK-865, NIK-866).
 
 Usage: python3 fonts/build_fonts.py [--src DIR] [--keep]
   --src   folder for the downloaded variable fonts (default ~/.cache/nik-865/fonts-src; not /tmp, which is RAM here)
   --keep  keep the downloads after the build (default: delete them, each is 10-17 MB and the disk is small)
-Writes src/static/assets/fonts/NotoSans{JP,KR,SC,TC}-PDF.ttf and OFL.txt. Needs fontTools (4.63 tested) and network.
+Writes src/static/assets/fonts/NotoSans{JP,KR,SC,TC,LatinExt,Arabic,Hebrew}-PDF.ttf and OFL.txt. Needs fontTools (4.63 tested) and network.
 
 What it does, per font:
-1. Download Noto Sans JP/KR/SC/TC (SIL OFL 1.1) from github.com/google/fonts (variable TTF, axis wght).
-2. Pin wght=400 with fontTools.varLib.instancer: tool.js reads plain glyf outlines and cannot apply gvar deltas.
+1. Download Noto Sans JP/KR/SC/TC/Latin/Arabic/Hebrew (SIL OFL 1.1) from github.com/google/fonts (variable TTF).
+2. Pin wght=400 (and wdth=100 where present) with fontTools.varLib.instancer: tool.js reads plain glyf outlines and cannot apply gvar deltas.
 3. Keep only a common character set, so each file stays small (tool.js subsets again per PDF, to the glyphs used):
    JP = JIS X 0208, KR = KS X 1001 without hanja + all 11,172 Hangul syllables, SC = GB2312, TC = Big5 symbols + common hanzi
-   (0xA440-0xC67E, 5,401 characters), all + ASCII, Latin-1, punctuation, CJK symbols, kana, fullwidth forms, currency signs.
+   (0xA440-0xC67E, 5,401 characters), LatinExt = Latin Extended-A/B/Additional + TRY/ILS/EUR currency signs,
+   Arabic = Arabic block + Presentation Forms-A/B (isolated/initial/medial/final & Lam-Alef ligatures) + Arabic-Indic digits,
+   Hebrew = Hebrew block + Presentation Forms + ILS shekel sign; all + ASCII, Latin-1, punctuation, currency signs.
    A character outside the set prints as "?" in the PDF, and the form names it in the pdf_lost warning.
-4. Drop hinting and layout tables (GSUB, GPOS, vertical metrics): the PDF writer places glyphs one by one, left to right.
-Add a script (Wave 3/4): add an entry to SETS and to FONTS in tool.js. Arabic and Hebrew need shaping and RTL order
-in tool.js first: a font alone does not join Arabic letters.
+4. Drop hinting and layout tables (GSUB, GPOS, vertical metrics): the PDF writer places glyphs one by one, left to right;
+   tool.js shapes Arabic into Presentation Forms-B and runs bidi visual reordering for RTL lines before glyph placement.
 """
 from __future__ import annotations
 
@@ -53,18 +54,25 @@ def common() -> set[int]:
     for lo, hi in ((0x2000, 0x206F), (0x20A0, 0x20CF), (0x2100, 0x214F), (0x2190, 0x21FF), (0x2460, 0x24FF),
                    (0x25A0, 0x25FF), (0x3000, 0x303F), (0xFF00, 0xFFEF)):
         cps |= set(range(lo, hi + 1))
-    return cps | {0x20AC, 0x00A5, 0xFFE5, 0x20A9, 0xFFE6, 0x0152, 0x0153, 0x0160, 0x0161, 0x0178, 0x017D, 0x017E, 0x2122}
+    return cps | {0x20AC, 0x00A5, 0xFFE5, 0x20A9, 0xFFE6, 0x20AA, 0x20BA, 0x2212,
+                  0x0152, 0x0153, 0x0160, 0x0161, 0x0178, 0x017D, 0x017E, 0x2122}
 
 
 EUC = (range(0xA1, 0xFF), [range(0xA1, 0xFF)])
 HAN = lambda c: 0x4E00 <= c <= 0x9FFF or 0xF900 <= c <= 0xFAFF  # KR drops the 4,888 hanja of KS X 1001: under 3 MB; tool.js then loads SC (or TC/JP by browser language) for hanja
 BIG5_TRAIL = [range(0x40, 0x7F), range(0xA1, 0xFF)]  # Big5 common hanzi = 0xA440-0xC67E
+# Value: (repo-relative VF file without .ttf, character-set builder). Non-CJK Noto variable fonts include both wdth and wght axes.
 SETS = {
-    "JP": ("notosansjp/NotoSansJP", lambda: two_byte("euc_jp", *EUC) | set(range(0x3040, 0x3100)) | set(range(0x31F0, 0x3200))),
-    "KR": ("notosanskr/NotoSansKR", lambda: {c for c in two_byte("euc_kr", *EUC) if not HAN(c)} | set(range(0xAC00, 0xD7A4)) | set(range(0x3130, 0x3190))),
-    "SC": ("notosanssc/NotoSansSC", lambda: two_byte("gb2312", *EUC)),
-    "TC": ("notosanstc/NotoSansTC", lambda: two_byte("big5", range(0xA1, 0xA4), BIG5_TRAIL) | two_byte("big5", range(0xA4, 0xC6), BIG5_TRAIL)
+    "JP": ("notosansjp/NotoSansJP%5Bwght%5D", lambda: two_byte("euc_jp", *EUC) | set(range(0x3040, 0x3100)) | set(range(0x31F0, 0x3200))),
+    "KR": ("notosanskr/NotoSansKR%5Bwght%5D", lambda: {c for c in two_byte("euc_kr", *EUC) if not HAN(c)} | set(range(0xAC00, 0xD7A4)) | set(range(0x3130, 0x3190))),
+    "SC": ("notosanssc/NotoSansSC%5Bwght%5D", lambda: two_byte("gb2312", *EUC)),
+    "TC": ("notosanstc/NotoSansTC%5Bwght%5D", lambda: two_byte("big5", range(0xA1, 0xA4), BIG5_TRAIL) | two_byte("big5", range(0xA4, 0xC6), BIG5_TRAIL)
            | two_byte("big5", range(0xC6, 0xC7), [range(0x40, 0x7F)])),
+    # NIK-866 (2026-12-06): Wave 3 Latin-Extended (pl, tr, cs, hu, ro + Turkish Lira U+20BA), Arabic (base + Presentation Forms-B), Hebrew (+ U+20AA).
+    "LatinExt": ("notosans/NotoSans%5Bwdth,wght%5D", lambda: set(range(0x0100, 0x0250)) | set(range(0x1E00, 0x1F00)) | {0x20BA, 0x20AA, 0x2212}),
+    "Arabic": ("notosansarabic/NotoSansArabic%5Bwdth,wght%5D", lambda: set(range(0x0600, 0x0700)) | set(range(0x0750, 0x0780))
+               | set(range(0x08A0, 0x0900)) | set(range(0xFB50, 0xFE00)) | set(range(0xFE70, 0xFEFD))),
+    "Hebrew": ("notosanshebrew/NotoSansHebrew%5Bwdth,wght%5D", lambda: set(range(0x0590, 0x0600)) | set(range(0xFB1D, 0xFB50)) | {0x20AA}),
 }
 
 
@@ -73,11 +81,12 @@ def build(key: str, src: Path, keep: bool) -> Path:
     raw = src / f"NotoSans{key}-VF.ttf"
     if not raw.exists():
         print(f"download {path}")
-        with urllib.request.urlopen(f"{BASE}/{path}%5Bwght%5D.ttf", timeout=300) as r, raw.open("wb") as f:
+        with urllib.request.urlopen(f"{BASE}/{path}.ttf", timeout=300) as r, raw.open("wb") as f:
             shutil.copyfileobj(r, f)
     font = TTFont(raw)
     if "fvar" in font:
-        font = instancer.instantiateVariableFont(font, {"wght": 400})
+        axes = {a.axisTag: 100 if a.axisTag == "wdth" else 400 for a in font["fvar"].axes if a.axisTag in ("wght", "wdth")}
+        font = instancer.instantiateVariableFont(font, axes)
     opts = subset.Options()
     opts.layout_features = []
     opts.hinting = False
@@ -100,7 +109,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--src", type=Path, default=Path.home() / ".cache/nik-865/fonts-src")
     ap.add_argument("--keep", action="store_true")
-    ap.add_argument("only", nargs="*", help="JP, KR, SC or TC (default: all)")
+    ap.add_argument("only", nargs="*", help="JP, KR, SC, TC, LatinExt, Arabic or Hebrew (default: all)")
     args = ap.parse_args()
     args.src.mkdir(parents=True, exist_ok=True)
     OUT.mkdir(parents=True, exist_ok=True)

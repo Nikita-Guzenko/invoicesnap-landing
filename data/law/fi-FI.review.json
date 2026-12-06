@@ -1,0 +1,6015 @@
+{
+ "locale": "fi-FI",
+ "method": "Automated. Each checker model read the fetched source text on its own and did not see the other verdicts. No person reviewed these facts.",
+ "updated": "2026-12-06",
+ "checkers": [
+  "AGY/gemini-4-carbon-high",
+  "AGY/gemini-4-neon-high",
+  "Claude/claude-sonnet-5-5"
+ ],
+ "statements": {
+  "law-23019678c192": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "e_invoice: Lain 241/2019 (2 § ja 4 §) mukaan hankintayksiköllä ja elinkeinonharjoittajalla, jonka toiminnan tilikauden liikevaihto on enemmän kuin 10 000 euroa, on oikeus saada pyynnöstä lasku toiselta hankintayksiköltä tai elinkeinonharjoittajalta sähköisenä laskuna. Tämä lomake luo PDF-, Word- ja Excel-tiedostoja eikä lähetä lomaketietoja verkon yli.",
+   "pages": [
+    "data/law/fi-FI.json#e_invoice"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Hankintayksiköllä ja elinkeinonharjoittajalla on oikeus saada pyynnöstä lasku toiselta hankintayksiköltä tai elinkeinonharjoittajalta sähköisenä laskuna.",
+     "note": "Act 241/2019 §2 and §4 confirm the >10,000 EUR right; tool exports PDF, Word, Excel without network form data."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Hankintayksiköllä ja elinkeinonharjoittajalla on oikeus saada pyynnöstä lasku toiselta hankintayksiköltä tai elinkeinonharjoittajalta sähköisenä laskuna.",
+     "note": "Matches 4 § and the 2 § definition (over 10 000 euros). tool.js covers PDF, Word, Excel and no form data on the network."
+    }
+   ],
+   "source_url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2019/241",
+   "also_sources": [
+    "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/9a01ba53d5b39a5318341dc0e088a7a015fe789f/src/static/assets/tool.js"
+   ],
+   "source_fetched": "2026-12-06",
+   "source_sha256": "bc45d1a516d8e2fac40e8c7e7e5d2b43e02047684abb2b894696ec6b80a3c99a"
+  },
+  "law-3b36358e5209": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "required_fields: Pakollisia merkintöjä laskussa (AVL 209 e §) ovat muun muassa laskun antamispäivä, juokseva tunniste, myyjän arvonlisäverotunniste, myyjän ja ostajan nimi ja osoite, tavaroiden määrä ja laji tai palvelujen laajuus ja laji, veron peruste verokannoittain, yksikköhinta ilman veroa, verokanta ja suoritettavan veron määrä.",
+   "pages": [
+    "data/law/fi-FI.json#required_fields"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Pakollisia merkintöjä laskussa ovat (AVL 209 e §):\n\nlaskun antamispäivä\njuokseva tunniste\nmyyjän arvonlisäverotunniste",
+     "note": "Section 5.1 lists all these mandatory invoice fields under AVL 209 e §."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "veron peruste verokannoittain, yksikköhinta ilman veroa sekä hyvitykset ja alennukset, jos niitä ei ole huomioitu yksikköhinnassa",
+     "note": "All listed fields appear in the AVL 209 e § list in source."
+    }
+   ],
+   "source_url": "https://www.vero.fi/syventavat-vero-ohjeet/ohje-hakusivu/48090/laskutusvaatimukset-arvonlisaverotuksessa3/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "116ea8aa30d4b75d2fc517583da9a5b847843eb2499178ce5e20ad4ed15676e7"
+  },
+  "law-3dd2e1eef267": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "tax_rate: Yleinen arvonlisäverokanta on 25,5 %, ja alennetut verokannat ovat 13,5 % (1.1.2026 alkaen, aiemmin 14 % 31.12.2025 saakka) ja 10 %.",
+   "pages": [
+    "data/law/fi-FI.json#tax_rate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "1.1.2026\nAlennettu 14 % alv-kanta laski 13,5 %:iin.",
+     "note": "Matches source: 25,5 % general rate; 13,5 % from 1.1.2026 (14 % until 31.12.2025) and 10 % reduced rates."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Alennettu verokanta oli 14 % 31.12.2025 saakka.",
+     "note": "General 25.5%, reduced 13.5% (14% until 31.12.2025) and 10% all match the source."
+    }
+   ],
+   "source_url": "https://www.vero.fi/yritykset-ja-yhteisot/verot-ja-maksut/arvonlisaverotus/arvonlisaveroprosentit/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "050df3fc1a462c1b886691daf2db456e90c4ccb50a98d77abda4d006bb9737cc"
+  },
+  "law-792a0942f1d4": {
+   "type": "advice",
+   "kind": "law",
+   "claim": "estimate_word_html: Tarjous: Kuvaa sovitut työt, hinta, voimassaoloaika ja mahdolliset rajaukset selkeästi ennen kuin asiakas hyväksyy työn.",
+   "pages": [
+    "data/law/fi-FI.json#estimate_word_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Pure instruction telling the reader what to include clearly in a quote."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to describe work, price, validity and limits in an estimate; no law or amount stated."
+    }
+   ]
+  },
+  "law-9feebc0e0af4": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "tax_name: Arvonlisävero",
+   "pages": [
+    "data/law/fi-FI.json#tax_name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Arvonlisäverokannat eli alv-prosentit määrittävät, paljonko kunkin tavaran tai palvelun arvonlisävero on.",
+     "note": "The source uses arvonlisävero (Arvonlisävero) as the name of the tax."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Arvonlisäverokannat eli alv-prosentit määrittävät, paljonko kunkin tavaran tai palvelun arvonlisävero on.",
+     "note": "Source uses 'arvonlisävero' as the tax name throughout (e.g., 'arvonlisäverokannat', 'arvonlisäverotus')."
+    }
+   ],
+   "source_url": "https://www.vero.fi/yritykset-ja-yhteisot/verot-ja-maksut/arvonlisaverotus/arvonlisaveroprosentit/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "050df3fc1a462c1b886691daf2db456e90c4ccb50a98d77abda4d006bb9737cc"
+  },
+  "law-cb4d57111a8d": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "retention: Laskut on säilytettävä vähintään kuusi vuotta. Aika lasketaan sitä kalenterivuotta seuraavan vuoden alusta, johon kuuluvaa kalenterikuukautta laskut koskevat.",
+   "pages": [
+    "data/law/fi-FI.json#retention"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Laskut on säilytettävä vähintään kuusi vuotta. Aika lasketaan sitä kalenterivuotta seuraavan vuoden alusta, johon kuuluvaa kalenterikuukautta laskut koskevat",
+     "note": "Matches section 7 verbatim on the minimum six-year retention period and its start date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Laskut on säilytettävä vähintään kuusi vuotta. Aika lasketaan sitä kalenterivuotta seuraavan vuoden alusta, johon kuuluvaa kalenterikuukautta laskut koskevat",
+     "note": "Matches source wording on six-year retention and calculation start."
+    }
+   ],
+   "source_url": "https://www.vero.fi/syventavat-vero-ohjeet/ohje-hakusivu/48090/laskutusvaatimukset-arvonlisaverotuksessa3/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "116ea8aa30d4b75d2fc517583da9a5b847843eb2499178ce5e20ad4ed15676e7"
+  },
+  "prose-00bca58221eb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Testitie 5, 00200 Helsinki",
+   "pages": [
+    "fi-estimate-generator#form.sample.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample fictional street address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional address."
+    }
+   ]
+  },
+  "prose-011faf0d9ff5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Toimeksiantajan nimi",
+   "pages": [
+    "fi-freelancer-invoice#form.labels.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the client name field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-0239dff7981e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Maksuerät sovitaan työvaiheiden mukaan. Lisä- ja muutostyöt vaativat kirjallisen hyväksynnän.",
+   "pages": [
+    "fi-contractor-estimate#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample contract terms stating no law or authority requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample terms text; invented demo content."
+    }
+   ]
+  },
+  "prose-03f9709b35e2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "rahantakoja.fi",
+   "pages": [
+    "fi-freelancer-invoice#source.prices-fi-FI-freelancer.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source domain name stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source name only."
+    }
+   ]
+  },
+  "prose-043296ad83c6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Anna laskulle seuraava juokseva numero, kirjaa toimituspäivä ja toista hyväksytyn tarjouksen työrivit selkeästi. Jos sait ennakkomaksun, merkitse se maksettu-kenttään, niin lomake vähentää summan loppusaldosta. Tarkista tilinumero, viitenumero ja sovittu eräpäivä ennen lataamista.",
+   "pages": [
+    "fi-invoice-generator#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "User instructions and form behavior explanation without stating legal requirements."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form instructions, including how the form handles prepayment; no law stated."
+    }
+   ]
+  },
+  "prose-079621eebdb8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Kodinkoneet, sähkötyöt ja vanhojen kalusteiden poiskuljetus.",
+   "pages": [
+    "fi-estimate-generator#form.sample.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample fictional list of excluded items."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, demo exclusions text."
+    }
+   ]
+  },
+  "prose-07d2c925db5c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Materiaalit ja hankintavastuu: Kerro mitkä tarvikkeet sisältyvät urakkaan ja mitkä tilaaja hankkii itse.",
+   "pages": [
+    "fi-contractor-estimate#must_show[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to clarify included versus client-supplied materials."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field instruction about materials."
+    }
+   ]
+  },
+  "prose-0894e0b96f70": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Miten näytän jo maksetun ennakkomaksun laskulla? Syötä saatu summa maksettu ennakko -kenttään. Lomake näyttää kokonaissumman, maksetun osuuden ja jäljellä olevan maksettavan saldon automaattisesti PDF-, Word- ja Excel-tiedostossa.",
+   "pages": [
+    "fi-freelancer-invoice#faq[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions for entering advance payment and description of form output."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form instruction; describes what the form displays."
+    }
+   ]
+  },
+  "prose-0add11845c72": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ALV-prosentti (%)",
+   "pages": [
+    "data/law/fi-FI.json#ui.fields.rate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for VAT percentage input; states no tax rate or requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-0aecbcb0e5d7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "LASKU",
+   "pages": [
+    "data/law/fi-FI.json#ui.title_invoice"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for an invoice document."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-0b1b9e20e03c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Projektiviite tai tilausnumero: Lisää asiakkaan antama projektiviite tai tilausnumero laskun viitekenttään.",
+   "pages": [
+    "fi-freelancer-invoice#must_show[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to enter a project reference or order number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field instruction: add reference to the invoice reference field."
+    }
+   ]
+  },
+  "prose-0b7a0cb2772c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Olohuoneen seinien pohjatyö ja maalaus",
+   "pages": [
+    "fi-invoice-generator#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional sample work description for form demo."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item description; fiction."
+    }
+   ]
+  },
+  "prose-0c50bdfb5b0c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Keittiön kaapistojen oikaisu ja asennustyö",
+   "pages": [
+    "fi-estimate-generator#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample fictional labor line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, demo line item."
+    }
+   ]
+  },
+  "prose-0ca68bbef5a8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "TARJOUS",
+   "pages": [
+    "data/law/fi-FI.json#ui.title_estimate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for a quote document."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-0d9de31cdac8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ennakko ja jäljellä oleva saldo: Vähennä jo saatu ennakkomaksu omassa kentässään, jotta loppusaldo on selvä.",
+   "pages": [
+    "fi-freelancer-invoice#must_show[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to deduct advance payment for a clear balance."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field instruction: deduct prepayment in its own field."
+    }
+   ]
+  },
+  "prose-0fd8c71ac039": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tarvitsetko ensin hinta-arvion? Tee tarjous verkossa · Tuntityöhön: Freelancerin laskupohja",
+   "pages": [
+    "fi-invoice-generator#body[8]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Navigation links pointing to other invoice and quote templates on the site."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Links to other tools; no claim."
+    }
+   ]
+  },
+  "prose-10ecc9c86a75": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Analytiikkaseurannan auditointi ja raportti",
+   "pages": [
+    "fi-freelancer-invoice#example.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item describing fictional work, stating no legal rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item text; invented demo."
+    }
+   ]
+  },
+  "prose-1131bc3e486d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Yleisiä putki-, sähkö- ja kylpyhuonerivejä tarjoukseen",
+   "pages": [
+    "fi-contractor-estimate#line_items.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading describing example plumbing, electrical, and bathroom quote line items on the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading naming a list of common quote lines; states no rule or amount."
+    }
+   ]
+  },
+  "prose-113fac3091bf": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Käyttö- ja tekijänoikeudet",
+   "pages": [
+    "data/law/fi-FI.json#ui.rights"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the usage and copyright field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-12706ee32be6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Mitä kirjoitan käyttö- ja tekijänoikeudet -kenttään? Tiivistä sopimuksessasi sovittu ehto, esimerkiksi siirtyvätkö lopullisten tiedostojen käyttöoikeudet täyden maksun jälkeen ja jäävätkö työtiedostot tekijälle.",
+   "pages": [
+    "fi-freelancer-invoice#faq[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Guidance on summarizing agreed contract terms in the rights field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on what to write in the field, with example contract terms."
+    }
+   ]
+  },
+  "prose-140a5c9f9663": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Yleisiä asiantuntija- ja freelancertyön rivejä",
+   "pages": [
+    "fi-freelancer-invoice#line_items.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading describing example specialist and freelance line items on the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading naming common service rows; states no rule or amount."
+    }
+   ]
+  },
+  "prose-14adc164ca6c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "LASKUTETTAVA",
+   "pages": [
+    "data/law/fi-FI.json#ui.bill_to"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form section label for bill-to party."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: bill to."
+    }
+   ]
+  },
+  "prose-1592b4a4b940": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Sähkökiukaan asennus saunaan ja syöttökaapelin kytkentä",
+   "pages": [
+    "fi-contractor-estimate#example.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample work description stating no law or requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample demo text; fictional."
+    }
+   ]
+  },
+  "prose-17c857aa53d9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Esimerkki: Kiinnikkeet, tiivisteet ja asennustarvikkeet",
+   "pages": [
+    "fi-contractor-estimate#line_items.items[8].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line-item label for a quote with no factual or legal claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item label; no rule or amount."
+    }
+   ]
+  },
+  "prose-18b0afac0aac": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Tämä selainlomake tekee PDF-, Word- ja Excel-tiedoston paikallisesti laitteellasi lähettämättä tietoja palvelimelle.",
+   "pages": [
+    "fi-invoice-generator#body[7]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "One document model feeds the live paper, PDF, Word and Excel. No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Browser form builds PDF, Word, and Excel files locally on the device without transmitting form data to a server."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Documents built in browser; no typed values in any request."
+    }
+   ],
+   "source_url": "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/9a01ba53d5b39a5318341dc0e088a7a015fe789f/src/static/assets/tool.js",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "f9c612745e56bcb8b670da900a777f709fce066e728351a04dbfdd500638e78a"
+  },
+  "prose-1935740bb530": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Toimitetut työt ja tunnit: Kuvaa konkreettiset tuotokset, sivut tai tuntimäärät pelkän yleisnimikkeen sijaan.",
+   "pages": [
+    "fi-freelancer-invoice#must_show[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to describe concrete deliverables or hours."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field instruction: describe deliverables concretely."
+    }
+   ]
+  },
+  "prose-1965d07294c2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Täysin keksityt summat toisen työkohteen laskennan näyttämiseen. Käytä aina omaa hinnoitteluasi.",
+   "pages": [
+    "fi-contractor-estimate#example.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes fictional demo figures and advises using own pricing."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Says sample amounts are fictional; tells reader to use own pricing."
+    }
+   ]
+  },
+  "prose-1be6e348a73e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Kysymyksiä freelancerin laskutuksesta",
+   "pages": [
+    "fi-freelancer-invoice#faq_heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "FAQ section heading about freelancer invoicing, stating no facts."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "FAQ heading; states nothing."
+    }
+   ]
+  },
+  "prose-1d912b3b60df": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Finlex / Laki 241/2019",
+   "pages": [
+    "fi-contractor-estimate#source.law-fi-FI-3.short",
+    "fi-freelancer-invoice#source.law-fi-FI-3.short",
+    "fi-invoice-generator#source.law-fi-FI-3.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Short cited source title without stating any rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title; no rule stated."
+    }
+   ]
+  },
+  "prose-21a34e8fec7b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Lisää rivi",
+   "pages": [
+    "data/law/fi-FI.json#ui.buttons.add"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "UI button label to add a line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: add row."
+    }
+   ]
+  },
+  "prose-231cd17805b7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "InvoiceSnap export code",
+   "pages": [
+    "fi-contractor-estimate#source.product-browser-exports-wave3.short",
+    "fi-estimate-generator#source.product-browser-exports-wave3.short",
+    "fi-freelancer-invoice#source.product-browser-exports-wave3.short",
+    "fi-invoice-generator#source.product-browser-exports-wave3.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title describing export code with no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title; no rule stated."
+    }
+   ]
+  },
+  "prose-23af918e41c0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "TARJOUS ASIAKKAALLE",
+   "pages": [
+    "data/law/fi-FI.json#ui.prepared_for"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form heading label for a customer quote."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a document title."
+    }
+   ]
+  },
+  "prose-25eee3bf5cdb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Kuvapankkilisenssit kampanjasivulle",
+   "pages": [
+    "fi-freelancer-invoice#form.sample.items[2].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample showing a fictional stock-photo license line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, demo text."
+    }
+   ]
+  },
+  "prose-26c1ccc38570": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tilisiirto (IBAN ja viitenumero)",
+   "pages": [
+    "fi-freelancer-invoice#form.sample.pay",
+    "fi-invoice-generator#form.sample.pay"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample showing demo payment method text."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, demo text."
+    }
+   ]
+  },
+  "prose-2a376c2b7024": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Koetie 12, 01300 Vantaa",
+   "pages": [
+    "fi-invoice-generator#form.sample.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional sample street address for form demo."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample address; invented demo text."
+    }
+   ]
+  },
+  "prose-2ba70fad3080": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Vedeneristysaineet, laastit ja kaakelitarvikkeet",
+   "pages": [
+    "fi-contractor-estimate#form.sample.items[2].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample item listing materials with no legal or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample demo text; no rule stated."
+    }
+   ]
+  },
+  "prose-2c10a86445ad": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "yksi rivi",
+   "pages": [
+    "data/law/fi-FI.json#ui.required.items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label indicating a single row."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label, one line."
+    }
+   ]
+  },
+  "prose-2c26608235aa": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Verohallinto (vero.fi)",
+   "pages": [
+    "fi-contractor-estimate#source.law-fi-FI-1.short",
+    "fi-contractor-estimate#source.law-fi-FI-2.short",
+    "fi-estimate-generator#source.law-fi-FI-1.short",
+    "fi-freelancer-invoice#source.law-fi-FI-1.short",
+    "fi-freelancer-invoice#source.law-fi-FI-2.short",
+    "fi-invoice-generator#source.law-fi-FI-2.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited authority source name stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source name only."
+    }
+   ]
+  },
+  "prose-2efbec849af6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Maksettu ennakko",
+   "pages": [
+    "fi-freelancer-invoice#form.labels.paid"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the paid advance field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-2f4730b339e3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Rahantakoja: Tuntihinnoittelu – markkinahintataso Suomessa",
+   "pages": [
+    "fi-freelancer-invoice#source.prices-fi-FI-freelancer.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title that states no rule or requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title; states no rule itself."
+    }
+   ]
+  },
+  "prose-2f7ef6d0a70e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Lisää",
+   "pages": [
+    "data/law/fi-FI.json#ui.buttons.add_item"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "UI button label to add an item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: add."
+    }
+   ]
+  },
+  "prose-2fdc61c487db": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Lasku nro",
+   "pages": [
+    "data/law/fi-FI.json#ui.inv_no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for invoice number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-3183304b02f6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Lisätty",
+   "pages": [
+    "data/law/fi-FI.json#ui.added"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "UI form status label."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-33d39293cca5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Rajaukset ja piilevät viat: Mainitse erikseen, että purun aikana paljastuvat vauriot hinnoitellaan erillisellä lisätyötarjouksella.",
+   "pages": [
+    "fi-contractor-estimate#must_show[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on wording exclusions for hidden demolition damage."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to state a limitation in the quote."
+    }
+   ]
+  },
+  "prose-340656c2ff55": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Lomake toimii selaimessasi ja luo PDF-, Word- ja Excel-tiedostot suoraan laitteellasi lähettämättä tietoja palvelimelle.",
+   "pages": [
+    "fi-estimate-generator#body[6]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "One document model feeds the live paper, PDF, Word and Excel. No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Client-side tool.js generates PDF, Word, and Excel files in the browser without sending form data over the network."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "PDF, Word, Excel generated client-side; no form data sent over network."
+    }
+   ],
+   "source_url": "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/9a01ba53d5b39a5318341dc0e088a7a015fe789f/src/static/assets/tool.js",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "f9c612745e56bcb8b670da900a777f709fce066e728351a04dbfdd500638e78a"
+  },
+  "prose-3545c0adf72b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Miksi tieto kannattaa kirjata",
+   "pages": [
+    "fi-contractor-estimate#must_show.why_label"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading introducing why recording a field is useful, with no factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading explaining why to record information; no rule or amount."
+    }
+   ]
+  },
+  "prose-35e6c3e367e1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Toiminimi tai yrityksen nimi: Käytä samaa nimeä ja Y-tunnusta kuin sopimuksessa, jotta laskuttaja tunnistetaan heti.",
+   "pages": [
+    "fi-freelancer-invoice#must_show[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to match contract name and ID for recognition."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field instruction: use same name and business ID as contract."
+    }
+   ]
+  },
+  "prose-35fd686e0664": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tee lasku verkossa",
+   "pages": [
+    "fi-invoice-generator#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading describing the online invoice creation tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-360acdf6c29e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Käytä viitenumeroa maksun yhteydessä.",
+   "pages": [
+    "fi-invoice-generator#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Sample payment instruction in form demo; states no legal rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample; instruction to use reference number when paying."
+    }
+   ]
+  },
+  "prose-39911626fa46": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tee lasku verkossa | InvoiceSnap",
+   "pages": [
+    "fi-invoice-generator#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title describing the online invoice tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title."
+    }
+   ]
+  },
+  "prose-3e44542be4b6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ei sisälly",
+   "pages": [
+    "data/law/fi-FI.json#ui.fields.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for exclusions field; states no legal rule or fact."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-3f63074d8b4d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Verohallinto: Arvonlisäveroprosentit",
+   "pages": [
+    "fi-contractor-estimate#source.law-fi-FI-1.name",
+    "fi-estimate-generator#source.law-fi-FI-1.name",
+    "fi-freelancer-invoice#source.law-fi-FI-1.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title naming VAT rates page without stating any rate or rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title; no rule stated."
+    }
+   ]
+  },
+  "prose-3f6a84c65503": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Päivämäärä",
+   "pages": [
+    "data/law/fi-FI.json#ui.fields.date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the date field; states no rule or fact."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-3ffed49ea78e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Kaikki rivit",
+   "pages": [
+    "data/law/fi-FI.json#ui.fields.taxOn_all"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label option for all line items; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-402aa95e8d66": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Verkkosivuston uudistus, tilaus 11/2026",
+   "pages": [
+    "fi-freelancer-invoice#form.sample.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample showing a fictional project and order reference."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, demo text."
+    }
+   ]
+  },
+  "prose-403d51944756": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Verohallinto: Laskutusvaatimukset arvonlisäverotuksessa",
+   "pages": [
+    "fi-contractor-estimate#source.law-fi-FI-2.name",
+    "fi-freelancer-invoice#source.law-fi-FI-2.name",
+    "fi-invoice-generator#source.law-fi-FI-2.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title naming invoicing requirements page without stating any rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title; no rule stated."
+    }
+   ]
+  },
+  "prose-412d64a35515": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tyhjennä lomake",
+   "pages": [
+    "data/law/fi-FI.json#ui.buttons.clear"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "UI button label to clear the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: clear form."
+    }
+   ]
+  },
+  "prose-425f9255c4a3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Työ",
+   "pages": [
+    "data/law/fi-FI.json#ui.labor_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for labor."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-43a77ae7b59b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Miksi tämä kannattaa merkitä",
+   "pages": [
+    "fi-freelancer-invoice#must_show.why_label"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading introducing explanations of why fields are useful to include."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading; no claim stated."
+    }
+   ]
+  },
+  "prose-49ef85e08448": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "projekti",
+   "pages": [
+    "data/law/fi-FI.json#ui.required.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for project."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-4b36c04299e4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Mitä selkeä urakkatarjous sisältää",
+   "pages": [
+    "fi-contractor-estimate#must_show.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading describing what the page covers about writing a clear quote."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading about what a quote contains; no fact stated."
+    }
+   ]
+  },
+  "prose-4c3cf44ebe23": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Täytä kirjallinen tarjous selaimessa ja lataa PDF, Word tai Excel.",
+   "pages": [
+    "fi-estimate-generator#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction describing how to fill out and download a quote using the browser form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction describing the tool: fill the quote in the browser, download a file."
+    }
+   ]
+  },
+  "prose-4c512ff7016a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "tarjoukseen sisältyvät työt",
+   "pages": [
+    "data/law/fi-FI.json#ui.required.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for work included in the quote."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label for work included in the quote."
+    }
+   ]
+  },
+  "prose-4da437d63982": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Laskutusosoite",
+   "pages": [
+    "data/law/fi-FI.json#ui.fields.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the billing address field; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-4f977c15fe36": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Täytä vielä",
+   "pages": [
+    "data/law/fi-FI.json#ui.missing"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form UI prompt for remaining fields to complete."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label prompting user to fill in."
+    }
+   ]
+  },
+  "prose-4fa77341031e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Miten merkitsen materiaalit, jotka tilaaja valitsee myöhemmin? Kirjaa tarjoukseen erillinen arviovaraus tai rajaa pintamateriaalit pois hinnasta ja kirjoita ehtoihin, miten hinnanero käsitellään valinnan varmistuttua.",
+   "pages": [
+    "fi-contractor-estimate#faq[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on marking later-chosen materials and price differences."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on how to record later-chosen materials."
+    }
+   ]
+  },
+  "prose-519e3c1db7ec": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Yhteensä (alv 0 %)",
+   "pages": [
+    "fi-freelancer-invoice#example.total_label"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Subtotal row label for net amount excluding VAT, stating no tax rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Table label for total; no rule stated as fact."
+    }
+   ]
+  },
+  "prose-51c66b8957b2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Toinen keksitty kohde: saunan sähkökiuas ja vesikalusteet",
+   "pages": [
+    "fi-contractor-estimate#example.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading introducing a fictional demo project example on the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading for an invented example; no rule stated."
+    }
+   ]
+  },
+  "prose-52fec25954b8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Keksitty laskentaesimerkki eri asiantuntijatyöstä. Korvaa rivit ja tuntihinnat omillasi.",
+   "pages": [
+    "fi-freelancer-invoice#example.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes fictional calculation example and instructs replacing values with own."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Says example is fictional; instructs to replace rows."
+    }
+   ]
+  },
+  "prose-535cca896217": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Kirjoita rajauskenttään asiat, jotka eivät kuulu hintaan, esimerkiksi rakenteiden sisällä piilossa olevat viat tai asiakkaan hankkimat kalusteet. Jos työn laajuus kasvaa myöhemmin, tee lisätyöstä erillinen kirjallinen tarjous ja pyydä hyväksyntä ennen toteutusta.",
+   "pages": [
+    "fi-estimate-generator#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on listing exclusions and quoting extra work."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on filling exclusions and handling extra work; no legal claim."
+    }
+   ]
+  },
+  "prose-5432e4fe4e51": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Yhteensä",
+   "pages": [
+    "data/law/fi-FI.json#ui.total_small"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for total."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label for total."
+    }
+   ]
+  },
+  "prose-55bd5fd24033": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Yrityksen tai toiminimen nimi",
+   "pages": [
+    "data/law/fi-FI.json#ui.fields.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for business or sole proprietorship name; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-57041861ab13": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Esimerkkikatu 10, 00100 Helsinki",
+   "pages": [
+    "fi-estimate-generator#form.sample.bizAddr",
+    "fi-invoice-generator#form.sample.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample fictional street address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional address."
+    }
+   ]
+  },
+  "prose-572003b75f57": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tuotesivujen myyntitekstit suomeksi",
+   "pages": [
+    "fi-freelancer-invoice#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample showing a fictional copywriting line item description."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, demo text."
+    }
+   ]
+  },
+  "prose-577ba3857d33": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Paina Lisää siirtääksesi rivin lomakkeelle. Avaa saman rivin lähde ja tarkista aina erikseen, sisältyvätkö arvonlisävero, tarvikkeet ja matkakulut omaan tarjoukseesi.",
+   "pages": [
+    "fi-contractor-estimate#line_items.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "UI instruction to add rows and check source inclusions."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Button instruction and reminder to check VAT inclusion; no rate stated."
+    }
+   ]
+  },
+  "prose-58a06594c60f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Rajaukset ja muutokset kesken työn",
+   "pages": [
+    "fi-estimate-generator#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading naming exclusions and mid-work changes."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading only."
+    }
+   ]
+  },
+  "prose-58d364b09fd9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Klikkaa Lisää siirtääksesi työrivin laskulle. Avaa saman rivin lähde ja aseta oma tuntihintasi kulujesi ja osaamisesi mukaan.",
+   "pages": [
+    "fi-freelancer-invoice#line_items.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "UI instructions for adding a work line and setting own rate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on using the form."
+    }
+   ]
+  },
+  "prose-594af320cc6d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tilaaja Esimerkki",
+   "pages": [
+    "fi-contractor-estimate#form.sample.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample fictional client name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample client name."
+    }
+   ]
+  },
+  "prose-59a2b5cebc91": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Verkkokaupan rajapintaintegraatio ja testaus",
+   "pages": [
+    "fi-freelancer-invoice#example.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item describing fictional work, stating no legal rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item text; invented demo."
+    }
+   ]
+  },
+  "prose-5a4a6a610d8a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Täytä urakkatarjous putki-, sähkö- ja kylpyhuonetöihin. Mukana kotimaisia hintahaarukoita lähteineen sekä PDF-, Word- ja Excel-lataus.",
+   "pages": [
+    "fi-contractor-estimate#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction and description of page features and downloads."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes the form and download options; no rule or figure stated."
+    }
+   ]
+  },
+  "prose-5ac9f3578698": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Yrityksesi",
+   "pages": [
+    "data/law/fi-FI.json#ui.your_biz"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for your business section; states no rule or fact."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-5b670db3f9bd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Materiaalit ja kulut",
+   "pages": [
+    "data/law/fi-FI.json#ui.parts_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form section label for materials and expenses."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-5d8c0bccfd42": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Työ valmis laskutettavaksi? Tee lasku verkossa · Urakkakohteeseen: Urakkatarjouspohja",
+   "pages": [
+    "fi-estimate-generator#body[7]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Navigation links to invoice and contract quote tools."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Navigation links to invoice tool and template."
+    }
+   ]
+  },
+  "prose-5faf6abe1a4f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Esimerkki Huolto Oy",
+   "pages": [
+    "fi-invoice-generator#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional company name used as form sample text."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample company name; invented."
+    }
+   ]
+  },
+  "prose-63760590283c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Sulkuhana, joustoletkut ja kiinnityssarja",
+   "pages": [
+    "fi-contractor-estimate#example.items[2].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample materials list stating no law or requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample demo text; fictional."
+    }
+   ]
+  },
+  "prose-6384c9410d82": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Maksutiedot",
+   "pages": [
+    "data/law/fi-FI.json#ui.pay_by"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form section label for payment details."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-65df249a53dd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Urakkatarjouspohja (putki, sähkö, remontti)",
+   "pages": [
+    "fi-contractor-estimate#link_text"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Template title describing the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form title."
+    }
+   ]
+  },
+  "prose-679ff1a60573": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Esimerkki: Pikatoimituslisä",
+   "pages": [
+    "fi-freelancer-invoice#line_items.items[8].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Label introducing a rush delivery fee example with no factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example heading for a rush surcharge; no claim."
+    }
+   ]
+  },
+  "prose-69284010d5c8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Käytä samaa urakkatarjouspohjaa putkitöihin, sähköasennuksiin ja huoneistoremontteihin. Lomakkeessa on yksi keksitty kylpyhuoneurakka, ja alempana toinen erillinen esimerkki.",
+   "pages": [
+    "fi-contractor-estimate#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on template use and description of demo examples."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction describing the form and its example."
+    }
+   ]
+  },
+  "prose-697c2fd4d3e0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Palvelut ja työrivit",
+   "pages": [
+    "data/law/fi-FI.json#ui.fieldsets.lines_plain"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form section label for services and work lines."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-6a1a7b9ef52d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Aikataulu ja maksuerät: Kirjaa arvioitu aloituspäivä, tarjouksen voimassaolo sekä mahdollinen ennakkomaksu.",
+   "pages": [
+    "fi-contractor-estimate#must_show[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to record schedule, quote validity, and advance payment."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field instruction; no rule or amount."
+    }
+   ]
+  },
+  "prose-6f1f3ca90cad": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Luo lasku selaimessa euroissa ja lataa PDF, Word tai Excel.",
+   "pages": [
+    "fi-invoice-generator#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction describing how to create a euro invoice in the browser and download it."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes the tool: create an invoice in euros and download it; no rule claimed."
+    }
+   ]
+  },
+  "prose-6f35b9135b50": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Viivästyskorko ja muistutuskulut",
+   "pages": [
+    "data/law/fi-FI.json#ui.late_fee"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for late interest and reminder fees; states no rate or law."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field; states no rule or rate."
+    }
+   ]
+  },
+  "prose-6fe4cd065b41": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Arvonlisävero (ALV)",
+   "pages": [
+    "data/law/fi-FI.json#ui.fieldsets.tax"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for VAT without stating any rate or rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming VAT field; states no rule."
+    }
+   ]
+  },
+  "prose-70ba959ee52a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Maksettu ennakkoon",
+   "pages": [
+    "data/law/fi-FI.json#ui.fields.paid"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for amount paid in advance; states no rule or amount."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-72268c7e0067": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Voimassaoloaika (päivää)",
+   "pages": [
+    "data/law/fi-FI.json#ui.fields.validDays"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for validity period in days; states no legal deadline."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-73e87297d059": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tiedostot ja kirjanpitoarkisto",
+   "pages": [
+    "fi-invoice-generator#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading for exported files and bookkeeping archive."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading."
+    }
+   ]
+  },
+  "prose-7725d1044d69": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Laskun tiedot ja säilytys",
+   "pages": [
+    "fi-invoice-generator#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading describing a page section about invoice details and retention."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading about invoice details and retention; states no specific rule itself."
+    }
+   ]
+  },
+  "prose-775f291313ae": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ehdot",
+   "pages": [
+    "data/law/fi-FI.json#ui.fieldsets.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form section label for terms."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-781084586a92": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "yrityksen nimi",
+   "pages": [
+    "data/law/fi-FI.json#ui.required.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for company name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label for company name."
+    }
+   ]
+  },
+  "prose-782403504561": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Maksettu",
+   "pages": [
+    "data/law/fi-FI.json#ui.paid_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for amount paid."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-79d56f453e88": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Verkkopalvelun suunnittelu ja prototyyppi",
+   "pages": [
+    "fi-freelancer-invoice#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample showing a fictional invoice line item description."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, demo text."
+    }
+   ]
+  },
+  "prose-7aa7db5dc157": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Mitä tiedostomuotoja tämä lomake luo, jos yritysasiakas pyytää sähköistä laskua? Tämä lomake luo PDF-, Word- ja Excel-tiedostoja eikä lähetä lomaketietoja verkon yli; lain 241/2019 (2 § ja 4 §) mukaan elinkeinonharjoittajalla, jonka tilikauden liikevaihto on enemmän kuin 10 000 euroa, on oikeus saada pyynnöstä lasku sähköisenä laskuna.",
+   "pages": [
+    "fi-freelancer-invoice#faq[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "One document model feeds the live paper, PDF, Word and Excel.\n   No libraries and no form data on the network",
+     "note": "Tool exports PDF, Word, Excel without network form data; Act 241/2019 §2 and §4 confirm the >10,000 EUR right."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Hankintayksiköllä ja elinkeinonharjoittajalla on oikeus saada pyynnöstä lasku toiselta hankintayksiköltä tai elinkeinonharjoittajalta sähköisenä laskuna.",
+     "note": "4 § gives the right; 2 § sets the over 10 000 euro turnover. tool.js header says PDF, Word, Excel and no form data on the network."
+    }
+   ],
+   "source_url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2019/241",
+   "also_sources": [
+    "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/9a01ba53d5b39a5318341dc0e088a7a015fe789f/src/static/assets/tool.js"
+   ],
+   "source_fetched": "2026-12-06",
+   "source_sha256": "bc45d1a516d8e2fac40e8c7e7e5d2b43e02047684abb2b894696ec6b80a3c99a"
+  },
+  "prose-7b74d45b03b2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Kun työ tai palvelu on toimitettu, syötä laskurivit, maksutiedot ja sovellettava arvonlisävero, tarkista esikatselu ja lataa tiedosto laitteellesi.",
+   "pages": [
+    "fi-invoice-generator#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Step-by-step instructions for filling out and downloading the invoice form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on using the form; no rule stated."
+    }
+   ]
+  },
+  "prose-7cd7483f9212": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "asiakkaan nimi",
+   "pages": [
+    "data/law/fi-FI.json#ui.required.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for customer name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label for customer name."
+    }
+   ]
+  },
+  "prose-7d2e6c5df8ab": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Kiinnikkeet, silikonit ja listatarvikkeet",
+   "pages": [
+    "fi-estimate-generator#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample fictional materials line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, demo line item."
+    }
+   ]
+  },
+  "prose-7d5a0a34f7a6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tarkistuslista ennen laskun lähettämistä",
+   "pages": [
+    "fi-contractor-estimate#rules.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading describing a pre-sending invoice checklist on the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading for a checklist; states no fact."
+    }
+   ]
+  },
+  "prose-7e0a2fd39c36": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Miten toimin, jos purkuvaiheessa löytyy odottamaton vaurio? Keskeytä vaurioalueen työ, dokumentoi havainto kuvilla ja anna tilaajalle erillinen kirjallinen lisätyötarjous. Jatka lisätyötä vasta hyväksynnän jälkeen.",
+   "pages": [
+    "fi-contractor-estimate#faq[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Practical step-by-step instructions for handling unexpected damage."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Procedural instructions for unexpected damage; no law or amount stated."
+    }
+   ]
+  },
+  "prose-829b2e39e515": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Arvonlisävero ja tiedostomuodot",
+   "pages": [
+    "fi-estimate-generator#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading naming VAT and file formats without rules."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading only."
+    }
+   ]
+  },
+  "prose-85e06cdc16eb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Freelancerin laskupohja verkossa",
+   "pages": [
+    "fi-freelancer-invoice#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading describing the online freelancer invoice template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading only."
+    }
+   ]
+  },
+  "prose-88076a36907b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ennakkomaksu 500 € vähennetty loppusummasta.",
+   "pages": [
+    "fi-freelancer-invoice#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample showing a fictional advance payment deduction amount."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented demo text."
+    }
+   ]
+  },
+  "prose-884e71531ab1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Y-tunnus / ALV-tunniste",
+   "pages": [
+    "data/law/fi-FI.json#ui.fields.bizId"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the business and VAT ID field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-88cfecafc349": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Esimerkki Urakointi Oy",
+   "pages": [
+    "fi-contractor-estimate#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample fictional company name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample company name."
+    }
+   ]
+  },
+  "prose-89312e82518d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "KodinPro: Putkityöt – hinnat",
+   "pages": [
+    "fi-contractor-estimate#source.prices-fi-FI-contractor-plumbing.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title stating no rule or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title; no rule stated."
+    }
+   ]
+  },
+  "prose-89dc95d6e6cb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Materiaalit / kulut",
+   "pages": [
+    "data/law/fi-FI.json#ui.material"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for materials and expenses."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-8b1932b713f8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Kuukausikirjanpidon täsmäytys ja tarkistus",
+   "pages": [
+    "fi-freelancer-invoice#example.items[2].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item describing fictional work, stating no legal rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item text; invented demo."
+    }
+   ]
+  },
+  "prose-8c1faea681a9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Arvioitu aloitus",
+   "pages": [
+    "data/law/fi-FI.json#ui.start_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for estimated start date field; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-8c372452cec5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Esimerkki Palvelut Oy",
+   "pages": [
+    "fi-estimate-generator#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample fictional company name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional company name."
+    }
+   ]
+  },
+  "prose-8cd853174ed9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Laki hankintayksiköiden ja elinkeinonharjoittajien sähköisestä laskutuksesta (241/2019) – Finlex",
+   "pages": [
+    "fi-contractor-estimate#source.law-fi-FI-3.name",
+    "fi-freelancer-invoice#source.law-fi-FI-3.name",
+    "fi-invoice-generator#source.law-fi-FI-3.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited statute source title on Finlex without stating any rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title of a law; no rule stated."
+    }
+   ]
+  },
+  "prose-8e2ace479c51": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Viivästyskorko sopimuksen mukaisesti eräpäivän jälkeen.",
+   "pages": [
+    "fi-freelancer-invoice#form.sample.lateFee"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample showing demo contractual late-interest note with no statutory rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented demo text."
+    }
+   ]
+  },
+  "prose-8ed7b17ebf63": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Lataa PDF lähetettäväksi asiakkaalle tai tallenna Word- ja Excel-versio myöhempää muokkausta varten. Tallenna lähetetystä laskusta oma kappale kirjanpitoasi varten.",
+   "pages": [
+    "fi-invoice-generator#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on downloading invoice formats and saving a copy for bookkeeping."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on file formats and keeping a copy; no rule claimed."
+    }
+   ]
+  },
+  "prose-8fe815318e19": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Mitä freelancerin laskuun kannattaa merkitä",
+   "pages": [
+    "fi-freelancer-invoice#must_show.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page heading introducing what is worth including on a freelancer invoice."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading about what to include; no rule stated."
+    }
+   ]
+  },
+  "prose-912507a479c4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Toimeksiantaja",
+   "pages": [
+    "data/law/fi-FI.json#ui.fieldsets.client"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for client section; states no rule or fact."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-932c58bf239c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Kysymyksiä urakkatarjouksesta",
+   "pages": [
+    "fi-contractor-estimate#faq_heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "FAQ section heading describing the page content with no factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "FAQ heading; no claim."
+    }
+   ]
+  },
+  "prose-938024513823": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Esimerkki: Työmaasuojaus ja loppusiivous",
+   "pages": [
+    "fi-contractor-estimate#line_items.items[10].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line-item label for a quote with no factual or legal claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item label; no rule or amount."
+    }
+   ]
+  },
+  "prose-9663cdc1146f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tarjouksen kokonaissumma",
+   "pages": [
+    "data/law/fi-FI.json#ui.estimate_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for total quote amount."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: estimate total."
+    }
+   ]
+  },
+  "prose-9810defebb01": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Suomessa yleinen arvonlisäverokanta on 25,5 %, ja alennetut verokannat ovat 13,5 % (1.1.2026 alkaen, aiemmin 14 % 31.12.2025 saakka) sekä 10 %.",
+   "pages": [
+    "fi-estimate-generator#body[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "2. Alennettu verokanta: 13,5 %\n\nAlennettu verokanta oli 14 % 31.12.2025 saakka.",
+     "note": "General rate is 25,5 %; reduced rates are 13,5 % from 1.1.2026 (14 % until 31.12.2025) and 10 %."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Alennettu verokanta oli 14 % 31.12.2025 saakka.",
+     "note": "General 25.5%, reduced 13.5% from 1.1.2026 (14% before), and 10% reduced rate all stated."
+    }
+   ],
+   "source_url": "https://www.vero.fi/yritykset-ja-yhteisot/verot-ja-maksut/arvonlisaverotus/arvonlisaveroprosentit/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "050df3fc1a462c1b886691daf2db456e90c4ccb50a98d77abda4d006bb9737cc"
+  },
+  "prose-98c1eb4ee934": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Word",
+   "pages": [
+    "data/law/fi-FI.json#ui.buttons.docx"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "UI export format button label."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: Word format."
+    }
+   ]
+  },
+  "prose-993e4ac10a20": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "numero",
+   "pages": [
+    "data/law/fi-FI.json#ui.required.no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a number field; states no rule or fact."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-9a330558eb3b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Osoite",
+   "pages": [
+    "data/law/fi-FI.json#ui.fields.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the address field; states no rule or fact."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-9c27bd58b81f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Vain materiaalit",
+   "pages": [
+    "data/law/fi-FI.json#ui.fields.taxOn_parts"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label option for materials only; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-9cdf6de26f96": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "KodinPro: Kylpyhuoneremontti – hinta",
+   "pages": [
+    "fi-contractor-estimate#source.prices-fi-FI-contractor-renovation.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title stating no rule or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title; no rule stated."
+    }
+   ]
+  },
+  "prose-9f3cb2f1bcb7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Laji",
+   "pages": [
+    "data/law/fi-FI.json#ui.kind"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for item type."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-9fe9d6a66b3d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Maksettava summa",
+   "pages": [
+    "data/law/fi-FI.json#ui.balance_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for payable total."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for amount due."
+    }
+   ]
+  },
+  "prose-a19c04102355": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Kirjaa työvaiheet, yksikköhinnat, voimassaoloaika ja rajaukset valmiiksi, jotta asiakas voi hyväksyä tarjouksen ennen aloitusta.",
+   "pages": [
+    "fi-estimate-generator#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on what to fill in and why it helps."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on what to record in the quote; no rule or amount stated."
+    }
+   ]
+  },
+  "prose-a21864a504cd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Projekti tai tilausnumero",
+   "pages": [
+    "data/law/fi-FI.json#ui.fields.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for project or order number; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-a21d6a1305c8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Laskuta suunnittelu, koodaus, sisällöntuotanto, käännökset tai konsultointi yhdellä selkeällä lomakkeella ja lataa PDF, Word tai Excel. Alla on yksi keksitty suunnittelutyö ja erillinen toinen esimerkki.",
+   "pages": [
+    "fi-freelancer-invoice#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes the invoice form, export formats, and demo examples."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes the form and download formats; says examples are invented."
+    }
+   ]
+  },
+  "prose-a2c0666e2752": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Selkeä tarjous ennen työn aloitusta",
+   "pages": [
+    "fi-estimate-generator#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading about making a clear quote."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading only."
+    }
+   ]
+  },
+  "prose-a41ef4d61072": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Laskupäivä",
+   "pages": [
+    "data/law/fi-FI.json#ui.inv_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for invoice date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-a43bc721879a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Asiakas",
+   "pages": [
+    "data/law/fi-FI.json#ui.fieldsets.customer"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for customer."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-a61538b7932b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Maksuaika (päivää)",
+   "pages": [
+    "data/law/fi-FI.json#ui.fields.dueDays"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for payment term in days; states no legal deadline."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-a61cef3fc67f": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Laki 241/2019 antaa hankintayksikölle sekä yli 10 000 euron tilikauden liikevaihdon elinkeinonharjoittajalle oikeuden pyytää laskun toiselta hankintayksiköltä tai elinkeinonharjoittajalta rakenteisessa sähköisessä muodossa eurooppalaisen standardin mukaisesti.",
+   "pages": [
+    "fi-invoice-generator#body[6]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Hankintayksiköllä ja elinkeinonharjoittajalla on oikeus saada pyynnöstä lasku toiselta hankintayksiköltä tai elinkeinonharjoittajalta sähköisenä laskuna.",
+     "note": "Confirmed by 4 § and 2 § (turnover over 10,000 EUR, structured electronic format following European standard)."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Hankintayksiköllä ja elinkeinonharjoittajalla on oikeus saada pyynnöstä lasku toiselta hankintayksiköltä tai elinkeinonharjoittajalta sähköisenä laskuna.",
+     "note": "Combined with §2 definitions: structured electronic form, European standard, turnover over 10 000 euros."
+    }
+   ],
+   "source_url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2019/241",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "bc45d1a516d8e2fac40e8c7e7e5d2b43e02047684abb2b894696ec6b80a3c99a"
+  },
+  "prose-a6c5974d4583": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "PDF ei pysty näyttämään näitä merkkejä: {chars}. Käytä Word- tai Excel-tiedostoa tälle tekstille.",
+   "pages": [
+    "data/law/fi-FI.json#ui.pdf_lost"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form UI warning and instruction about PDF character export."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Technical PDF font limitation message; no law or amount."
+    }
+   ]
+  },
+  "prose-a790341f914b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tarjous nro",
+   "pages": [
+    "data/law/fi-FI.json#ui.est_no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for quote number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: estimate number."
+    }
+   ]
+  },
+  "prose-a803561e8ef9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "KodinPro: Sähköasennus – hinnasto",
+   "pages": [
+    "fi-contractor-estimate#source.prices-fi-FI-contractor-electrical.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title stating no rule or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title; no rule stated."
+    }
+   ]
+  },
+  "prose-a84a70336306": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Kirjaa freelancer-laskuun selkeästi toimeksianto, toimitetut työt, maksetut ennakot ja käyttöoikeudet, jotta asiakas pystyy tarkistamaan laskun vaivatta.",
+   "pages": [
+    "fi-freelancer-invoice#must_show.intro"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on what details to include and why."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on what to record on the invoice."
+    }
+   ]
+  },
+  "prose-a8a052de7628": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Hyväksytty (nimi ja allekirjoitus): ______________________ Päivämäärä: ____________",
+   "pages": [
+    "data/law/fi-FI.json#ui.accept_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for approval signature and date fields."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for signature and date fields."
+    }
+   ]
+  },
+  "prose-a995e2bd101c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Esimerkki Oy",
+   "pages": [
+    "fi-freelancer-invoice#form.sample.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample showing a fictional client company name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, demo text."
+    }
+   ]
+  },
+  "prose-afb5e3ddec94": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Esimerkki: Kiinteähintainen projektikokonaisuus",
+   "pages": [
+    "fi-freelancer-invoice#line_items.items[6].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Label introducing a fixed-price project example with no factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example heading naming a fixed-price project; no claim."
+    }
+   ]
+  },
+  "prose-b0f5184c7276": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "InvoiceSnap browser export implementation",
+   "pages": [
+    "fi-contractor-estimate#source.product-browser-exports-wave3.name",
+    "fi-estimate-generator#source.product-browser-exports-wave3.name",
+    "fi-freelancer-invoice#source.product-browser-exports-wave3.name",
+    "fi-invoice-generator#source.product-browser-exports-wave3.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title describing code reference with no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title; no rule stated."
+    }
+   ]
+  },
+  "prose-b1ec915b351a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Työkohde",
+   "pages": [
+    "data/law/fi-FI.json#ui.service_at"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for work site."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label for job site."
+    }
+   ]
+  },
+  "prose-b1fc0bd11265": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Veron kohde",
+   "pages": [
+    "data/law/fi-FI.json#ui.fields.taxOn"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-carbon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the tax subject field; states no law or authority requirement."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a tax target field, stating no legal or tax rule."
+    }
+   ]
+  },
+  "prose-b44233a2f7cd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Summa",
+   "pages": [
+    "data/law/fi-FI.json#ui.amount"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for amount."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for amount."
+    }
+   ]
+  },
+  "prose-b4bbdc80e356": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "WC-istuimen ja pesuallashanan vaihto sekä tiiveystarkastus",
+   "pages": [
+    "fi-contractor-estimate#example.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample work description stating no law or requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample demo text; fictional."
+    }
+   ]
+  },
+  "prose-b7d32afcef6d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Luo freelancer- tai konsulttilasku selaimessa: tunnit, työrivit ja ennakkomaksu. Lataa PDF, Word tai Excel.",
+   "pages": [
+    "fi-freelancer-invoice#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction describing how to create and download a freelancer or consultant invoice in the browser."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes what the page does and instructs the reader; no law or amount."
+    }
+   ]
+  },
+  "prose-b901f016e0a8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Esimerkki: Lisäkorjauskierros sopimuksen ulkopuolelta",
+   "pages": [
+    "fi-freelancer-invoice#line_items.items[7].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Label introducing an extra revision example with no factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example heading for an extra revision round; no claim."
+    }
+   ]
+  },
+  "prose-bad515bb6fff": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Verollinen",
+   "pages": [
+    "data/law/fi-FI.json#ui.taxed"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for tax-inclusive or taxable amount."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label for amount including tax."
+    }
+   ]
+  },
+  "prose-bb6df632f61b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "materiaalit",
+   "pages": [
+    "data/law/fi-FI.json#ui.parts_short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for materials."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-bccf43412932": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Viimeistele lasku toimitetusta työstä",
+   "pages": [
+    "fi-invoice-generator#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Short heading instructing the user to finalize the invoice."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading instruction."
+    }
+   ]
+  },
+  "prose-bd1630991eb1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Yhteensä maksettavaa",
+   "pages": [
+    "data/law/fi-FI.json#ui.gross"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for total amount payable."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-bdbbba44296a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Toinen keksitty lasku: ohjelmistokonsultointi ja analytiikka",
+   "pages": [
+    "fi-freelancer-invoice#example.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading introducing a fictional sample invoice on the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo invoice title; no rule or amount."
+    }
+   ]
+  },
+  "prose-bdfb36cdf14c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Lopullisten julkaisutiedostojen käyttöoikeus siirtyy tilaajalle, kun lasku on maksettu kokonaan.",
+   "pages": [
+    "fi-freelancer-invoice#form.sample.rights"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample showing demo usage rights clause with no statutory claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented demo text."
+    }
+   ]
+  },
+  "prose-be0b2c5ce498": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tarkistuslista laskutukseen",
+   "pages": [
+    "fi-freelancer-invoice#rules.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading describing an invoicing checklist on the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading for a checklist; states no fact."
+    }
+   ]
+  },
+  "prose-be534fa81bad": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Lomakkeessa on valmiit esimerkkitiedot. Korvaa ne oman työsi tiedoilla.",
+   "pages": [
+    "data/law/fi-FI.json#ui.sample_hint"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes pre-filled sample data and instructs user to replace it."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Tells the reader to replace the sample data. No rule stated."
+    }
+   ]
+  },
+  "prose-bf60d062024d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Yksikkö",
+   "pages": [
+    "data/law/fi-FI.json#ui.unit"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for unit."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label for unit."
+    }
+   ]
+  },
+  "prose-c1192d2e2e95": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Kylpyhuoneen purku, vedeneristys, laatoitus sekä lattialämmityskaapelin asennus ja mittaus.",
+   "pages": [
+    "fi-contractor-estimate#form.sample.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample work scope description with no legal claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample scope text; no legal requirement."
+    }
+   ]
+  },
+  "prose-c196d0d62ce6": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "AVL 209 e §:n mukaan pakollisia merkintöjä laskussa ovat muun muassa laskun antamispäivä, juokseva tunniste, myyjän arvonlisäverotunniste sekä myyjän ja ostajan nimi ja osoite. Laskut on säilytettävä vähintään kuusi vuotta; aika lasketaan sitä kalenterivuotta seuraavan vuoden alusta, johon kuuluvaa kalenterikuukautta laskut koskevat.",
+   "pages": [
+    "fi-invoice-generator#body[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Laskut on säilytettävä vähintään kuusi vuotta. Aika lasketaan sitä kalenterivuotta seuraavan vuoden alusta, johon kuuluvaa kalenterikuukautta laskut koskevat",
+     "note": "Confirmed by sections 5.1 (AVL 209 e § mandatory fields) and 7 (6-year invoice retention rule)."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Laskut on säilytettävä vähintään kuusi vuotta. Aika lasketaan sitä kalenterivuotta seuraavan vuoden alusta, johon kuuluvaa kalenterikuukautta laskut koskevat",
+     "note": "Mandatory fields per AVL 209 e § and the six-year retention rule both match. Same section also lists the other required fields."
+    }
+   ],
+   "source_url": "https://www.vero.fi/syventavat-vero-ohjeet/ohje-hakusivu/48090/laskutusvaatimukset-arvonlisaverotuksessa3/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "116ea8aa30d4b75d2fc517583da9a5b847843eb2499178ce5e20ad4ed15676e7"
+  },
+  "prose-c1abc55d4dae": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tee tarjous verkossa",
+   "pages": [
+    "fi-estimate-generator#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading inviting the user to make a quote online."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page heading/instruction: make a quote online."
+    }
+   ]
+  },
+  "prose-c295b5df3233": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Toiminimi Esimerkki Studio",
+   "pages": [
+    "fi-freelancer-invoice#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample showing a fictional business name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, demo text."
+    }
+   ]
+  },
+  "prose-c548aeb1f766": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Sisämaali, suojamuovit ja maalaustelat",
+   "pages": [
+    "fi-invoice-generator#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional sample materials description for form demo."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item description; fiction."
+    }
+   ]
+  },
+  "prose-c5c39ea94d96": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tee tarjous verkossa | InvoiceSnap",
+   "pages": [
+    "fi-estimate-generator#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title instructing the user to make a quote online."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title; no claim."
+    }
+   ]
+  },
+  "prose-c9f36377d1c2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tarjoukseen sisältyy",
+   "pages": [
+    "data/law/fi-FI.json#ui.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for quote inclusions field; states no rule or fact."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-ccd43792fae4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Lattialämmityskaapelin kytkentä ja mittauspöytäkirja",
+   "pages": [
+    "fi-contractor-estimate#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item description."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item."
+    }
+   ]
+  },
+  "prose-d07c55aa05b0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Esimerkki: Purkujätteen lajittelu ja poisvienti",
+   "pages": [
+    "fi-contractor-estimate#line_items.items[9].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line-item label for a quote with no factual or legal claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item label; no rule or amount."
+    }
+   ]
+  },
+  "prose-d13f7647b8ef": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Puhelin tai sähköposti",
+   "pages": [
+    "data/law/fi-FI.json#ui.fields.bizContact"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for phone or email contact field; no factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-d181781ca3c2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Nimi",
+   "pages": [
+    "data/law/fi-FI.json#ui.fields.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the name field; states no rule or fact."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-d3b381e1f632": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Muistiinpanot ja ehdot",
+   "pages": [
+    "data/law/fi-FI.json#ui.fields.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for notes and terms field; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-d3eb77859048": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Erittele työvaiheet, materiaalit, rajaukset ja aikataulu selvästi tarjouksessa ennen työn aloittamista, jotta asiakas näkee kokonaisuuden yhdellä silmäyksellä.",
+   "pages": [
+    "fi-contractor-estimate#must_show.intro"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to itemize quote details and why it is useful."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to itemize the quote; no law or amount."
+    }
+   ]
+  },
+  "prose-d3fe4fddb820": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Studiokatu 3, 00150 Helsinki",
+   "pages": [
+    "fi-freelancer-invoice#form.sample.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample showing a fictional street address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, demo text."
+    }
+   ]
+  },
+  "prose-d4067e739506": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Maksutapa ja tilinumero",
+   "pages": [
+    "data/law/fi-FI.json#ui.fields.pay"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the payment method and account number field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-d48f0d1eed82": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ennakkomaksu (%)",
+   "pages": [
+    "data/law/fi-FI.json#ui.fields.depositPct"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for deposit percentage input; states no rate or rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-d5b84ed00265": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Keittiön yläkaappien oikaisu, uusien vetimien asennus ja saumojen viimeistely.",
+   "pages": [
+    "fi-estimate-generator#form.sample.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample fictional kitchen work description."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, demo job description."
+    }
+   ]
+  },
+  "prose-d684c190aac2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Pintalaatat, kylpyhuonekalusteet, taloyhtiön valvontamaksut ja rakenteista löytyvät kosteusvauriot.",
+   "pages": [
+    "fi-contractor-estimate#form.sample.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample exclusions list with no legal claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample exclusions text."
+    }
+   ]
+  },
+  "prose-d9dbadc6ded4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tärkeimmät kentät on täytetty.",
+   "pages": [
+    "data/law/fi-FI.json#ui.complete"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form status message describing field completion."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: status message about fields filled."
+    }
+   ]
+  },
+  "prose-db37f93ce2b0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Rakentajantie 18, 02100 Espoo",
+   "pages": [
+    "fi-contractor-estimate#form.sample.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample fictional street address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample address."
+    }
+   ]
+  },
+  "prose-dc6a2ad9f046": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Kuvaus",
+   "pages": [
+    "data/law/fi-FI.json#ui.desc"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for description."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: description."
+    }
+   ]
+  },
+  "prose-dc953b113720": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Eräpäivä",
+   "pages": [
+    "data/law/fi-FI.json#ui.due_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for due date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: due date."
+    }
+   ]
+  },
+  "prose-df0f1389bcb8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Materiaalit ja työ",
+   "pages": [
+    "data/law/fi-FI.json#ui.fieldsets.lines"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form section label for materials and labor."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-dfc0f1f7bf31": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ennakkomaksu aloituksessa",
+   "pages": [
+    "data/law/fi-FI.json#ui.deposit_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for deposit at start."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for advance payment field; no rate or rule."
+    }
+   ]
+  },
+  "prose-e0fe77475a38": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Esimerkki: Kuvan tai fontin käyttöoikeuslisenssi",
+   "pages": [
+    "fi-freelancer-invoice#line_items.items[9].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Label introducing a license line-item example, stating no license rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example heading for a license fee line; no claim."
+    }
+   ]
+  },
+  "prose-e1708e701ac2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Asiakirjan esikatselu",
+   "pages": [
+    "data/law/fi-FI.json#ui.preview"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form UI label for document preview."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a preview."
+    }
+   ]
+  },
+  "prose-e269346fe0a7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Käyttöoikeudet ja viivästysehdot: Kirjaa lyhyesti oikeuksien siirtyminen maksun yhteydessä sekä sopimuksen mukainen viivästysehto.",
+   "pages": [
+    "fi-freelancer-invoice#must_show[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on recording usage rights and contractual late-payment terms."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on what to write in a field; no legal claim."
+    }
+   ]
+  },
+  "prose-e47367c00543": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Koivukuja 7 B 12, 02200 Espoo",
+   "pages": [
+    "fi-contractor-estimate#form.sample.siteAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample fictional work site address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample address."
+    }
+   ]
+  },
+  "prose-e66ddf2652c8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Esimerkin hinnat ovat keksittyjä laskentaesimerkkejä. Lisätöistä sovitaan kirjallisesti.",
+   "pages": [
+    "fi-estimate-generator#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample note stating prices are fictional demo values."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, states prices are invented."
+    }
+   ]
+  },
+  "prose-e6e80d2ac0c0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Välisumma",
+   "pages": [
+    "data/law/fi-FI.json#ui.net"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for subtotal."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-e76a81a91455": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Toimituspäivä",
+   "pages": [
+    "data/law/fi-FI.json#ui.service_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for delivery date field; states no rule or fact."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-e77b09b5526f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tarkista tämä luku: {value}",
+   "pages": [
+    "data/law/fi-FI.json#ui.bad_number"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form validation prompt asking user to check a number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label prompting to check a number."
+    }
+   ]
+  },
+  "prose-e8904f7d652e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "kodinpro.fi",
+   "pages": [
+    "fi-contractor-estimate#source.prices-fi-FI-contractor-plumbing.short",
+    "fi-contractor-estimate#source.prices-fi-FI-contractor-electrical.short",
+    "fi-contractor-estimate#source.prices-fi-FI-contractor-renovation.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source domain name stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source name only."
+    }
+   ]
+  },
+  "prose-e89714b5445b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Työkohteen osoite ja tila: Nimeä kiinteistö ja remontoitava huone, jotta laajuus on yksiselitteinen.",
+   "pages": [
+    "fi-contractor-estimate#must_show[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field instruction explaining why naming property and room helps."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field description and instruction."
+    }
+   ]
+  },
+  "prose-e942f60f6616": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Projekti tai tilausviite",
+   "pages": [
+    "fi-freelancer-invoice#form.labels.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the project or order reference field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-e97ab8aa7a4a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ovatko taulukon hintahaarukat suositushintoja? Eivät. Käytä rivejä apuna tarjouksen erittelyssä ja laske oma hintasi aina työmäärän, kohteen, tarvikkeiden ja matkojen mukaan.",
+   "pages": [
+    "fi-contractor-estimate#faq[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Explains the page table is not recommended pricing and instructs the reader how to calculate prices."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Asks whether price ranges are recommendations and instructs how to use rows; no rule, amount or authority claim."
+    }
+   ]
+  },
+  "prose-e9f10e48e7a9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Yksikköhinta",
+   "pages": [
+    "data/law/fi-FI.json#ui.price"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for unit price."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-ea8827271635": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Kylpyhuoneen purkutyö, vedeneristys ja laatoitus",
+   "pages": [
+    "fi-contractor-estimate#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item description."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item."
+    }
+   ]
+  },
+  "prose-eb2eda8f28b5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Urakkatarjouspohja remontti- ja asennustöihin",
+   "pages": [
+    "fi-contractor-estimate#title",
+    "fi-contractor-estimate#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Template heading describing the page with no factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title; no rule or amount stated."
+    }
+   ]
+  },
+  "prose-eee8500b4e9f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Työvaiheet alakohtaisesti: Erota purku-, putki-, sähkö- ja pintatyöt omille riveilleen.",
+   "pages": [
+    "fi-contractor-estimate#must_show[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to separate work stages onto individual rows."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field description; instruction to separate work phases."
+    }
+   ]
+  },
+  "prose-f2736d6c9d76": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tarjouspäivä",
+   "pages": [
+    "data/law/fi-FI.json#ui.est_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for quote date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: estimate date."
+    }
+   ]
+  },
+  "prose-f3b9ec4771d2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Erittele kukin työvaihe omalle rivilleen ja merkitse yksikkö: tunti, kpl, erä tai urakka. Erota työn osuus materiaaleista, jotta asiakas näkee kokonaisuuden yhdellä silmäyksellä. Kirjaa myös tarjouksen voimassaoloaika ja mahdollinen ennakkomaksu.",
+   "pages": [
+    "fi-estimate-generator#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on structuring quote lines and why separation helps."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Pure form instructions on itemizing lines and units."
+    }
+   ]
+  },
+  "prose-f4283e78a56e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Freelancerin laskupohja – PDF, Word ja Excel",
+   "pages": [
+    "fi-freelancer-invoice#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title describing the freelancer invoice template formats."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title naming template and formats."
+    }
+   ]
+  },
+  "prose-f53f856accc2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Työkohteen osoite, jos eri",
+   "pages": [
+    "data/law/fi-FI.json#ui.fields.siteAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for job site address if different; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-f60b064d07f8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Voimassaolo päättyy",
+   "pages": [
+    "data/law/fi-FI.json#ui.valid_until"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-carbon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the expiration date field; states no law or authority requirement."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming an expiration date field, stating no legal or authority requirement."
+    }
+   ]
+  },
+  "prose-f7506690025e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tyhjä PDF",
+   "pages": [
+    "data/law/fi-FI.json#ui.buttons.blank"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "UI button label for blank PDF download."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: blank PDF."
+    }
+   ]
+  },
+  "prose-f7a64e813101": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Koivukuja 7, 02200 Espoo",
+   "pages": [
+    "fi-contractor-estimate#form.sample.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample fictional client address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample address."
+    }
+   ]
+  },
+  "prose-f95064f6a2de": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Poista tämä rivi",
+   "pages": [
+    "data/law/fi-FI.json#ui.remove"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form action label instructing how to remove a row."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label, button text."
+    }
+   ]
+  },
+  "prose-fa4a6100ac2a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Syötä työhösi sovellettava ALV-prosentti. Tarkista verokanta ja mahdolliset poikkeukset ennen lähettämistä.",
+   "pages": [
+    "data/law/fi-FI.json#ui.tax_hint"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form helper instruction to enter and verify the VAT rate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to enter and check the VAT rate. States no rate or rule."
+    }
+   ]
+  },
+  "prose-faba1e00af8e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Excel",
+   "pages": [
+    "data/law/fi-FI.json#ui.buttons.xlsx"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "UI export format button label."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: Excel format."
+    }
+   ]
+  },
+  "prose-fd23aa74925b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Kauppakatu 22, 33200 Tampere",
+   "pages": [
+    "fi-freelancer-invoice#form.sample.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample showing a fictional client address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, demo text."
+    }
+   ]
+  },
+  "prose-fe17e2f6fc52": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ALV",
+   "pages": [
+    "data/law/fi-FI.json#ui.taxLine"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for VAT without stating a rate or rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label for VAT."
+    }
+   ]
+  },
+  "prose-fe3f3d3d8ede": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Lataa PDF",
+   "pages": [
+    "data/law/fi-FI.json#ui.buttons.pdf"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "UI button label to download PDF."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: download PDF."
+    }
+   ]
+  },
+  "prose-ff19a7250f01": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Määrä",
+   "pages": [
+    "data/law/fi-FI.json#ui.qty"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for quantity."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "range-0ac815338447": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Valmennus / coaching: EUR 70-EUR 90 per tunti (column: EUR / tunti (keskiarvo, alv 0 %) · Suomi)",
+   "pages": [
+    "fi-freelancer-invoice#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Valmennus / coaching\t50 €/h\t70–90 €/h\t150+ €/h",
+     "note": "Matches Finland market average table excluding VAT (Keskiarvo 70–90 €/h)."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Valmennus / coaching50 €/h70–90 €/h150+ €/h",
+     "note": "Keskiarvo column for coaching is 70–90 €/h, excl. ALV."
+    }
+   ],
+   "source_url": "https://rahantakoja.fi/tuntihinnoittelu/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "685bb9bacf1f58e69fdfe5985be483ebf736eb8e36f3544e201f573f7506ed1b"
+  },
+  "range-0bb200672b0d": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Kylpyhuoneen perusremontti: EUR 8000-EUR 15000 per urakka (column: EUR per työ/urakka · Suomi · ALV-kanta ei eritelty lähteessä)",
+   "pages": [
+    "fi-contractor-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Perusremontti: 8 000–15 000 €",
+     "note": "Source lists basic bathroom renovation at 8 000–15 000 € in Finland; VAT not specified."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Perusremontti: 8 000–15 000 €",
+     "note": "Source gives 8 000–15 000 € for perusremontti; VAT not specified."
+    }
+   ],
+   "source_url": "https://kodinpro.fi/kylpyhuoneremontti-hinta/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "1cc2917f70975f3a778f8ea345af4d774c8e264fc3e913bdce4bf07cdde564cd"
+  },
+  "range-0ce92d19ee69": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Pistorasian asennus (urakkahinta): EUR 50-EUR 150 per työ (column: EUR per työ/urakka · Suomi · ALV-kanta ei eritelty lähteessä)",
+   "pages": [
+    "fi-contractor-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Kotitalouksien sähkötyöt Suomessa – Hinnasto (2025) Sähkötyö Tuntihinta (€/h) Urakkahinta (€/työ) Kuvaus Pistorasian asennus 45–75 50–150",
+     "note": "Table lists Pistorasian asennus fixed price as 50–150 €/työ in Finland; VAT is not specified."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Pistorasian asennus 45–75 50–150 Uuden pistorasian asennus, sisältää tarvittavat liitännät.",
+     "note": "Urakkahinta column shows 50–150 €/työ for Pistorasian asennus."
+    }
+   ],
+   "source_url": "https://kodinpro.fi/sahkoasennus/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "edde4f2a6310873a229dbfc41d514087f5c022b76c4ab11bb910990095524c59"
+  },
+  "range-1242ca09073a": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Laajemmat putkiremontit tai usean vesipisteen muutokset: EUR 500-EUR 2000 per urakka (column: EUR per työ/urakka · Suomi · ALV-kanta ei eritelty lähteessä)",
+   "pages": [
+    "fi-contractor-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "– Laajemmat putkiremontit tai usean vesipisteen muutokset: 500–2 000 €",
+     "note": "Matches summary range of 500–2,000 EUR for larger plumbing renovations or multiple water point changes; VAT not specified."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Laajemmat putkiremontit tai usean vesipisteen muutokset: 500–2 000 €",
+     "note": "Larger plumbing renovations 500–2 000 € matches."
+    }
+   ],
+   "source_url": "https://kodinpro.fi/putkityot-2/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "6dd1a33f9224d3d8b6a04cedaadeff5b6bab114346dacadd05d3f2f29bcc0472"
+  },
+  "range-2fc9490cf3ae": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Sisällöntuotanto / copywriting: EUR 50-EUR 65 per tunti (column: EUR / tunti (keskiarvo, alv 0 %) · Suomi)",
+   "pages": [
+    "fi-freelancer-invoice#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Sisällöntuotanto / copywriting\t35 €/h\t50–65 €/h\t85+ €/h",
+     "note": "Matches Finland market average table excluding VAT (Keskiarvo 50–65 €/h)."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Sisällöntuotanto / copywriting35 €/h50–65 €/h85+ €/h",
+     "note": "Keskiarvo column for content production is 50–65 €/h, excl. ALV."
+    }
+   ],
+   "source_url": "https://rahantakoja.fi/tuntihinnoittelu/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "685bb9bacf1f58e69fdfe5985be483ebf736eb8e36f3544e201f573f7506ed1b"
+  },
+  "range-3b5a97f51b80": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Kirjanpito: EUR 60-EUR 80 per tunti (column: EUR / tunti (keskiarvo, alv 0 %) · Suomi)",
+   "pages": [
+    "fi-freelancer-invoice#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Kirjanpito\t45 €/h\t60–80 €/h\t100+ €/h",
+     "note": "Matches Finland market average table excluding VAT (Keskiarvo 60–80 €/h)."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Kirjanpito45 €/h60–80 €/h100+ €/h",
+     "note": "Keskiarvo column for bookkeeping is 60–80 €/h, excl. ALV."
+    }
+   ],
+   "source_url": "https://rahantakoja.fi/tuntihinnoittelu/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "685bb9bacf1f58e69fdfe5985be483ebf736eb8e36f3544e201f573f7506ed1b"
+  },
+  "range-57b7db77f1ef": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Keskikokoiset putkityöt (esim. wc-istuimen vaihto): EUR 150-EUR 500 per työ (column: EUR per työ/urakka · Suomi · ALV-kanta ei eritelty lähteessä)",
+   "pages": [
+    "fi-contractor-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "– Keskikokoiset työt (esim. wc-istuimen vaihto): noin 150–500 €",
+     "note": "Matches summary range of 150–500 EUR for medium plumbing jobs such as toilet replacement; VAT not specified."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Keskikokoiset työt (esim. wc-istuimen vaihto): noin 150–500 €",
+     "note": "Medium jobs, WC replacement example, 150–500 € matches."
+    }
+   ],
+   "source_url": "https://kodinpro.fi/putkityot-2/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "6dd1a33f9224d3d8b6a04cedaadeff5b6bab114346dacadd05d3f2f29bcc0472"
+  },
+  "range-7c20b270b422": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Markkinointi / some: EUR 55-EUR 75 per tunti (column: EUR / tunti (keskiarvo, alv 0 %) · Suomi)",
+   "pages": [
+    "fi-freelancer-invoice#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Markkinointi / some\t40 €/h\t55–75 €/h\t100+ €/h",
+     "note": "Matches Finland market average table excluding VAT (Keskiarvo 55–75 €/h)."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Markkinointi / some40 €/h55–75 €/h100+ €/h",
+     "note": "Keskiarvo column for marketing/social is 55–75 €/h, excl. ALV."
+    }
+   ],
+   "source_url": "https://rahantakoja.fi/tuntihinnoittelu/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "685bb9bacf1f58e69fdfe5985be483ebf736eb8e36f3544e201f573f7506ed1b"
+  },
+  "range-7d1b52fee6c0": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Sähkökiukaan asennus saunaan (urakkahinta): EUR 100-EUR 300 per työ (column: EUR per työ/urakka · Suomi · ALV-kanta ei eritelty lähteessä)",
+   "pages": [
+    "fi-contractor-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Sähkökiukaan asennus (sauna) 45–75 100–300 Kiukaan asennus, sisältäen liitännät ja mahdolliset säädöt.",
+     "note": "Table lists Sähkökiukaan asennus (sauna) under Urakkahinta (€/työ) as 100–300 in Finland; VAT unspecified."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Sähkökiukaan asennus (sauna) 45–75 100–300 Kiukaan asennus, sisältäen liitännät ja mahdolliset säädöt.",
+     "note": "Urakkahinta column shows 100–300 €/työ for sauna heater installation."
+    }
+   ],
+   "source_url": "https://kodinpro.fi/sahkoasennus/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "edde4f2a6310873a229dbfc41d514087f5c022b76c4ab11bb910990095524c59"
+  },
+  "range-cdd3151211f5": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Graafinen suunnittelu: EUR 55-EUR 70 per tunti (column: EUR / tunti (keskiarvo, alv 0 %) · Suomi)",
+   "pages": [
+    "fi-freelancer-invoice#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Graafinen suunnittelu\t40 €/h\t55–70 €/h\t90+ €/h",
+     "note": "Matches Finland market average table excluding VAT (Keskiarvo 55–70 €/h)."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Graafinen suunnittelu40 €/h55–70 €/h90+ €/h",
+     "note": "Keskiarvo column for graphic design is 55–70 €/h, excl. ALV."
+    }
+   ],
+   "source_url": "https://rahantakoja.fi/tuntihinnoittelu/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "685bb9bacf1f58e69fdfe5985be483ebf736eb8e36f3544e201f573f7506ed1b"
+  },
+  "range-d6bf88252a67": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Kylpyhuoneen pintaremontti: EUR 500-EUR 5000 per urakka (column: EUR per työ/urakka · Suomi · ALV-kanta ei eritelty lähteessä)",
+   "pages": [
+    "fi-contractor-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Pintaremontti: 500–5 000 €",
+     "note": "Source lists bathroom surface renovation at 500–5 000 € in Finland; VAT not specified."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Pintaremontti: 500–5 000 €",
+     "note": "Source gives 500–5 000 € for pintaremontti in the summary list; VAT not specified."
+    }
+   ],
+   "source_url": "https://kodinpro.fi/kylpyhuoneremontti-hinta/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "1cc2917f70975f3a778f8ea345af4d774c8e264fc3e913bdce4bf07cdde564cd"
+  },
+  "range-e57a4633fef4": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Pienet putkityöt: EUR 80-EUR 300 per työ (column: EUR per työ/urakka · Suomi · ALV-kanta ei eritelty lähteessä)",
+   "pages": [
+    "fi-contractor-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "– Pienet putkityöt: noin 80–300 €",
+     "note": "Matches summary range of 80–300 EUR for small plumbing jobs in Finland; VAT not specified."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Pienet putkityöt: noin 80–300 €",
+     "note": "Source gives small plumbing jobs as about 80–300 €."
+    }
+   ],
+   "source_url": "https://kodinpro.fi/putkityot-2/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "6dd1a33f9224d3d8b6a04cedaadeff5b6bab114346dacadd05d3f2f29bcc0472"
+  },
+  "range-e8c462751ad1": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "IT-konsultointi (kehitys): EUR 75-EUR 95 per tunti (column: EUR / tunti (keskiarvo, alv 0 %) · Suomi)",
+   "pages": [
+    "fi-freelancer-invoice#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "IT-konsultointi (kehitys)\t55 €/h\t75–95 €/h\t120+ €/h",
+     "note": "Matches Finland market average table excluding VAT (Keskiarvo 75–95 €/h)."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "IT-konsultointi (kehitys)55 €/h75–95 €/h120+ €/h",
+     "note": "Keskiarvo column for IT-konsultointi is 75–95 €/h, excl. ALV."
+    }
+   ],
+   "source_url": "https://rahantakoja.fi/tuntihinnoittelu/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "685bb9bacf1f58e69fdfe5985be483ebf736eb8e36f3544e201f573f7506ed1b"
+  },
+  "range-ed882a2b1434": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Sähkölattialämmityksen asennus (urakkahinta): EUR 600-EUR 1500 per urakka (column: EUR per työ/urakka · Suomi · ALV-kanta ei eritelty lähteessä)",
+   "pages": [
+    "fi-contractor-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Sähkölattialämmityksen asennus 45–75 600–1500 Sähkölattialämmityskaapelin tai maton asennus tiloihin.",
+     "note": "Table lists Sähkölattialämmityksen asennus under Urakkahinta (€/työ) as 600–1500 in Finland; VAT unspecified."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Sähkölattialämmityksen asennus 45–75 600–1500 Sähkölattialämmityskaapelin tai maton asennus tiloihin.",
+     "note": "Urakkahinta column shows 600–1500 €/työ for electric floor heating installation."
+    }
+   ],
+   "source_url": "https://kodinpro.fi/sahkoasennus/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "edde4f2a6310873a229dbfc41d514087f5c022b76c4ab11bb910990095524c59"
+  },
+  "rule-3f0d04a33a46": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Laskujen kuuden vuoden säilytysaika. Arvonlisäverotuksen laskut on säilytettävä vähintään kuusi vuotta laskettuna sitä kalenterivuotta seuraavan vuoden alusta, johon kuuluvaa kalenterikuukautta laskut koskevat.",
+   "pages": [
+    "fi-contractor-estimate#rules[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Laskut on säilytettävä vähintään kuusi vuotta. Aika lasketaan sitä kalenterivuotta seuraavan vuoden alusta, johon kuuluvaa kalenterikuukautta laskut koskevat",
+     "note": "Section 7 confirms the six-year retention rule from the start of the following calendar year."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Laskut on säilytettävä vähintään kuusi vuotta. Aika lasketaan sitä kalenterivuotta seuraavan vuoden alusta, johon kuuluvaa kalenterikuukautta laskut koskevat",
+     "note": "Six-year retention counted from start of year after the calendar year of the month matches."
+    }
+   ],
+   "source_url": "https://www.vero.fi/syventavat-vero-ohjeet/ohje-hakusivu/48090/laskutusvaatimukset-arvonlisaverotuksessa3/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "116ea8aa30d4b75d2fc517583da9a5b847843eb2499178ce5e20ad4ed15676e7"
+  },
+  "rule-7ea2d7dad1d2": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Oikeus saada sähköinen lasku. Lain 241/2019 mukaan hankintayksiköllä ja elinkeinonharjoittajalla, jonka toiminnan tilikauden liikevaihto on enemmän kuin 10 000 euroa, on oikeus saada pyynnöstä lasku toiselta hankintayksiköltä tai elinkeinonharjoittajalta sähköisenä laskuna.",
+   "pages": [
+    "fi-contractor-estimate#rules[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Hankintayksiköllä ja elinkeinonharjoittajalla on oikeus saada pyynnöstä lasku toiselta hankintayksiköltä tai elinkeinonharjoittajalta sähköisenä laskuna.",
+     "note": "Confirmed by 4 § (right to receive e-invoice on request) and 2 § 3) (turnover over 10 000 euros)."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Hankintayksiköllä ja elinkeinonharjoittajalla on oikeus saada pyynnöstä lasku toiselta hankintayksiköltä tai elinkeinonharjoittajalta sähköisenä laskuna.",
+     "note": "4 § states the right. 2 § 3) defines elinkeinonharjoittaja with turnover over 10 000 euros."
+    }
+   ],
+   "source_url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2019/241",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "bc45d1a516d8e2fac40e8c7e7e5d2b43e02047684abb2b894696ec6b80a3c99a"
+  },
+  "rule-8e3a6fdeaf8f": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Palvelujen arvonlisäverokannat Suomessa. Useimpien palvelujen, kuten tilitoimistopalvelujen ja valmennuspalvelujen, yleinen verokanta on 25,5 %. Alennettu 13,5 %:n verokanta tuli voimaan 1.1.2026 (aiemmin 14 % 31.12.2025 saakka), ja 10 %:n verokanta koskee sanoma- ja aikakauslehtiä.",
+   "pages": [
+    "fi-freelancer-invoice#rules[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "tilitoimistopalvelut\nvalmennuspalvelut.\n2. Alennettu verokanta: 13,5 %\n\nAlennettu verokanta oli 14 % 31.12.2025 saakka.",
+     "note": "25,5 % covers accounting/coaching services; 13,5 % started 1.1.2026 (was 14 %); 10 % covers newspapers/magazines."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "3. Alennettu verokanta 10 %\nsanoma- ja aikakauslehdet (painetut ja sähköiset julkaisut)",
+     "note": "Accounting and coaching at 25.5%, 13.5% from 1.1.2026, 10% for newspapers and magazines all match."
+    }
+   ],
+   "source_url": "https://www.vero.fi/yritykset-ja-yhteisot/verot-ja-maksut/arvonlisaverotus/arvonlisaveroprosentit/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "050df3fc1a462c1b886691daf2db456e90c4ccb50a98d77abda4d006bb9737cc"
+  },
+  "rule-9220ca1e7c97": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "AVL 209 e §:n pakolliset laskumerkinnät. Verohallinnon mukaan laskun pakollisia merkintöjä ovat muun muassa laskun antamispäivä, juokseva tunniste, myyjän arvonlisäverotunniste, myyjän ja ostajan nimi ja osoite, palvelujen laajuus ja laji, veron peruste verokannoittain, yksikköhinta ilman veroa, verokanta ja suoritettavan veron määrä.",
+   "pages": [
+    "fi-freelancer-invoice#rules[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Pakollisia merkintöjä laskussa ovat (AVL 209 e §):\n\nlaskun antamispäivä\njuokseva tunniste\nmyyjän arvonlisäverotunniste",
+     "note": "Section 5.1 lists all these items as mandatory invoice markings under AVL 209 e §."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "myyjän ja ostajan nimi ja osoite\ntavaroiden määrä ja laji sekä palvelujen laajuus ja laji",
+     "note": "Listed items match; the list is 'muun muassa', and all cited items appear in AVL 209 e §."
+    }
+   ],
+   "source_url": "https://www.vero.fi/syventavat-vero-ohjeet/ohje-hakusivu/48090/laskutusvaatimukset-arvonlisaverotuksessa3/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "116ea8aa30d4b75d2fc517583da9a5b847843eb2499178ce5e20ad4ed15676e7"
+  },
+  "rule-a18f95d42751": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Rakenteisen verkkolaskun pyytäminen. Laki 241/2019 määrittelee sähköiseksi laskuksi eurooppalaisen standardin mukaisen rakenteisen laskun; hankintayksikkö ja yli 10 000 euron tilikauden liikevaihdon elinkeinonharjoittaja voivat pyytää sen toiselta hankintayksiköltä tai elinkeinonharjoittajalta.",
+   "pages": [
+    "fi-freelancer-invoice#rules[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "rakenteisessa sähköisessä muodossa mahdollistaen sen automaattisen käsittelyn ja joka noudattaa sähköisen laskutuksen eurooppalaista standardia",
+     "note": "Confirmed by 2 § (European standard structured e-invoice, turnover over 10,000 EUR) and 4 § right to request."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Hankintayksiköllä ja elinkeinonharjoittajalla on oikeus saada pyynnöstä lasku toiselta hankintayksiköltä tai elinkeinonharjoittajalta sähköisenä laskuna.",
+     "note": "§2 defines e-invoice as structured, European-standard invoice; §2(3) sets over 10 000 € turnover; §4 gives right to request."
+    }
+   ],
+   "source_url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2019/241",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "bc45d1a516d8e2fac40e8c7e7e5d2b43e02047684abb2b894696ec6b80a3c99a"
+  },
+  "rule-a2d00bc657df": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Rakentamispalvelujen yleinen arvonlisävero. Yleinen arvonlisäverokanta on 25,5 %, ja se koskee Verohallinnon ohjeen mukaan muun muassa rakentamispalveluja ja rakennustarvikkeita.",
+   "pages": [
+    "fi-contractor-estimate#rules[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "1. Yleinen verokanta 25,5 %\n\nTämä on useimpien tavaroiden ja palveluiden verokanta.",
+     "note": "General rate is 25,5 %; section 1 lists both rakennustarvikkeet and rakentamispalvelut as examples."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "1. Yleinen verokanta 25,5 %\n\nTämä on useimpien tavaroiden ja palveluiden verokanta.",
+     "note": "General rate 25.5%; construction services and building supplies are listed under it."
+    }
+   ],
+   "source_url": "https://www.vero.fi/yritykset-ja-yhteisot/verot-ja-maksut/arvonlisaverotus/arvonlisaveroprosentit/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "050df3fc1a462c1b886691daf2db456e90c4ccb50a98d77abda4d006bb9737cc"
+  }
+ }
+}

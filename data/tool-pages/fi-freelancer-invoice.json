@@ -1,0 +1,269 @@
+{
+  "id": "fi-freelancer-invoice",
+  "checked": "2026-12-06",
+  "locale": "fi",
+  "law": "fi-FI",
+  "type": "freelancer_invoice",
+  "slug": "invoice-template/freelancer",
+  "title": "Freelancerin laskupohja – PDF, Word ja Excel",
+  "description": "Luo freelancer- tai konsulttilasku selaimessa: tunnit, työrivit ja ennakkomaksu. Lataa PDF, Word tai Excel.",
+  "h1": "Freelancerin laskupohja verkossa",
+  "crumb": "Freelancer-lasku",
+  "link_text": "Freelancerin laskupohja",
+  "lede_html": "Laskuta suunnittelu, koodaus, sisällöntuotanto, käännökset tai konsultointi yhdellä selkeällä lomakkeella ja lataa PDF, Word tai Excel. Alla on yksi keksitty suunnittelutyö ja erillinen toinen esimerkki.",
+  "demand": [
+    "fi-FI:konsultointi lasku",
+    "fi-FI:lasku kääntäjä"
+  ],
+  "parent": null,
+  "related": [
+    "fi-invoice-generator",
+    "fi-estimate-generator",
+    "fi-contractor-estimate"
+  ],
+  "form": {
+    "kind": "freelance",
+    "split": false,
+    "sample": {
+      "bizName": "Toiminimi Esimerkki Studio",
+      "bizAddr": "Studiokatu 3, 00150 Helsinki",
+      "bizId": "",
+      "bizContact": "studio@example.com",
+      "pay": "Tilisiirto (IBAN ja viitenumero)",
+      "custName": "Esimerkki Oy",
+      "custAddr": "Kauppakatu 22, 33200 Tampere",
+      "no": "FL-042",
+      "date": "2026-12-06",
+      "project": "Verkkosivuston uudistus, tilaus 11/2026",
+      "dueDays": "14",
+      "paid": "500",
+      "rate": "25.5",
+      "rights": "Lopullisten julkaisutiedostojen käyttöoikeus siirtyy tilaajalle, kun lasku on maksettu kokonaan.",
+      "lateFee": "Viivästyskorko sopimuksen mukaisesti eräpäivän jälkeen.",
+      "terms": "Ennakkomaksu 500 € vähennetty loppusummasta.",
+      "items": [
+        {
+          "d": "Verkkopalvelun suunnittelu ja prototyyppi",
+          "q": 16,
+          "u": "tunti",
+          "r": 65,
+          "k": "L"
+        },
+        {
+          "d": "Tuotesivujen myyntitekstit suomeksi",
+          "q": 8,
+          "u": "tunti",
+          "r": 60,
+          "k": "L"
+        },
+        {
+          "d": "Kuvapankkilisenssit kampanjasivulle",
+          "q": 3,
+          "u": "kpl",
+          "r": 20,
+          "k": "L"
+        }
+      ]
+    },
+    "labels": {
+      "bizId": "Y-tunnus / ALV-tunniste",
+      "project": "Projekti tai tilausviite",
+      "rights": "Käyttö- ja tekijänoikeudet",
+      "custName": "Toimeksiantajan nimi",
+      "pay": "Maksutapa ja tilinumero",
+      "paid": "Maksettu ennakko"
+    }
+  },
+  "must_show": {
+    "heading": "Mitä freelancerin laskuun kannattaa merkitä",
+    "intro_html": "Kirjaa freelancer-laskuun selkeästi toimeksianto, toimitetut työt, maksetut ennakot ja käyttöoikeudet, jotta asiakas pystyy tarkistamaan laskun vaivatta.",
+    "why_label": "Miksi tämä kannattaa merkitä",
+    "rows": [
+      [
+        "Toiminimi tai yrityksen nimi",
+        "Käytä samaa nimeä ja Y-tunnusta kuin sopimuksessa, jotta laskuttaja tunnistetaan heti."
+      ],
+      [
+        "Toimitetut työt ja tunnit",
+        "Kuvaa konkreettiset tuotokset, sivut tai tuntimäärät pelkän yleisnimikkeen sijaan."
+      ],
+      [
+        "Projektiviite tai tilausnumero",
+        "Lisää asiakkaan antama projektiviite tai tilausnumero laskun viitekenttään."
+      ],
+      [
+        "Ennakko ja jäljellä oleva saldo",
+        "Vähennä jo saatu ennakkomaksu omassa kentässään, jotta loppusaldo on selvä."
+      ],
+      [
+        "Käyttöoikeudet ja viivästysehdot",
+        "Kirjaa lyhyesti oikeuksien siirtyminen maksun yhteydessä sekä sopimuksen mukainen viivästysehto."
+      ]
+    ]
+  },
+  "example": {
+    "heading": "Toinen keksitty lasku: ohjelmistokonsultointi ja analytiikka",
+    "intro_html": "Keksitty laskentaesimerkki eri asiantuntijatyöstä. Korvaa rivit ja tuntihinnat omillasi.",
+    "items": [
+      {
+        "d": "Verkkokaupan rajapintaintegraatio ja testaus",
+        "q": 12,
+        "u": "tunti",
+        "r": 85,
+        "k": "L"
+      },
+      {
+        "d": "Analytiikkaseurannan auditointi ja raportti",
+        "q": 4,
+        "u": "tunti",
+        "r": 70,
+        "k": "L"
+      },
+      {
+        "d": "Kuukausikirjanpidon täsmäytys ja tarkistus",
+        "q": 3,
+        "u": "tunti",
+        "r": 70,
+        "k": "L"
+      }
+    ],
+    "total_label": "Yhteensä (alv 0 %)"
+  },
+  "line_items": {
+    "heading": "Yleisiä asiantuntija- ja freelancertyön rivejä",
+    "intro_html": "Klikkaa <b>Lisää</b> siirtääksesi työrivin laskulle. Avaa saman rivin lähde ja aseta oma tuntihintasi kulujesi ja osaamisesi mukaan.",
+    "range_label": "EUR / tunti (keskiarvo, alv 0 %) · Suomi",
+    "items": [
+      {
+        "name": "IT-konsultointi (kehitys)",
+        "unit": "tunti",
+        "range_unit": "tunti",
+        "kind": "L",
+        "low": 75,
+        "high": 95,
+        "sample": 85,
+        "src": "prices-fi-FI-freelancer",
+        "plus": false
+      },
+      {
+        "name": "Graafinen suunnittelu",
+        "unit": "tunti",
+        "range_unit": "tunti",
+        "kind": "L",
+        "low": 55,
+        "high": 70,
+        "sample": 65,
+        "src": "prices-fi-FI-freelancer",
+        "plus": false
+      },
+      {
+        "name": "Sisällöntuotanto / copywriting",
+        "unit": "tunti",
+        "range_unit": "tunti",
+        "kind": "L",
+        "low": 50,
+        "high": 65,
+        "sample": 58,
+        "src": "prices-fi-FI-freelancer",
+        "plus": false
+      },
+      {
+        "name": "Markkinointi / some",
+        "unit": "tunti",
+        "range_unit": "tunti",
+        "kind": "L",
+        "low": 55,
+        "high": 75,
+        "sample": 65,
+        "src": "prices-fi-FI-freelancer",
+        "plus": false
+      },
+      {
+        "name": "Valmennus / coaching",
+        "unit": "tunti",
+        "range_unit": "tunti",
+        "kind": "L",
+        "low": 70,
+        "high": 90,
+        "sample": 80,
+        "src": "prices-fi-FI-freelancer",
+        "plus": false
+      },
+      {
+        "name": "Kirjanpito",
+        "unit": "tunti",
+        "range_unit": "tunti",
+        "kind": "L",
+        "low": 60,
+        "high": 80,
+        "sample": 70,
+        "src": "prices-fi-FI-freelancer",
+        "plus": false
+      },
+      {
+        "name": "Esimerkki: Kiinteähintainen projektikokonaisuus",
+        "unit": "projekti",
+        "kind": "L"
+      },
+      {
+        "name": "Esimerkki: Lisäkorjauskierros sopimuksen ulkopuolelta",
+        "unit": "tunti",
+        "kind": "L"
+      },
+      {
+        "name": "Esimerkki: Pikatoimituslisä",
+        "unit": "työ",
+        "kind": "L"
+      },
+      {
+        "name": "Esimerkki: Kuvan tai fontin käyttöoikeuslisenssi",
+        "unit": "kpl",
+        "kind": "L"
+      }
+    ]
+  },
+  "rules": {
+    "heading": "Tarkistuslista laskutukseen",
+    "items": [
+      {
+        "title": "AVL 209 e §:n pakolliset laskumerkinnät",
+        "html": "Verohallinnon mukaan laskun pakollisia merkintöjä ovat muun muassa laskun antamispäivä, juokseva tunniste, myyjän arvonlisäverotunniste, myyjän ja ostajan nimi ja osoite, palvelujen laajuus ja laji, veron peruste verokannoittain, yksikköhinta ilman veroa, verokanta ja suoritettavan veron määrä.",
+        "src": "law-fi-FI-2"
+      },
+      {
+        "title": "Palvelujen arvonlisäverokannat Suomessa",
+        "html": "Useimpien palvelujen, kuten tilitoimistopalvelujen ja valmennuspalvelujen, yleinen verokanta on 25,5 %. Alennettu 13,5 %:n verokanta tuli voimaan 1.1.2026 (aiemmin 14 % 31.12.2025 saakka), ja 10 %:n verokanta koskee sanoma- ja aikakauslehtiä.",
+        "src": "law-fi-FI-1"
+      },
+      {
+        "title": "Rakenteisen verkkolaskun pyytäminen",
+        "html": "Laki 241/2019 määrittelee sähköiseksi laskuksi eurooppalaisen standardin mukaisen rakenteisen laskun; hankintayksikkö ja yli 10 000 euron tilikauden liikevaihdon elinkeinonharjoittaja voivat pyytää sen toiselta hankintayksiköltä tai elinkeinonharjoittajalta.",
+        "src": "law-fi-FI-3"
+      }
+    ]
+  },
+  "faq_heading": "Kysymyksiä freelancerin laskutuksesta",
+  "faq": [
+    {
+      "q": "Miten näytän jo maksetun ennakkomaksun laskulla?",
+      "a": "Syötä saatu summa maksettu ennakko -kenttään. Lomake näyttää kokonaissumman, maksetun osuuden ja jäljellä olevan maksettavan saldon automaattisesti PDF-, Word- ja Excel-tiedostossa."
+    },
+    {
+      "q": "Mitä kirjoitan käyttö- ja tekijänoikeudet -kenttään?",
+      "a": "Tiivistä sopimuksessasi sovittu ehto, esimerkiksi siirtyvätkö lopullisten tiedostojen käyttöoikeudet täyden maksun jälkeen ja jäävätkö työtiedostot tekijälle."
+    },
+    {
+      "q": "Mitä tiedostomuotoja tämä lomake luo, jos yritysasiakas pyytää sähköistä laskua?",
+      "a": "Tämä lomake luo PDF-, Word- ja Excel-tiedostoja eikä lähetä lomaketietoja verkon yli; lain 241/2019 (2 § ja 4 §) mukaan elinkeinonharjoittajalla, jonka tilikauden liikevaihto on enemmän kuin 10 000 euroa, on oikeus saada pyynnöstä lasku sähköisenä laskuna."
+    }
+  ],
+  "body_html": "",
+  "source_ids": [
+    "prices-fi-FI-freelancer",
+    "law-fi-FI-1",
+    "law-fi-FI-2",
+    "law-fi-FI-3",
+    "product-browser-exports-wave3"
+  ],
+  "translation_group": "freelancer-invoice"
+}

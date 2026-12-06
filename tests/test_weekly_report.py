@@ -167,6 +167,9 @@ class ReportingTests(unittest.TestCase):
         self.assertEqual(report.locale_for_path('https://invoicesnap.work/pt-br/estimate-generator/'), 'pt-BR')
         self.assertEqual(report.locale_for_path('/zh-hant/estimate-template/plumbing/'), 'zh-Hant')
         self.assertEqual(report.locale_for_path('/ja/'), 'ja')
+        for loc in ('pl', 'tr', 'ar', 'he', 'sv', 'nb', 'da', 'fi', 'cs', 'hu', 'ro'):
+            self.assertEqual(report.locale_for_path(f'/{loc}/'), loc)
+            self.assertEqual(report.locale_for_path(f'/{loc}/estimate-generator/'), loc)
         self.assertEqual(report.locale_for_path('/de/'), 'de')
         self.assertEqual(report.locale_for_path('/invoice-generator/'), 'en')
         for path in ('/fr-CA/outils/', '/en-GB/quote/', '/ru/', 'https://app.invoicesnap.work/de/', '/zz/'):
@@ -195,7 +198,7 @@ class ReportingTests(unittest.TestCase):
                           GOOGLE_SEARCH_CONSOLE_CLIENT_SECRET='test', GOOGLE_SEARCH_CONSOLE_REFRESH_TOKEN='test')
         with patch.dict(os.environ, locale_env, clear=True), patch('urllib.request.urlopen', boundary):
             values = report.per_locale(dt.date(2026, 11, 23), dt.date(2026, 11, 29), False)
-        self.assertEqual(len(values), 17)
+        self.assertEqual(len(values), 28)
         self.assertEqual(values['en-GB']['tool_used']['count'], 3)
         self.assertEqual(values['en-GB']['tool_download']['count'], 0)  # Actual historical delivery proved.
         self.assertEqual(values['en-GB']['search']['impressions'], 9)

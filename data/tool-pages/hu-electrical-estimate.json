@@ -1,0 +1,243 @@
+{
+  "id": "hu-electrical-estimate",
+  "checked": "2026-12-06",
+  "locale": "hu",
+  "law": "hu-HU",
+  "type": "trade_estimate",
+  "slug": "estimate-template/electrical",
+  "title": "Villanyszerelő árajánlat minta (kitölthető)",
+  "description": "Készíts villanyszerelő árajánlatot munkadíjjal, anyagokkal és kizárásokkal. Magyar forrásból származó ársávok, PDF, Word és Excel.",
+  "h1": "Villanyszerelő árajánlat minta",
+  "crumb": "Villanyszerelő árajánlat",
+  "link_text": "Villanyszerelő árajánlat minta",
+  "lede_html": "Add meg előre az árat konnektorcseréhez, lámpaszereléshez, FI-relé beépítéshez vagy biztosítéktábla cseréhez. Az űrlap egy kitalált munkát tartalmaz, lejjebb pedig egy második külön példát is látsz.",
+  "demand": [
+    "hu-HU:villanyszerelő árajánlat minta"
+  ],
+  "parent": null,
+  "related": [
+    "hu-estimate-generator",
+    "hu-invoice-generator"
+  ],
+  "form": {
+    "kind": "estimate",
+    "sample": {
+      "bizName": "Minta Villany Kft.",
+      "bizAddr": "1134 Budapest, Áram utca 6.",
+      "bizId": "",
+      "bizContact": "villany@example.com",
+      "custName": "Minta Megrendelő",
+      "custAddr": "1135 Budapest, Fény köz 14.",
+      "siteAddr": "1135 Budapest, Fény köz 14. 2. em. 5.",
+      "no": "VIL-2001",
+      "date": "2026-12-06",
+      "validDays": "14",
+      "start": "2027-01-12",
+      "depositPct": "",
+      "rate": "",
+      "taxOn": "all",
+      "scope": "FI-relé beépítése meglévő lakáselosztóba és működési próba elvégzése.",
+      "exclusions": "Falvésés, festés-helyreállítás, új hálózat kiépítése és mérőhely-szabványosítás.",
+      "terms": "Árajánlat minta; az árak a kivitelezés megkezdése előtti egyeztetéshez szolgálnak.",
+      "items": [
+        {
+          "d": "FI-relé beépítése meglévő lakáselosztóba (munkadíj)",
+          "q": 1,
+          "u": "db",
+          "r": 17000,
+          "k": "L"
+        },
+        {
+          "d": "30 mA-es áram-védőkapcsoló (FI-relé) alkatrész",
+          "q": 1,
+          "u": "db",
+          "r": 14500,
+          "k": "M"
+        }
+      ]
+    }
+  },
+  "source_ids": [
+    "prices-hu-HU",
+    "law-hu-HU-1",
+    "law-hu-HU-2",
+    "law-hu-HU-3",
+    "law-hu-HU-4",
+    "product-browser-exports-wave3"
+  ],
+  "translation_group": "electrical-estimate",
+  "must_show": {
+    "heading": "Mit tisztázz a villanyszerelő árajánlatban",
+    "intro_html": "Külön sorban tüntesd fel a kiszállást, a munkadíjat és a szerelvények árát. Ha a falban régi alumíniumvezeték vagy rejtett kötés derülhet ki, írd le, hogy annak javítása külön ajánlat tárgya.",
+    "why_label": "Miért fontos előre rögzíteni",
+    "rows": [
+      [
+        "Munkavégzés helyszíne",
+        "Add meg a lakást vagy házat és az érintett helyiségeket."
+      ],
+      [
+        "Kiszállás és munkadíj",
+        "Válaszd külön a kiszállási díjat a tételes szerelési munkadíjtól."
+      ],
+      [
+        "Szerelvények és anyag",
+        "Tisztázd, ki veszi meg a konnektorokat, lámpatestet vagy elosztót."
+      ],
+      [
+        "Érvényesség és előleg",
+        "Írd le, hány napig tartod az árat, és kérsz-e előleget."
+      ]
+    ]
+  },
+  "example": {
+    "heading": "Második fiktív példa: konyhai konnektorok és lámpa cseréje",
+    "intro_html": "A számok kitalált példák, csak egy másik munka számítását mutatják be.",
+    "items": [
+      {
+        "d": "Konyhai fali konnektorok cseréje és bekötése (munkadíj)",
+        "q": 3,
+        "u": "db",
+        "r": 3700,
+        "k": "L"
+      },
+      {
+        "d": "Földelt fali dugalj kerettel együtt (szerelvény)",
+        "q": 3,
+        "u": "db",
+        "r": 2900,
+        "k": "M"
+      }
+    ],
+    "total_label": "Részösszeg"
+  },
+  "line_items": {
+    "heading": "Villanyszerelési tételek és forrás szerinti ársávok",
+    "intro_html": "Nyisd meg a táblázatban hivatkozott forrást. Saját árad megadása előtt számolj a kiszállással, szerelvényekkel, áfával és a falazat típusával.",
+    "range_label": "Ft / egység (munkadíj, szerelvények és nagyobb anyagok nélkül) · Magyarország · a forrás táblázatai bruttó árakat jeleznek",
+    "items": [
+      {
+        "name": "Villanyszerelő óradíj",
+        "unit": "óra",
+        "range_unit": "óra",
+        "kind": "L",
+        "low": 5000,
+        "high": 16000,
+        "sample": 10500,
+        "src": "prices-hu-HU",
+        "plus": false
+      },
+      {
+        "name": "Kiszállási díj",
+        "unit": "alkalom",
+        "range_unit": "alkalom",
+        "kind": "L",
+        "low": 6000,
+        "high": 24000,
+        "sample": 10000,
+        "src": "prices-hu-HU",
+        "plus": false
+      },
+      {
+        "name": "Konnektor cseréje (munkadíj)",
+        "unit": "db",
+        "range_unit": "db",
+        "kind": "L",
+        "low": 2400,
+        "high": 5000,
+        "sample": 3700,
+        "src": "prices-hu-HU",
+        "plus": false
+      },
+      {
+        "name": "Lámpa felszerelése (munkadíj)",
+        "unit": "db",
+        "range_unit": "db",
+        "kind": "L",
+        "low": 4750,
+        "high": 7000,
+        "sample": 5875,
+        "src": "prices-hu-HU",
+        "plus": false
+      },
+      {
+        "name": "FI-relé beépítése (munkadíj)",
+        "unit": "db",
+        "range_unit": "db",
+        "kind": "L",
+        "low": 14000,
+        "high": 20000,
+        "sample": 17000,
+        "src": "prices-hu-HU",
+        "plus": false
+      },
+      {
+        "name": "Biztosítéktábla cseréje (munkadíj)",
+        "unit": "db",
+        "range_unit": "db",
+        "kind": "L",
+        "low": 30000,
+        "high": 50000,
+        "sample": 40000,
+        "src": "prices-hu-HU",
+        "plus": false
+      },
+      {
+        "name": "Példa: WAGO vezetékösszekötő és sorkapocs",
+        "unit": "csomag",
+        "kind": "M"
+      },
+      {
+        "name": "Példa: Műanyag szerelvénydoboz és rögzítőanyag",
+        "unit": "db",
+        "kind": "M"
+      },
+      {
+        "name": "Példa: Régi szerelvények leszerelése",
+        "unit": "alkalom",
+        "kind": "L"
+      },
+      {
+        "name": "Példa: Áramkörök ellenőrzése és munkaterület rendbetétele",
+        "unit": "alkalom",
+        "kind": "L"
+      }
+    ]
+  },
+  "rules": {
+    "heading": "NAV Online Számla, áfakulcsok és megőrzési szabályok",
+    "items": [
+      {
+        "title": "NAV Online Számla",
+        "html": "2021. január 4-étől kötelező adatot küldeni a NAV-hoz az Online Számla rendszerben. Ez az űrlap a PDF-, Word- és Excel-fájlokat a böngészőben készíti el és nem küld beírt űrlapadatokat a hálózaton; a végleges számlát NAV Online Számla adatszolgáltatásra alkalmas számlázóprogramban állítsd ki.",
+        "src": "law-hu-HU-1"
+      },
+      {
+        "title": "Áfakulcsok (Áfa tv. 82. §)",
+        "html": "Áfa tv. 82. §: az adó mértéke az adó alapjának 27 százaléka; a 3., 3/A. és 3/B. mellékletnél 5, 18 és 0 százalék.",
+        "src": "law-hu-HU-2"
+      },
+      {
+        "title": "Számviteli megőrzés (Számviteli tv. 169. §)",
+        "html": "Számviteli tv. 169. § (2): számviteli bizonylatot legalább 8 évig olvasható és visszakereshető módon kell megőrizni.",
+        "src": "law-hu-HU-3"
+      },
+      {
+        "title": "Adóügyi iratmegőrzés (Art. 78., 202. §)",
+        "html": "Art. 78. § (3), 202. § (1): az iratokat az adó megállapításához való jog elévüléséig kell megőrizni; az adó megállapításához való jog annak a naptári évnek az utolsó napjától számított öt év elteltével évül el, amelyben az adóról bevallást, adatbejelentést, bejelentést kellett volna tenni.",
+        "src": "law-hu-HU-4"
+      }
+    ]
+  },
+  "faq_heading": "Gyakori kérdések a villanyszerelő árajánlatról",
+  "faq": [
+    {
+      "q": "Mi a teendő, ha szerelés közben rejtett hibás vezeték kerül elő?",
+      "a": "Állj meg, mutasd meg az ügyfélnek a talált állapotot, és készíts külön írásos árajánlatot a többletmunkára. Csak az elfogadás után folytasd."
+    },
+    {
+      "q": "A táblázat ársávjai kötelező irányárak?",
+      "a": "Nem. Használd a táblázatot kiindulópontnak, és a saját áradat mindig a kivitelezés helyszíne, az anyagárak és a munkaidő alapján számold ki."
+    }
+  ],
+  "body_html": ""
+}

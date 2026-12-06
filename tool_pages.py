@@ -51,17 +51,21 @@ def group(digits: str, law: dict) -> str:
     return law["fmt"]["thousands"].join([digits[:head]] + [digits[i:i + 3] for i in range(head, len(digits), 3)])
 
 
+ARAB_DIGITS = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
+
+
 def local_number(value: Decimal, law: dict) -> str:
     sign, text = ("-", f"{-value:f}") if value < 0 else ("", f"{value:f}")
     whole, _, frac = text.partition(".")
-    return sign + group(whole, law) + (law["fmt"]["decimal"] + frac if frac else "")
+    out = sign + group(whole, law) + (law["fmt"]["decimal"] + frac if frac else "")
+    return out.translate(ARAB_DIGITS) if law["fmt"].get("digits") == "arab" else out
 
 
 def money(value, law: dict, unit: bool = False) -> str:
     """The text of Intl.NumberFormat(locale, currency) in tool.js fm()/fu(), so the server paper equals the live paper.
     unit=True is fu(): at least the minor unit, up to 4 decimals (0.875 a word stays 0.875). fmt keys: symbol, after, thousands,
-    decimal, decimals, group_min, space (a space between a leading symbol and the number: Intl nl-NL "€ 60,00", pt-BR "R$ 60,00").
-    gate_browser.py compares this with the browser's Intl for each page, so a wrong key fails the gate."""
+    decimal, decimals, group_min, digits ('arab' for Arabic-Indic digits), space (a space between a leading symbol and the number:
+    Intl nl-NL "€ 60,00", pt-BR "R$ 60,00"). gate_browser.py compares this with the browser's Intl for each page, so a wrong key fails the gate."""
     f, dec = law["fmt"], decimals(law)
     v = d(value)
     if unit:

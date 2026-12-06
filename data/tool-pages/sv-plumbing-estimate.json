@@ -1,0 +1,232 @@
+{
+  "id": "sv-plumbing-estimate",
+  "checked": "2026-12-06",
+  "locale": "sv",
+  "law": "sv-SE",
+  "type": "trade_estimate",
+  "slug": "estimate-template/plumbing",
+  "title": "Offertmall för rörmokare och VVS att fylla i",
+  "description": "Skriv din VVS-offert med arbete, material och giltighetstid och hämta som PDF, Word eller Excel.",
+  "h1": "Offertmall för rörmokare och VVS",
+  "crumb": "Offertmall rörmokare",
+  "link_text": "Offertmall för rörmokare och VVS",
+  "lede_html": "Lämna ett tydligt prisförslag innan du byter blandare, installerar diskmaskin eller rensar avlopp. Formuläret innehåller ett påhittat VVS-jobb och nedanför finns ett andra exempel.",
+  "demand": [
+    "sv-SE:offert rörmokare"
+  ],
+  "parent": null,
+  "related": [
+    "sv-invoice-generator",
+    "sv-estimate-generator"
+  ],
+  "form": {
+    "kind": "estimate",
+    "sample": {
+      "bizName": "Exempel VVS AB",
+      "bizAddr": "Verkstadsgatan 5, 211 20 Malmö",
+      "bizId": "",
+      "bizContact": "vvs@example.com",
+      "custName": "Kund Exempel",
+      "custAddr": "Villavägen 18, 216 14 Limhamn",
+      "siteAddr": "Villavägen 18, kök och tvättstuga, 216 14 Limhamn",
+      "no": "VVS-201",
+      "date": "2026-12-06",
+      "validDays": "14",
+      "start": "2027-01-12",
+      "depositPct": "",
+      "rate": "25",
+      "taxOn": "all",
+      "scope": "Byte av läckande köksblandare samt täthetskontroll av rörkopplingar under diskbänk.",
+      "exclusions": "Rivning av kakel, dolda rörskador i vägg och nytt bänkskåp ingår inte.",
+      "terms": "Giltig i 14 dagar. Ange i anteckningarna hur eventuellt ROT-avdrag ska hanteras på slutfakturan.",
+      "items": [
+        {
+          "d": "Byte av köksblandare samt provtryckning av anslutningar",
+          "q": 2,
+          "u": "timme",
+          "r": 700,
+          "k": "L"
+        },
+        {
+          "d": "Avstängningsventiler och klämringskopplingar i mässing",
+          "q": 1,
+          "u": "paket",
+          "r": 480,
+          "k": "M"
+        }
+      ]
+    }
+  },
+  "source_ids": [
+    "prices-sv-SE-1",
+    "law-sv-SE-1",
+    "law-sv-SE-2",
+    "law-sv-SE-3",
+    "law-sv-SE-4",
+    "product-browser-exports-wave3"
+  ],
+  "translation_group": "plumbing-estimate",
+  "must_show": {
+    "heading": "Det här bör framgå av en VVS-offert",
+    "intro_html": "Skilj på felsökning, arbete och material så att kunden ser vad priset täcker. Om ledningar ligger inbyggda bakom vägg eller golv, skriv att skador som syns först efter öppning offereras separat.",
+    "why_label": "Varför punkten behövs",
+    "rows": [
+      [
+        "Arbetsplats och rum",
+        "Ange fastighet samt vilket rum eller utrymme som VVS-arbetet gäller."
+      ],
+      [
+        "Arbete och framkörning",
+        "Skriv om felsökning, servicebil och täthetskontroll ingår i priset eller debiteras separat."
+      ],
+      [
+        "Material och armaturer",
+        "Tydliggör om du levererar blandare, ventiler och rördelar eller om kunden köper dem själv."
+      ],
+      [
+        "Giltighet och avdrag",
+        "Ange giltighetstid, eventuell förskottsbetalning och hur arbetskostnaden redovisas för kunden."
+      ]
+    ]
+  },
+  "example": {
+    "heading": "Ett andra påhittat VVS-jobb: stopp i golvbrunn och vattenlås",
+    "intro_html": "Påhittade siffror som enbart visar hur ett mindre serviceuppdrag kan ställas upp.",
+    "items": [
+      {
+        "d": "Rengöring av vattenlås och rensning av golvbrunn i badrum",
+        "q": 1,
+        "u": "uppdrag",
+        "r": 1600,
+        "k": "L"
+      },
+      {
+        "d": "Ny gummipackning och insats till golvbrunn",
+        "q": 1,
+        "u": "st",
+        "r": 220,
+        "k": "M"
+      }
+    ],
+    "total_label": "Delsumma"
+  },
+  "line_items": {
+    "heading": "Vanliga VVS-jobb och riktvärden från källa",
+    "intro_html": "Öppna källan vid varje rad för att se vad som ingår. Lägg alltid till egen bedömning av material, framkörning och ort innan du sätter ditt pris.",
+    "range_label": "SEK per projekt eller timme · inkl. ROT-avdrag · Sverige · moms ej särredovisad",
+    "items": [
+      {
+        "name": "Timpris rörmokare vid serviceuppdrag",
+        "unit": "timme",
+        "range_unit": "timme",
+        "kind": "L",
+        "low": 550,
+        "high": 650,
+        "sample": 600.0,
+        "src": "prices-sv-SE-1",
+        "plus": false
+      },
+      {
+        "name": "Laga en droppande kran",
+        "unit": "projekt",
+        "range_unit": "projekt",
+        "kind": "L",
+        "low": 500,
+        "high": 1000,
+        "sample": 750.0,
+        "src": "prices-sv-SE-1",
+        "plus": false
+      },
+      {
+        "name": "Byte av blandare eller toalett",
+        "unit": "projekt",
+        "range_unit": "projekt",
+        "kind": "L",
+        "low": 2000,
+        "high": 3000,
+        "sample": 2500.0,
+        "src": "prices-sv-SE-1",
+        "plus": false
+      },
+      {
+        "name": "Installera eller byta diskmaskin",
+        "unit": "projekt",
+        "range_unit": "projekt",
+        "kind": "L",
+        "low": 2000,
+        "high": 3000,
+        "sample": 2500.0,
+        "src": "prices-sv-SE-1",
+        "plus": false
+      },
+      {
+        "name": "Rensa avlopp",
+        "unit": "projekt",
+        "range_unit": "projekt",
+        "kind": "L",
+        "low": 2000,
+        "high": 3000,
+        "sample": 2500.0,
+        "src": "prices-sv-SE-1",
+        "plus": false
+      },
+      {
+        "name": "Exempel: Flexibel anslutningsslang för blandare",
+        "unit": "st",
+        "kind": "M"
+      },
+      {
+        "name": "Exempel: Packningar, gängtejp och förbrukningsmaterial",
+        "unit": "paket",
+        "kind": "M"
+      },
+      {
+        "name": "Exempel: Demontering och bortforsling av gammal armatur",
+        "unit": "uppdrag",
+        "kind": "L"
+      },
+      {
+        "name": "Exempel: Funktions- och täthetskontroll efter montering",
+        "unit": "uppdrag",
+        "kind": "L"
+      }
+    ]
+  },
+  "rules": {
+    "heading": "Faktura-, moms- och arkiveringsregler efter utfört VVS-jobb",
+    "items": [
+      {
+        "title": "Faktureringsskyldighet vid bygg- och anläggningstjänster",
+        "html": "Vid försäljning av bygg- och anläggningstjänster måste säljaren utfärda en faktura även om köparen är en privatperson, och kravet gäller även för varor som säljaren tillhandahåller i samband med sådana tjänster. Fakturan ska utfärdas senast vid utgången av andra månaden efter den månad då tjänsterna tillhandahölls eller varorna levererades.",
+        "src": "law-sv-SE-2"
+      },
+      {
+        "title": "Momssatser i Sverige",
+        "html": "Det är 25 procent moms på nästan alla varor och tjänster, men i vissa fall är det 12 procent eller 6 procent som gäller, och vissa varor och tjänster är undantagna från moms.",
+        "src": "law-sv-SE-1"
+      },
+      {
+        "title": "Bevarandetid för räkenskapsinformation",
+        "html": "De pappershandlingar och elektroniska handlingar som används för att bevara räkenskapsinformation ska vara varaktiga och lätt åtkomliga och bevaras fram till och med det sjunde året efter utgången av det kalenderår då räkenskapsåret avslutades.",
+        "src": "law-sv-SE-3"
+      },
+      {
+        "title": "Elektroniska fakturor vid offentlig upphandling",
+        "html": "De fakturor som en leverantör utfärdar till en upphandlande myndighet eller enhet till följd av offentlig upphandling ska enligt lag (2018:1277) vara elektroniska fakturor i ett strukturerat elektroniskt format som överensstämmer med den europeiska standarden.",
+        "src": "law-sv-SE-4"
+      }
+    ]
+  },
+  "faq_heading": "Frågor om VVS-offerten",
+  "faq": [
+    {
+      "q": "Vad gör jag om jag upptäcker en dold läcka när arbetet har börjat?",
+      "a": "Stanna upp, visa kunden vad du har hittat och lämna en ny skriftlig offert för tilläggsarbetet. Fortsätt först när kunden har godkänt ändringen."
+    },
+    {
+      "q": "Är prisintervallen i tabellen mitt eget pris?",
+      "a": "Nej. Tabellen återger publicerade uppskattningar från den länkade källan. Öppna källan för att se förutsättningarna och räkna alltid fram ditt eget pris utifrån arbetstid, material, resa och åtkomst."
+    }
+  ],
+  "body_html": ""
+}

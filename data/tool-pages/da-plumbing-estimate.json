@@ -1,0 +1,251 @@
+{
+  "id": "da-plumbing-estimate",
+  "checked": "2026-12-06",
+  "locale": "da",
+  "law": "da-DK",
+  "type": "trade_estimate",
+  "slug": "estimate-template/plumbing",
+  "title": "Tilbudsskabelon til VVS – udfyld og hent PDF",
+  "description": "Lav et VVS-tilbud i kr. med arbejdsløn, materialer og forbehold, og hent PDF, Word eller Excel.",
+  "h1": "Tilbudsskabelon til VVS-arbejde",
+  "crumb": "VVS-tilbud",
+  "link_text": "Tilbudsskabelon til VVS",
+  "lede_html": "Brug skabelonen til et VVS-tilbud på udskiftning af ventil, stoppet afløb, armatur eller rørreparation. Formularen har én fiktiv opgave, og længere nede finder du et andet særskilt eksempel.",
+  "demand": [
+    "da-DK:tilbud vvs"
+  ],
+  "parent": null,
+  "related": [
+    "da-estimate-generator",
+    "da-invoice-generator"
+  ],
+  "form": {
+    "kind": "estimate",
+    "sample": {
+      "bizName": "Eksempel VVS-Teknik ApS",
+      "bizAddr": "Værkstedsvej 12, 8000 Aarhus C",
+      "bizId": "",
+      "bizContact": "vvs@example.com",
+      "custName": "Kunde Eksempel",
+      "custAddr": "Skovbrynet 4, 8240 Risskov",
+      "siteAddr": "Skovbrynet 4, 1. th, 8240 Risskov",
+      "no": "VVS-2001",
+      "date": "2026-12-06",
+      "validDays": "14",
+      "start": "2027-01-11",
+      "depositPct": "",
+      "rate": "25",
+      "taxOn": "all",
+      "scope": "Udskiftning af termostatventil på radiator i stuen samt udluftning og tæthedskontrol.",
+      "exclusions": "Ophugning af gulv eller væg samt udskiftning af skjulte rørstrækninger.",
+      "terms": "Beløbene i eksemplet er opdigtede regneeksempler ekskl. moms.",
+      "items": [
+        {
+          "d": "Udskiftning af termostatventil på radiator i stuen",
+          "q": 1,
+          "u": "opgave",
+          "r": 850,
+          "k": "L"
+        },
+        {
+          "d": "Pakninger, rørkobling og tætningsmateriale",
+          "q": 1,
+          "u": "sæt",
+          "r": 220,
+          "k": "M"
+        }
+      ]
+    }
+  },
+  "must_show": {
+    "heading": "Det bør fremgå tydeligt af dit VVS-tilbud",
+    "intro_html": "Skriv tydeligt, hvad der er fejlsøgning, hvad der er selve udskiftningen, og hvem der leverer armatur og reservedele. Hvis rørføringen er skjult bag fliser eller skabe, så noter det som forbehold.",
+    "why_label": "Derfor undgår du misforståelser",
+    "rows": [
+      [
+        "Arbejdssted og rum",
+        "Skriv adresse og præcis placering, fx køkken, bryggers eller badeværelse."
+      ],
+      [
+        "Udkald og kørsel",
+        "Angiv på en egen linje, om kørsel eller udkaldsgebyr indgår i prisen eller afregnes særskilt."
+      ],
+      [
+        "Materialer og reservedele",
+        "Gør klart om du leverer armatur, ventiler og pakninger, eller om kunden indkøber delene."
+      ],
+      [
+        "Skjulte fejl og tillægsarbejde",
+        "Beskriv at tærede rør eller skjulte skader prissættes i et særskilt tillæg før udførelse."
+      ],
+      [
+        "Gyldighed og betaling",
+        "Sæt en tydelig udløbsdato på tilbuddet og skriv betalingsbetingelserne."
+      ]
+    ]
+  },
+  "example": {
+    "heading": "Endnu et fiktivt eksempel: tilstoppet køkkenafløb",
+    "intro_html": "Opdigtede beløb til illustration af en anden opgave. Udskift med dine egne priser.",
+    "items": [
+      {
+        "d": "Rensning af tilstoppet køkkenafløb og vandlås",
+        "q": 1,
+        "u": "opgave",
+        "r": 1650,
+        "k": "L"
+      },
+      {
+        "d": "Nyt køkkenarmatur i standardudførelse",
+        "q": 1,
+        "u": "stk.",
+        "r": 980,
+        "k": "M"
+      }
+    ],
+    "total_label": "Subtotal"
+  },
+  "line_items": {
+    "heading": "VVS-opgaver og vejledende prisspænd fra kilden",
+    "intro_html": "Klik på <b>Tilføj</b> for at sætte en linje ind i formularen. Åbn kilden i samme række, og tjek selv om dine egne priser skal angives ekskl. eller inkl. moms samt tillæg for kørsel og materialer.",
+    "range_label": "DKK inkl. moms (vejledende) · Danmark",
+    "items": [
+      {
+        "name": "VVS-arbejde, 1 time (ekskl. kørsel og materialer)",
+        "unit": "time",
+        "range_unit": "time",
+        "kind": "L",
+        "low": 700,
+        "high": 950,
+        "sample": 825,
+        "src": "prices-da-DK",
+        "plus": false
+      },
+      {
+        "name": "Udkaldsgebyr hos VVS-installatør",
+        "unit": "udkald",
+        "range_unit": "udkald",
+        "kind": "L",
+        "low": 300,
+        "high": 650,
+        "sample": 475,
+        "src": "prices-da-DK",
+        "plus": false
+      },
+      {
+        "name": "Stoppet toilet eller afløb, hverdag i dagtimerne (inkl. kørsel og op til 1 time)",
+        "unit": "opgave",
+        "range_unit": "opgave",
+        "kind": "L",
+        "low": 1500,
+        "high": 1800,
+        "sample": 1650,
+        "src": "prices-da-DK",
+        "plus": false
+      },
+      {
+        "name": "Akut udkald aften, nat og weekend, første time",
+        "unit": "udkald",
+        "range_unit": "udkald",
+        "kind": "L",
+        "low": 3000,
+        "high": 3900,
+        "sample": 3450,
+        "src": "prices-da-DK",
+        "plus": false
+      },
+      {
+        "name": "TV-inspektion af kloakken",
+        "unit": "inspektion",
+        "range_unit": "inspektion",
+        "kind": "L",
+        "low": 2500,
+        "high": 5000,
+        "sample": 3750,
+        "src": "prices-da-DK",
+        "plus": false
+      },
+      {
+        "name": "VVS-arbejde, 4 timer (ekskl. kørsel og materialer)",
+        "unit": "halvdag",
+        "range_unit": "halvdag",
+        "kind": "L",
+        "low": 2750,
+        "high": 3750,
+        "sample": 3250,
+        "src": "prices-da-DK",
+        "plus": false
+      },
+      {
+        "name": "Eksempel: Fleksibel tilslutningsslange",
+        "unit": "stk.",
+        "kind": "M"
+      },
+      {
+        "name": "Eksempel: Pakgarn, paksalve og pakningssæt",
+        "unit": "sæt",
+        "kind": "M"
+      },
+      {
+        "name": "Eksempel: Afmontering og bortskaffelse af gammelt armatur",
+        "unit": "opgave",
+        "kind": "L"
+      },
+      {
+        "name": "Eksempel: Trykprøvning og afsluttende gennemgang",
+        "unit": "opgave",
+        "kind": "L"
+      }
+    ]
+  },
+  "rules": {
+    "heading": "Regler for moms, faktura og opbevaring i Danmark",
+    "items": [
+      {
+        "title": "Dansk momssats på 25 pct.",
+        "html": "Afgiften udgør 25 pct. af afgiftsgrundlaget efter momslovens § 33.",
+        "src": "law-da-DK-1"
+      },
+      {
+        "title": "Fakturakrav efter momsbekendtgørelsen",
+        "html": "Efter § 58 i momsbekendtgørelsen skal en faktura blandt andet indeholde udstedelsesdato (fakturadato), et fortløbende nummer, der bygger på én eller flere serier og identificerer fakturaen, samt den registrerede virksomheds (sælgerens) registreringsnummer.",
+        "src": "law-da-DK-2"
+      },
+      {
+        "title": "5 års opbevaring og PDF-filer",
+        "html": "Virksomheder skal på betryggende vis opbevare regnskabsmaterialet i 5 år fra udgangen af det regnskabsår, som materialet vedrører. Billedfiler, herunder et pdf-dokument, er ikke at anse som en elektronisk faktura; godkendte strukturerede formater er blandt andet OIOUBL og Peppol BIS.",
+        "src": "law-da-DK-3"
+      },
+      {
+        "title": "Elektronisk regning til offentlige myndigheder",
+        "html": "Regninger til offentlige myndigheder skal sendes, så de modtages elektronisk i et format, der umiddelbart kan indlæses i myndighedens fakturahåndterings- eller økonomisystem, og skal referere myndighedens EAN-lokationsnummer og reference; offentlige myndigheder skal kunne modtage OIOUBL.",
+        "src": "law-da-DK-4"
+      }
+    ]
+  },
+  "faq_heading": "Spørgsmål om VVS-tilbud",
+  "faq": [
+    {
+      "q": "Hvad gør jeg, hvis jeg finder en skjult skade under arbejdet?",
+      "a": "Stop arbejdet på den ekstra del, vis kunden hvad du har fundet, og send et skriftligt tillægstilbud. Fortsæt først, når kunden har sagt god for den nye pris."
+    },
+    {
+      "q": "Skal jeg bruge de prisspænd, der står i tabellen?",
+      "a": "Nej. Brug tabellen som udgangspunkt, og regn altid din egen tid, kørsel, reservedele og adgangsforhold ind, før du fastsætter din pris."
+    },
+    {
+      "q": "Kan jeg bruge et VVS-tilbud direkte som faktura?",
+      "a": "Opret i stedet en ny faktura, når opgaven er afsluttet, med fakturanummer, dato og de udførte linjer."
+    }
+  ],
+  "body_html": "",
+  "source_ids": [
+    "prices-da-DK",
+    "law-da-DK-1",
+    "law-da-DK-2",
+    "law-da-DK-3",
+    "law-da-DK-4",
+    "product-browser-exports-wave3"
+  ],
+  "translation_group": "plumbing-estimate"
+}

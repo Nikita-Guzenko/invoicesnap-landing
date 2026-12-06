@@ -925,6 +925,600 @@
           "absent": "service_date"
         }
       ]
+    },
+    "ar": {
+      "not_advice": "هذه المعلومات ليست استشارة ضريبية أو قانونية.",
+      "honest_line": "لم يراجع أي شخص هذه الصفحة.",
+      "app_note": [
+        {
+          "text": "يحفظ تطبيق InvoiceSnap بيانات العملاء والفواتير السابقة.",
+          "file": "src/db/schema.ts",
+          "line": 84,
+          "proof": "export const clients"
+        },
+        {
+          "text": "يسجل التطبيق الدفعات التي تتلقاها خارج التطبيق.",
+          "file": "src/features/invoices/recordPayment.ts",
+          "line": 16,
+          "proof": "export function recordPayment"
+        },
+        {
+          "text": "يقترح ذكاء اصطناعي اختياري عبر الإنترنت بنود عرض السعر من وصف العمل، وتتحقق أنت من كل مسودة.",
+          "file": "src/features/invoices/aiEstimate.ts",
+          "line": 65,
+          "proof": "export interface AiPreviewItem"
+        },
+        {
+          "text": "تتضمن الخطة المجانية 3 فواتير و3 عروض أسعار إجمالا، وليس شهريا.",
+          "file": "src/features/paywall/featureGate.ts",
+          "line": 126,
+          "proof": "FREE_INVOICE_LIMIT = 3",
+          "also": [
+            {
+              "file": "src/features/paywall/featureGate.ts",
+              "line": 136,
+              "proof": "FREE_ESTIMATE_LIMIT = 3"
+            }
+          ]
+        },
+        {
+          "text": "يوفر التطبيق 19 تصميما للفواتير.",
+          "dir": "src/templates/html",
+          "count": 19
+        },
+        {
+          "text": "الخطط والأسعار معروضة داخل التطبيق.",
+          "file": "src/features/paywall/offerings.ts",
+          "line": 25,
+          "proof": "MAIN_OFFERING_ID = 'v2'"
+        },
+        {
+          "text": "يحتوي النموذج في هذه الصفحة على حقول غير موجودة في التطبيق، مثل تاريخ تقديم الخدمة.",
+          "only_if_field": "svc",
+          "absent_in": "src/db/schema.ts",
+          "absent": "service_date"
+        }
+      ]
+    },
+    "he": {
+      "not_advice": "מידע זה אינו מהווה ייעוץ מס או ייעוץ משפטי.",
+      "honest_line": "אף אדם לא בדק את הדף הזה.",
+      "app_note": [
+        {
+          "text": "אפליקציית InvoiceSnap שומרת לקוחות ומסמכי חיוב קודמים.",
+          "file": "src/db/schema.ts",
+          "line": 84,
+          "proof": "export const clients"
+        },
+        {
+          "text": "האפליקציה מתעדת תשלומים שקיבלתם מחוץ לאפליקציה.",
+          "file": "src/features/invoices/recordPayment.ts",
+          "line": 16,
+          "proof": "export function recordPayment"
+        },
+        {
+          "text": "בינה מלאכותית מקוונת ואופציונלית מציעה שורות להצעת מחיר לפי תיאור העבודה, ואתם בודקים כל טיוטה.",
+          "file": "src/features/invoices/aiEstimate.ts",
+          "line": 65,
+          "proof": "export interface AiPreviewItem"
+        },
+        {
+          "text": "התוכנית החינמית כוללת 3 חשבוניות ו-3 הצעות מחיר בסך הכול, לא לחודש.",
+          "file": "src/features/paywall/featureGate.ts",
+          "line": 126,
+          "proof": "FREE_INVOICE_LIMIT = 3",
+          "also": [
+            {
+              "file": "src/features/paywall/featureGate.ts",
+              "line": 136,
+              "proof": "FREE_ESTIMATE_LIMIT = 3"
+            }
+          ]
+        },
+        {
+          "text": "האפליקציה כוללת 19 עיצובי מסמך.",
+          "dir": "src/templates/html",
+          "count": 19
+        },
+        {
+          "text": "התוכניות והמחירים מוצגים בתוך האפליקציה.",
+          "file": "src/features/paywall/offerings.ts",
+          "line": 25,
+          "proof": "MAIN_OFFERING_ID = 'v2'"
+        },
+        {
+          "text": "הטופס בדף זה כולל שדות שאינם קיימים באפליקציה, כגון תאריך השירות.",
+          "only_if_field": "svc",
+          "absent_in": "src/db/schema.ts",
+          "absent": "service_date"
+        }
+      ]
+    },
+    "sv": {
+      "not_advice": "Detta är inte skatterådgivning eller juridisk rådgivning.",
+      "honest_line": "Ingen människa har granskat den här sidan.",
+      "app_note": [
+        {
+          "text": "Appen InvoiceSnap sparar kunder och tidigare fakturor.",
+          "file": "src/db/schema.ts",
+          "line": 84,
+          "proof": "export const clients"
+        },
+        {
+          "text": "Den registrerar betalningar som du tar emot utanför appen.",
+          "file": "src/features/invoices/recordPayment.ts",
+          "line": 16,
+          "proof": "export function recordPayment"
+        },
+        {
+          "text": "Valfri online-AI föreslår offertrader utifrån en arbetsbeskrivning, och du granskar varje förslag.",
+          "file": "src/features/invoices/aiEstimate.ts",
+          "line": 65,
+          "proof": "export interface AiPreviewItem"
+        },
+        {
+          "text": "Gratisplanen innehåller totalt 3 fakturor och 3 offerter, inte per månad.",
+          "file": "src/features/paywall/featureGate.ts",
+          "line": 126,
+          "proof": "FREE_INVOICE_LIMIT = 3",
+          "also": [
+            {
+              "file": "src/features/paywall/featureGate.ts",
+              "line": 136,
+              "proof": "FREE_ESTIMATE_LIMIT = 3"
+            }
+          ]
+        },
+        {
+          "text": "Appen har 19 fakturadesigner.",
+          "dir": "src/templates/html",
+          "count": 19
+        },
+        {
+          "text": "Planer och priser finns i appen.",
+          "file": "src/features/paywall/offerings.ts",
+          "line": 25,
+          "proof": "MAIN_OFFERING_ID = 'v2'"
+        },
+        {
+          "text": "Formuläret på den här sidan har fält som appen saknar, till exempel utförandedatum.",
+          "only_if_field": "svc",
+          "absent_in": "src/db/schema.ts",
+          "absent": "service_date"
+        }
+      ]
+    },
+    "nb": {
+      "not_advice": "Dette er ikke skatte- eller juridisk rådgivning.",
+      "honest_line": "Ingen person har gått gjennom denne siden.",
+      "app_note": [
+        {
+          "text": "InvoiceSnap-appen lagrer kunder og tidligere fakturaer.",
+          "file": "src/db/schema.ts",
+          "line": 84,
+          "proof": "export const clients"
+        },
+        {
+          "text": "Den registrerer betalinger du mottar utenfor appen.",
+          "file": "src/features/invoices/recordPayment.ts",
+          "line": 16,
+          "proof": "export function recordPayment"
+        },
+        {
+          "text": "Valgfri nettbasert AI foreslår tilbudslinjer ut fra en jobbeskrivelse, og du går gjennom hvert utkast.",
+          "file": "src/features/invoices/aiEstimate.ts",
+          "line": 65,
+          "proof": "export interface AiPreviewItem"
+        },
+        {
+          "text": "Gratisplanen omfatter totalt 3 fakturaer og 3 tilbud, ikke per måned.",
+          "file": "src/features/paywall/featureGate.ts",
+          "line": 126,
+          "proof": "FREE_INVOICE_LIMIT = 3",
+          "also": [
+            {
+              "file": "src/features/paywall/featureGate.ts",
+              "line": 136,
+              "proof": "FREE_ESTIMATE_LIMIT = 3"
+            }
+          ]
+        },
+        {
+          "text": "Appen har 19 fakturadesign.",
+          "dir": "src/templates/html",
+          "count": 19
+        },
+        {
+          "text": "Abonnementer og priser vises i appen.",
+          "file": "src/features/paywall/offerings.ts",
+          "line": 25,
+          "proof": "MAIN_OFFERING_ID = 'v2'"
+        },
+        {
+          "text": "Skjemaet på denne siden har felt som appen ikke har, for eksempel leveringsdato.",
+          "only_if_field": "svc",
+          "absent_in": "src/db/schema.ts",
+          "absent": "service_date"
+        }
+      ]
+    },
+    "da": {
+      "not_advice": "Dette er ikke skatte- eller juridisk rådgivning.",
+      "honest_line": "Ingen person har gennemgået denne side.",
+      "app_note": [
+        {
+          "text": "InvoiceSnap-appen gemmer kunder og tidligere fakturaer.",
+          "file": "src/db/schema.ts",
+          "line": 84,
+          "proof": "export const clients"
+        },
+        {
+          "text": "Den registrerer betalinger, som du modtager uden for appen.",
+          "file": "src/features/invoices/recordPayment.ts",
+          "line": 16,
+          "proof": "export function recordPayment"
+        },
+        {
+          "text": "Valgfri online-AI foreslår tilbudslinjer ud fra en opgavebeskrivelse, og du gennemgår selv hvert forslag.",
+          "file": "src/features/invoices/aiEstimate.ts",
+          "line": 65,
+          "proof": "export interface AiPreviewItem"
+        },
+        {
+          "text": "Gratisplanen indeholder 3 fakturaer og 3 tilbud i alt, ikke pr. måned.",
+          "file": "src/features/paywall/featureGate.ts",
+          "line": 126,
+          "proof": "FREE_INVOICE_LIMIT = 3",
+          "also": [
+            {
+              "file": "src/features/paywall/featureGate.ts",
+              "line": 136,
+              "proof": "FREE_ESTIMATE_LIMIT = 3"
+            }
+          ]
+        },
+        {
+          "text": "Appen har 19 fakturadesigns.",
+          "dir": "src/templates/html",
+          "count": 19
+        },
+        {
+          "text": "Abonnementer og priser fremgår i appen.",
+          "file": "src/features/paywall/offerings.ts",
+          "line": 25,
+          "proof": "MAIN_OFFERING_ID = 'v2'"
+        },
+        {
+          "text": "Formularen på denne side har felter, som appen ikke har, for eksempel leveringsdato.",
+          "only_if_field": "svc",
+          "absent_in": "src/db/schema.ts",
+          "absent": "service_date"
+        }
+      ]
+    },
+    "fi": {
+      "not_advice": "Tämä ei ole vero- tai oikeudellista neuvontaa.",
+      "honest_line": "Kukaan ihminen ei ole tarkistanut tätä sivua.",
+      "app_note": [
+        {
+          "text": "InvoiceSnap-sovellus tallentaa asiakkaat ja aiemmat laskut.",
+          "file": "src/db/schema.ts",
+          "line": 84,
+          "proof": "export const clients"
+        },
+        {
+          "text": "Se kirjaa myös sovelluksen ulkopuolella saamasi maksut.",
+          "file": "src/features/invoices/recordPayment.ts",
+          "line": 16,
+          "proof": "export function recordPayment"
+        },
+        {
+          "text": "Valinnainen verkkopohjainen tekoäly luonnostelee tarjousrivejä työkuvauksen pohjalta, ja tarkistat itse jokaisen luonnoksen.",
+          "file": "src/features/invoices/aiEstimate.ts",
+          "line": 65,
+          "proof": "export interface AiPreviewItem"
+        },
+        {
+          "text": "Ilmaisversio sisältää yhteensä 3 laskua ja 3 tarjousta, ei kuukausittain.",
+          "file": "src/features/paywall/featureGate.ts",
+          "line": 126,
+          "proof": "FREE_INVOICE_LIMIT = 3",
+          "also": [
+            {
+              "file": "src/features/paywall/featureGate.ts",
+              "line": 136,
+              "proof": "FREE_ESTIMATE_LIMIT = 3"
+            }
+          ]
+        },
+        {
+          "text": "Sovelluksessa on 19 laskupohjan ulkoasua.",
+          "dir": "src/templates/html",
+          "count": 19
+        },
+        {
+          "text": "Tilaukset ja hinnat näkyvät sovelluksessa.",
+          "file": "src/features/paywall/offerings.ts",
+          "line": 25,
+          "proof": "MAIN_OFFERING_ID = 'v2'"
+        },
+        {
+          "text": "Tämän sivun lomakkeessa on kenttiä, joita sovelluksessa ei ole, kuten toimituspäivä.",
+          "only_if_field": "svc",
+          "absent_in": "src/db/schema.ts",
+          "absent": "service_date"
+        }
+      ]
+    },
+    "pl": {
+      "not_advice": "Te informacje nie stanowią porady podatkowej ani prawnej.",
+      "honest_line": "Żaden człowiek nie sprawdził tej strony.",
+      "app_note": [
+        {
+          "text": "Aplikacja InvoiceSnap zapisuje klientów oraz wcześniejsze faktury.",
+          "file": "src/db/schema.ts",
+          "line": 84,
+          "proof": "export const clients"
+        },
+        {
+          "text": "Pozwala też rejestrować płatności otrzymane poza aplikacją.",
+          "file": "src/features/invoices/recordPayment.ts",
+          "line": 16,
+          "proof": "export function recordPayment"
+        },
+        {
+          "text": "Opcjonalna funkcja AI online przygotowuje propozycje pozycji kosztorysu na podstawie opisu zlecenia — każdą pozycję sprawdzasz samodzielnie.",
+          "file": "src/features/invoices/aiEstimate.ts",
+          "line": 65,
+          "proof": "export interface AiPreviewItem"
+        },
+        {
+          "text": "Plan bezpłatny obejmuje łącznie 3 faktury i 3 kosztorysy, nie miesięcznie.",
+          "file": "src/features/paywall/featureGate.ts",
+          "line": 126,
+          "proof": "FREE_INVOICE_LIMIT = 3",
+          "also": [
+            {
+              "file": "src/features/paywall/featureGate.ts",
+              "line": 136,
+              "proof": "FREE_ESTIMATE_LIMIT = 3"
+            }
+          ]
+        },
+        {
+          "text": "Aplikacja udostępnia 19 wzorów graficznych dokumentów.",
+          "dir": "src/templates/html",
+          "count": 19
+        },
+        {
+          "text": "Plany i ceny są podane w aplikacji.",
+          "file": "src/features/paywall/offerings.ts",
+          "line": 25,
+          "proof": "MAIN_OFFERING_ID = 'v2'"
+        },
+        {
+          "text": "Formularz na tej stronie zawiera pola, których nie ma w aplikacji, na przykład datę wykonania usługi.",
+          "only_if_field": "svc",
+          "absent_in": "src/db/schema.ts",
+          "absent": "service_date"
+        }
+      ]
+    },
+    "tr": {
+      "not_advice": "Bu bilgiler vergi veya hukuk danışmanlığı niteliği taşımaz.",
+      "honest_line": "Bu sayfa bir insan tarafından incelenmemiştir.",
+      "app_note": [
+        {
+          "text": "InvoiceSnap uygulaması müşterileri ve önceki faturaları kaydeder.",
+          "file": "src/db/schema.ts",
+          "line": 84,
+          "proof": "export const clients"
+        },
+        {
+          "text": "Uygulama dışında aldığınız ödemeleri de kaydeder.",
+          "file": "src/features/invoices/recordPayment.ts",
+          "line": 16,
+          "proof": "export function recordPayment"
+        },
+        {
+          "text": "İsteğe bağlı çevrimiçi yapay zekâ, iş açıklamasından teklif kalemleri taslağı hazırlar; her taslağı kendiniz kontrol edersiniz.",
+          "file": "src/features/invoices/aiEstimate.ts",
+          "line": 65,
+          "proof": "export interface AiPreviewItem"
+        },
+        {
+          "text": "Ücretsiz plan aylık değil, toplamda 3 fatura ve 3 teklif içerir.",
+          "file": "src/features/paywall/featureGate.ts",
+          "line": 126,
+          "proof": "FREE_INVOICE_LIMIT = 3",
+          "also": [
+            {
+              "file": "src/features/paywall/featureGate.ts",
+              "line": 136,
+              "proof": "FREE_ESTIMATE_LIMIT = 3"
+            }
+          ]
+        },
+        {
+          "text": "Uygulamada 19 fatura tasarımı bulunur.",
+          "dir": "src/templates/html",
+          "count": 19
+        },
+        {
+          "text": "Planlar ve fiyatlar uygulamada yer alır.",
+          "file": "src/features/paywall/offerings.ts",
+          "line": 25,
+          "proof": "MAIN_OFFERING_ID = 'v2'"
+        },
+        {
+          "text": "Bu sayfadaki formda, hizmet tarihi gibi uygulamada bulunmayan alanlar vardır.",
+          "only_if_field": "svc",
+          "absent_in": "src/db/schema.ts",
+          "absent": "service_date"
+        }
+      ]
+    },
+    "hu": {
+      "not_advice": "Ez a tájékoztatás nem minősül adó- vagy jogi tanácsadásnak.",
+      "honest_line": "Ezt az oldalt nem ellenőrizte ember.",
+      "app_note": [
+        {
+          "text": "Az InvoiceSnap alkalmazás elmenti az ügyfeleket és a korábbi számlákat.",
+          "file": "src/db/schema.ts",
+          "line": 84,
+          "proof": "export const clients"
+        },
+        {
+          "text": "Az alkalmazáson kívül beérkezett kifizetéseket is rögzíti.",
+          "file": "src/features/invoices/recordPayment.ts",
+          "line": 16,
+          "proof": "export function recordPayment"
+        },
+        {
+          "text": "Opcionális online AI segítségével munkaleírásból árajánlat-tételek tervezetét készíti el, és minden tervezetet te ellenőrzöl.",
+          "file": "src/features/invoices/aiEstimate.ts",
+          "line": 65,
+          "proof": "export interface AiPreviewItem"
+        },
+        {
+          "text": "Az ingyenes csomag összesen 3 számlát és 3 árajánlatot tartalmaz, nem havonta.",
+          "file": "src/features/paywall/featureGate.ts",
+          "line": 126,
+          "proof": "FREE_INVOICE_LIMIT = 3",
+          "also": [
+            {
+              "file": "src/features/paywall/featureGate.ts",
+              "line": 136,
+              "proof": "FREE_ESTIMATE_LIMIT = 3"
+            }
+          ]
+        },
+        {
+          "text": "Az alkalmazás 19 számlasablont kínál.",
+          "dir": "src/templates/html",
+          "count": 19
+        },
+        {
+          "text": "A csomagok és az árak az alkalmazásban találhatók.",
+          "file": "src/features/paywall/offerings.ts",
+          "line": 25,
+          "proof": "MAIN_OFFERING_ID = 'v2'"
+        },
+        {
+          "text": "Az ezen az oldalon lévő űrlap tartalmaz olyan mezőket, amelyek nincsenek az alkalmazásban, például a teljesítés dátumát.",
+          "only_if_field": "svc",
+          "absent_in": "src/db/schema.ts",
+          "absent": "service_date"
+        }
+      ]
+    },
+    "cs": {
+      "not_advice": "Tyto informace nepředstavují daňové ani právní poradenství.",
+      "honest_line": "Tuto stránku nekontroloval žádný člověk.",
+      "app_note": [
+        {
+          "text": "Aplikace InvoiceSnap ukládá klienty a dříve vystavené faktury.",
+          "file": "src/db/schema.ts",
+          "line": 84,
+          "proof": "export const clients"
+        },
+        {
+          "text": "Zaznamenává platby, které obdržíte mimo aplikaci.",
+          "file": "src/features/invoices/recordPayment.ts",
+          "line": 16,
+          "proof": "export function recordPayment"
+        },
+        {
+          "text": "Volitelná online AI navrhne položky cenové nabídky z popisu zakázky. Každý návrh sami zkontrolujete.",
+          "file": "src/features/invoices/aiEstimate.ts",
+          "line": 65,
+          "proof": "export interface AiPreviewItem"
+        },
+        {
+          "text": "Bezplatný tarif obsahuje celkem 3 faktury a 3 cenové nabídky, nikoli za měsíc.",
+          "file": "src/features/paywall/featureGate.ts",
+          "line": 126,
+          "proof": "FREE_INVOICE_LIMIT = 3",
+          "also": [
+            {
+              "file": "src/features/paywall/featureGate.ts",
+              "line": 136,
+              "proof": "FREE_ESTIMATE_LIMIT = 3"
+            }
+          ]
+        },
+        {
+          "text": "Aplikace nabízí 19 grafických vzorů faktur.",
+          "dir": "src/templates/html",
+          "count": 19
+        },
+        {
+          "text": "Tarify a ceny jsou uvedeny v aplikaci.",
+          "file": "src/features/paywall/offerings.ts",
+          "line": 25,
+          "proof": "MAIN_OFFERING_ID = 'v2'"
+        },
+        {
+          "text": "Formulář na této stránce obsahuje pole, která v aplikaci nejsou, například datum plnění.",
+          "only_if_field": "svc",
+          "absent_in": "src/db/schema.ts",
+          "absent": "service_date"
+        }
+      ]
+    },
+    "ro": {
+      "not_advice": "Aceste informații nu constituie consultanță fiscală sau juridică.",
+      "honest_line": "Nicio persoană nu a verificat această pagină.",
+      "app_note": [
+        {
+          "text": "Aplicația InvoiceSnap salvează clienții și facturile anterioare.",
+          "file": "src/db/schema.ts",
+          "line": 84,
+          "proof": "export const clients"
+        },
+        {
+          "text": "Înregistrează plățile pe care le primești în afara aplicației.",
+          "file": "src/features/invoices/recordPayment.ts",
+          "line": 16,
+          "proof": "export function recordPayment"
+        },
+        {
+          "text": "O funcție AI online opțională propune linii de deviz pe baza descrierii lucrării. Tu verifici fiecare propunere.",
+          "file": "src/features/invoices/aiEstimate.ts",
+          "line": 65,
+          "proof": "export interface AiPreviewItem"
+        },
+        {
+          "text": "Planul gratuit include 3 facturi și 3 devize în total, nu pe lună.",
+          "file": "src/features/paywall/featureGate.ts",
+          "line": 126,
+          "proof": "FREE_INVOICE_LIMIT = 3",
+          "also": [
+            {
+              "file": "src/features/paywall/featureGate.ts",
+              "line": 136,
+              "proof": "FREE_ESTIMATE_LIMIT = 3"
+            }
+          ]
+        },
+        {
+          "text": "Aplicația oferă 19 modele grafice de factură.",
+          "dir": "src/templates/html",
+          "count": 19
+        },
+        {
+          "text": "Planurile și prețurile sunt afișate în aplicație.",
+          "file": "src/features/paywall/offerings.ts",
+          "line": 25,
+          "proof": "MAIN_OFFERING_ID = 'v2'"
+        },
+        {
+          "text": "Formularul de pe această pagină are câmpuri pe care aplicația nu le include, cum ar fi data prestării.",
+          "only_if_field": "svc",
+          "absent_in": "src/db/schema.ts",
+          "absent": "service_date"
+        }
+      ]
     }
   }
 }

@@ -1,0 +1,6219 @@
+{
+ "locale": "cs-CZ",
+ "method": "Automated. Each checker model read the fetched source text on its own and did not see the other verdicts. No person reviewed these facts.",
+ "updated": "2026-12-06",
+ "checkers": [
+  "AGY/gemini-4-neon-high",
+  "Claude/claude-sonnet-5-5"
+ ],
+ "statements": {
+  "law-096da3ada524": {
+   "type": "advice",
+   "kind": "law",
+   "claim": "estimate_word_html: Cenová nabídka: Popište rozsah prací, cenu, platnost nabídky a vyloučené položky ještě před zahájením zakázky.",
+   "pages": [
+    "data/law/cs-CZ.json#estimate_word_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to the reader on what to include in a quote."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on what to put in a quote; no rule or amount."
+    }
+   ]
+  },
+  "law-62c837927a8f": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "retention: Daňové doklady se uchovávají po dobu 10 let od konce zdaňovacího období, ve kterém se plnění uskutečnilo.",
+   "pages": [
+    "data/law/cs-CZ.json#retention"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "(2) Daňové doklady se uchovávají po dobu 10 let od konce zdaňovacího období, ve kterém se plnění uskutečnilo.",
+     "note": "Matches § 35 odst. 2 verbatim on the 10-year tax document retention period."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Daňové doklady se uchovávají po dobu 10 let od konce zdaňovacího období, ve kterém se plnění uskutečnilo.",
+     "note": "§ 35 odst. 2 states exactly this."
+    }
+   ],
+   "source_url": "https://www.zakonyprolidi.cz/cs/2004-235",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "9f60f182a7de5c57a72d9f47729846cd668b9f1d5f6bd55dd07d18cba9f770b7"
+  },
+  "law-6902e334500b": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "e_invoice: V Česku neplatí povinnost elektronické fakturace pro transakce B2B ani B2C; veřejní zadavatelé přijímají elektronické faktury podle evropské normy EN 16931. Tento formulář vytváří soubory PDF, Word a Excel v prohlížeči a neodesílá vyplněné údaje formuláře po síti.",
+   "pages": [
+    "data/law/cs-CZ.json#e_invoice"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "There are no current business-to-business (B2B) or business-to-consumer (B2C) eInvoicing mandates.",
+     "note": "No Czech B2B/B2C mandate; public authorities accept EN 16931; tool.js creates PDF/Word/Excel locally without sending form data."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "There are no current business-to-business (B2B) or business-to-consumer (B2C) eInvoicing mandates.",
+     "note": "The EC sheet confirms no B2B/B2C mandate and public bodies accepting EN 16931 invoices. tool.js header says no form data goes on the network, and it builds PDF, Word and Excel in the browser."
+    }
+   ],
+   "source_url": "https://ec.europa.eu/digital-building-blocks/sites/spaces/einvoicingCFS/pages/956171277/2026+Czechia+2026+eInvoicing+Country+Sheet",
+   "also_sources": [
+    "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/9a01ba53d5b39a5318341dc0e088a7a015fe789f/src/static/assets/tool.js"
+   ],
+   "source_fetched": "2026-12-06",
+   "source_sha256": "538f377bb4131ab5921f0290e012e54820526be2c46b946301672213c6ad2ab5"
+  },
+  "law-735da91194d0": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "tax_rate: Základní sazba daně činí 21 % a snížená sazba daně činí 12 %. Zadejte sazbu, která se vztahuje na vaše plnění.",
+   "pages": [
+    "data/law/cs-CZ.json#tax_rate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Základní sazba daně zůstává i nadále ve výši 21 %. Ruší se druhá snížená sazba daně\nve výši 10 % a namísto první snížené sazby daně ve výši 15 % se zavádí pouze jedna snížená\nsazba daně ve výši 12 %.",
+     "note": "Confirms 21% standard rate and 12% reduced rate; second sentence is a form instruction."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Základní sazba daně zůstává i nadále ve výši 21 %. Ruší se druhá snížená sazba daně ve výši 10 % a namísto první snížené sazby daně ve výši 15 % se zavádí pouze jedna snížená sazba daně ve výši 12 %.",
+     "note": "Basic 21% and reduced 12% confirmed; entering the applicable rate is an instruction."
+    }
+   ],
+   "source_url": "https://financnisprava.gov.cz/assets/cs/prilohy/d-seznam-dani/Informace_GFR_ke_zmenam_sazeb_DPH_od_1_1_2024.pdf",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "4511d0797e9cbfe8463f501bd0fd53a551cfa0da45d1a030da2cb3194eb7ad86"
+  },
+  "law-8f9d0df781f6": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "tax_name: DPH",
+   "pages": [
+    "data/law/cs-CZ.json#tax_name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "V zákoně č. 235/2004 Sb., o dani z přidané hodnoty, ve znění\npozdějších předpisů (dále jen „zákon o DPH“)",
+     "note": "Source confirms the tax is called DPH (daň z přidané hodnoty)."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Informace GFŘ ke změnám sazeb DPH od 1. 1. 2024",
+     "note": "Source uses DPH as the name of the tax (daň z přidané hodnoty)."
+    }
+   ],
+   "source_url": "https://financnisprava.gov.cz/assets/cs/prilohy/d-seznam-dani/Informace_GFR_ke_zmenam_sazeb_DPH_od_1_1_2024.pdf",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "4511d0797e9cbfe8463f501bd0fd53a551cfa0da45d1a030da2cb3194eb7ad86"
+  },
+  "law-b5ba195bbeca": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "required_fields: Daňový doklad podle § 29 odst. 1 zákona o DPH musí mimo jiné obsahovat označení a daňové identifikační číslo osoby, která uskutečňuje plnění, evidenční číslo daňového dokladu, rozsah a předmět plnění, den vystavení, jednotkovou cenu bez daně, základ daně, sazbu daně a výši daně uvedenou v české měně.",
+   "pages": [
+    "data/law/cs-CZ.json#required_fields"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "§ 29 Náležitosti daňového dokladu (1) Daňový doklad musí obsahovat tyto údaje: a) označení osoby, která uskutečňuje plnění, b) daňové identifikační číslo osoby, která uskutečňuje plnění",
+     "note": "All listed required fields, including VAT amount in Czech currency, are specified in § 29 odst. 1."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "l) výši daně; tato daň se uvádí v české měně.",
+     "note": "§ 29 odst. 1 lists all the named items."
+    }
+   ],
+   "source_url": "https://www.zakonyprolidi.cz/cs/2004-235",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "9f60f182a7de5c57a72d9f47729846cd668b9f1d5f6bd55dd07d18cba9f770b7"
+  },
+  "prose-012f7cfd8ab7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Nabídka stavba a řemesla",
+   "pages": [
+    "cs-contractor-estimate#crumb"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Short label naming the template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Title/label text."
+    }
+   ]
+  },
+  "prose-02483d9eecf2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Příklad: Expresní zpracování v krátkém termínu",
+   "pages": [
+    "cs-freelancer-invoice#line_items.items[6].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading labeling an express-delivery example."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading for an example line; no rule or amount."
+    }
+   ]
+  },
+  "prose-025a7c883a9e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ukázkový odběratel",
+   "pages": [
+    "cs-invoice-generator#form.sample.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample with fictional customer name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample demo name."
+    }
+   ]
+  },
+  "prose-043884e09d4b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Každý krok zakázky zapište na vlastní řádek s množstvím a jednotkou — hodina, metr čtvereční, kus nebo komplet. Oddělte práci od materiálu, aby objednatel snadno poznal, co dodáváte vy a co si zajišťuje sám. Doplňte dobu platnosti nabídky, termín zahájení a případnou zálohu.",
+   "pages": [
+    "cs-estimate-generator#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on structuring quote lines and fields."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on how to fill the quote."
+    }
+   ]
+  },
+  "prose-04b9eb629389": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Sestavte cenovou nabídku v Kč a uložte ji v PDF, Wordu nebo Excelu.",
+   "pages": [
+    "cs-estimate-generator#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction describing how to create and export a quote using the tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction describing what the page lets you do."
+    }
+   ]
+  },
+  "prose-04ec98f55027": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Název nebo jméno",
+   "pages": [
+    "data/law/cs-CZ.json#ui.fields.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for business or personal name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label."
+    }
+   ]
+  },
+  "prose-0612bf54f17f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "2026-10-19",
+   "pages": [
+    "cs-contractor-estimate#source.law-cs-CZ-3.page_date",
+    "cs-freelancer-invoice#source.law-cs-CZ-3.page_date",
+    "cs-invoice-generator#source.law-cs-CZ-3.page_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source citation date metadata stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title, a date label; states no rule."
+    }
+   ]
+  },
+  "prose-07570f2873dd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Variabilní symbol odpovídá číslu faktury.",
+   "pages": [
+    "cs-invoice-generator#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample note stating no legal or authority requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample text, no legal claim."
+    }
+   ]
+  },
+  "prose-0889aa36ad35": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Datum vystavení",
+   "pages": [
+    "data/law/cs-CZ.json#ui.inv_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for issue date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label."
+    }
+   ]
+  },
+  "prose-089bdf831625": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Rozpis profesí: Rozdělte bourání, instalace, obklady i malování na samostatné řádky.",
+   "pages": [
+    "cs-contractor-estimate#must_show[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on separating trades into individual lines."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on splitting line items."
+    }
+   ]
+  },
+  "prose-09b849d02a33": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Návrh logotypu a základního vizuálního manuálu",
+   "pages": [
+    "cs-freelancer-invoice#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample service item description."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Invented demo line item."
+    }
+   ]
+  },
+  "prose-0aa4fafa5bc0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Karel Ukázkový",
+   "pages": [
+    "cs-contractor-estimate#form.sample.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample client name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample demo name."
+    }
+   ]
+  },
+  "prose-0c373ee2dbfe": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Potřebujete nejprve odsouhlasit cenu? Vytvořit cenovou nabídku · Otevřít fakturu pro freelancery a OSVČ",
+   "pages": [
+    "cs-invoice-generator#body[9]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Navigation prompt and links to related form pages."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Navigation links to other tools."
+    }
+   ]
+  },
+  "prose-0d8466eee0d3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Šablona faktury pro OSVČ a freelancery v Kč s poli pro projekt, zálohu, licenci a splatnost. Stáhněte v PDF, Wordu nebo Excelu.",
+   "pages": [
+    "cs-freelancer-invoice#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes template fields and available download formats."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes the template and its fields; no rule stated."
+    }
+   ]
+  },
+  "prose-0eb18cb7798e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Podmínky",
+   "pages": [
+    "data/law/cs-CZ.json#ui.fieldsets.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the terms field; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-0fabc9980589": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "IČO 00000000 (neplátce DPH)",
+   "pages": [
+    "cs-freelancer-invoice#form.sample.bizId"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample ID and VAT status with no legal claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample; fictional."
+    }
+   ]
+  },
+  "prose-1101b299f273": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Příklad: Další kolo úprav nad rámec zadání",
+   "pages": [
+    "cs-freelancer-invoice#line_items.items[7].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading labeling an extra-revisions example."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading for an example line; no rule or amount."
+    }
+   ]
+  },
+  "prose-1105932a481b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Datum nabídky",
+   "pages": [
+    "data/law/cs-CZ.json#ui.est_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for quote date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label."
+    }
+   ]
+  },
+  "prose-11b7b74d4808": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Přidat",
+   "pages": [
+    "data/law/cs-CZ.json#ui.buttons.add_item"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label for adding an item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Button label."
+    }
+   ]
+  },
+  "prose-14692f2aaaea": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ukázkový klient",
+   "pages": [
+    "cs-estimate-generator#form.sample.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo client name in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample."
+    }
+   ]
+  },
+  "prose-14f790a37dfe": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Co napsat do poznámky k odevzdanému dílu? Přidejte stručný odkaz na smlouvu nebo objednávku a uveďte, které soubory či milníky faktura pokrývá.",
+   "pages": [
+    "cs-freelancer-invoice#faq[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on what details to include in the delivered-work note field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on what to write in the note field."
+    }
+   ]
+  },
+  "prose-15b18c651193": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Rozsah prací",
+   "pages": [
+    "data/law/cs-CZ.json#ui.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the scope of work field; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-17eee4bec825": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Překlad produktové dokumentace z angličtiny do češtiny",
+   "pages": [
+    "cs-freelancer-invoice#example.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample service item description."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Invented demo line item."
+    }
+   ]
+  },
+  "prose-1906b4a1150e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Prázdné PDF",
+   "pages": [
+    "data/law/cs-CZ.json#ui.buttons.blank"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label for a blank PDF."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Button label."
+    }
+   ]
+  },
+  "prose-1a33dfc06a48": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "IČO 00000000",
+   "pages": [
+    "cs-contractor-estimate#form.sample.bizId"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample business ID."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample demo ID."
+    }
+   ]
+  },
+  "prose-1a78e51a9d1f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Mezisoučet",
+   "pages": [
+    "data/law/cs-CZ.json#ui.net"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for subtotal."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-1ab36209ebac": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Šablona cenové nabídky pro stavební a řemeslné práce",
+   "pages": [
+    "cs-contractor-estimate#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Template heading describing the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading only."
+    }
+   ]
+  },
+  "prose-1ac465e74c5d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Rozsah odevzdání: Přidejte krátký popis odevzdaných výstupů a odkaz na ujednání ve smlouvě.",
+   "pages": [
+    "cs-freelancer-invoice#must_show[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to include deliverable descriptions and contract reference on the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field instruction; no law or amount stated."
+    }
+   ]
+  },
+  "prose-1ac74a088e81": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Vyplňte fakturu v Kč a uložte ji v PDF, Wordu nebo Excelu.",
+   "pages": [
+    "cs-invoice-generator#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction describing how to fill out and export an invoice using the tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction describing the tool's output formats."
+    }
+   ]
+  },
+  "prose-1b6f32065664": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Formulář vytváří soubory PDF, Word a Excel přímo v prohlížeči a neodesílá vyplněné údaje formuláře po síti.",
+   "pages": [
+    "cs-estimate-generator#body[6]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "One document model feeds the live paper, PDF, Word and Excel. No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Client-side JS builds PDF, DOCX, and XLSX Blobs locally and never sends typed form values over the network."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Source says no form data goes over the network. PDF, Word and Excel are built in-browser (pdf, docx, xlsx functions)."
+    }
+   ],
+   "source_url": "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/9a01ba53d5b39a5318341dc0e088a7a015fe789f/src/static/assets/tool.js",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "f9c612745e56bcb8b670da900a777f709fce066e728351a04dbfdd500638e78a"
+  },
+  "prose-1cd6d4bcbb44": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Vymyšlené částky pouze pro ukázku jiného typu řemeslného rozpočtu.",
+   "pages": [
+    "cs-contractor-estimate#example.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Clarifies that sample figures on the page are fictional."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Says amounts are invented demo values."
+    }
+   ]
+  },
+  "prose-1d4bc7d41f2b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Spotřební díly použité při servisu",
+   "pages": [
+    "cs-invoice-generator#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample describing fictional parts line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample demo item."
+    }
+   ]
+  },
+  "prose-1e09062a4332": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "projekt",
+   "pages": [
+    "data/law/cs-CZ.json#ui.required.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for project."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-1f1e21a11706": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Převodem na účet 000000-0000000000/0100, VS 2026042",
+   "pages": [
+    "cs-freelancer-invoice#form.sample.pay"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample bank account and variable symbol."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample; fictional."
+    }
+   ]
+  },
+  "prose-212b9526f46c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "2025-08-25",
+   "pages": [
+    "cs-freelancer-invoice#source.prices-cs-CZ-freelancer.page_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source name containing only a date, stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source label with a date only, no rule stated."
+    }
+   ]
+  },
+  "prose-231cd17805b7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "InvoiceSnap export code",
+   "pages": [
+    "cs-contractor-estimate#source.product-browser-exports-wave3.short",
+    "cs-estimate-generator#source.product-browser-exports-wave3.short",
+    "cs-freelancer-invoice#source.product-browser-exports-wave3.short",
+    "cs-invoice-generator#source.product-browser-exports-wave3.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only."
+    }
+   ]
+  },
+  "prose-24a68e819c61": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Jak zachytit výluky a vícepráce",
+   "pages": [
+    "cs-estimate-generator#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading for handling exclusions and extra work."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-24bcbc82eeeb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Druhý smyšlený příklad: odborný překlad a UX konzultace",
+   "pages": [
+    "cs-freelancer-invoice#example.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading introducing a fictional invoice example."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading introducing a fictional example."
+    }
+   ]
+  },
+  "prose-28664074b53b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Rozepište jednotlivé profese, oddělte práci od dodávky materiálu a jasně pojmenujte výluky i podmínky změn.",
+   "pages": [
+    "cs-contractor-estimate#must_show.intro"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Imperative instructions on how to structure the quote."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on how to structure the quote."
+    }
+   ]
+  },
+  "prose-2bb2cef04fcb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Položky",
+   "pages": [
+    "data/law/cs-CZ.json#ui.fieldsets.lines_plain"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the line items section; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-2bbb137fe2cb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Pouze materiál",
+   "pages": [
+    "data/law/cs-CZ.json#ui.fields.taxOn_parts"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form option label for materials only; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-2c0f9196bb62": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Přijatá záloha a doplatek: Odečtěte zaplacenou zálohu přímo v souhrnu, aby byla zřejmá čistá částka k úhradě.",
+   "pages": [
+    "cs-freelancer-invoice#must_show[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to deduct deposits in the summary for clarity."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on showing the deposit deduction."
+    }
+   ]
+  },
+  "prose-2cd4701d1ba1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Podmínky záloh a víceprací",
+   "pages": [
+    "cs-contractor-estimate#form.labels.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the deposit and extra work terms field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-2e18c9ac70bd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Mezisoučet bez DPH",
+   "pages": [
+    "cs-contractor-estimate#example.total_label"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Table or form label for subtotal excluding VAT, states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Label for a subtotal field; states no rule."
+    }
+   ]
+  },
+  "prose-2f35735f9ef9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Šablona cenové nabídky pro stavební a řemeslné práce v Kč s rozpisem položek, výlukami a zálohou. Stáhněte v PDF, Wordu nebo Excelu.",
+   "pages": [
+    "cs-contractor-estimate#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes the template contents and available download formats."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes the template and download formats; no factual claim."
+    }
+   ]
+  },
+  "prose-30d34ff8245b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Zaplaceno",
+   "pages": [
+    "data/law/cs-CZ.json#ui.paid_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label indicating paid status."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-31c6ab0cb868": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Bankovní účet a variabilní symbol",
+   "pages": [
+    "cs-freelancer-invoice#form.labels.pay"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for bank account and variable symbol."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label only."
+    }
+   ]
+  },
+  "prose-33d19bbd3c23": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Finanční správa ČR (GFŘ): Informace ke změnám sazeb DPH",
+   "pages": [
+    "cs-contractor-estimate#source.law-cs-CZ-2.name",
+    "cs-estimate-generator#source.law-cs-CZ-2.name",
+    "cs-freelancer-invoice#source.law-cs-CZ-2.name",
+    "cs-invoice-generator#source.law-cs-CZ-2.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited official publication title only, states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title; states no rule."
+    }
+   ]
+  },
+  "prose-3422c1bf5e18": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Schválil (jméno a podpis): ______________________ Datum: ____________",
+   "pages": [
+    "data/law/cs-CZ.json#ui.accept_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for approval signature and date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for approval signature line."
+    }
+   ]
+  },
+  "prose-356a4ce7b2b8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Běžné řemeslné položky do nabídky",
+   "pages": [
+    "cs-contractor-estimate#line_items.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading describing sample craft items listed on the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading naming a list of items; states no rule."
+    }
+   ]
+  },
+  "prose-3747741e79d8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Kontrolní body před vystavením faktury",
+   "pages": [
+    "cs-contractor-estimate#rules.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading describing the pre-invoicing checklist on the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading for a checklist; states no rule or amount."
+    }
+   ]
+  },
+  "prose-38eeb341db34": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "alespoň jedna položka",
+   "pages": [
+    "data/law/cs-CZ.json#ui.required.items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form validation label requiring at least one item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field or validation hint; no law stated."
+    }
+   ]
+  },
+  "prose-3955d40a7a42": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Místo plnění, pokud je jiné",
+   "pages": [
+    "data/law/cs-CZ.json#ui.fields.siteAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the place of performance field; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-397dbf7eac5f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Běžné položky pro fakturu na volné noze",
+   "pages": [
+    "cs-freelancer-invoice#line_items.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading describing sample freelance invoice items on the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading for a list of items; no rule."
+    }
+   ]
+  },
+  "prose-39ea101f4a5f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Lipová 19, 602 00 Brno",
+   "pages": [
+    "cs-contractor-estimate#form.sample.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample client address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample demo address."
+    }
+   ]
+  },
+  "prose-3a2e4de30b59": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Penetrace a dvouvrstvá bílá výmalba chodby a kuchyně",
+   "pages": [
+    "cs-contractor-estimate#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional sample line item describing painting work in a demo form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample demo line item."
+    }
+   ]
+  },
+  "prose-3baee708021f": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "V České republice platí základní sazba DPH 21 % a jedna snížená sazba DPH 12 %. Jestli nejste plátce DPH, nechte pole sazby prázdné a v poznámce tuto skutečnost uveďte.",
+   "pages": [
+    "cs-estimate-generator#body[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Základní sazba daně zůstává i nadále ve výši 21 %. Ruší se druhá snížená sazba daně\nve výši 10 % a namísto první snížené sazby daně ve výši 15 % se zavádí pouze jedna snížená\nsazba daně ve výši 12 %.",
+     "note": "Confirms 21% standard VAT rate and one 12% reduced VAT rate; second sentence is a form instruction."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Základní sazba daně zůstává i nadále ve výši 21 %. Ruší se druhá snížená sazba daně ve výši 10 % a namísto první snížené sazby daně ve výši 15 % se zavádí pouze jedna snížená sazba daně ve výši 12 %.",
+     "note": "21% basic and one reduced rate of 12% confirmed; non-payer advice is an instruction."
+    }
+   ],
+   "source_url": "https://financnisprava.gov.cz/assets/cs/prilohy/d-seznam-dani/Informace_GFR_ke_zmenam_sazeb_DPH_od_1_1_2024.pdf",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "4511d0797e9cbfe8463f501bd0fd53a551cfa0da45d1a030da2cb3194eb7ad86"
+  },
+  "prose-3c24147568ab": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "číslo dokladu",
+   "pages": [
+    "data/law/cs-CZ.json#ui.required.no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for document number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-3d9a002f5b08": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Zadejte sazbu DPH jen tehdy, pokud jste plátce a přičítáte daň k mezisoučtu. Základní sazba daně činí 21 % a snížená sazba 12 %.",
+   "pages": [
+    "data/law/cs-CZ.json#ui.tax_hint"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Základní sazba daně zůstává i nadále ve výši 21 %. Ruší se druhá snížená sazba daně\nve výši 10 % a namísto první snížené sazby daně ve výši 15 % se zavádí pouze jedna snížená\nsazba daně ve výši 12 %.",
+     "note": "Confirms 21% standard rate and 12% reduced rate; first sentence is a form instruction."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Základní sazba daně zůstává i nadále ve výši 21 %. Ruší se druhá snížená sazba daně ve výši 10 % a namísto první snížené sazby daně ve výši 15 % se zavádí pouze jedna snížená sazba daně ve výši 12 %.",
+     "note": "Rates 21% and 12% confirmed; the payer-only instruction is advice, not a fact to judge."
+    }
+   ],
+   "source_url": "https://financnisprava.gov.cz/assets/cs/prilohy/d-seznam-dani/Informace_GFR_ke_zmenam_sazeb_DPH_od_1_1_2024.pdf",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "4511d0797e9cbfe8463f501bd0fd53a551cfa0da45d1a030da2cb3194eb7ad86"
+  },
+  "prose-3f4f65a36548": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "NABÍDKA PRO",
+   "pages": [
+    "data/law/cs-CZ.json#ui.prepared_for"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form section label for quote recipient."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a heading."
+    }
+   ]
+  },
+  "prose-40e2826885a6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Faktura č.",
+   "pages": [
+    "data/law/cs-CZ.json#ui.inv_no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the invoice number field; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-41b62fb45185": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "2024-01-01",
+   "pages": [
+    "cs-contractor-estimate#source.law-cs-CZ-2.page_date",
+    "cs-estimate-generator#source.law-cs-CZ-2.page_date",
+    "cs-freelancer-invoice#source.law-cs-CZ-2.page_date",
+    "cs-invoice-generator#source.law-cs-CZ-2.page_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source citation date metadata stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title, a date label; states no rule."
+    }
+   ]
+  },
+  "prose-440bfb6152da": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Zaplacená záloha",
+   "pages": [
+    "data/law/cs-CZ.json#ui.fields.paid"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the paid deposit field; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-456bf8af1558": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Příklad: Odvoz a likvidace starých zařizovacích předmětů",
+   "pages": [
+    "cs-contractor-estimate#line_items.items[7].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example item label for removal and disposal of old fixtures."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item label; no rule or amount."
+    }
+   ]
+  },
+  "prose-45c4d1338e92": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "PDF nedokáže zobrazit tyto znaky: {chars}. Použijte Word nebo Excel.",
+   "pages": [
+    "data/law/cs-CZ.json#ui.pdf_lost"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form message describing PDF font limitation and advising Word or Excel."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: tool limitation message and instruction; no law or rate."
+    }
+   ]
+  },
+  "prose-474d04cee11a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Formulář obsahuje ukázkové údaje. Nahraďte je údaji ze své zakázky.",
+   "pages": [
+    "data/law/cs-CZ.json#ui.sample_hint"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form notice instructing user to replace sample data."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: says form has demo data and to replace it."
+    }
+   ]
+  },
+  "prose-492e9bb271e9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ukázkový servis s.r.o.",
+   "pages": [
+    "cs-invoice-generator#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample with fictional company name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample demo name."
+    }
+   ]
+  },
+  "prose-4972ecca1306": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "IČO / DIČ",
+   "pages": [
+    "data/law/cs-CZ.json#ui.fields.bizId"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for company ID and VAT ID."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label."
+    }
+   ]
+  },
+  "prose-4b927ad2a06d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Dodavatel",
+   "pages": [
+    "data/law/cs-CZ.json#ui.fieldsets.business"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the supplier section; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-4c27cb712e7b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Částka",
+   "pages": [
+    "data/law/cs-CZ.json#ui.amount"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the amount field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-4db2b351b309": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Záloha 8 000 Kč uhrazena před zahájením prací. Neplátce DPH.",
+   "pages": [
+    "cs-freelancer-invoice#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample deposit and status; states no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Invented demo text with fictional amount; no rule stated."
+    }
+   ]
+  },
+  "prose-4e3512f8f3d2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Licence a práva k dílu",
+   "pages": [
+    "data/law/cs-CZ.json#ui.fields.rights"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the license and rights field; states no legal rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-4f75ea03495f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Rozepište rozsah prací, jednotlivé položky a platnost ceny předem, aby měl objednatel před zahájením jasno v rozpočtu.",
+   "pages": [
+    "cs-estimate-generator#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to list scope and items for budget clarity."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction with a reason; no rule or amount."
+    }
+   ]
+  },
+  "prose-4f9827483d8a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Po dokončení zakázky zadejte dodané položky, datum plnění, splatnost a platební údaje. Hotový doklad upravíte a stáhnete rovnou na této stránce.",
+   "pages": [
+    "cs-invoice-generator#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions for entering fields and description of page features."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on filling the form and downloading."
+    }
+   ]
+  },
+  "prose-505b463dc0d1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Přidat položku",
+   "pages": [
+    "data/law/cs-CZ.json#ui.buttons.add"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for adding a line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Button label."
+    }
+   ]
+  },
+  "prose-5139448b3f66": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Název nebo jméno klienta",
+   "pages": [
+    "cs-freelancer-invoice#form.labels.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for client name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label only."
+    }
+   ]
+  },
+  "prose-5173005881d1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Projekt nebo objednávka",
+   "pages": [
+    "data/law/cs-CZ.json#ui.fields.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the project or order field; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-5178c958c6cd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Dodržujte souvislou číselnou řadu dokladů a do řádků přepište přesné položky ze schválené zakázky. Uveďte IČO, fakturační adresu obou stran, datum vystavení, datum plnění i dohodnutý termín úhrady. K bankovnímu převodu přidejte číslo účtu a variabilní symbol, aby se platba dala rychle přiřadit.",
+   "pages": [
+    "cs-invoice-generator#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Direct instructions on filling invoice fields and why payment details help."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on what to enter; no legal requirement asserted."
+    }
+   ]
+  },
+  "prose-5197ffc9a8b2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Odečtení zálohy a rozpis práce od materiálu",
+   "pages": [
+    "cs-invoice-generator#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading describing deposit deduction and line item grouping."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading about form use."
+    }
+   ]
+  },
+  "prose-54af2d9220d5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Licence a autorská práva",
+   "pages": [
+    "cs-freelancer-invoice#form.labels.rights"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for license and copyright notes."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label only."
+    }
+   ]
+  },
+  "prose-54c941f27583": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Co uvést v rozpočtu pro stavbu a řemesla",
+   "pages": [
+    "cs-contractor-estimate#must_show.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading describing what to include in an estimate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading describing page content; no rule stated."
+    }
+   ]
+  },
+  "prose-5545601fa337": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "CENOVÁ NABÍDKA",
+   "pages": [
+    "data/law/cs-CZ.json#ui.title_estimate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the price quote document."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-563118d96fd4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Vytvořit cenovou nabídku online | InvoiceSnap",
+   "pages": [
+    "cs-estimate-generator#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title describing the online quote tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title."
+    }
+   ]
+  },
+  "prose-577b4601d6c1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Cena za jednotku",
+   "pages": [
+    "data/law/cs-CZ.json#ui.price"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for unit price."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-57efe33ece98": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Vzorná 14, 120 00 Praha 2",
+   "pages": [
+    "cs-estimate-generator#form.sample.bizAddr",
+    "cs-invoice-generator#form.sample.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo address in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample."
+    }
+   ]
+  },
+  "prose-58c5b38dddda": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Záloha při objednání",
+   "pages": [
+    "data/law/cs-CZ.json#ui.deposit_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for deposit upon ordering."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label."
+    }
+   ]
+  },
+  "prose-591a3fcdf973": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Cenová nabídka č.",
+   "pages": [
+    "data/law/cs-CZ.json#ui.est_no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for price quote number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label."
+    }
+   ]
+  },
+  "prose-59783f6ffd72": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Materiál a náklady",
+   "pages": [
+    "data/law/cs-CZ.json#ui.parts_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for material and costs."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-5a00a54f3337": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Řemeslná 22, 602 00 Brno",
+   "pages": [
+    "cs-contractor-estimate#form.sample.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample demo address."
+    }
+   ]
+  },
+  "prose-5a33dcd8bc33": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Všechny soubory PDF, Word i Excel vznikají lokálně v prohlížeči a zadané hodnoty nikam neodcházejí po síti. Stažený soubor si po dokončení uložte do vlastní účetní evidence.",
+   "pages": [
+    "cs-invoice-generator#body[8]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "One document model feeds the live paper, PDF, Word and Excel. No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Source confirms PDF, Word, and Excel generation in browser with no typed form values sent over the network."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Files built locally in browser, no typed values sent; the save-to-records advice is plain instruction."
+    }
+   ],
+   "source_url": "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/9a01ba53d5b39a5318341dc0e088a7a015fe789f/src/static/assets/tool.js",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "f9c612745e56bcb8b670da900a777f709fce066e728351a04dbfdd500638e78a"
+  },
+  "prose-5a5538c7c55f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Typ",
+   "pages": [
+    "data/law/cs-CZ.json#ui.kind"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the type selector; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-5ab33c6d9390": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Před odsouhlasením rozpočtu si projděte místa, která před rozebráním nevidíte: stav podkladu, staré rozvody pod omítkou nebo nosné konstrukce. Do pole Není zahrnuto zapište, s jakým výchozím stavem kalkulujete. Když se rozsah během prací rozšíří, vyhotovte doplněk nabídky a nechte si ho potvrdit předem.",
+   "pages": [
+    "cs-estimate-generator#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on inspecting areas, filling exclusions, and using addenda."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions only; no legal claim."
+    }
+   ]
+  },
+  "prose-5b7a2ddfde89": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Křižíkova 41, 186 00 Praha 8",
+   "pages": [
+    "cs-freelancer-invoice#form.sample.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample; fictional."
+    }
+   ]
+  },
+  "prose-5cc90023552a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "název firmy nebo jméno",
+   "pages": [
+    "data/law/cs-CZ.json#ui.required.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for company or personal name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label."
+    }
+   ]
+  },
+  "prose-5d66305b804d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Zdanitelné",
+   "pages": [
+    "data/law/cs-CZ.json#ui.taxed"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for taxable flag; states no tax rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-5ec4d61ecb4a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Popis",
+   "pages": [
+    "data/law/cs-CZ.json#ui.desc"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for description."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label."
+    }
+   ]
+  },
+  "prose-5ef37ea6bca9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "FAKTURA",
+   "pages": [
+    "data/law/cs-CZ.json#ui.title_invoice"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form heading label for invoice; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-5f24773494b0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Uveďte položky mimo cenu, například materiál dodaný objednatelem.",
+   "pages": [
+    "cs-estimate-generator#form.sample.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample placeholder instructing what exclusions to list."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample placeholder."
+    }
+   ]
+  },
+  "prose-5ff7e31a9cce": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Závěrečná korektura textů před spuštěním webu",
+   "pages": [
+    "cs-freelancer-invoice#example.items[2].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample service item description."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Invented demo line item."
+    }
+   ]
+  },
+  "prose-611f95346568": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Vytvořit cenovou nabídku online",
+   "pages": [
+    "cs-estimate-generator#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page heading describing the online quote tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-6160cf098727": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Fiktivní čísla pro ukázku vyúčtování hodinové a projektové práce OSVČ.",
+   "pages": [
+    "cs-freelancer-invoice#example.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes the page's demo figures as fictional."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Says the numbers are fictional demo values."
+    }
+   ]
+  },
+  "prose-6185d3ad9329": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Projekt nebo číslo objednávky",
+   "pages": [
+    "cs-freelancer-invoice#form.labels.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for project or order number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label only."
+    }
+   ]
+  },
+  "prose-61c87408679e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Lipová 19, byt 4, 602 00 Brno",
+   "pages": [
+    "cs-contractor-estimate#form.sample.siteAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample work site address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample demo address."
+    }
+   ]
+  },
+  "prose-631aa16123e2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Místo plnění",
+   "pages": [
+    "data/law/cs-CZ.json#ui.service_at"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for place of supply; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-642453d368e1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "2026-03-25",
+   "pages": [
+    "cs-contractor-estimate#source.prices-cs-CZ-contractor.page_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source metadata date marked as source name, states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source date; no rule."
+    }
+   ]
+  },
+  "prose-64c3db9b987c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Práce",
+   "pages": [
+    "data/law/cs-CZ.json#ui.labor_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form option label for labor/work; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-670138fb622f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "DPH",
+   "pages": [
+    "data/law/cs-CZ.json#ui.taxLine"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the VAT field; states no tax rule or rate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-6808dee23009": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Jednotka",
+   "pages": [
+    "data/law/cs-CZ.json#ui.unit"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for unit."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-680e3fd65dd9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "jméno odběratele",
+   "pages": [
+    "data/law/cs-CZ.json#ui.required.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for customer name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-681049467eb0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "IČO a případně DIČ",
+   "pages": [
+    "cs-contractor-estimate#form.labels.bizId"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming ID fields without stating any legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-695b427cbe2c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "IČO / DIČ (nebo poznámka neplátce DPH)",
+   "pages": [
+    "cs-freelancer-invoice#form.labels.bizId"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label naming ID and VAT status field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label only."
+    }
+   ]
+  },
+  "prose-6d29ca49cbdc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Nové kabelové trasy a zásuvkové okruhy v kuchyni",
+   "pages": [
+    "cs-contractor-estimate#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional sample line item describing electrical work in a demo form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample demo line item."
+    }
+   ]
+  },
+  "prose-6efb73fae2dc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Splatnost a účet: Napište číslo účtu, variabilní symbol a dohodnuté datum splatnosti.",
+   "pages": [
+    "cs-freelancer-invoice#must_show[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on entering account number, variable symbol, and agreed due date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on what to write."
+    }
+   ]
+  },
+  "prose-71f696ca7750": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Kliknutím na Přidat vložíte řádek do formuláře. Nejsou to závazné ceny — před odesláním nabídky je upravte podle své sazby a podmínek zakázky.",
+   "pages": [
+    "cs-contractor-estimate#line_items.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Explains form button behavior and advises adjusting sample prices to own rates."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form instruction; says prices are non-binding and to adjust. No rule or rate stated."
+    }
+   ]
+  },
+  "prose-728d199834cc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Výměna bytových rozvodů elektřiny v chodbě a kuchyni, osazení zásuvek a kompletní výmalba stěn.",
+   "pages": [
+    "cs-contractor-estimate#form.sample.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample work description."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample demo job description."
+    }
+   ]
+  },
+  "prose-732199f96d81": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Materiál / náklady",
+   "pages": [
+    "data/law/cs-CZ.json#ui.material"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label naming material and costs."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-7380172183a7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Platnost a záloha: Stanovte počet dní platnosti ceny a výši zálohy na rezervaci termínu či materiálu.",
+   "pages": [
+    "cs-contractor-estimate#must_show[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to specify quote validity and deposit amount."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to set validity days and deposit; no specific rule or amount."
+    }
+   ]
+  },
+  "prose-771fcab57368": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ukázkové řemeslo s.r.o.",
+   "pages": [
+    "cs-contractor-estimate#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample company name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample demo name."
+    }
+   ]
+  },
+  "prose-77a2017e9261": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Příklad: Zakrytí podlah a závěrečný úklid pracoviště",
+   "pages": [
+    "cs-contractor-estimate#line_items.items[8].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example item label for floor protection and final cleanup."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item label; no rule or amount."
+    }
+   ]
+  },
+  "prose-78ce95b7cb94": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "European Commission: 2026 Czechia eInvoicing Country Sheet",
+   "pages": [
+    "cs-contractor-estimate#source.law-cs-CZ-3.name",
+    "cs-freelancer-invoice#source.law-cs-CZ-3.name",
+    "cs-invoice-generator#source.law-cs-CZ-3.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Title of a cited source stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only."
+    }
+   ]
+  },
+  "prose-7d4a1b9917e7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Zkontrolujte toto číslo: {value}",
+   "pages": [
+    "data/law/cs-CZ.json#ui.bad_number"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label prompting the user to check a number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label prompting a check; no rule."
+    }
+   ]
+  },
+  "prose-8194295993b9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Platnost nabídky (dny)",
+   "pages": [
+    "data/law/cs-CZ.json#ui.fields.validDays"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the quote validity in days field; states no deadline rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-82b5fc0fa55d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Dodávka svítidel, kuchyňských spotřebičů a opravy skrytých statických poruch zdiva.",
+   "pages": [
+    "cs-contractor-estimate#form.sample.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample exclusions text."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample demo exclusions text."
+    }
+   ]
+  },
+  "prose-841da0d932be": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Návrhová 8, 120 00 Praha 2",
+   "pages": [
+    "cs-estimate-generator#form.sample.custAddr",
+    "cs-invoice-generator#form.sample.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo address in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample."
+    }
+   ]
+  },
+  "prose-8a01d1de461b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Kontrola údajů před odesláním odběrateli",
+   "pages": [
+    "cs-invoice-generator#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading about reviewing details before sending."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading, no rule stated."
+    }
+   ]
+  },
+  "prose-8b0de09f7527": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Návrh podstránek firemní prezentace ve Figmě",
+   "pages": [
+    "cs-freelancer-invoice#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample service item description."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Invented demo line item."
+    }
+   ]
+  },
+  "prose-8cd97f558a81": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Datum splatnosti",
+   "pages": [
+    "data/law/cs-CZ.json#ui.due_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for due date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label."
+    }
+   ]
+  },
+  "prose-8e373f133aac": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Pokládka keramických obkladů a spárování stěn",
+   "pages": [
+    "cs-contractor-estimate#example.items[2].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional sample line item for tiling work in a demo form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample demo line item."
+    }
+   ]
+  },
+  "prose-8ec3edd931c1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Šablona faktury pro freelancery a OSVČ",
+   "pages": [
+    "cs-freelancer-invoice#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading naming the invoice template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading only."
+    }
+   ]
+  },
+  "prose-8f73daf2d8ae": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Konkrétní výstupy: Místo obecného popisu služeb pojmenujte odevzdané soubory, konzultace nebo odpracované hodiny.",
+   "pages": [
+    "cs-freelancer-invoice#must_show[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to list concrete deliverables rather than generic service descriptions."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on how to describe items."
+    }
+   ]
+  },
+  "prose-90f0eca04054": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Odebrat tento řádek",
+   "pages": [
+    "data/law/cs-CZ.json#ui.remove"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "UI button label to remove a row."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for a button."
+    }
+   ]
+  },
+  "prose-92926f7ad120": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Otázky k cenové nabídce na stavbu a řemesla",
+   "pages": [
+    "cs-contractor-estimate#faq_heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "FAQ heading describing a section of the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading for a questions section; no rule stated."
+    }
+   ]
+  },
+  "prose-93a2249a0606": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Faktura pro freelancery a OSVČ",
+   "pages": [
+    "cs-freelancer-invoice#link_text"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading naming the template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading only."
+    }
+   ]
+  },
+  "prose-940b9d500a70": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tlačítkem Přidat vložíte řádek rovnou do formuláře. Nejsou to doporučené ceny — svou hodinovou sazbu přizpůsobte vlastním nákladům a zkušenostem.",
+   "pages": [
+    "cs-freelancer-invoice#line_items.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Explains form button behavior and advises customizing hourly rates."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form instruction; says rates are not recommended, adjust to own costs."
+    }
+   ]
+  },
+  "prose-94219166153c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Proč tuto položku vypsat",
+   "pages": [
+    "cs-contractor-estimate#must_show.why_label"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading introducing explanations of why a field is useful."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading introducing why a field is useful."
+    }
+   ]
+  },
+  "prose-96bb818c1eab": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Cenová nabídka pro stavbu a řemesla",
+   "pages": [
+    "cs-contractor-estimate#link_text"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading naming the template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Document title text."
+    }
+   ]
+  },
+  "prose-9766c59250c5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Vizuální identita a návrh webu",
+   "pages": [
+    "cs-freelancer-invoice#form.sample.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample project title."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Invented demo line item text."
+    }
+   ]
+  },
+  "prose-980cfb016982": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "DPH a elektronické vystavování v Česku",
+   "pages": [
+    "cs-invoice-generator#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading naming a topic without stating any rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading only; states no rule itself."
+    }
+   ]
+  },
+  "prose-98a43335b68a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Záloha 30 % před zahájením prací; vícepráce pouze po písemném odsouhlasení.",
+   "pages": [
+    "cs-contractor-estimate#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Invented demo form text for payment terms, not a legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample demo text; no legal rule stated."
+    }
+   ]
+  },
+  "prose-98c1eb4ee934": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Word",
+   "pages": [
+    "data/law/cs-CZ.json#ui.buttons.docx"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form export format label."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Format button label."
+    }
+   ]
+  },
+  "prose-9a87c100c1cf": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Pro grafiku, programování, konzultace, fotografii, překlady i marketing na volné noze. Formulář nabízí pole pro projekt, zálohu a práva k dílu; ukázkové položky nahraďte vlastní zakázkou.",
+   "pages": [
+    "cs-freelancer-invoice#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes template use cases, form fields, and editing instruction."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes the form and tells reader to replace sample items."
+    }
+   ]
+  },
+  "prose-9aaae6ece30c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Jsou rozpětí v tabulce závazným ceníkem? Ne. Použijte tabulku jen jako osnovu a vždy spočítejte cenu podle vlastních nákladů, materiálu a dopravy.",
+   "pages": [
+    "cs-contractor-estimate#faq[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Clarifies the page table is non-binding and instructs how to calculate prices."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Says table is not binding price list; instruction to calculate own costs."
+    }
+   ]
+  },
+  "prose-9b078639282c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Fakturační adresa",
+   "pages": [
+    "data/law/cs-CZ.json#ui.fields.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for billing address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label."
+    }
+   ]
+  },
+  "prose-9b17767b0d4c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Materiál a dodávky: Napište, který materiál dodává zhotovitel a co nakupuje objednatel.",
+   "pages": [
+    "cs-contractor-estimate#must_show[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on specifying who supplies materials."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on stating who supplies material."
+    }
+   ]
+  },
+  "prose-9f97b0f94700": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Jak postupovat, když při bourání narazím na skrytou závadu? Práce na dotčeném místě pozastavte, ukažte objednateli skutečný stav a připravte samostatnou doplňkovou nabídku na vícepráce. Pokračujte až po písemném schválení.",
+   "pages": [
+    "cs-contractor-estimate#faq[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Practical step-by-step instructions to the reader; states no law."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Procedural instructions for hidden defects; no law or amount."
+    }
+   ]
+  },
+  "prose-a0476bb606fa": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Kontrolní body k faktuře",
+   "pages": [
+    "cs-freelancer-invoice#rules.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading describing the invoice checklist on the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading for a checklist; no rule stated."
+    }
+   ]
+  },
+  "prose-a239bc1b58a2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Poznámky",
+   "pages": [
+    "data/law/cs-CZ.json#ui.fields.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the notes field; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-a3fab1324d3c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Zakázka je odsouhlasená a hotová? Přejít na vystavení faktury · Otevřít šablonu rozpočtu pro stavbu a řemesla",
+   "pages": [
+    "cs-estimate-generator#body[7]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Navigation links to invoice and budget template pages."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Navigation links."
+    }
+   ]
+  },
+  "prose-a40a6c4f9466": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Úrok z prodlení",
+   "pages": [
+    "data/law/cs-CZ.json#ui.late_fee"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for late payment interest."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-a59b4a25e4fc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Bankovní převod, číslo účtu doplňte sem",
+   "pages": [
+    "cs-invoice-generator#form.sample.pay"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample placeholder text for payment instructions."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample placeholder text."
+    }
+   ]
+  },
+  "prose-a73e4b54d602": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Splatnost (dny)",
+   "pages": [
+    "data/law/cs-CZ.json#ui.fields.dueDays"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for payment due period in days."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label."
+    }
+   ]
+  },
+  "prose-a782a96d37b4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Sazba DPH v %",
+   "pages": [
+    "data/law/cs-CZ.json#ui.fields.rate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the VAT rate percentage field; states no rate or law."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-abede06008fa": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Vaše firma",
+   "pages": [
+    "data/law/cs-CZ.json#ui.your_biz"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for entering the user's company name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field (Czech 'Your company'); states no rule."
+    }
+   ]
+  },
+  "prose-abf9fe3e2905": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Zákon č. 235/2004 Sb., o dani z přidané hodnoty",
+   "pages": [
+    "cs-contractor-estimate#source.law-cs-CZ-1.name",
+    "cs-freelancer-invoice#source.law-cs-CZ-1.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited statute title only, states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title naming a law; states no rule."
+    }
+   ]
+  },
+  "prose-ac63446ffd57": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Spojovací a drobný montážní materiál",
+   "pages": [
+    "cs-estimate-generator#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample item with no legal or authority claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample text; no rule stated."
+    }
+   ]
+  },
+  "prose-ac8ffd1cc798": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Povinnost elektronické fakturace mezi firmami (B2B) ani vůči spotřebitelům (B2C) v Česku neplatí — elektronické zasílání zůstává dobrovolné po vzájemné dohodě.",
+   "pages": [
+    "cs-invoice-generator#body[6]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "There are no current business-to-business (B2B) or business-to-consumer (B2C) eInvoicing mandates. It is optional, contingent on mutual business agreements",
+     "note": "Source confirms no B2B or B2C eInvoicing mandate exists and use is optional, contingent on mutual business agreements."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "There are no current business-to-business (B2B) or business-to-consumer (B2C) eInvoicing mandates. It is optional, contingent on mutual business agreements",
+     "note": "Source says no B2B/B2C mandates; optional by mutual agreement."
+    }
+   ],
+   "source_url": "https://ec.europa.eu/digital-building-blocks/sites/spaces/einvoicingCFS/pages/956171277/2026+Czechia+2026+eInvoicing+Country+Sheet",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "538f377bb4131ab5921f0290e012e54820526be2c46b946301672213c6ad2ab5"
+  },
+  "prose-ac9d93d09bd2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Splatnost zálohy a doplatku podle dohody se zákazníkem.",
+   "pages": [
+    "cs-estimate-generator#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample payment terms text stating no legal rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample placeholder; no rule stated."
+    }
+   ]
+  },
+  "prose-b03d759adcd3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Faktura OSVČ",
+   "pages": [
+    "cs-freelancer-invoice#crumb"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Short label naming the template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading only."
+    }
+   ]
+  },
+  "prose-b0a28e52005e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Celkem odhad",
+   "pages": [
+    "data/law/cs-CZ.json#ui.estimate_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for total estimate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label."
+    }
+   ]
+  },
+  "prose-b0f5184c7276": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "InvoiceSnap browser export implementation",
+   "pages": [
+    "cs-contractor-estimate#source.product-browser-exports-wave3.name",
+    "cs-estimate-generator#source.product-browser-exports-wave3.name",
+    "cs-freelancer-invoice#source.product-browser-exports-wave3.name",
+    "cs-invoice-generator#source.product-browser-exports-wave3.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only."
+    }
+   ]
+  },
+  "prose-b16115c1ffb8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Přípravné a montážní práce podle zadání",
+   "pages": [
+    "cs-estimate-generator#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo line item in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample text; no rule stated."
+    }
+   ]
+  },
+  "prose-b31c6183f60b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Chybí vyplnit",
+   "pages": [
+    "data/law/cs-CZ.json#ui.missing"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form validation label indicating missing fields."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for a missing-field message; no rule stated."
+    }
+   ]
+  },
+  "prose-b55529d4c9fd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Autorská práva a licence",
+   "pages": [
+    "data/law/cs-CZ.json#ui.rights"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form section label for copyright and licenses; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field or section; no rule stated."
+    }
+   ]
+  },
+  "prose-b7ff204bb9df": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Uplatnit na",
+   "pages": [
+    "data/law/cs-CZ.json#ui.fields.taxOn"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the apply-to selector; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-b8b4bff59b8c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Plánované zahájení",
+   "pages": [
+    "data/law/cs-CZ.json#ui.start_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the planned start date field; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-b90d69360587": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "materiál",
+   "pages": [
+    "data/law/cs-CZ.json#ui.parts_short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for material."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-bad64530ec0b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Telefon nebo e-mail",
+   "pages": [
+    "data/law/cs-CZ.json#ui.fields.bizContact"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for phone or email."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label."
+    }
+   ]
+  },
+  "prose-bad7db45cf5e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Jana Nováková — grafický design",
+   "pages": [
+    "cs-freelancer-invoice#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample supplier name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample; fictional."
+    }
+   ]
+  },
+  "prose-bcd1f512bb7d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ukázkové stavby s.r.o.",
+   "pages": [
+    "cs-estimate-generator#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo company name in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample."
+    }
+   ]
+  },
+  "prose-bd4c318977df": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Šablona cenové nabídky pro stavbu a řemesla",
+   "pages": [
+    "cs-contractor-estimate#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Template title describing the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title only; no rule or amount stated."
+    }
+   ]
+  },
+  "prose-bea1ccee67ad": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Při prodlení se uplatňuje smluvní ujednání podle objednávky.",
+   "pages": [
+    "cs-freelancer-invoice#form.sample.lateFee"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample note; states no law or authority requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Invented demo text in form sample; no law or authority stated."
+    }
+   ]
+  },
+  "prose-bf567c17b9fc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Výluky ze zakázky: Vypište skryté závady pod omítkou, sanitu nebo odvoz odpadu, pokud v ceně nejsou.",
+   "pages": [
+    "cs-contractor-estimate#must_show[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on listing exclusions not included in the price."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on listing exclusions."
+    }
+   ]
+  },
+  "prose-bfa114297d0b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Popište konkrétní práce zahrnuté v této cenové nabídce.",
+   "pages": [
+    "cs-estimate-generator#form.sample.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample placeholder instructing what to describe."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample placeholder."
+    }
+   ]
+  },
+  "prose-bfe2cb0b4d2e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "UX revize nákupního košíku a písemná doporučení",
+   "pages": [
+    "cs-freelancer-invoice#example.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample service item description."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Invented demo line item."
+    }
+   ]
+  },
+  "prose-c01a67b57ac2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "banky.cz",
+   "pages": [
+    "cs-freelancer-invoice#source.prices-cs-CZ-freelancer.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source domain name; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Title of a cited source, no rule stated."
+    }
+   ]
+  },
+  "prose-c0ec8d8b7498": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Uložení souborů na vašem zařízení",
+   "pages": [
+    "cs-invoice-generator#body[7]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading describing local file storage on the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading about file storage."
+    }
+   ]
+  },
+  "prose-c15c1d9b7339": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Uveďte přesné údaje o dodavateli, konkrétní odevzdané výstupy, odečtenou zálohu i rozsah práv k dodanému dílu.",
+   "pages": [
+    "cs-freelancer-invoice#must_show.intro"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "General instruction on what details to enter on the invoice."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to the reader; no legal requirement stated."
+    }
+   ]
+  },
+  "prose-c1f91e85f980": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Nemovitostní kalkulačka: Cena rekonstrukce koupelny 2026",
+   "pages": [
+    "cs-contractor-estimate#source.prices-cs-CZ-contractor.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title; states no rule."
+    }
+   ]
+  },
+  "prose-c3293e658e06": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Číslo",
+   "pages": [
+    "data/law/cs-CZ.json#ui.fields.no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for document number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-c5614ca87e17": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Odborná instalace a seřízení zařízení",
+   "pages": [
+    "cs-invoice-generator#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample describing a fictional service line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample demo item."
+    }
+   ]
+  },
+  "prose-c8131b8adb7e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Nevýhradní licence k finálním výstupům přechází na klienta po úplném uhrazení faktury.",
+   "pages": [
+    "cs-freelancer-invoice#form.sample.rights"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample clause; states no law or authority requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Invented demo text in form sample; states no real legal requirement."
+    }
+   ]
+  },
+  "prose-c89815a805ae": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Sazby DPH a uložení z prohlížeče",
+   "pages": [
+    "cs-estimate-generator#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading naming topics without stating any rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading with no stated rate or rule."
+    }
+   ]
+  },
+  "prose-c92b579298fa": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Demontáž staré vany a odvoz stavební suti",
+   "pages": [
+    "cs-contractor-estimate#example.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional sample line item for bathtub removal in a demo form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample demo line item."
+    }
+   ]
+  },
+  "prose-ca8cb19cfb81": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Zákon o DPH (235/2004 Sb.)",
+   "pages": [
+    "cs-contractor-estimate#source.law-cs-CZ-1.short",
+    "cs-freelancer-invoice#source.law-cs-CZ-1.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Short cited statute title only, states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title naming a law; states no rule."
+    }
+   ]
+  },
+  "prose-cacf65c38495": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Co napsat do cenové nabídky před zahájením",
+   "pages": [
+    "cs-estimate-generator#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading for quote-writing instructions."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-cbfda0b7ba2c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Klient",
+   "pages": [
+    "data/law/cs-CZ.json#ui.fieldsets.client"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the client section; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-cce0fdb245df": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Datum plnění",
+   "pages": [
+    "data/law/cs-CZ.json#ui.service_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the date of supply field; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-ce06143cc93c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Náhled dokumentu",
+   "pages": [
+    "data/law/cs-CZ.json#ui.preview"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "UI label for document preview."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a preview area."
+    }
+   ]
+  },
+  "prose-ceda94871bc1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Banky.cz: Hodinová sazba pro freelancery a OSVČ",
+   "pages": [
+    "cs-freelancer-invoice#source.prices-cs-CZ-freelancer.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only; states no rule."
+    }
+   ]
+  },
+  "prose-d0fca7d6dfc7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Všechny položky",
+   "pages": [
+    "data/law/cs-CZ.json#ui.fields.taxOn_all"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form option label for all items; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-d10e07aabb25": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ukázkové studio s.r.o.",
+   "pages": [
+    "cs-freelancer-invoice#form.sample.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample client name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample; fictional."
+    }
+   ]
+  },
+  "prose-d6d32c9d1346": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Jestli odběratel už zaplatil zálohu, zadejte přijatou částku do pole Zaplacená záloha. V souhrnu tak vyjde celková hodnota, uhrazená částka i čistý doplatek. Práci a dodané díly můžete vést na samostatných řádcích, což usnadní kontrolu při převzetí zakázky.",
+   "pages": [
+    "cs-invoice-generator#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on form fields, summary calculation, and why separating lines helps."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on entering the deposit and how the summary works."
+    }
+   ]
+  },
+  "prose-d83774cfc797": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Vytvořit fakturu online v Kč | InvoiceSnap",
+   "pages": [
+    "cs-invoice-generator#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title describing the online invoice tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title; no law, amount or rule."
+    }
+   ]
+  },
+  "prose-d892d786a751": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Otázky k faktuře pro freelancery a OSVČ",
+   "pages": [
+    "cs-freelancer-invoice#faq_heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "FAQ section heading for freelancers and self-employed."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading for a Q&A section; states no rule."
+    }
+   ]
+  },
+  "prose-dbc8dc599aa1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Zbývá uhradit",
+   "pages": [
+    "data/law/cs-CZ.json#ui.balance_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the balance due field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-dc95b98549f3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Šablona faktury pro freelancery a OSVČ | InvoiceSnap",
+   "pages": [
+    "cs-freelancer-invoice#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title describing the invoice template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title only."
+    }
+   ]
+  },
+  "prose-dd98df1ad22e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Finanční správa ČR (GFŘ)",
+   "pages": [
+    "cs-contractor-estimate#source.law-cs-CZ-2.short",
+    "cs-estimate-generator#source.law-cs-CZ-2.short",
+    "cs-freelancer-invoice#source.law-cs-CZ-2.short",
+    "cs-invoice-generator#source.law-cs-CZ-2.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source name stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only."
+    }
+   ]
+  },
+  "prose-de0b51bfe8d3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Platnost do",
+   "pages": [
+    "data/law/cs-CZ.json#ui.valid_until"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for validity date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-de1376bea942": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Instalační krabice, kabely CYKY a základní jističe",
+   "pages": [
+    "cs-contractor-estimate#form.sample.items[2].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional sample line item listing electrical materials in a demo form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample demo line item."
+    }
+   ]
+  },
+  "prose-dee104bda136": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Pro rekonstrukce, elektroinstalace, instalatérství, obklady i malování: vyplňte rozpočet po profesích, výluky a zálohu. Níže najdete dva různé vzorové příklady a orientační cenová rozpětí ze zdroje.",
+   "pages": [
+    "cs-contractor-estimate#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions for using the template and description of page contents."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructs reader to fill fields; mentions examples and ranges but states none."
+    }
+   ]
+  },
+  "prose-df98246f25ba": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Práce a materiál",
+   "pages": [
+    "data/law/cs-CZ.json#ui.fieldsets.lines"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form option label for labor and materials; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-e00b7d9cbcbf": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Stáhnout PDF",
+   "pages": [
+    "data/law/cs-CZ.json#ui.buttons.pdf"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label to download a PDF."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Button label."
+    }
+   ]
+  },
+  "prose-e1aba7e3306f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Celkem",
+   "pages": [
+    "data/law/cs-CZ.json#ui.total_small"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for total."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-e20e4294283a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Stěrková hydroizolace sprchového koutu s těsnicí páskou",
+   "pages": [
+    "cs-contractor-estimate#example.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional sample line item for shower waterproofing in a demo form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample demo line item."
+    }
+   ]
+  },
+  "prose-e2c8f8735d5e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "K čemu údaj na faktuře slouží",
+   "pages": [
+    "cs-freelancer-invoice#must_show.why_label"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Column heading explaining purpose of invoice fields."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading about why a field is useful."
+    }
+   ]
+  },
+  "prose-e32ddd201abf": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Příklad: Doprava a přesun hmot na stavbu",
+   "pages": [
+    "cs-contractor-estimate#line_items.items[6].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example item label for transport and material handling."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item label; no rule or amount."
+    }
+   ]
+  },
+  "prose-e35a968d5d64": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Množství",
+   "pages": [
+    "data/law/cs-CZ.json#ui.qty"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for quantity."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-e6ae7647e10c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Příprava tiskových podkladů pro vizitky a letáky",
+   "pages": [
+    "cs-freelancer-invoice#form.sample.items[2].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample service item description."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Invented demo line item."
+    }
+   ]
+  },
+  "prose-e72da631ec21": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Přidáno",
+   "pages": [
+    "data/law/cs-CZ.json#ui.added"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label indicating an added state."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-e8f321cc7e28": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "European Commission",
+   "pages": [
+    "cs-contractor-estimate#source.law-cs-CZ-3.short",
+    "cs-freelancer-invoice#source.law-cs-CZ-3.short",
+    "cs-invoice-generator#source.law-cs-CZ-3.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source organization name stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source name only."
+    }
+   ]
+  },
+  "prose-e9cb41dd32f0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Kdy rozdělit materiál a práci do samostatných řádků? Kdykoli chcete, aby objednatel viděl cenu za provedení zvlášť a cenu dodaných dílů zvlášť, nebo když si část zařizovacích předmětů nakupuje přímo klient.",
+   "pages": [
+    "cs-contractor-estimate#faq[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Explains when separating material and labor lines is useful."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Guidance on when to split lines; no rule stated."
+    }
+   ]
+  },
+  "prose-e9dc2ca3e570": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Základní sazba daně z přidané hodnoty činí 21 % a snížená sazba činí 12 %; pokud DPH neúčtujete, ponechte pole sazby prázdné a stav neplátce uveďte v poznámkách.",
+   "pages": [
+    "cs-invoice-generator#body[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Základní sazba daně zůstává i nadále ve výši 21 %. Ruší se druhá snížená sazba daně\nve výši 10 % a namísto první snížené sazby daně ve výši 15 % se zavádí pouze jedna snížená\nsazba daně ve výši 12 %.",
+     "note": "Confirms 21% standard VAT rate and 12% reduced rate; non-payer part is a plain form instruction."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Základní sazba daně zůstává i nadále ve výši 21 %. Ruší se druhá snížená sazba daně ve výši 10 % a namísto první snížené sazby daně ve výši 15 % se zavádí pouze jedna snížená sazba daně ve výši 12 %.",
+     "note": "Rates 21% and 12% confirmed; non-payer note is an instruction."
+    }
+   ],
+   "source_url": "https://financnisprava.gov.cz/assets/cs/prilohy/d-seznam-dani/Informace_GFR_ke_zmenam_sazeb_DPH_od_1_1_2024.pdf",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "4511d0797e9cbfe8463f501bd0fd53a551cfa0da45d1a030da2cb3194eb7ad86"
+  },
+  "prose-e9e938ce339b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Celkem k úhradě",
+   "pages": [
+    "data/law/cs-CZ.json#ui.gross"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the total amount due; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-ea4b16e502ea": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Vytvořit fakturu online",
+   "pages": [
+    "cs-invoice-generator#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading describing the invoice creation page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading or call to action."
+    }
+   ]
+  },
+  "prose-ec0adcdb70b2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "nemovitostnikalkulacka.cz",
+   "pages": [
+    "cs-contractor-estimate#source.prices-cs-CZ-contractor.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source domain name stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source name, a domain; no rule."
+    }
+   ]
+  },
+  "prose-ee0081ce06f6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Co vyplnit, když nechci na faktuře účtovat DPH? Pole Sazba DPH nechte prázdné a do poznámky přidejte vlastní označení podle svého daňového režimu.",
+   "pages": [
+    "cs-freelancer-invoice#faq[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form instruction to leave VAT field blank and add own note; states no tax rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to leave VAT field empty and add own note; no rule stated."
+    }
+   ]
+  },
+  "prose-ee4312dacf18": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Záloha v %",
+   "pages": [
+    "data/law/cs-CZ.json#ui.fields.depositPct"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for deposit percentage."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label."
+    }
+   ]
+  },
+  "prose-ef9e007503df": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Identifikace dodavatele: Uveďte své jméno nebo název, adresu a identifikační údaje pro spárování platby.",
+   "pages": [
+    "cs-freelancer-invoice#must_show[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on filling supplier fields and why they help match payments."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field instruction explaining why to fill it."
+    }
+   ]
+  },
+  "prose-eff0f5b7be1d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Hlavní údaje jsou vyplněny.",
+   "pages": [
+    "data/law/cs-CZ.json#ui.complete"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form status label indicating main details are filled."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form status label, no rule stated."
+    }
+   ]
+  },
+  "prose-f00f6554c335": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Příklad: Fixní cena za ucelený projekt",
+   "pages": [
+    "cs-freelancer-invoice#line_items.items[5].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading labeling a fixed-price project example."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading for an example line; no rule or amount."
+    }
+   ]
+  },
+  "prose-f2c028690bc2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Jak na faktuře odečtu dříve zaplacenou zálohu? Zadejte přijatou částku do pole Už přijatá záloha. Formulář automaticky zobrazí celkovou cenu, zaplacenou zálohu i čistou částku zbývající k úhradě.",
+   "pages": [
+    "cs-freelancer-invoice#faq[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Explains how to enter a deposit and how the form calculates totals."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes how the form works."
+    }
+   ]
+  },
+  "prose-f474110f51e2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Vymazat formulář",
+   "pages": [
+    "data/law/cs-CZ.json#ui.buttons.clear"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label to clear the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Button label."
+    }
+   ]
+  },
+  "prose-f4bcedae4292": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Místo provedení prací: Uveďte přesnou adresu objektu, patro nebo místnost, které se nabídka týká.",
+   "pages": [
+    "cs-contractor-estimate#must_show[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction explaining what to enter in a form field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes a form field and what to enter."
+    }
+   ]
+  },
+  "prose-f5aad92ea792": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Dlouhá 15, 110 00 Praha 1",
+   "pages": [
+    "cs-freelancer-invoice#form.sample.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample client address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample; fictional."
+    }
+   ]
+  },
+  "prose-f81fbbdba7eb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Druhý smyšlený příklad: částečná obnova koupelny",
+   "pages": [
+    "cs-contractor-estimate#example.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading introducing a second fictional example on the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading for a fictional example."
+    }
+   ]
+  },
+  "prose-f8a944e95c75": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Co nezapomenout na faktuře na volné noze",
+   "pages": [
+    "cs-freelancer-invoice#must_show.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page section heading introducing invoice checklist."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading telling reader what to remember; no rule stated."
+    }
+   ]
+  },
+  "prose-f92a4c0a9cb6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Adresa sídla",
+   "pages": [
+    "data/law/cs-CZ.json#ui.fields.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for registered office address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label."
+    }
+   ]
+  },
+  "prose-fa9beae465e9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Způsob platby",
+   "pages": [
+    "data/law/cs-CZ.json#ui.pay_by"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the payment method field; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-faba1e00af8e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Excel",
+   "pages": [
+    "data/law/cs-CZ.json#ui.buttons.xlsx"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form export format label."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Format button label."
+    }
+   ]
+  },
+  "prose-fb06afbc4c38": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Není zahrnuto",
+   "pages": [
+    "data/law/cs-CZ.json#ui.fields.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for exclusions."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label."
+    }
+   ]
+  },
+  "prose-fd0e4f7e52ed": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Odběratel",
+   "pages": [
+    "data/law/cs-CZ.json#ui.fieldsets.customer"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the customer field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "range-2cc406b313ad": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Překlady a korektury: CZK 300-CZK 800 per hod (column: Kč za hodinu (freelancer / OSVČ) · Česko · DPH zdroj neuvádí)",
+   "pages": [
+    "cs-freelancer-invoice#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Překlady a korektury: 300–800 Kč/hod",
+     "note": "Exact range and category match; article covers Czech freelancers/OSVČ and does not specify VAT."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Překlady a korektury: 300–800 Kč/hod",
+     "note": "Range matches."
+    }
+   ],
+   "source_url": "https://www.banky.cz/clanky/jak-stanovit-hodinovou-sazbu-jako-freelancer-nebo-osvc/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "6ff0b18ac6b483e60175a3ea55ead0e41d140e63b746681c90796056664d0dc2"
+  },
+  "range-5c503c94b954": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Hydroizolace (stěrková + pásová): CZK 5000-CZK 10000 per zakázka (5–6 m²) (column: Kč za zakázku (koupelna 5–6 m², materiál i práce) · Česko · DPH zdroj neuvádí)",
+   "pages": [
+    "cs-contractor-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Hydroizolace (stěrková + pásová) 5 000–10 000 Kč",
+     "note": "Matches 5–6 m² bathroom breakdown (material + labor); VAT is not mentioned."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Hydroizolace (stěrková + pásová)\t5 000–10 000 Kč",
+     "note": "Matches the 5–6 m² breakdown; material and work included."
+    }
+   ],
+   "source_url": "https://nemovitostnikalkulacka.cz/pruvodce/rekonstrukce-koupelny-cena",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "4fd68d4b50fe6aeef953434d3479c07dec836e5390a33f851d3f2243033cd1dc"
+  },
+  "range-5ff6329dddf6": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Grafický design, copywriting, marketing: CZK 600-CZK 1200 per hod (column: Kč za hodinu (freelancer / OSVČ) · Česko · DPH zdroj neuvádí)",
+   "pages": [
+    "cs-freelancer-invoice#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Grafický design, copywriting, marketing: 600–1 200 Kč/hod",
+     "note": "Exact range and category match; article covers Czech freelancers/OSVČ and does not specify VAT."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Grafický design, copywriting, marketing: 600–1 200 Kč/hod",
+     "note": "Range matches. Source does not state VAT, which the column says."
+    }
+   ],
+   "source_url": "https://www.banky.cz/clanky/jak-stanovit-hodinovou-sazbu-jako-freelancer-nebo-osvc/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "6ff0b18ac6b483e60175a3ea55ead0e41d140e63b746681c90796056664d0dc2"
+  },
+  "range-910f0787f18a": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Stropní podhled, malování: CZK 5000-CZK 10000 per zakázka (5–6 m²) (column: Kč za zakázku (koupelna 5–6 m², materiál i práce) · Česko · DPH zdroj neuvádí)",
+   "pages": [
+    "cs-contractor-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Stropní podhled, malování 5 000–10 000 Kč",
+     "note": "Matches 5–6 m² bathroom breakdown (material + labor); VAT is not mentioned."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Stropní podhled, malování\t5 000–10 000 Kč",
+     "note": "Matches the 5–6 m² breakdown; material and work included."
+    }
+   ],
+   "source_url": "https://nemovitostnikalkulacka.cz/pruvodce/rekonstrukce-koupelny-cena",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "4fd68d4b50fe6aeef953434d3479c07dec836e5390a33f851d3f2243033cd1dc"
+  },
+  "range-b8ed8e455f7a": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Obklady a dlažba (materiál + pokládka): CZK 50000-CZK 90000 per zakázka (5–6 m²) (column: Kč za zakázku (koupelna 5–6 m², materiál i práce) · Česko · DPH zdroj neuvádí)",
+   "pages": [
+    "cs-contractor-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Obklady a dlažba (materiál + pokládka) 50 000–90 000 Kč",
+     "note": "Matches 5–6 m² bathroom breakdown (material + labor); VAT is not mentioned."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Obklady a dlažba (materiál + pokládka)\t50 000–90 000 Kč",
+     "note": "Matches the 5–6 m² breakdown; material and work included."
+    }
+   ],
+   "source_url": "https://nemovitostnikalkulacka.cz/pruvodce/rekonstrukce-koupelny-cena",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "4fd68d4b50fe6aeef953434d3479c07dec836e5390a33f851d3f2243033cd1dc"
+  },
+  "range-b8fd5440f027": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Konzultace a školení: CZK 1000-CZK 3000 per hod (column: Kč za hodinu (freelancer / OSVČ) · Česko · DPH zdroj neuvádí)",
+   "pages": [
+    "cs-freelancer-invoice#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Konzultace a školení: 1 000–3 000 Kč/hod",
+     "note": "Exact range and category match; article covers Czech freelancers/OSVČ and does not specify VAT."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Konzultace a školení: 1 000–3 000 Kč/hod",
+     "note": "Range matches."
+    }
+   ],
+   "source_url": "https://www.banky.cz/clanky/jak-stanovit-hodinovou-sazbu-jako-freelancer-nebo-osvc/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "6ff0b18ac6b483e60175a3ea55ead0e41d140e63b746681c90796056664d0dc2"
+  },
+  "range-bb8254b9521c": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Bourání a odvoz suti: CZK 8000-CZK 15000 per zakázka (5–6 m²) (column: Kč za zakázku (koupelna 5–6 m², materiál i práce) · Česko · DPH zdroj neuvádí)",
+   "pages": [
+    "cs-contractor-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Bourání a odvoz suti 8 000–15 000 Kč",
+     "note": "Matches 5–6 m² bathroom breakdown (material + labor); VAT is not mentioned."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Bourání a odvoz suti\t8 000–15 000 Kč",
+     "note": "Matches the 5–6 m² breakdown; material and work included."
+    }
+   ],
+   "source_url": "https://nemovitostnikalkulacka.cz/pruvodce/rekonstrukce-koupelny-cena",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "4fd68d4b50fe6aeef953434d3479c07dec836e5390a33f851d3f2243033cd1dc"
+  },
+  "range-bd9b4e70d059": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Vodoinstalace (rozvody teplé/studené, odpad): CZK 20000-CZK 35000 per zakázka (5–6 m²) (column: Kč za zakázku (koupelna 5–6 m², materiál i práce) · Česko · DPH zdroj neuvádí)",
+   "pages": [
+    "cs-contractor-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Vodoinstalace (rozvody teplé/studené, odpad) 20 000–35 000 Kč",
+     "note": "Matches 5–6 m² bathroom breakdown (material + labor); VAT is not mentioned."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Vodoinstalace (rozvody teplé/studené, odpad)\t20 000–35 000 Kč",
+     "note": "Matches the 5–6 m² breakdown; material and work included. VAT not stated."
+    }
+   ],
+   "source_url": "https://nemovitostnikalkulacka.cz/pruvodce/rekonstrukce-koupelny-cena",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "4fd68d4b50fe6aeef953434d3479c07dec836e5390a33f851d3f2243033cd1dc"
+  },
+  "range-c2ddeebd81f9": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Elektroinstalace (zásuvky, osvětlení, ventilátor): CZK 8000-CZK 15000 per zakázka (5–6 m²) (column: Kč za zakázku (koupelna 5–6 m², materiál i práce) · Česko · DPH zdroj neuvádí)",
+   "pages": [
+    "cs-contractor-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Elektroinstalace (zásuvky, osvětlení, ventilátor) 8 000–15 000 Kč",
+     "note": "Matches 5–6 m² bathroom breakdown (material + labor); VAT is not mentioned."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Elektroinstalace (zásuvky, osvětlení, ventilátor)\t8 000–15 000 Kč",
+     "note": "Matches the 5–6 m² breakdown; material and work included."
+    }
+   ],
+   "source_url": "https://nemovitostnikalkulacka.cz/pruvodce/rekonstrukce-koupelny-cena",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "4fd68d4b50fe6aeef953434d3479c07dec836e5390a33f851d3f2243033cd1dc"
+  },
+  "range-e65f1a9a9295": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Virtuální asistence, podpora: CZK 300-CZK 600 per hod (column: Kč za hodinu (freelancer / OSVČ) · Česko · DPH zdroj neuvádí)",
+   "pages": [
+    "cs-freelancer-invoice#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Virtuální asistence, podpora: 300–600 Kč/hod",
+     "note": "Exact range and category match; article covers Czech freelancers/OSVČ and does not specify VAT."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Virtuální asistence, podpora: 300–600 Kč/hod",
+     "note": "Range matches."
+    }
+   ],
+   "source_url": "https://www.banky.cz/clanky/jak-stanovit-hodinovou-sazbu-jako-freelancer-nebo-osvc/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "6ff0b18ac6b483e60175a3ea55ead0e41d140e63b746681c90796056664d0dc2"
+  },
+  "range-ee5baabbcecb": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "IT vývoj, UX design, datová analytika: CZK 1000-CZK 2500 per hod (column: Kč za hodinu (freelancer / OSVČ) · Česko · DPH zdroj neuvádí)",
+   "pages": [
+    "cs-freelancer-invoice#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "IT vývoj, UX design, datová analytika: 1 000–2 500 Kč/hod",
+     "note": "Exact range and category match; article covers Czech freelancers/OSVČ and does not specify VAT."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "IT vývoj, UX design, datová analytika: 1 000–2 500 Kč/hod",
+     "note": "Range matches."
+    }
+   ],
+   "source_url": "https://www.banky.cz/clanky/jak-stanovit-hodinovou-sazbu-jako-freelancer-nebo-osvc/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "6ff0b18ac6b483e60175a3ea55ead0e41d140e63b746681c90796056664d0dc2"
+  },
+  "rule-94bdb6e6ae80": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Strojově čitelné formáty pro veřejné zakázky. Pro transakce B2B ani B2C v Česku neplatí povinnost elektronické fakturace; formáty jako UBL 2.1, národní standard ISDOC a EDIFACT zajišťují strojovou čitelnost a přijetí na platformách pro veřejné zakázky, například v Národním elektronickém nástroji (NEN).",
+   "pages": [
+    "cs-freelancer-invoice#rules[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Using compliant formats like UBL 2.1 the national ISDOC standard as well as EDIFACT ensures that invoices are machine-readable, interoperable, and accepted by public procurement platforms",
+     "note": "Source confirms no B2B/B2C mandate and that UBL 2.1, ISDOC, and EDIFACT ensure machine-readability and acceptance on NEN."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Using compliant formats like UBL 2.1 the national ISDOC standard as well as EDIFACT ensures that invoices are machine-readable, interoperable, and accepted by public procurement platforms such as Národní elektronický nástroj (NEN) platform.",
+     "note": "Formats and NEN match; no B2B/B2C mandate is stated in the sheet's B2B and B2C sections."
+    }
+   ],
+   "source_url": "https://ec.europa.eu/digital-building-blocks/sites/spaces/einvoicingCFS/pages/956171277/2026+Czechia+2026+eInvoicing+Country+Sheet",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "538f377bb4131ab5921f0290e012e54820526be2c46b946301672213c6ad2ab5"
+  },
+  "rule-98ad2409a1c2": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Elektronická fakturace v Česku. V Česku neplatí povinnost elektronické fakturace pro transakce B2B ani B2C; veřejní zadavatelé přijímají elektronické faktury podle evropské normy EN 16931.",
+   "pages": [
+    "cs-contractor-estimate#rules[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "There are no current business-to-business (B2B) or business-to-consumer (B2C) eInvoicing mandates.",
+     "note": "Source confirms no B2B/B2C eInvoicing mandate in Czechia and public contracting authorities accept EN 16931 eInvoices."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "All public contracting authorities are required to accept and process electronic invoices that comply with the European Standard for eInvoicing for all public procurement contracts above EU Public Procurement thresholds [1].",
+     "note": "B2B and B2C mandates are NO; public authorities must accept EN 16931 invoices (above EU thresholds)."
+    }
+   ],
+   "source_url": "https://ec.europa.eu/digital-building-blocks/sites/spaces/einvoicingCFS/pages/956171277/2026+Czechia+2026+eInvoicing+Country+Sheet",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "538f377bb4131ab5921f0290e012e54820526be2c46b946301672213c6ad2ab5"
+  },
+  "rule-a7df883bb9b8": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Sazby DPH v České republice. Základní sazba daně z přidané hodnoty činí 21 % a snížená sazba činí 12 %. Před vystavením nabídky a následného dokladu ověřte, která sazba se vztahuje na vaši stavební zakázku.",
+   "pages": [
+    "cs-contractor-estimate#rules[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Základní sazba daně zůstává i nadále ve výši 21 %. Ruší se druhá snížená sazba daně\nve výši 10 % a namísto první snížené sazby daně ve výši 15 % se zavádí pouze jedna snížená\nsazba daně ve výši 12 %.",
+     "note": "Confirms Czech VAT standard rate of 21% and single reduced rate of 12% from 1. 1. 2024."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Základní sazba daně zůstává i nadále ve výši 21 %. Ruší se druhá snížená sazba daně ve výši 10 % a namísto první snížené sazby daně ve výši 15 % se zavádí pouze jedna snížená sazba daně ve výši 12 %.",
+     "note": "Basic 21% and reduced 12% confirmed; the instruction about checking the rate is plain advice."
+    }
+   ],
+   "source_url": "https://financnisprava.gov.cz/assets/cs/prilohy/d-seznam-dani/Informace_GFR_ke_zmenam_sazeb_DPH_od_1_1_2024.pdf",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "4511d0797e9cbfe8463f501bd0fd53a551cfa0da45d1a030da2cb3194eb7ad86"
+  },
+  "rule-badc68cc196c": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Povinné údaje daňového dokladu (§ 29 odst. 1). Daňový doklad musí mimo jiné obsahovat označení a daňové identifikační číslo poskytovatele plnění, evidenční číslo dokladu, rozsah a předmět plnění, den vystavení, jednotkovou cenu bez daně, základ daně, sazbu daně a výši daně uvedenou v české měně.",
+   "pages": [
+    "cs-freelancer-invoice#rules[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "§ 29 Náležitosti daňového dokladu (1) Daňový doklad musí obsahovat tyto údaje: a) označení osoby, která uskutečňuje plnění, b) daňové identifikační číslo osoby, která uskutečňuje plnění",
+     "note": "All listed mandatory fields and Czech currency requirement for VAT amount match § 29 odst. 1 písm. a)–l)."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "l) výši daně; tato daň se uvádí v české měně.",
+     "note": "§ 29 odst. 1 lists all the named items (a, b, e, f, g, i, j, k, l)."
+    }
+   ],
+   "source_url": "https://www.zakonyprolidi.cz/cs/2004-235",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "9f60f182a7de5c57a72d9f47729846cd668b9f1d5f6bd55dd07d18cba9f770b7"
+  },
+  "rule-cfebc84fe97f": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Desetiletá archivace daňových dokladů. Daňové doklady se uchovávají po dobu 10 let od konce zdaňovacího období, ve kterém se plnění uskutečnilo.",
+   "pages": [
+    "cs-contractor-estimate#rules[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "(2) Daňové doklady se uchovávají po dobu 10 let od konce zdaňovacího období, ve kterém se plnění uskutečnilo.",
+     "note": "§ 35 odst. 2 states tax documents are retained for 10 years from the end of the tax period."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Daňové doklady se uchovávají po dobu 10 let od konce zdaňovacího období, ve kterém se plnění uskutečnilo.",
+     "note": "§ 35 odst. 2 states exactly this."
+    }
+   ],
+   "source_url": "https://www.zakonyprolidi.cz/cs/2004-235",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "9f60f182a7de5c57a72d9f47729846cd668b9f1d5f6bd55dd07d18cba9f770b7"
+  },
+  "rule-d22fd8a31580": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Souhlas odběratele s elektronickým dokladem (§ 26 odst. 3). Daňový doklad má elektronickou podobu, pokud je vystaven a obdržen elektronicky, a s jeho použitím v elektronické podobě musí souhlasit osoba, pro kterou se plnění uskutečňuje.",
+   "pages": [
+    "cs-freelancer-invoice#rules[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "(3) Daňový doklad má elektronickou podobu tehdy, pokud je vystaven a obdržen elektronicky. S použitím daňového dokladu v elektronické podobě musí souhlasit osoba, pro kterou se plnění uskutečňuje.",
+     "note": "§ 26 odst. 3 matches the definition of electronic tax document and required recipient consent verbatim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Daňový doklad má elektronickou podobu tehdy, pokud je vystaven a obdržen elektronicky. S použitím daňového dokladu v elektronické podobě musí souhlasit osoba, pro kterou se plnění uskutečňuje.",
+     "note": "§ 26 odst. 3 matches the statement."
+    }
+   ],
+   "source_url": "https://www.zakonyprolidi.cz/cs/2004-235",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "9f60f182a7de5c57a72d9f47729846cd668b9f1d5f6bd55dd07d18cba9f770b7"
+  }
+ }
+}

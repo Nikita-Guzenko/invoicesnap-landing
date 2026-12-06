@@ -57,21 +57,36 @@ def amount_texts(value, law: dict) -> set[str]:
     return {tool_pages.local_number(v, law), us, us.replace(",", "X").replace(".", ",").replace("X", ".")}
 
 
+BIDI_MARKS = re.compile(r"[\u200e\u200f\u061c\u202a-\u202e\u2066-\u2069]")
+# NIK-866 (6 Dec 2026): Arabic Lam-Alef PDF ligature glyphs map to single-codepoint Presentation Forms U+FEF5..U+FEFC
+# so Poppler's RTL reversal never flips the pair to "ال"; decompose only those 8 ligatures here (never full NFKC, which alters JPY ￥).
+LAM_ALEF = str.maketrans({0xFEF5: "لآ", 0xFEF6: "لآ", 0xFEF7: "لأ", 0xFEF8: "لأ", 0xFEF9: "لإ", 0xFEFA: "لإ", 0xFEFB: "لا", 0xFEFC: "لا"})
+
+
 def has_amount(text: str, value, law: dict) -> bool:
-    flat = text.replace("\u00a0", " ").replace("\u202f", " ").replace("\u2009", " ")
-    return any(a in flat for a in amount_texts(value, law))
+    return any(a in flat(text) for a in amount_texts(value, law))
 
 
 def flat(text: str) -> str:
-    return " ".join(text.replace("\u00a0", " ").replace("\u202f", " ").replace("\u2009", " ").split())
+    return " ".join(BIDI_MARKS.sub("", text).replace("\u00a0", " ").replace("\u202f", " ").replace("\u2009", " ").split())
 
 
 def has_money(text: str, value, law: dict) -> bool:
     """The full money text in the country's form, symbol included ("￥8", "8,42 $"). Review round 1 (5 Dec 2026): a bare "8"
     is in every yen PDF ("8.25%", dates), and the US form let a fr-CA PDF print "110.42", so both checks could never fail."""
     # Review round 2 (6 Dec 2026): whole amounts only. A plain substring let the deposit "￥11" match inside the total "￥110".
-    want = re.escape(flat(tool_pages.money(round_to(value, law), law)))
-    return re.search(rf"(?<!\d){want}(?![\d.,])", flat(text)) is not None
+    # NIK-866 (6 Dec 2026): Poppler pdftotext emits RTL currency either before or after digits (and may drop the space next to Arabic letters).
+    v = round_to(value, law)
+    hay = flat(text)
+    want = re.escape(flat(tool_pages.money(v, law)))
+    if re.search(rf"(?<![\d.,٫٬]){want}(?![\d.,٫٬])", hay) is not None:
+        return True
+    if law.get("dir") == "rtl":
+        num = re.escape(flat(tool_pages.local_number(v, law)))
+        sym = re.escape(flat(law["fmt"]["symbol"]))
+        return (re.search(rf"(?<![\d.,٫٬]){num}\s*{sym}", hay) is not None
+                or re.search(rf"{sym}\s*{num}(?![\d.,٫٬%])", hay) is not None)
+    return False
 
 
 def has_number(text: str, value, law: dict) -> bool:
@@ -87,7 +102,6 @@ def fmt_problems(page, law: dict, path: str) -> list[str]:
       u=new Intl.NumberFormat(loc,{style:'currency',currency:cur,minimumFractionDigits:dec,maximumFractionDigits:Math.max(dec,4)}),n=new Intl.NumberFormat(loc,{maximumFractionDigits:2});
       return {minor:new Intl.NumberFormat('en',{style:'currency',currency:cur}).resolvedOptions().maximumFractionDigits,
         money:vals.map(v=>m.format(v)),unit:vals.map(v=>u.format(v)),num:vals.map(v=>n.format(v))}}""", [law["locale"], law["currency"], tool_pages.decimals(law), probe])
-    flat = lambda t: t.replace("\u00a0", " ").replace("\u202f", " ")  # noqa: E731
     out = []
     # More decimals than the currency has (JPY with 2) is wrong; fewer is a choice (TWD prices are whole dollars: decimals 0).
     if tool_pages.decimals(law) > got["minor"]:
@@ -104,7 +118,7 @@ def fmt_problems(page, law: dict, path: str) -> list[str]:
 
 
 def pdf_text(path: Path) -> str:
-    return subprocess.run(["pdftotext", "-layout", str(path), "-"], capture_output=True, text=True, timeout=60, check=True).stdout
+    return BIDI_MARKS.sub("", subprocess.run(["pdftotext", "-layout", str(path), "-"], capture_output=True, text=True, timeout=60, check=True).stdout).translate(LAM_ALEF)
 
 
 def docx_text(path: Path) -> str:
@@ -225,7 +239,7 @@ def office_text(path: Path, out: Path) -> str:
 
 
 def squash(text: str) -> str:
-    return re.sub(r"\s+", " ", text.replace(" ", " ").replace(" ", " ")).strip()
+    return re.sub(r"\s+", " ", BIDI_MARKS.sub("", text).replace(" ", " ").replace(" ", " ")).strip()
 
 
 def check_page(ctx, base: str, path: str, out: Path, shots: Path | None) -> list[str]:
@@ -346,7 +360,7 @@ def check_page(ctx, base: str, path: str, out: Path, shots: Path | None) -> list
     labels = cfg["law"]["ui"]
     if labels["est_no"] not in blank and labels["inv_no"] not in blank:
         problems.append("gate 2: the blank PDF has no number label, so it cannot be filled in")
-    if "0.00" in blank or "0,00" in blank:
+    if "0.00" in blank or "0,00" in blank or "٠٫٠٠" in blank:
         problems.append("gate 2: the blank PDF prints zero amounts")
     office = bool(soffice()) and path in OFFICE_PATHS
     if path in OFFICE_PATHS and not soffice():

@@ -1,0 +1,6557 @@
+{
+ "locale": "ro-RO",
+ "method": "Automated. Each checker model read the fetched source text on its own and did not see the other verdicts. No person reviewed these facts.",
+ "updated": "2026-12-06",
+ "checkers": [
+  "AGY/gemini-4-neon-high",
+  "Claude/claude-sonnet-5-5"
+ ],
+ "statements": {
+  "law-0ee79db48928": {
+   "type": "advice",
+   "kind": "law",
+   "claim": "estimate_word_html: Deviz: Descrie lucrările, prețurile unitare, excluderile și termenul de valabilitate al ofertei înainte de a începe lucrarea.",
+   "pages": [
+    "data/law/ro-RO.json#estimate_word_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction describing what to include in an estimate template before work begins."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on what to write in a quote; no law stated."
+    }
+   ]
+  },
+  "law-2f8f122ac36d": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "e_invoice: Începând cu 1 iulie 2024 în relația B2B și cu 1 ianuarie 2025 în relația B2C (indiferent dacă operatorii economici stabiliți în România sunt sau nu înregistrați în scopuri de TVA), facturile se transmit prin sistemul național RO e-Factura, accesibil prin Spațiul Privat Virtual (SPV). Acest formular creează fișiere PDF, Word și Excel în browser și nu trimite datele completate în formular prin rețea; emite factura fiscală oficială prin ANAF RO e-Factura (SPV).",
+   "pages": [
+    "data/law/ro-RO.json#e_invoice"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Pentru utilizarea și accesarea sistemului RO e-Factura,\noperatorii economici trebuie să fie înregistrați în Spațiul Privat\nVirtual (SPV).",
+     "note": "ANAF confirms 1 Jul 2024 B2B and 1 Jan 2025 B2C (VAT or non-VAT) via SPV; tool.js confirms local exports."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "sunt sau nu înregistraţi în scopuri de TVA",
+     "note": "B2B 1 July 2024 and B2C 1 Jan 2025 dates are in the source. VAT registration is irrelevant to the B2C duty."
+    }
+   ],
+   "source_url": "https://static.anaf.ro/static/10/Iasi/material_informativ_13-08-2024.pdf",
+   "also_sources": [
+    "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/9a01ba53d5b39a5318341dc0e088a7a015fe789f/src/static/assets/tool.js"
+   ],
+   "source_fetched": "2026-12-06",
+   "source_sha256": "c6b14c5b6814506cf8cf8f7fc796cd815d5467e7fda8ddf7ae95cddf24558e48"
+  },
+  "law-398206b2f092": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "tax_name: TVA",
+   "pages": [
+    "data/law/ro-RO.json#tax_name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "au fost modificate cotele de TVA.",
+     "note": "Source confirms the tax is called TVA."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Principalele modificări ale cotelor de TVA, reglementate prin Legea nr. 141/2025",
+     "note": "Source uses TVA as the name of the tax."
+    }
+   ],
+   "source_url": "https://static.anaf.ro/static/10/Anaf/AsistentaContribuabili_r/Cotele_de_TVA_09.2025.pdf",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "a2c1ed3324d7616497801d46537e804b26bc110b7a0d2991ae05b01a5cebe536"
+  },
+  "law-3d6048110a3b": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "retention: Registrele de contabilitate obligatorii și documentele justificative care stau la baza înregistrărilor în contabilitatea financiară se păstrează în arhivă timp de 5 ani, calculați de la data de 1 iulie a anului următor celui încheierii exercițiului financiar în care au fost întocmite.",
+   "pages": [
+    "data/law/ro-RO.json#retention"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "contabilitatea financiară se păstrează în arhiva timp de 5 ani calculaţi de la data de 1 iulie a anului\nurmător celui încheierii exerciţiului financiar în care au fost întocmite",
+     "note": "Source confirms 5-year archive retention from July 1 of the following year for mandatory registers and supporting documents."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Registrele de contabilitate obligatorii şi documentele justificative care stau la baza înregistrărilor în\ncontabilitatea financiară se păstrează în arhiva timp de 5 ani calculaţi de la data de 1 iulie a anului",
+     "note": "Source states 5 years from 1 July of the year after the financial year; the quote is cut at a line break."
+    }
+   ],
+   "source_url": "https://static.anaf.ro/static/10/Galati/Braila/ajfp_braila_comunicat82.pdf",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "6a591b0f7a63a04d1924f823d67a707e61426bbdc5d86c73c0f41c5b93b823c4"
+  },
+  "law-8f762ab2e630": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "required_fields: Factura cuprinde obligatoriu, printre altele, numărul de ordine, data emiterii, denumirea, adresa și codul de înregistrare în scopuri de TVA sau codul de identificare fiscală al furnizorului, precum și cota de taxă aplicată și suma taxei colectate exprimate în lei. Semnarea și ștampilarea facturilor nu constituie elemente obligatorii.",
+   "pages": [
+    "data/law/ro-RO.json#required_fields"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "indicarea cotei de taxă aplicate și a sumei taxei colectate, exprimate în lei,",
+     "note": "Source text lists all these mandatory invoice fields (a, b, d, j) and states signature/stamp are not mandatory."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Semnarea și ștampilarea facturilor nu constituie elemente obligatorii pe care trebuie să le conțină factura.",
+     "note": "Matches items a, b, d, j of the mandatory list; signing and stamping not mandatory."
+    }
+   ],
+   "source_url": "https://static.anaf.ro/static/10/Iasi/material_informativ_09-11-2021.pdf",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "2e8692fae2935b0c194c5a9b23c487ae37f31f5832a64dddc664ba3648201705"
+  },
+  "law-e364cd3750a8": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "tax_rate: Începând cu 1 august 2025, cota standard de TVA este de 21 %, iar cota redusă unică de TVA este de 11 %. Introduceți cota aplicabilă operațiunii dumneavoastră.",
+   "pages": [
+    "data/law/ro-RO.json#tax_rate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "aplicarea cotei reduse de TVA de 11%, pentru livrarea\nacestora fiind aplicabilă cota standard de TVA de 21%",
+     "note": "Noutăți confirms 21% standard and single 11% reduced VAT rate from 1 August 2025; last sentence is UI instruction."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Începând cu aceeași dată, respectiv 01 august 2025, cota standard se aplică asupra bazei de impozitare pentru operaţiunile impozabile care nu sunt scutite de taxă sau care nu sunt supuse cotei reduse, iar nivelul acesteia este 21%.",
+     "note": "Standard 21% and reduced 11% from 1 Aug 2025 confirmed; the instruction is plain guidance."
+    }
+   ],
+   "source_url": "https://static.anaf.ro/static/10/Anaf/AsistentaContribuabili_r/Cotele_de_TVA_09.2025.pdf",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "a2c1ed3324d7616497801d46537e804b26bc110b7a0d2991ae05b01a5cebe536"
+  },
+  "prose-012eff79ab73": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Exemplu: Revizuire suplimentară peste numărul inclus",
+   "pages": [
+    "ro-freelancer-invoice#line_items.items[7].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example heading for an extra revision with no stated amount or rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example heading; no rule or amount stated."
+    }
+   ]
+  },
+  "prose-01e0a334da8a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Avans în %",
+   "pages": [
+    "data/law/ro-RO.json#ui.fields.depositPct"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for deposit percentage; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-0210e868ab3a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ce informații verifici în rezumatul de plată PFA",
+   "pages": [
+    "ro-freelancer-invoice#must_show.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading describing what to check on the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading telling reader what to check; no rule stated."
+    }
+   ]
+  },
+  "prose-0335da37077b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Adaugă articol",
+   "pages": [
+    "data/law/ro-RO.json#ui.buttons.add"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "UI button label to add a line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: 'Add item'. Button text."
+    }
+   ]
+  },
+  "prose-040a1f56f629": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Denumire sau nume",
+   "pages": [
+    "data/law/ro-RO.json#ui.fields.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for company or personal name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: 'Name or title'."
+    }
+   ]
+  },
+  "prose-040aa23b85c3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Draft de factură și rezumat de plată | InvoiceSnap",
+   "pages": [
+    "ro-invoice-generator#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title describing the draft invoice and payment summary tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title."
+    }
+   ]
+  },
+  "prose-0503856b5d2c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "CUI / CIF (și statut TVA)",
+   "pages": [
+    "ro-freelancer-invoice#form.labels.bizId"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label naming tax ID and VAT status without stating a rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-05b8827303e8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Proiect",
+   "pages": [
+    "data/law/ro-RO.json#ui.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for project."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-075d211e5fa6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Lucrări neincluse: Listează evacuarea molozului, reparațiile ascunse sau montajul aparatelor necuprinse în ofertă.",
+   "pages": [
+    "ro-contractor-estimate#must_show[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction telling the reader to list excluded works in the quote."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field description and instruction."
+    }
+   ]
+  },
+  "prose-075da854f1bd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "PDF gol",
+   "pages": [
+    "data/law/ro-RO.json#ui.buttons.blank"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "UI option label for a blank PDF."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: 'Blank PDF'. Button text."
+    }
+   ]
+  },
+  "prose-07801ba3fb19": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Analiză cash-flow și structură bugetară trimestrială",
+   "pages": [
+    "ro-freelancer-invoice#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample line item stating no law or authority requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample; invented service description."
+    }
+   ]
+  },
+  "prose-08047543c32a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Exemplu: Onorariu fix pe proiect",
+   "pages": [
+    "ro-freelancer-invoice#line_items.items[5].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example heading for a fixed project fee with no stated amount or rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example heading; no rule or amount stated."
+    }
+   ]
+  },
+  "prose-08c60eb56462": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "European Commission: 2026 Romania eInvoicing Country Sheet",
+   "pages": [
+    "ro-contractor-estimate#source.law-ro-RO-6.name",
+    "ro-estimate-generator#source.law-ro-RO-6.name",
+    "ro-freelancer-invoice#source.law-ro-RO-6.name",
+    "ro-invoice-generator#source.law-ro-RO-6.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Title of a cited source stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only."
+    }
+   ]
+  },
+  "prose-08ccabfcb32c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Lucrări neprevăzute și modificări de deviz",
+   "pages": [
+    "ro-estimate-generator#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading about unforeseen work and estimate changes."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading only."
+    }
+   ]
+  },
+  "prose-0adc77c98d27": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Model draft de factură PFA și freelancer | InvoiceSnap",
+   "pages": [
+    "ro-freelancer-invoice#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title describing the draft invoice template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title; no claim."
+    }
+   ]
+  },
+  "prose-0b01b179d3c2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Aplicare vopsea lavabilă albă două straturi în living și dormitor",
+   "pages": [
+    "ro-contractor-estimate#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample line item stating no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional."
+    }
+   ]
+  },
+  "prose-0b5e9b356d05": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Utilitatea rubricii pentru activitatea independentă",
+   "pages": [
+    "ro-freelancer-invoice#must_show.why_label"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Column or section heading explaining field usefulness."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading about why a field is useful; no rule stated."
+    }
+   ]
+  },
+  "prose-0e8d0753eead": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Adaugă",
+   "pages": [
+    "data/law/ro-RO.json#ui.buttons.add_item"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "UI button label to add an entry."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: 'Add'. Button text."
+    }
+   ]
+  },
+  "prose-0eace593f615": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Bd. Modelului 45, Sector 2, București",
+   "pages": [
+    "ro-estimate-generator#form.sample.custAddr",
+    "ro-invoice-generator#form.sample.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo client address in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample address."
+    }
+   ]
+  },
+  "prose-0f39695b0968": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Str. Aviatorilor 18, Cluj-Napoca",
+   "pages": [
+    "ro-freelancer-invoice#form.sample.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional street address in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample; fictional address."
+    }
+   ]
+  },
+  "prose-10721c7d2ef5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ANAF DGRFP Iași: Factura și autofactura (Codul fiscal, art. 319)",
+   "pages": [
+    "ro-freelancer-invoice#source.law-ro-RO-2.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Title of a cited ANAF source; does not state a rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title, states no rule itself."
+    }
+   ]
+  },
+  "prose-11239872d178": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Total",
+   "pages": [
+    "data/law/ro-RO.json#ui.total_small"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the total amount field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field (Total); states no rule."
+    }
+   ]
+  },
+  "prose-113e90bee1b4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ANAF (OUG 89/2025)",
+   "pages": [
+    "ro-freelancer-invoice#source.law-ro-RO-5.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Short source citation label; does not state a rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only."
+    }
+   ]
+  },
+  "prose-120f6dde861c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Fișierul PDF nu poate afișa aceste caractere: {chars}. Folosește Word sau Excel.",
+   "pages": [
+    "data/law/ro-RO.json#ui.pdf_lost"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form UI warning about PDF character support and export instruction."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Tool message about PDF characters; tells reader to use Word or Excel."
+    }
+   ]
+  },
+  "prose-123d8a920a31": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ANAF DGRFP Iași: Utilizarea sistemului RO e-Factura",
+   "pages": [
+    "ro-contractor-estimate#source.law-ro-RO-4.name",
+    "ro-estimate-generator#source.law-ro-RO-4.name",
+    "ro-freelancer-invoice#source.law-ro-RO-4.name",
+    "ro-invoice-generator#source.law-ro-RO-4.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited ANAF source title naming RO e-Factura without stating a rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title, states no rule itself."
+    }
+   ]
+  },
+  "prose-1249adbe0874": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Penalitățile de întârziere se aplică conform contractului de prestări servicii.",
+   "pages": [
+    "ro-freelancer-invoice#form.sample.lateFee"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional late-penalty clause in form sample, states no law."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample text; fictional demo content, no rule stated."
+    }
+   ]
+  },
+  "prose-12b2b631bbd5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Datele PFA sau firmei: Notează denumirea completă, sediul și codul CUI/CIF ca departamentul financiar să verifice rapid identitatea.",
+   "pages": [
+    "ro-freelancer-invoice#must_show[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on filling entity details and why the field helps."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on what to write; no rule stated."
+    }
+   ]
+  },
+  "prose-133145d95c3a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ANAF (Legea 82/1991)",
+   "pages": [
+    "ro-contractor-estimate#source.law-ro-RO-3.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Short cited source label stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source name, no rule."
+    }
+   ]
+  },
+  "prose-138711eacdd1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Audit campanii de promovare online și plan editorial",
+   "pages": [
+    "ro-freelancer-invoice#example.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample line item stating no law or authority requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample; invented demo text."
+    }
+   ]
+  },
+  "prose-13f0aae30391": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Al doilea exemplu fictiv: consultanță de marketing digital",
+   "pages": [
+    "ro-freelancer-invoice#example.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading introducing a fictional marketing consulting example on the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading introducing a fictional example."
+    }
+   ]
+  },
+  "prose-15aa4ce43c3f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "TVA",
+   "pages": [
+    "data/law/ro-RO.json#ui.taxLine"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for VAT; states no tax rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-15c8dbcdaa3f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Întocmește un deviz online",
+   "pages": [
+    "ro-estimate-generator#link_text"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading describing the online estimate tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction/heading."
+    }
+   ]
+  },
+  "prose-161d36c78aec": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Sesiuni de consultanță fiscală și financiară aplicată",
+   "pages": [
+    "ro-freelancer-invoice#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample line item stating no law or authority requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample; invented service description."
+    }
+   ]
+  },
+  "prose-16d34bfd5e9f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "DEVIZ PENTRU",
+   "pages": [
+    "data/law/ro-RO.json#ui.prepared_for"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form heading label for estimate recipient."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-1824cafdffac": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Manoperă și materiale",
+   "pages": [
+    "data/law/ro-RO.json#ui.fieldsets.lines"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form section label for labor and materials; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming an option."
+    }
+   ]
+  },
+  "prose-19b587799b89": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Exemplu: Taxă de livrare în regim de urgență",
+   "pages": [
+    "ro-freelancer-invoice#line_items.items[6].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example heading for a rush delivery fee with no stated amount or rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example heading; no rule or amount stated."
+    }
+   ]
+  },
+  "prose-1b228eb67fcc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Valori inventate exclusiv pentru a ilustra calculul unui alt tip de deviz de șantier.",
+   "pages": [
+    "ro-contractor-estimate#example.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Disclaimer describing fictional example values on the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Says sample values are invented."
+    }
+   ]
+  },
+  "prose-1bb5babc580a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "CUI RO00000000",
+   "pages": [
+    "ro-contractor-estimate#form.sample.bizId"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample tax ID stating no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional."
+    }
+   ]
+  },
+  "prose-1c038182e436": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Întocmește un deviz de construcții și renovări în RON și descarcă PDF, Word sau Excel din browser.",
+   "pages": [
+    "ro-contractor-estimate#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes the browser tool and download formats without stating any legal, tax, or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes what the tool does; no law, rate or amount."
+    }
+   ]
+  },
+  "prose-1c8265e1e21b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Întocmește un draft de factură și rezumat de plată în RON și descarcă PDF, Word sau Excel din browser.",
+   "pages": [
+    "ro-invoice-generator#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes the draft invoice and payment summary tool and browser export options."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes what the tool does; no law, rate or amount."
+    }
+   ]
+  },
+  "prose-1e0ce28bcb3f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Notează distinct manopera, materialele cumpărate de beneficiar, excluderile și condițiile în care se actualizează prețul.",
+   "pages": [
+    "ro-contractor-estimate#must_show.intro"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on what details to note separately in the estimate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on what to note."
+    }
+   ]
+  },
+  "prose-1eee71660bef": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Data devizului",
+   "pages": [
+    "data/law/ro-RO.json#ui.est_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for estimate date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: 'Estimate date'."
+    }
+   ]
+  },
+  "prose-2199ae2d2d1c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "După finalizarea unei lucrări sau a unei etape, adună într-un singur tabel articolele livrate, cantitățile, tarifele unitare și avansul încasat deja. Trimite acest rezumat clientului sau contabilului pentru confirmarea cifrelor înainte de a emite factura fiscală oficială. Completează contul IBAN, termenul convenit și eventualele observații de recepție.",
+   "pages": [
+    "ro-invoice-generator#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Imperative instructions on compiling and sending a draft payment summary."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions to the reader, no legal claim."
+    }
+   ]
+  },
+  "prose-22140d235245": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Firma sau PFA-ul tău",
+   "pages": [
+    "data/law/ro-RO.json#ui.your_biz"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the sender's company or PFA field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field (Your company or sole proprietor); states no rule."
+    }
+   ]
+  },
+  "prose-231cd17805b7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "InvoiceSnap export code",
+   "pages": [
+    "ro-contractor-estimate#source.product-browser-exports-wave3.short",
+    "ro-estimate-generator#source.product-browser-exports-wave3.short",
+    "ro-freelancer-invoice#source.product-browser-exports-wave3.short",
+    "ro-invoice-generator#source.product-browser-exports-wave3.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Title of a cited source stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only."
+    }
+   ]
+  },
+  "prose-23dee26ca9c6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Formularul conține date demonstrative. Înlocuiește-le cu datele lucrării tale.",
+   "pages": [
+    "data/law/ro-RO.json#ui.sample_hint"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes demo data in the form and instructs user to replace it."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Says form has demo data; instructs to replace it. No rule stated."
+    }
+   ]
+  },
+  "prose-24ce5ddbe034": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Exemplu: Evacuare moloz și transport la rampă",
+   "pages": [
+    "ro-contractor-estimate#line_items.items[7].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Illustrative example item label for debris removal and transport."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example item label; no claim."
+    }
+   ]
+  },
+  "prose-2565daa257a5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Menționează lucrările și materialele excluse din preț.",
+   "pages": [
+    "ro-estimate-generator#form.sample.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form placeholder instructing user to list excluded works and materials."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample placeholder."
+    }
+   ]
+  },
+  "prose-26cedb52bf07": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ANAF DGRFP Galați: Termenul de transmitere în RO e-Factura (OUG nr. 89/2025)",
+   "pages": [
+    "ro-freelancer-invoice#source.law-ro-RO-5.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Title of a cited ANAF source; does not state a rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title, states no rule or deadline itself."
+    }
+   ]
+  },
+  "prose-278446bba1f7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Materiale și cheltuieli",
+   "pages": [
+    "data/law/ro-RO.json#ui.parts_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form section label for materials and expenses."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-2a71a9570b0c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Adăugat",
+   "pages": [
+    "data/law/ro-RO.json#ui.added"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Single-word form label."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: 'Added'. No rule or fact."
+    }
+   ]
+  },
+  "prose-2b54e44284dd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "2024-08-13",
+   "pages": [
+    "ro-contractor-estimate#source.law-ro-RO-4.page_date",
+    "ro-estimate-generator#source.law-ro-RO-4.page_date",
+    "ro-freelancer-invoice#source.law-ro-RO-4.page_date",
+    "ro-invoice-generator#source.law-ro-RO-4.page_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source citation metadata stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source name line, a date only; states no rule."
+    }
+   ]
+  },
+  "prose-2c1a5a8cf9ef": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Adresă sediu",
+   "pages": [
+    "data/law/ro-RO.json#ui.fields.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for registered business address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: 'Registered office address'."
+    }
+   ]
+  },
+  "prose-2c24baf11d87": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Cantitate",
+   "pages": [
+    "data/law/ro-RO.json#ui.qty"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form column label for quantity."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-2cb32ed8f68f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Montaj și racordare vas WC pe pardoseală",
+   "pages": [
+    "ro-contractor-estimate#example.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Demo form sample line describing fictional toilet installation work."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented demo text."
+    }
+   ]
+  },
+  "prose-2ef7bcd021e8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Deviz și ofertă de preț",
+   "pages": [
+    "ro-estimate-generator#crumb"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Label describing the estimate and quote page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading only."
+    }
+   ]
+  },
+  "prose-2f76f7950ef8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Valabilitate ofertă (zile)",
+   "pages": [
+    "data/law/ro-RO.json#ui.fields.validDays"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for quote validity days; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-2fbd739812fa": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Termen de plată (zile)",
+   "pages": [
+    "data/law/ro-RO.json#ui.fields.dueDays"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for payment term in days; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-316b5093aff5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "TVA, arhivare și sistemul RO e-Factura",
+   "pages": [
+    "ro-contractor-estimate#rules.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading listing page topics without stating any rule or requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading; no rule stated."
+    }
+   ]
+  },
+  "prose-32623f85b6df": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "RenovareCompletă București: Prețuri manoperă renovări",
+   "pages": [
+    "ro-contractor-estimate#source.prices-ro-RO-contractor.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title, no rule."
+    }
+   ]
+  },
+  "prose-3273b1293186": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "De ce contează pe șantier",
+   "pages": [
+    "ro-contractor-estimate#must_show.why_label"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading introducing why an estimate detail is useful on site."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading; states no rule or amount."
+    }
+   ]
+  },
+  "prose-3284e3012522": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Rapoartele finale și materialele livrate pot fi utilizate de client după achitarea integrală.",
+   "pages": [
+    "ro-freelancer-invoice#form.sample.rights"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional delivery usage note in form sample, states no law."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample contract text; no law stated."
+    }
+   ]
+  },
+  "prose-334a2905517c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Cifre inventate doar pentru a exemplifica un rezumat lunar de servicii independente.",
+   "pages": [
+    "ro-freelancer-invoice#example.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Disclaimer describing the demo numbers on the page as fictional."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Says the figures are invented; no rule."
+    }
+   ]
+  },
+  "prose-35723d571bf1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "CĂTRE",
+   "pages": [
+    "data/law/ro-RO.json#ui.bill_to"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form section label for recipient."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: 'TO'. Names a field."
+    }
+   ]
+  },
+  "prose-3c311b51c4ad": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Aplică la",
+   "pages": [
+    "data/law/ro-RO.json#ui.fields.taxOn"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for apply-to selector; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-3c58e5b76783": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Întocmește un deviz sau o ofertă de preț | InvoiceSnap",
+   "pages": [
+    "ro-estimate-generator#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title describing the estimate generator."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title describing the tool."
+    }
+   ]
+  },
+  "prose-3c7538a83692": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Sunt intervalele din tabel tariful pe care trebuie să îl cer? Nu. Ele redau valorile publicate de sursa citată. Calculează propriul preț adăugând materialele, transportul, dificultatea lucrării și cota de TVA aplicabilă.",
+   "pages": [
+    "ro-contractor-estimate#faq[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Clarifies the page table is not mandatory and instructs how to price."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Explains the table and instructs the reader; no rule stated."
+    }
+   ]
+  },
+  "prose-3cd430fca5f6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Exemplu: Protejare suprafețe și curățenie la final",
+   "pages": [
+    "ro-contractor-estimate#line_items.items[8].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Illustrative example item label for surface protection and final cleaning."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example item label; no claim."
+    }
+   ]
+  },
+  "prose-3e0df28d465d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Data prestării",
+   "pages": [
+    "data/law/ro-RO.json#ui.service_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for date of service; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-3eda7b845707": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Câmpurile principale sunt completate.",
+   "pages": [
+    "data/law/ro-RO.json#ui.complete"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form status message stating main fields are completed."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: status message about form completion. No law or rule."
+    }
+   ]
+  },
+  "prose-3f11e3af927e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Nr. draft",
+   "pages": [
+    "data/law/ro-RO.json#ui.inv_no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for draft number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-40a0db815149": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Draft de factură PFA și freelancer",
+   "pages": [
+    "ro-freelancer-invoice#link_text"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Short heading describing the PFA and freelancer invoice draft."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading only."
+    }
+   ]
+  },
+  "prose-415668fc5759": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ANAF DGRFP Galați: Arhivarea documentelor (Legea nr. 82/1991 / Legea nr. 36/2023)",
+   "pages": [
+    "ro-contractor-estimate#source.law-ro-RO-3.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited ANAF source title naming archiving laws without stating a rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title, states no rule itself."
+    }
+   ]
+  },
+  "prose-4373dd6452fa": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Lipsesc date",
+   "pages": [
+    "data/law/ro-RO.json#ui.missing"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form UI label indicating missing data."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for missing data message."
+    }
+   ]
+  },
+  "prose-4432c927c4f4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Atelier Digital Exemplu SRL",
+   "pages": [
+    "ro-freelancer-invoice#form.sample.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional client company name in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample; fictional company."
+    }
+   ]
+  },
+  "prose-45d77b75b895": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Drepturi și penalități: Reia pe scurt clauzele deja semnate privind transferul drepturilor și eventualele penalități.",
+   "pages": [
+    "ro-freelancer-invoice#must_show[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to summarize already signed rights and penalty clauses."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to restate signed clauses."
+    }
+   ]
+  },
+  "prose-478984d10e6c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Deviz construcții",
+   "pages": [
+    "ro-contractor-estimate#crumb"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form or document title with no factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label or heading."
+    }
+   ]
+  },
+  "prose-47bee633e828": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Data scadenței",
+   "pages": [
+    "data/law/ro-RO.json#ui.due_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for due date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: 'Due date'."
+    }
+   ]
+  },
+  "prose-484a2a36754b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Document orientativ pentru verificarea cantităților și sumelor înainte de facturare.",
+   "pages": [
+    "ro-invoice-generator#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample text with no legal, state, or authority requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample text; fiction."
+    }
+   ]
+  },
+  "prose-486228ee8869": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Servicii",
+   "pages": [
+    "data/law/ro-RO.json#ui.fieldsets.lines_plain"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form section label for services; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming an option."
+    }
+   ]
+  },
+  "prose-49a0646f409d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Impozabil",
+   "pages": [
+    "data/law/ro-RO.json#ui.taxed"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label indicating a taxable field, stating no legal or tax rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field (Taxable); states no rule."
+    }
+   ]
+  },
+  "prose-49afc9f39cb4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Lucrări incluse",
+   "pages": [
+    "data/law/ro-RO.json#ui.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for included works; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-4b182edc8b0f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Adresa lucrării: Specifică imobilul, etajul și încăperile vizate de ofertă.",
+   "pages": [
+    "ro-contractor-estimate#must_show[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field instruction telling the reader what address details to specify."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field description."
+    }
+   ]
+  },
+  "prose-4b7aaf923662": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Toate articolele",
+   "pages": [
+    "data/law/ro-RO.json#ui.fields.taxOn_all"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form option label for all items; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-4c2e98bed8c6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Lucrări neincluse",
+   "pages": [
+    "data/law/ro-RO.json#ui.fields.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for excluded work."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: 'Work not included'."
+    }
+   ]
+  },
+  "prose-5096a4a5aa04": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Client Exemplu SRL",
+   "pages": [
+    "ro-invoice-generator#form.sample.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo client name in a form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional client."
+    }
+   ]
+  },
+  "prose-514a4702d9ff": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Draft de factură și rezumat de plată",
+   "pages": [
+    "ro-invoice-generator#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading naming the form and page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-51d7cf17eb0c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ANAF: Modificările cotelor de TVA prin Legea nr. 141/2025",
+   "pages": [
+    "ro-contractor-estimate#source.law-ro-RO-1.name",
+    "ro-estimate-generator#source.law-ro-RO-1.name",
+    "ro-freelancer-invoice#source.law-ro-RO-1.name",
+    "ro-invoice-generator#source.law-ro-RO-1.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited ANAF source title naming a topic without stating a rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title, states no rule itself."
+    }
+   ]
+  },
+  "prose-53750bb152a4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Cum procedez dacă nu aplic TVA? Lasă câmpul Cotă TVA gol.",
+   "pages": [
+    "ro-freelancer-invoice#faq[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form instruction telling the user to leave the VAT rate field blank if not applying VAT."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form instruction: leave the VAT field empty; no rule stated."
+    }
+   ]
+  },
+  "prose-540d09fdd074": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Avans la confirmarea ofertei și diferența la recepția lucrării.",
+   "pages": [
+    "ro-estimate-generator#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Demo payment terms text stating no legal or authority requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample demo text; no rule stated."
+    }
+   ]
+  },
+  "prose-56272d874512": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Denumire firmă sau PFA",
+   "pages": [
+    "data/law/ro-RO.json#ui.fields.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for company or PFA name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: 'Company or sole proprietor name'."
+    }
+   ]
+  },
+  "prose-569ea5bfc9aa": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Golește formularul",
+   "pages": [
+    "data/law/ro-RO.json#ui.buttons.clear"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "UI button label to clear the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: 'Clear the form'. Button text."
+    }
+   ]
+  },
+  "prose-5712f0cbe208": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "materiale",
+   "pages": [
+    "data/law/ro-RO.json#ui.parts_short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for materials."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-57ba62147a8c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Al doilea exemplu fictiv: renovare parțială baie",
+   "pages": [
+    "ro-contractor-estimate#example.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading introducing a fictitious bathroom renovation example on the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading for a fictional example."
+    }
+   ]
+  },
+  "prose-58d656834c76": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "În România, operatorii economici stabiliți în țară au obligația transmiterii facturilor prin sistemul național RO e-Factura, accesibil prin Spațiul Privat Virtual (SPV), atât în relația B2B (începând cu 1 iulie 2024), cât și în relația B2C (începând cu 1 ianuarie 2025).",
+   "pages": [
+    "ro-invoice-generator#body[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "începând cu data de 01 iulie 2024,\nemitenții facturilor electronice au obligația de transmitere a\nacestora către destinatari utilizând sistemul național privind\nfactura electronică RO e-Factura",
+     "note": "Confirmed: SPV access required; mandatory transmission starts 1 July 2024 (B2B) and 1 January 2025 (B2C)."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Incepând cu data de 1 ianuarie 2025, operatorii economici - persoane impozabile stabilite în România, indiferent dacă sunt sau nu înregistraţi în scopuri de TVA conform art. 316 din Codul fiscal,",
+     "note": "B2C obligation from 1 Jan 2025 and B2B from 1 Jul 2024 are stated; SPV access is required. Quote covers only the B2C part."
+    }
+   ],
+   "source_url": "https://static.anaf.ro/static/10/Iasi/material_informativ_13-08-2024.pdf",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "c6b14c5b6814506cf8cf8f7fc796cd815d5467e7fda8ddf7ae95cddf24558e48"
+  },
+  "prose-5941695a5b63": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "renovarecompleta.ro",
+   "pages": [
+    "ro-contractor-estimate#source.prices-ro-RO-contractor.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source domain name stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source name, no rule."
+    }
+   ]
+  },
+  "prose-5b4410273a6f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Total rezumat",
+   "pages": [
+    "ro-freelancer-invoice#example.total_label"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label indicating the summary total."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page label for a total; no rule stated."
+    }
+   ]
+  },
+  "prose-5b52ddc79785": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ANAF (RO e-Factura)",
+   "pages": [
+    "ro-contractor-estimate#source.law-ro-RO-4.short",
+    "ro-estimate-generator#source.law-ro-RO-4.short",
+    "ro-freelancer-invoice#source.law-ro-RO-4.short",
+    "ro-invoice-generator#source.law-ro-RO-4.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Short cited source label stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only; states no rule."
+    }
+   ]
+  },
+  "prose-5e46534a2b3d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Client Exemplu",
+   "pages": [
+    "ro-estimate-generator#form.sample.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo client name in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample name."
+    }
+   ]
+  },
+  "prose-5f1345e3b696": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "2021-11-03",
+   "pages": [
+    "ro-freelancer-invoice#source.law-ro-RO-2.page_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source date entry; does not state a rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source date only."
+    }
+   ]
+  },
+  "prose-5f27842f30a6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Str. Exemplului 12, Sector 3, București",
+   "pages": [
+    "ro-estimate-generator#form.sample.bizAddr",
+    "ro-invoice-generator#form.sample.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo street address in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample address."
+    }
+   ]
+  },
+  "prose-5fbf328b295e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Rezumat orientativ de lucru pentru confirmarea livrabilelor.",
+   "pages": [
+    "ro-freelancer-invoice#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample text with no legal, tax, or authority requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample text; fiction."
+    }
+   ]
+  },
+  "prose-5ff7819310b4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Adresa lucrării, dacă diferă",
+   "pages": [
+    "data/law/ro-RO.json#ui.fields.siteAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for work site address; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-61b25cdcdc49": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Cum afișez un avans încasat înainte de livrarea finală? Introdu suma primită în câmpul Avans deja încasat. Formularul scade automat avansul din total și afișează soldul de plată.",
+   "pages": [
+    "ro-freelancer-invoice#faq[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "FAQ instruction explaining how to enter an advance payment and how the form calculates the balance."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Explains how the form field works; no legal claim."
+    }
+   ]
+  },
+  "prose-6573e64b8510": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Termeni",
+   "pages": [
+    "data/law/ro-RO.json#ui.fieldsets.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form section label for terms; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-667eca571d07": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Elena Popescu PFA — Consultanță",
+   "pages": [
+    "ro-freelancer-invoice#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional seller name in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample; fictional name."
+    }
+   ]
+  },
+  "prose-67e77a3abf1e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "TaxDome România: Costul serviciilor de contabilitate și consultanță fiscală (2026)",
+   "pages": [
+    "ro-freelancer-invoice#source.prices-ro-RO-freelancer.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title; states no rule."
+    }
+   ]
+  },
+  "prose-697cee635dbb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Apasă Adaugă pentru a introduce linia în formular. Intervalele provin din sursa indicată pe rând; înainte de a stabili tariful tău, verifică materialele, transportul, suprafața și cota de TVA.",
+   "pages": [
+    "ro-contractor-estimate#line_items.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form usage instructions and page description with no factual rule or rate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on using the form; says where ranges come from."
+    }
+   ]
+  },
+  "prose-6a09e07887b2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Modalitate de plată",
+   "pages": [
+    "data/law/ro-RO.json#ui.pay_by"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for payment method; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-6a6963682591": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "DEVIZ",
+   "pages": [
+    "data/law/ro-RO.json#ui.title_estimate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form document label for estimate; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a document title."
+    }
+   ]
+  },
+  "prose-6a7c4a487c7b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Exemplu: Adeziv flexibil și chit de rosturi",
+   "pages": [
+    "ro-contractor-estimate#line_items.items[6].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Illustrative example item label for adhesive and grout."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example item label; no claim."
+    }
+   ]
+  },
+  "prose-6d4ba57493b5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Data emiterii",
+   "pages": [
+    "data/law/ro-RO.json#ui.inv_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for issue date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-6df0ccfe065e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "DRAFT DE FACTURĂ",
+   "pages": [
+    "data/law/ro-RO.json#ui.title_invoice"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form document label for invoice draft; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a document title."
+    }
+   ]
+  },
+  "prose-6e1b39a44548": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Total deviz",
+   "pages": [
+    "data/law/ro-RO.json#ui.estimate_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for estimate total."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: 'Estimate total'."
+    }
+   ]
+  },
+  "prose-708d965b73a6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Subtotal manoperă",
+   "pages": [
+    "ro-contractor-estimate#example.total_label"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Table or form label for labor subtotal with no amount or rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Table label; no claim."
+    }
+   ]
+  },
+  "prose-7448037291fe": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Furnizor",
+   "pages": [
+    "data/law/ro-RO.json#ui.fieldsets.business"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for supplier; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-75e994d0eeaa": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "numărul documentului",
+   "pages": [
+    "data/law/ro-RO.json#ui.required.no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for document number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-76a2a8a673b9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Operațiuni de renovare și intervale orientative din sursă",
+   "pages": [
+    "ro-contractor-estimate#line_items.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading describing a page section of indicative renovation ranges."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading; no figures stated."
+    }
+   ]
+  },
+  "prose-7878b00aaaeb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Model draft de factură pentru PFA și freelanceri",
+   "pages": [
+    "ro-freelancer-invoice#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page heading describing the draft invoice template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page heading; no claim."
+    }
+   ]
+  },
+  "prose-789475d21d46": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Întocmește un rezumat de plată pentru consultanță, marketing, contabilitate sau proiecte independente, cu rubrici pentru proiect, avans și drepturi. Formularul creează fișiere PDF, Word și Excel în browser și nu trimite datele completate în formular prin rețea; depune factura fiscală oficială în ANAF RO e-Factura (SPV).",
+   "pages": [
+    "ro-freelancer-invoice#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "One document model feeds the live paper, PDF, Word and Excel. No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "tool.js confirms freelance fields and local PDF/Word/Excel export with no form data sent; ANAF confirms RO e-Factura (SPV)."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "The form fact is confirmed by the tool.js header. The rest is an instruction."
+    }
+   ],
+   "source_url": "https://static.anaf.ro/static/10/Iasi/material_informativ_13-08-2024.pdf",
+   "also_sources": [
+    "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/9a01ba53d5b39a5318341dc0e088a7a015fe789f/src/static/assets/tool.js"
+   ],
+   "source_fetched": "2026-12-06",
+   "source_sha256": "c6b14c5b6814506cf8cf8f7fc796cd815d5467e7fda8ddf7ae95cddf24558e48"
+  },
+  "prose-7bd6eeab3a4d": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Formularul creează fișiere PDF, Word și Excel în browser și nu trimite datele completate în formular prin rețea. Emite factura fiscală finală în programul tău de facturare conectat la ANAF RO e-Factura (SPV).",
+   "pages": [
+    "ro-invoice-generator#body[6]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "One document model feeds the live paper, PDF, Word and Excel. No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "tool.js confirms browser PDF/Word/Excel export without sending form data; ANAF confirms RO e-Factura submission via SPV."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "The form fact is confirmed. The invoicing-software advice is an instruction, not a checkable fact."
+    }
+   ],
+   "source_url": "https://static.anaf.ro/static/10/Iasi/material_informativ_13-08-2024.pdf",
+   "also_sources": [
+    "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/9a01ba53d5b39a5318341dc0e088a7a015fe789f/src/static/assets/tool.js"
+   ],
+   "source_fetched": "2026-12-06",
+   "source_sha256": "c6b14c5b6814506cf8cf8f7fc796cd815d5467e7fda8ddf7ae95cddf24558e48"
+  },
+  "prose-7dc417361dd8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Transfer bancar, IBAN RO00XXXX0000000000000000",
+   "pages": [
+    "ro-freelancer-invoice#form.sample.pay"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional payment method and IBAN in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample; placeholder IBAN."
+    }
+   ]
+  },
+  "prose-7e8fc318ab86": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Formularul creează fișierele PDF, Word și Excel în browser și nu trimite datele completate în formular prin rețea. Dacă nu ai stabilit încă prețul lucrării, începe mai întâi cu oferta.",
+   "pages": [
+    "ro-invoice-generator#body[8]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "One document model feeds the live paper, PDF, Word and Excel. No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Form builds PDF, Word, and Excel client-side without sending form data; the second sentence is plain instruction."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "PDF, Word and Excel are built in the browser as Blobs, and the source says no form data goes over the network."
+    }
+   ],
+   "source_url": "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/9a01ba53d5b39a5318341dc0e088a7a015fe789f/src/static/assets/tool.js",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "f9c612745e56bcb8b670da900a777f709fce066e728351a04dbfdd500638e78a"
+  },
+  "prose-82314cf5c542": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Valabil până la",
+   "pages": [
+    "data/law/ro-RO.json#ui.valid_until"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the expiration or valid-until date field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field (Valid until); states no rule."
+    }
+   ]
+  },
+  "prose-829ba7bf2ab9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Denumire client",
+   "pages": [
+    "ro-freelancer-invoice#form.labels.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label naming the client name field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-82dafa9249b2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ce să clarifici în deviz înainte de începerea lucrării",
+   "pages": [
+    "ro-estimate-generator#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading introducing guidance for filling out an estimate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading only."
+    }
+   ]
+  },
+  "prose-8478d0bc51cc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Placare pardoseală baie cu gresie ceramică standard",
+   "pages": [
+    "ro-contractor-estimate#example.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Demo form sample line describing fictional bathroom floor tiling work."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented demo text."
+    }
+   ]
+  },
+  "prose-8807a4ec43a0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Deviz nr.",
+   "pages": [
+    "data/law/ro-RO.json#ui.est_no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for estimate number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: 'Estimate no.'."
+    }
+   ]
+  },
+  "prose-887f95ff1b2a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Sold de plată",
+   "pages": [
+    "data/law/ro-RO.json#ui.balance_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for balance due."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: 'Balance due'. Names a field."
+    }
+   ]
+  },
+  "prose-88a28ce9316e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Exemplu Lucrări SRL",
+   "pages": [
+    "ro-estimate-generator#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo company name in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample text."
+    }
+   ]
+  },
+  "prose-89ab01ae5183": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Livrabilele predate: Menționează rapoartele, campaniile, orele de consultanță sau luna aferentă abonamentului.",
+   "pages": [
+    "ro-freelancer-invoice#must_show[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on listing deliverables in the invoice form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on what to mention."
+    }
+   ]
+  },
+  "prose-8a881d3d9547": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Descrie lucrările incluse în acest deviz estimativ.",
+   "pages": [
+    "ro-estimate-generator#form.sample.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form placeholder instructing user to describe included works."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample placeholder."
+    }
+   ]
+  },
+  "prose-8acda4602c69": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ce fac dacă pe șantier descopăr lucrări ascunse neincluse în ofertă? Oprește operațiunea afectată, prezintă beneficiarului situația din teren și întocmește un deviz suplimentar pentru diferență. Continuă abia după aprobarea scrisă.",
+   "pages": [
+    "ro-contractor-estimate#faq[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Step-by-step instructions for handling hidden work via a supplementary estimate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Practical instructions; no law or amount stated."
+    }
+   ]
+  },
+  "prose-8ad10b2fc14e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "2026-02-17",
+   "pages": [
+    "ro-freelancer-invoice#source.prices-ro-RO-freelancer.page_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source date metadata stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source date only."
+    }
+   ]
+  },
+  "prose-8afad0f6e8a9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Adresă de facturare",
+   "pages": [
+    "data/law/ro-RO.json#ui.fields.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for billing address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: 'Billing address'."
+    }
+   ]
+  },
+  "prose-8d13b4a5df0d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Avans încasat",
+   "pages": [
+    "data/law/ro-RO.json#ui.fields.paid"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for deposit received; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-8d268b9fe6a5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Scadența și contul IBAN: Scrie termenul convenit prin contract și contul bancar în RON.",
+   "pages": [
+    "ro-freelancer-invoice#must_show[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on entering the agreed due date and IBAN."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on due date and IBAN."
+    }
+   ]
+  },
+  "prose-8ea2e9a638ad": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Întrebări frecvente despre draftul de factură PFA",
+   "pages": [
+    "ro-freelancer-invoice#faq_heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading introducing frequently asked questions about the page form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "FAQ heading; states no rule."
+    }
+   ]
+  },
+  "prose-8f0d0f0b2567": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "numele clientului",
+   "pages": [
+    "data/law/ro-RO.json#ui.required.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for client name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-8ff28c6e5226": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Înainte de a confirma un preț fix, gândește-te la zonele ascunse pe care nu le poți verifica dinainte: instalațiile din perete, șapa de sub gresie sau tencuiala degradată. Scrie în câmpul Lucrări neincluse ipotezele pe care te bazezi. Dacă apar lucrări suplimentare pe parcurs, întocmește un deviz separat și cere acordul scris înainte de execuție.",
+   "pages": [
+    "ro-estimate-generator#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions to check hidden areas, note exclusions, and get written approval."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on hidden work and written agreement; no law stated."
+    }
+   ]
+  },
+  "prose-93821bcdbfaa": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "CUI / CIF",
+   "pages": [
+    "data/law/ro-RO.json#ui.fields.bizId"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for tax ID code without stating any rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-938a3f2f723d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "proiectul",
+   "pages": [
+    "data/law/ro-RO.json#ui.required.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for project."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-9455393213a0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Model de deviz pentru construcții și renovări",
+   "pages": [
+    "ro-contractor-estimate#title",
+    "ro-contractor-estimate#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page heading describing the construction estimate template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title."
+    }
+   ]
+  },
+  "prose-945f5fed38df": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Descriere",
+   "pages": [
+    "data/law/ro-RO.json#ui.desc"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for description."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: 'Description'."
+    }
+   ]
+  },
+  "prose-948fe603f61d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Client",
+   "pages": [
+    "data/law/ro-RO.json#ui.fieldsets.customer"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for client; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-94cd4edf5bac": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Folosește butonul Adaugă pentru a transfera un articol în formular. Adaptează fiecare tarif la propriile costuri și experiență.",
+   "pages": [
+    "ro-freelancer-invoice#line_items.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Gives form usage instructions and advises adapting rates to personal costs and experience."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form usage instructions only."
+    }
+   ]
+  },
+  "prose-95e3dcc6e786": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Condiții de avans și lucrări suplimentare",
+   "pages": [
+    "ro-contractor-estimate#form.labels.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label naming advance and extra work terms with no rule stated."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-97380187a878": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tip",
+   "pages": [
+    "data/law/ro-RO.json#ui.kind"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for item or document type."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-982cd2bd764b": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Folosește această pagină pentru oferta de preț sau devizul estimativ; formularul creează fișiere PDF, Word și Excel în browser și nu trimite datele completate în formular prin rețea, iar factura oficială se emite prin ANAF RO e-Factura (SPV).",
+   "pages": [
+    "ro-estimate-generator#body[8]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "One document model feeds the live paper, PDF, Word and Excel. No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "tool.js confirms browser PDF/Word/Excel export with no network form data; ANAF confirms official invoices via RO e-Factura (SPV)."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "The source supports the no-network claim. The official invoice goes through RO e-Factura."
+    }
+   ],
+   "source_url": "https://static.anaf.ro/static/10/Iasi/material_informativ_13-08-2024.pdf",
+   "also_sources": [
+    "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/9a01ba53d5b39a5318341dc0e088a7a015fe789f/src/static/assets/tool.js"
+   ],
+   "source_fetched": "2026-12-06",
+   "source_sha256": "c6b14c5b6814506cf8cf8f7fc796cd815d5467e7fda8ddf7ae95cddf24558e48"
+  },
+  "prose-9881b4ae82bd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Când folosești un rezumat de plată sau draft de factură",
+   "pages": [
+    "ro-invoice-generator#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading introducing usage instructions."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-98c1eb4ee934": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Word",
+   "pages": [
+    "data/law/ro-RO.json#ui.buttons.docx"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "UI export format label for Word."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: file format name."
+    }
+   ]
+  },
+  "prose-996901dac5de": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Acceptat (nume și semnătură): ______________________ Data: ____________",
+   "pages": [
+    "data/law/ro-RO.json#ui.accept_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for acceptance signature and date fields."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for signature field."
+    }
+   ]
+  },
+  "prose-9b29eefc9403": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Draft factură PFA",
+   "pages": [
+    "ro-freelancer-invoice#crumb"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Short label describing the PFA draft invoice."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading only."
+    }
+   ]
+  },
+  "prose-9cb91386983e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Date păstrate pe dispozitivul tău",
+   "pages": [
+    "ro-invoice-generator#body[7]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes how the page stores user data locally."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-9cdb65a291d0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Manoperă",
+   "pages": [
+    "data/law/ro-RO.json#ui.labor_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for labor."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-9d98142364a4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Gletuire completă, reparații tencuială degradată, aparatajul electric, vopseaua și evacuarea mobilierului.",
+   "pages": [
+    "ro-contractor-estimate#form.sample.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample excluded works stating no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional."
+    }
+   ]
+  },
+  "prose-9f92ff4acc52": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Zugrăvire cu vopsea lavabilă albă în două camere, înlocuire prize pe poziții pregătite și montaj tablou electric.",
+   "pages": [
+    "ro-contractor-estimate#form.sample.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample scope of work stating no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional."
+    }
+   ]
+  },
+  "prose-a000b7a1e1f0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Andrei Exemplu",
+   "pages": [
+    "ro-contractor-estimate#form.sample.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample client name stating no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional."
+    }
+   ]
+  },
+  "prose-a01393269230": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Montaj baterie lavoar baie și verificare etanșeitate",
+   "pages": [
+    "ro-contractor-estimate#example.items[2].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Demo form sample line describing fictional faucet installation work."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented demo text."
+    }
+   ]
+  },
+  "prose-a06dd8e37ccb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Repere de verificat înainte de facturare",
+   "pages": [
+    "ro-freelancer-invoice#rules.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading introducing a checklist to review before invoicing; states no factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading; states no rule."
+    }
+   ]
+  },
+  "prose-a29c72e9cb6e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Cote de TVA și limitele exportului din browser",
+   "pages": [
+    "ro-estimate-generator#body[6]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading naming topics without stating any rate or rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading only; no rate stated."
+    }
+   ]
+  },
+  "prose-a54747d67229": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Scrie fiecare operațiune pe un rând separat, cu cantitate, unitate de măsură și preț unitar: metru pătrat, bucată, oră sau set. Separă manopera de materiale pentru ca beneficiarul să știe exact cine cumpără materialele și cât costă execuția. Notează valabilitatea ofertei, data estimată de începere și avansul cerut.",
+   "pages": [
+    "ro-estimate-generator#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on structuring line items, labor, materials, and quote details."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on how to write the quote; no legal claim."
+    }
+   ]
+  },
+  "prose-a55d53d55d2c": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Începând cu 1 august 2025, cota standard de TVA este de 21 %, iar cota redusă unică de TVA este de 11 %.",
+   "pages": [
+    "ro-estimate-generator#body[7]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Începând cu data de 1 august 2025, se aplică o\n                                       singură cotă redusă de TVA de 11%.",
+     "note": "Source confirms effective 1 August 2025 standard VAT is 21% and a single reduced VAT rate is 11%."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Începând cu data de 1 august 2025, se aplică o singură cotă redusă de TVA de 11%.",
+     "note": "Source gives 11% single reduced rate and 21% standard rate from 1 August 2025."
+    }
+   ],
+   "source_url": "https://static.anaf.ro/static/10/Anaf/AsistentaContribuabili_r/Cotele_de_TVA_09.2025.pdf",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "a2c1ed3324d7616497801d46537e804b26bc110b7a0d2991ae05b01a5cebe536"
+  },
+  "prose-a6a0d6bc02a2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Cont IBAN și modalitate de plată",
+   "pages": [
+    "ro-freelancer-invoice#form.labels.pay"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label naming IBAN and payment method without stating a rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-a8ca798428e1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Doar materiale",
+   "pages": [
+    "data/law/ro-RO.json#ui.fields.taxOn_parts"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form option label for materials only; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-ab01076bc97a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Amenajări Exemplu SRL",
+   "pages": [
+    "ro-contractor-estimate#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample company name stating no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional."
+    }
+   ]
+  },
+  "prose-adb4cc7a73ea": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Str. Teilor 24, ap. 11, Sector 3, București",
+   "pages": [
+    "ro-contractor-estimate#form.sample.siteAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample job site address stating no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional."
+    }
+   ]
+  },
+  "prose-aed1e54dcffd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Număr",
+   "pages": [
+    "data/law/ro-RO.json#ui.fields.no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for document number; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-af6c73729f65": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Pregătește un draft de factură PFA în RON și descarcă PDF, Word sau Excel din browser.",
+   "pages": [
+    "ro-freelancer-invoice#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes the PFA draft invoice tool and export formats without stating any legal or tax rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes what the tool does; no law, rate or amount."
+    }
+   ]
+  },
+  "prose-b0511d534074": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ANAF (Codul fiscal art. 319)",
+   "pages": [
+    "ro-freelancer-invoice#source.law-ro-RO-2.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Short source citation label; does not state a rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title citing an article, states no rule."
+    }
+   ]
+  },
+  "prose-b0f5184c7276": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "InvoiceSnap browser export implementation",
+   "pages": [
+    "ro-contractor-estimate#source.product-browser-exports-wave3.name",
+    "ro-estimate-generator#source.product-browser-exports-wave3.name",
+    "ro-freelancer-invoice#source.product-browser-exports-wave3.name",
+    "ro-invoice-generator#source.product-browser-exports-wave3.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Title of a cited source stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only."
+    }
+   ]
+  },
+  "prose-b1e2e7fc86fc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Lucrări de pregătire și montaj conform cerințelor",
+   "pages": [
+    "ro-estimate-generator#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Demo line-item text in form sample, states no rule or law."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item; no rule stated."
+    }
+   ]
+  },
+  "prose-b335b0da997e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Salvează fiecare versiune trimisă clientului cu dată și număr propriu, ca să poți urmări ușor diferențele dacă beneficiarul cere modificări de cantități sau finisaje. Sumele din formular sunt doar exemple de calcul; înlocuiește-le cu tarifele tale reale.",
+   "pages": [
+    "ro-estimate-generator#body[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Gives versioning instructions, explains why it helps, and notes that prefilled amounts are examples."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to save versions; amounts called examples. No legal or tax claim."
+    }
+   ]
+  },
+  "prose-b47c126a66fa": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ANAF (Legea 141/2025)",
+   "pages": [
+    "ro-contractor-estimate#source.law-ro-RO-1.short",
+    "ro-estimate-generator#source.law-ro-RO-1.short",
+    "ro-freelancer-invoice#source.law-ro-RO-1.short",
+    "ro-invoice-generator#source.law-ro-RO-1.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Short cited source label stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source name, no rule."
+    }
+   ]
+  },
+  "prose-b505ec744587": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Piese și accesorii înlocuite pe șantier",
+   "pages": [
+    "ro-invoice-generator#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo line-item description in a form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item."
+    }
+   ]
+  },
+  "prose-b60790d0b753": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Penalități de întârziere",
+   "pages": [
+    "data/law/ro-RO.json#ui.late_fee"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for late penalties; states no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-b61dd2c8cad9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "lucrările incluse",
+   "pages": [
+    "data/law/ro-RO.json#ui.required.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for included works."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-b88dd9e19e2b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Manoperă versus materiale: Separă execuția de achiziția materialelor, echipamentelor și transportului.",
+   "pages": [
+    "ro-contractor-estimate#must_show[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction advising the reader to separate labor from materials and transport."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field description and instruction."
+    }
+   ]
+  },
+  "prose-b9085c6da041": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "cel puțin un articol",
+   "pages": [
+    "data/law/ro-RO.json#ui.required.items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form validation label indicating at least one item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a required field."
+    }
+   ]
+  },
+  "prose-b90f30872b51": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Introduceți cota de TVA aplicabilă dacă adăugați TVA peste subtotal.",
+   "pages": [
+    "data/law/ro-RO.json#ui.tax_hint"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label instructing where to enter a VAT rate without stating any rule or specific rate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for the VAT rate field; states no rule."
+    }
+   ]
+  },
+  "prose-b995fce249ff": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "RO e-Factura și fișierele din browser",
+   "pages": [
+    "ro-invoice-generator#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading naming topics; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-bc10a4cc401d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Elimină acest rând",
+   "pages": [
+    "data/law/ro-RO.json#ui.remove"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label to remove a row."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Button label; instruction to remove a row."
+    }
+   ]
+  },
+  "prose-bc812bb05220": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Atelier online de aliniere cu echipa de vânzări",
+   "pages": [
+    "ro-freelancer-invoice#example.items[2].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample line item stating no law or authority requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample; invented demo text."
+    }
+   ]
+  },
+  "prose-bd4511eb0300": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Dacă ai primit un avans la semnarea devizului, scrie suma în câmpul Avans încasat. Formularul scade automat suma primită și afișează restul de plată. Valorile precompletate sunt pur demonstrative; introdu propriile prețuri și unități.",
+   "pages": [
+    "ro-invoice-generator#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Only gives form-filling instructions and describes automatic calculation and demo values."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form usage instructions and demo-value disclaimer; no law, rate, or authority claim."
+    }
+   ]
+  },
+  "prose-be1a6fae1a79": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "numele firmei sau PFA",
+   "pages": [
+    "data/law/ro-RO.json#ui.required.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for company or PFA name; states no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-be6701e8571b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Drepturi de utilizare",
+   "pages": [
+    "data/law/ro-RO.json#ui.rights"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label naming usage rights without stating a rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-c00730a1b4a6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Avans la acceptare",
+   "pages": [
+    "data/law/ro-RO.json#ui.deposit_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for deposit upon acceptance."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: 'Advance on acceptance'. Names a field."
+    }
+   ]
+  },
+  "prose-c13661e61188": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Audit financiar și optimizare procese T4",
+   "pages": [
+    "ro-freelancer-invoice#form.sample.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional service description in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item."
+    }
+   ]
+  },
+  "prose-c2fd2c2d8af7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "taxdome.com",
+   "pages": [
+    "ro-freelancer-invoice#source.prices-ro-RO-freelancer.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source domain name stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only, states no rule."
+    }
+   ]
+  },
+  "prose-c377e5654527": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Prezintă clar lucrările, cantitățile, prețul unitar și termenul de valabilitate înainte de execuție. Acest formular creează fișiere PDF, Word și Excel în browser și nu trimite datele completate în formular prin rețea; pentru factura fiscală oficială folosește ANAF RO e-Factura (SPV).",
+   "pages": [
+    "ro-estimate-generator#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "One document model feeds the live paper, PDF, Word and Excel. No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "tool.js confirms browser PDF/Word/Excel export with no form data sent; ANAF confirms official RO e-Factura via SPV."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Form output (PDF, Word, Excel) is built client-side. The source says no form data goes over the network."
+    }
+   ],
+   "source_url": "https://static.anaf.ro/static/10/Iasi/material_informativ_13-08-2024.pdf",
+   "also_sources": [
+    "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/9a01ba53d5b39a5318341dc0e088a7a015fe789f/src/static/assets/tool.js"
+   ],
+   "source_fetched": "2026-12-06",
+   "source_sha256": "c6b14c5b6814506cf8cf8f7fc796cd815d5467e7fda8ddf7ae95cddf24558e48"
+  },
+  "prose-c4a58ab6ea1b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Prețurile de manoperă sunt valabile pentru suport pregătit; lucrările suplimentare se ofertează separat.",
+   "pages": [
+    "ro-contractor-estimate#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample pricing note stating no legal or authority requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional."
+    }
+   ]
+  },
+  "prose-c721f385424b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Aliniază cu clientul datele de identificare, livrabilele și avansul înainte de emiterea documentului final.",
+   "pages": [
+    "ro-freelancer-invoice#must_show.intro"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Pure instruction telling the reader to align details with the client before issuing the document."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to align details with the client; no rule stated."
+    }
+   ]
+  },
+  "prose-c9c6ea5ed2da": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Întocmește un deviz sau o ofertă de preț",
+   "pages": [
+    "ro-estimate-generator#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page heading describing the tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading, instruction to the reader."
+    }
+   ]
+  },
+  "prose-ca324d841936": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Începere estimată",
+   "pages": [
+    "data/law/ro-RO.json#ui.start_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for estimated start date; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-ca6ec851a792": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Pregătirea ofertei și păstrarea versiunilor",
+   "pages": [
+    "ro-estimate-generator#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading about preparing quotes and keeping versions."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading only."
+    }
+   ]
+  },
+  "prose-cbff87704be7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Execuție lucrări conform devizului aprobat",
+   "pages": [
+    "ro-invoice-generator#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo line-item description in a form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item."
+    }
+   ]
+  },
+  "prose-cd596574aafd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Previzualizare document",
+   "pages": [
+    "data/law/ro-RO.json#ui.preview"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form UI label for document preview."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a preview area."
+    }
+   ]
+  },
+  "prose-cd712d04e693": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Valabilitate și avans: Indică numărul de zile cât menții prețul și procentul de avans la programarea echipei.",
+   "pages": [
+    "ro-contractor-estimate#must_show[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction telling the reader to indicate price validity and deposit percentage."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field description and instruction."
+    }
+   ]
+  },
+  "prose-ce73e6728d3a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Calea Dorobanților 30, Cluj-Napoca",
+   "pages": [
+    "ro-freelancer-invoice#form.sample.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional client address in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample; fictional address."
+    }
+   ]
+  },
+  "prose-d079443eac3a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Exemplu Servicii SRL",
+   "pages": [
+    "ro-invoice-generator#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo company name in a form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional name."
+    }
+   ]
+  },
+  "prose-d0d57b1e40df": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "2026-01-30",
+   "pages": [
+    "ro-freelancer-invoice#source.law-ro-RO-5.page_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source date entry; does not state a rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source date only."
+    }
+   ]
+  },
+  "prose-d2309732f3a9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Plătit deja",
+   "pages": [
+    "data/law/ro-RO.json#ui.paid_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for amount already paid."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-d2911607469e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Revizuire proceduri interne de evidență primară",
+   "pages": [
+    "ro-freelancer-invoice#form.sample.items[2].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample line item stating no law or authority requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample; invented service description."
+    }
+   ]
+  },
+  "prose-d29596ca8f87": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Creează un deviz sau o ofertă de preț în RON și descarcă PDF, Word sau Excel din browser.",
+   "pages": [
+    "ro-estimate-generator#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes the estimate/quote tool and available export formats; pure page description and instruction."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes what the tool does; no law, rate or amount."
+    }
+   ]
+  },
+  "prose-d31922508686": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Preț unitar",
+   "pages": [
+    "data/law/ro-RO.json#ui.price"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form column label for unit price."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-d37b3fe2d332": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Total de plată",
+   "pages": [
+    "data/law/ro-RO.json#ui.gross"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for total amount due; states no legal rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-d3fd6bf71c57": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Proiect sau contract",
+   "pages": [
+    "ro-freelancer-invoice#form.labels.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label naming project or contract without stating a rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-d47fa2e9808d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "2023-01-15",
+   "pages": [
+    "ro-contractor-estimate#source.law-ro-RO-3.page_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source date metadata stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source date label, no rule."
+    }
+   ]
+  },
+  "prose-d6577e95efba": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Subtotal",
+   "pages": [
+    "data/law/ro-RO.json#ui.net"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for subtotal."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-d9676ec4a8d8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Încă negociezi lucrarea? Întocmește mai întâi un deviz · Deschide modelul pentru PFA și freelanceri",
+   "pages": [
+    "ro-invoice-generator#body[9]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction and link to another template on the site."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Navigation prompt and link text."
+    }
+   ]
+  },
+  "prose-da2c51c3c80b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Str. Teilor 24, Sector 3, București",
+   "pages": [
+    "ro-contractor-estimate#form.sample.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample address stating no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional."
+    }
+   ]
+  },
+  "prose-da4c4002fc6b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Servicii de consultanță și contabilitate: repere din sursă",
+   "pages": [
+    "ro-freelancer-invoice#line_items.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading introducing source benchmarks without stating any figure or rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading for source references; states no rule."
+    }
+   ]
+  },
+  "prose-daefd9dbe89a": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "De ce folosește această pagină termenul draft de factură? Formularul creează fișiere PDF, Word și Excel în browser și nu trimite datele completate în formular prin rețea; pentru transmiterea oficială B2B și B2C folosește sistemul ANAF RO e-Factura prin Spațiul Privat Virtual (SPV).",
+   "pages": [
+    "ro-freelancer-invoice#faq[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "One document model feeds the live paper, PDF, Word and Excel. No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "tool.js confirms local PDF/Word/Excel export without sending form data; ANAF confirms B2B/B2C RO e-Factura via SPV."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "No-network fact confirmed. B2B and B2C duty to use RO e-Factura via SPV is in the ANAF text."
+    }
+   ],
+   "source_url": "https://static.anaf.ro/static/10/Iasi/material_informativ_13-08-2024.pdf",
+   "also_sources": [
+    "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/9a01ba53d5b39a5318341dc0e088a7a015fe789f/src/static/assets/tool.js"
+   ],
+   "source_fetched": "2026-12-06",
+   "source_sha256": "c6b14c5b6814506cf8cf8f7fc796cd815d5467e7fda8ddf7ae95cddf24558e48"
+  },
+  "prose-db423384a4c8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Înlocuire prize și întrerupătoare pe doze existente",
+   "pages": [
+    "ro-contractor-estimate#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample line item stating no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional."
+    }
+   ]
+  },
+  "prose-dd33b2fb6cf6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Cum separ manopera de materiale în acest deviz? Selectează tipul Manoperă sau Materiale / cheltuieli pe fiecare linie. Totalul separat apare automat în previzualizare și în fișierele descărcate.",
+   "pages": [
+    "ro-contractor-estimate#faq[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions and description of how the form separates labor and materials."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form usage instructions."
+    }
+   ]
+  },
+  "prose-e1edfa404c9f": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Pentru renovări, instalații sanitare, lucrări electrice, climatizare sau finisaje: detaliază manopera, materialele și excluderile înainte de șantier. Formularul creează fișiere PDF, Word și Excel în browser și nu trimite datele completate în formular prin rețea; pentru factura fiscală oficială folosește sistemul ANAF RO e-Factura (SPV).",
+   "pages": [
+    "ro-contractor-estimate#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "One document model feeds the live paper, PDF, Word and Excel. No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "tool.js confirms browser PDF/Word/Excel generation without sending form data; ANAF confirms RO e-Factura via SPV."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "The source says the form sends no data over the network and feeds PDF, Word and Excel."
+    }
+   ],
+   "source_url": "https://static.anaf.ro/static/10/Iasi/material_informativ_13-08-2024.pdf",
+   "also_sources": [
+    "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/9a01ba53d5b39a5318341dc0e088a7a015fe789f/src/static/assets/tool.js"
+   ],
+   "source_fetched": "2026-12-06",
+   "source_sha256": "c6b14c5b6814506cf8cf8f7fc796cd815d5467e7fda8ddf7ae95cddf24558e48"
+  },
+  "prose-e4903325babf": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Materiale / cheltuieli",
+   "pages": [
+    "data/law/ro-RO.json#ui.material"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for materials and expenses."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-e5531f9983db": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Adresa lucrării",
+   "pages": [
+    "data/law/ro-RO.json#ui.service_at"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for work site address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field; states no rule."
+    }
+   ]
+  },
+  "prose-e57cd3cd1fba": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Cotă TVA în %",
+   "pages": [
+    "data/law/ro-RO.json#ui.fields.rate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for VAT rate percentage; states no tax rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-e5ccc598753e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Verificarea avansurilor și a soldului rămas",
+   "pages": [
+    "ro-invoice-generator#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading about checking advances and remaining balance."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-e84b1c4e94ef": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ai nevoie de un deviz detaliat pe meserii? Deschide modelul de deviz pentru construcții și renovări · Pregătește un draft de factură",
+   "pages": [
+    "ro-estimate-generator#body[9]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Navigation links to related templates on the site."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Navigation links and calls to action."
+    }
+   ]
+  },
+  "prose-e8e7516d9e94": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Sumă",
+   "pages": [
+    "data/law/ro-RO.json#ui.amount"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Single-word form label."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: 'Amount'. No rule or fact."
+    }
+   ]
+  },
+  "prose-e8f321cc7e28": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "European Commission",
+   "pages": [
+    "ro-contractor-estimate#source.law-ro-RO-6.short",
+    "ro-estimate-generator#source.law-ro-RO-6.short",
+    "ro-freelancer-invoice#source.law-ro-RO-6.short",
+    "ro-invoice-generator#source.law-ro-RO-6.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source organization name stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source name only."
+    }
+   ]
+  },
+  "prose-e95161c19a6e": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Rezumat de plată pentru verificarea sumelor și a avansurilor cu clientul sau contabilul tău. Formularul creează fișiere PDF, Word și Excel în browser și nu trimite datele completate în formular prin rețea; pentru factura fiscală oficială folosește ANAF RO e-Factura (SPV).",
+   "pages": [
+    "ro-invoice-generator#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "One document model feeds the live paper, PDF, Word and Excel. No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "tool.js confirms local PDF/Word/Excel export with no network form data; ANAF confirms official RO e-Factura (SPV)."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "The form fact is confirmed. The rest is an instruction to use RO e-Factura."
+    }
+   ],
+   "source_url": "https://static.anaf.ro/static/10/Iasi/material_informativ_13-08-2024.pdf",
+   "also_sources": [
+    "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/9a01ba53d5b39a5318341dc0e088a7a015fe789f/src/static/assets/tool.js"
+   ],
+   "source_fetched": "2026-12-06",
+   "source_sha256": "c6b14c5b6814506cf8cf8f7fc796cd815d5467e7fda8ddf7ae95cddf24558e48"
+  },
+  "prose-e9a66fbca34c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Proiect sau comandă",
+   "pages": [
+    "data/law/ro-RO.json#ui.fields.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for project or order; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-ecd156a8383c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Unitate",
+   "pages": [
+    "data/law/ro-RO.json#ui.unit"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the unit of measure field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field (Unit); states no rule."
+    }
+   ]
+  },
+  "prose-edb465624291": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Note",
+   "pages": [
+    "data/law/ro-RO.json#ui.fields.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for notes; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-ee2391ebcd8a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "CIF 00000000 (neplătitor de TVA)",
+   "pages": [
+    "ro-freelancer-invoice#form.sample.bizId"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional tax ID and status text in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample; invented CIF and status."
+    }
+   ]
+  },
+  "prose-ef19e72c1450": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Transfer bancar, cont IBAN de completat",
+   "pages": [
+    "ro-invoice-generator#form.sample.pay"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Demo payment method placeholder text in a form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample text."
+    }
+   ]
+  },
+  "prose-f39a418bad47": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "2026-10-20",
+   "pages": [
+    "ro-contractor-estimate#source.law-ro-RO-6.page_date",
+    "ro-estimate-generator#source.law-ro-RO-6.page_date",
+    "ro-freelancer-invoice#source.law-ro-RO-6.page_date",
+    "ro-invoice-generator#source.law-ro-RO-6.page_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source citation metadata stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source line, a date only."
+    }
+   ]
+  },
+  "prose-f3cc0bd5e71c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Telefon sau e-mail",
+   "pages": [
+    "data/law/ro-RO.json#ui.fields.bizContact"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for phone or email."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: 'Phone or e-mail'."
+    }
+   ]
+  },
+  "prose-f4703003ea3c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ce trebuie clarificat într-un deviz de renovare",
+   "pages": [
+    "ro-contractor-estimate#must_show.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading describing page guidance on clarifying a renovation estimate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading; states no rule or amount."
+    }
+   ]
+  },
+  "prose-f580cdaf5ab5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "2025-09-01",
+   "pages": [
+    "ro-contractor-estimate#source.law-ro-RO-1.page_date",
+    "ro-estimate-generator#source.law-ro-RO-1.page_date",
+    "ro-freelancer-invoice#source.law-ro-RO-1.page_date",
+    "ro-invoice-generator#source.law-ro-RO-1.page_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source date metadata stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source date label, no rule."
+    }
+   ]
+  },
+  "prose-f7394d3cbfac": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Descarcă PDF",
+   "pages": [
+    "data/law/ro-RO.json#ui.buttons.pdf"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "UI button label to download a PDF."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: 'Download PDF'. Button text."
+    }
+   ]
+  },
+  "prose-f901a48755d4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Întrebări frecvente despre devizul de lucrări",
+   "pages": [
+    "ro-contractor-estimate#faq_heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "FAQ section heading describing the page content."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "FAQ heading."
+    }
+   ]
+  },
+  "prose-f964a629852d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Starea suportului: Precizează dacă tariful presupune suprafețe deja pregătite sau include decopertări.",
+   "pages": [
+    "ro-contractor-estimate#must_show[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction telling the reader to clarify surface preparation in the quote."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field description and instruction."
+    }
+   ]
+  },
+  "prose-f9d8c4c80db6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Str. Meșterilor 9, Sector 4, București",
+   "pages": [
+    "ro-contractor-estimate#form.sample.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample address stating no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional."
+    }
+   ]
+  },
+  "prose-faba1e00af8e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Excel",
+   "pages": [
+    "data/law/ro-RO.json#ui.buttons.xlsx"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "UI export format label for Excel."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: file format name."
+    }
+   ]
+  },
+  "prose-fd8662435679": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Avansul și soldul rămas: Evidențiază suma încasată anterior ca diferența de plată să reiasă fără ambiguități.",
+   "pages": [
+    "ro-freelancer-invoice#must_show[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on showing advance payments and explaining why it helps."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to show advance paid."
+    }
+   ]
+  },
+  "prose-fde608c5b997": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Verifică acest număr: {value}",
+   "pages": [
+    "data/law/ro-RO.json#ui.bad_number"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "UI validation prompt instructing user to verify a number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: prompt to verify a number. Instruction only."
+    }
+   ]
+  },
+  "prose-fe2bbd8e8a4f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Configurare rapoarte lunare de conversii și trafic",
+   "pages": [
+    "ro-freelancer-invoice#example.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample line item stating no law or authority requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample; invented demo text."
+    }
+   ]
+  },
+  "prose-fe5d888f1945": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Consumabile și materiale de fixare pentru lucrare",
+   "pages": [
+    "ro-estimate-generator#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Demo line-item text in form sample, states no rule or law."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item; no rule stated."
+    }
+   ]
+  },
+  "prose-ffe7d8b653d9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Folie protecție, bandă mascare și materiale auxiliare șantier",
+   "pages": [
+    "ro-contractor-estimate#form.sample.items[2].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample materials line item stating no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented demo text."
+    }
+   ]
+  },
+  "range-0db5bcc6bb6e": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Servicii contabile pentru SRL mic (fără activitate sau volum redus): RON 300-RON 500 per lună (column: RON (lei) per unitate · România (2026) · TVA neprecizat de sursă)",
+   "pages": [
+    "ro-freelancer-invoice#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Pentru un SRL mic, fără activitate sau cu un număr redus de tranzacții, prețul contabilității începe de la 300–500 lei/lună.",
+     "note": "Matches SRL section prose (300–500 lei/month); source also lists 500–800 lei/year separately for inactive SRLs."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "prețul contabilității începe de la 300–500 lei/lună",
+     "note": "Small SRL 300–500 lei/month; table says activity up to 10 docs/month. Source says 'starts from'."
+    }
+   ],
+   "source_url": "https://taxdome.com/ro-ro/blog/cat-costa-serviciile-de-contabilitate",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "1a570b1275e92a4173148d8db0d006bbf948b50d7624c8a68c025e8c8220a02d"
+  },
+  "range-335341855970": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Montaj tablou electric, până la 24 de module, fără aparataj: RON 500-RON 1000 per buc. (column: RON (lei), exclusiv manoperă · București · TVA neprecizat de sursă)",
+   "pages": [
+    "ro-contractor-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Montaj tablou electric, până la 24 de module, fără aparataj\tbuc.\t500–1.000 lei",
+     "note": "Exact match for labor-only Bucharest rate; source leaves VAT unspecified."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Montaj tablou electric, până la 24 de module, fără aparatajbuc.500–1.000 lei",
+     "note": "Source gives 500–1.000 lei per buc., up to 24 modules, without apparatus."
+    }
+   ],
+   "source_url": "https://renovarecompleta.ro/lista-completa-preturi-manopera-actualizate-2025/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "077b32a3361d8dffd4c1b315e37d39403e30c56708d6e3a7065103702482267b"
+  },
+  "range-4c5dce67e920": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Montaj baterie lavoar sau bucătărie: RON 100-RON 200 per buc. (column: RON (lei), exclusiv manoperă · București · TVA neprecizat de sursă)",
+   "pages": [
+    "ro-contractor-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Montaj baterie lavoar sau bucătărie\tbuc.\t100–200 lei",
+     "note": "Exact match for labor-only Bucharest rate; source leaves VAT unspecified."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Montaj baterie lavoar sau bucătăriebuc.100–200 lei",
+     "note": "Source gives 100–200 lei per buc. for sink or kitchen tap installation."
+    }
+   ],
+   "source_url": "https://renovarecompleta.ro/lista-completa-preturi-manopera-actualizate-2025/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "077b32a3361d8dffd4c1b315e37d39403e30c56708d6e3a7065103702482267b"
+  },
+  "range-55a142437997": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Consultanță contabilă și fiscală: RON 200-RON 400 per oră (column: RON (lei) per unitate · România (2026) · TVA neprecizat de sursă)",
+   "pages": [
+    "ro-freelancer-invoice#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Consultanță contabilă sau fiscală\ntarif orar\n200 – 400 lei / oră",
+     "note": "Matches 2026 Romania table and prose (200–400 lei/hour); VAT is not specified."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "tarifele pornesc de la 200–400 lei/oră pentru clarificări privind tratamente contabile",
+     "note": "Consultancy 200–400 lei/hour; table also shows 200 – 400 lei / oră."
+    }
+   ],
+   "source_url": "https://taxdome.com/ro-ro/blog/cat-costa-serviciile-de-contabilitate",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "1a570b1275e92a4173148d8db0d006bbf948b50d7624c8a68c025e8c8220a02d"
+  },
+  "range-5617bddbf6eb": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Montaj vas WC pe pardoseală: RON 200-RON 400 per buc. (column: RON (lei), exclusiv manoperă · București · TVA neprecizat de sursă)",
+   "pages": [
+    "ro-contractor-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Montaj vas WC pe pardoseală\tbuc.\t200–400 lei",
+     "note": "Exact match for labor-only Bucharest rate; source leaves VAT unspecified."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Montaj vas WC pe pardosealăbuc.200–400 lei",
+     "note": "Source gives 200–400 lei per buc. for floor-mounted WC installation."
+    }
+   ],
+   "source_url": "https://renovarecompleta.ro/lista-completa-preturi-manopera-actualizate-2025/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "077b32a3361d8dffd4c1b315e37d39403e30c56708d6e3a7065103702482267b"
+  },
+  "range-5c2b29c77b9f": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Montaj gresie standard, suport pregătit: RON 120-RON 170 per mp (column: RON (lei), exclusiv manoperă · București · TVA neprecizat de sursă)",
+   "pages": [
+    "ro-contractor-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Montaj gresie standard, suport pregătit\tmp\t120–170 lei",
+     "note": "Exact match for labor-only Bucharest rate; source leaves VAT unspecified."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Montaj gresie standard, suport pregătitmp120–170 lei",
+     "note": "Source gives 120–170 lei per mp for standard tile installation, labor only."
+    }
+   ],
+   "source_url": "https://renovarecompleta.ro/lista-completa-preturi-manopera-actualizate-2025/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "077b32a3361d8dffd4c1b315e37d39403e30c56708d6e3a7065103702482267b"
+  },
+  "range-90bc56849145": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Servicii contabile pentru PFA cu activitate: RON 250-RON 700 per lună (column: RON (lei) per unitate · România (2026) · TVA neprecizat de sursă)",
+   "pages": [
+    "ro-freelancer-invoice#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "În cazul PFA-urilor cu activitate, costurile contabile pot varia între 250 și 700 lei/lună",
+     "note": "Matches prose and table for active PFA accounting (250–700 lei/month); VAT unspecified."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "costurile contabile pot varia între 250 și 700 lei/lună",
+     "note": "PFA with activity 250–700 lei/month matches."
+    }
+   ],
+   "source_url": "https://taxdome.com/ro-ro/blog/cat-costa-serviciile-de-contabilitate",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "1a570b1275e92a4173148d8db0d006bbf948b50d7624c8a68c025e8c8220a02d"
+  },
+  "range-91e249e23f52": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Completare și depunere Declarația Unică: RON 250-RON 500 per declarație (column: RON (lei) per unitate · România (2026) · TVA neprecizat de sursă)",
+   "pages": [
+    "ro-freelancer-invoice#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Tariful perceput de un contabil pentru completarea și depunerea Declarației Unice variază între 250 și 500 lei",
+     "note": "Matches prose and table for completing and filing Declarația Unică (250–500 lei); VAT unspecified."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "completarea și depunerea Declarației Unice variază între 250 și 500 lei",
+     "note": "Declarația Unică filing cost 250–500 lei matches."
+    }
+   ],
+   "source_url": "https://taxdome.com/ro-ro/blog/cat-costa-serviciile-de-contabilitate",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "1a570b1275e92a4173148d8db0d006bbf948b50d7624c8a68c025e8c8220a02d"
+  },
+  "range-99e4e14f9e40": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Vopsea lavabilă albă, două straturi, suport pregătit: RON 22-RON 35 per mp (column: RON (lei), exclusiv manoperă · București · TVA neprecizat de sursă)",
+   "pages": [
+    "ro-contractor-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Vopsea lavabilă albă, două straturi, suport pregătit\tmp\t22–35 lei",
+     "note": "Exact match for labor-only Bucharest rate; source leaves VAT unspecified."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Vopsea lavabilă albă, două straturi, suport pregătitmp22–35 lei",
+     "note": "Source gives 22–35 lei per mp; labor only (exclusiv manoperă). Fiscal treatment not specified."
+    }
+   ],
+   "source_url": "https://renovarecompleta.ro/lista-completa-preturi-manopera-actualizate-2025/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "077b32a3361d8dffd4c1b315e37d39403e30c56708d6e3a7065103702482267b"
+  },
+  "range-d5a81db71d0e": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Montaj priză sau întrerupător simplu pe poziție pregătită: RON 30-RON 60 per buc. (column: RON (lei), exclusiv manoperă · București · TVA neprecizat de sursă)",
+   "pages": [
+    "ro-contractor-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Montaj priză sau întrerupător simplu pe poziție pregătită\tbuc.\t30–60 lei",
+     "note": "Exact match for labor-only Bucharest rate; source leaves VAT unspecified."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Montaj priză sau întrerupător simplu pe poziție pregătităbuc.30–60 lei",
+     "note": "Source gives 30–60 lei per buc. for a simple socket or switch on a prepared position."
+    }
+   ],
+   "source_url": "https://renovarecompleta.ro/lista-completa-preturi-manopera-actualizate-2025/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "077b32a3361d8dffd4c1b315e37d39403e30c56708d6e3a7065103702482267b"
+  },
+  "range-d5af951d7bd0": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Servicii contabile pentru SRL cu activitate medie (20–50 documente/lună): RON 600-RON 1200 per lună (column: RON (lei) per unitate · România (2026) · TVA neprecizat de sursă)",
+   "pages": [
+    "ro-freelancer-invoice#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Contabilitate SRL cu activitate medie\n20 – 50 documente / lună\n600 – 1.200 lei / lună",
+     "note": "Matches table and prose for medium-activity SRL (20–50 documents/month, 600–1,200 lei/month); VAT unspecified."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "SRL cu activitate medie (20–50 documente pe lună), tariful poate varia între 600 și 1200 lei",
+     "note": "Medium SRL 600–1200 lei/month matches."
+    }
+   ],
+   "source_url": "https://taxdome.com/ro-ro/blog/cat-costa-serviciile-de-contabilitate",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "1a570b1275e92a4173148d8db0d006bbf948b50d7624c8a68c025e8c8220a02d"
+  },
+  "rule-166c86fd35d8": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Cote de TVA aplicabile din 1 august 2025. Prin Legea nr. 141/2025, începând cu 1 august 2025, cota standard de TVA este de 21 %, iar cota redusă unică de TVA este de 11 %.",
+   "pages": [
+    "ro-contractor-estimate#rules[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "aplicarea cotei reduse de TVA de 11%, pentru livrarea\nacestora fiind aplicabilă cota standard de TVA de 21%",
+     "note": "Noutăți confirms Law 141/2025 sets 21% standard and single 11% reduced VAT rate from 1 August 2025."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Începând cu data de 1 august 2025, se aplică o singură cotă redusă de TVA de 11%.",
+     "note": "Source gives 11% reduced rate and 21% standard rate from 1 August 2025 under Legea 141/2025."
+    }
+   ],
+   "source_url": "https://static.anaf.ro/static/10/Anaf/AsistentaContribuabili_r/Cotele_de_TVA_09.2025.pdf",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "a2c1ed3324d7616497801d46537e804b26bc110b7a0d2991ae05b01a5cebe536"
+  },
+  "rule-172baf7539c7": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "RO e-Factura prin SPV. Începând cu 1 iulie 2024 în relația B2B și cu 1 ianuarie 2025 în relația B2C, facturile emise de persoane impozabile stabilite în România se transmit prin sistemul național RO e-Factura, prin Spațiul Privat Virtual (SPV). Acest formular creează fișiere PDF, Word și Excel în browser și nu trimite datele completate în formular prin rețea; transmite factura fiscală oficială prin ANAF RO e-Factura (SPV).",
+   "pages": [
+    "ro-contractor-estimate#rules[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "începând cu data de 01 iulie 2024,\nemitenții facturilor electronice au obligația de transmitere a\nacestora către destinatari utilizând sistemul național privind\nfactura electronică RO e-Factura",
+     "note": "ANAF confirms 1 Jul 2024 B2B, 1 Jan 2025 B2C via SPV; tool.js confirms local PDF/Word/Excel with no network form data."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Incepând cu data de 1 ianuarie 2025, operatorii economici",
+     "note": "B2B from 1 July 2024 and B2C from 1 Jan 2025 are in the source. The no-network claim is in the tool.js header."
+    }
+   ],
+   "source_url": "https://static.anaf.ro/static/10/Iasi/material_informativ_13-08-2024.pdf",
+   "also_sources": [
+    "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/9a01ba53d5b39a5318341dc0e088a7a015fe789f/src/static/assets/tool.js"
+   ],
+   "source_fetched": "2026-12-06",
+   "source_sha256": "c6b14c5b6814506cf8cf8f7fc796cd815d5467e7fda8ddf7ae95cddf24558e48"
+  },
+  "rule-3a3899ffb1a6": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Termenul-limită de 5 zile lucrătoare în RO e-Factura (din 2026). Începând cu 1 ianuarie 2026, termenul-limită pentru transmiterea facturilor în sistemul național RO e-Factura este de 5 zile lucrătoare de la data emiterii facturii.",
+   "pages": [
+    "ro-freelancer-invoice#rules[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "începând cu 01.01.2026, termenul-limită pentru transmiterea facturilor în\nsistemul naţional privind factura electronică RO e-Factura este de 5 zile lucrătoare\nde la data emiterii facturii",
+     "note": "Source confirms the 5 working days deadline from invoice issue date starting 01.01.2026 under OUG 89/2025."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "începând cu 01.01.2026, termenul-limită pentru transmiterea facturilor în sistemul naţional privind factura electronică RO e-Factura este de 5 zile lucrătoare",
+     "note": "Source states 5 working days from 01.01.2026, from invoice issue date (with a cap at the legal issuing deadline)."
+    }
+   ],
+   "source_url": "https://static.anaf.ro/static/3/Galati/20260202132103_termen%20transmitere%20factura%20electronica.pdf",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "7be4287d1dd46d0c207b6c229da8ed3a19f5e377284393d7103b8646ce46a840"
+  },
+  "rule-68c04bf8defe": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Informații obligatorii pe factură. Factura trebuie să cuprindă, printre altele, numărul de ordine, data emiterii, denumirea, adresa și codul de înregistrare în scopuri de TVA sau codul de identificare fiscală al prestatorului, precum și cota aplicată și taxa colectată exprimate în lei. Semnarea și ștampilarea facturilor nu sunt elemente obligatorii.",
+   "pages": [
+    "ro-freelancer-invoice#rules[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Semnarea și ștampilarea facturilor nu constituie elemente obligatorii",
+     "note": "Matches mandatory invoice fields (a, b, d, j) and confirms signing and stamping are not mandatory."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Semnarea și ștampilarea facturilor nu constituie elemente obligatorii pe care trebuie să le conțină factura.",
+     "note": "Source lists number, date, supplier name/address/VAT code, rate and tax in lei; signing and stamping not mandatory."
+    }
+   ],
+   "source_url": "https://static.anaf.ro/static/10/Iasi/material_informativ_09-11-2021.pdf",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "2e8692fae2935b0c194c5a9b23c487ae37f31f5832a64dddc664ba3648201705"
+  },
+  "rule-bd6c88f467cf": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Păstrarea documentelor justificative timp de 5 ani. Conform Legii contabilității nr. 82/1991 modificate prin Legea nr. 36/2023, registrele de contabilitate obligatorii și documentele justificative care stau la baza înregistrărilor în contabilitatea financiară se păstrează în arhivă timp de 5 ani, calculați de la data de 1 iulie a anului următor celui încheierii exercițiului financiar în care au fost întocmite.",
+   "pages": [
+    "ro-contractor-estimate#rules[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "contabilitatea financiară se păstrează în arhiva timp de 5 ani calculaţi de la data de 1 iulie a anului\nurmător celui încheierii exerciţiului financiar în care au fost întocmite",
+     "note": "Confirms 5-year archiving from July 1 of the following year under Law 82/1991 modified by Law 36/2023."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Registrele de contabilitate obligatorii şi documentele justificative care stau la baza înregistrărilor în contabilitatea financiară se păstrează în arhiva timp de 5 ani calculaţi de la data de 1 iulie a anului",
+     "note": "Source states 5 years from 1 July of the year after the financial year end; quote cut at line break."
+    }
+   ],
+   "source_url": "https://static.anaf.ro/static/10/Galati/Braila/ajfp_braila_comunicat82.pdf",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "6a591b0f7a63a04d1924f823d67a707e61426bbdc5d86c73c0f41c5b93b823c4"
+  },
+  "rule-daa866967bf7": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Obligația B2B și B2C în SPV. Începând cu 1 iulie 2024 în relația B2B și cu 1 ianuarie 2025 în relația B2C (indiferent dacă furnizorul stabilit în România este sau nu înregistrat în scopuri de TVA), facturile se transmit în sistemul național RO e-Factura, accesibil prin Spațiul Privat Virtual (SPV). Acest formular creează fișiere PDF, Word și Excel în browser și nu trimite datele completate în formular prin rețea; emite factura oficială prin ANAF RO e-Factura (SPV).",
+   "pages": [
+    "ro-freelancer-invoice#rules[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Incepând cu data de 1 ianuarie 2025, operatorii economici\n- persoane impozabile stabilite în România, indiferent dacă\nsunt sau nu înregistraţi în scopuri de TVA",
+     "note": "ANAF confirms B2B (1 Jul 2024), B2C (1 Jan 2025, VAT or non-VAT) via SPV; tool.js confirms local exports."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "sunt sau nu înregistraţi în scopuri de TVA",
+     "note": "The source says the B2C duty applies whether or not the supplier is VAT-registered. B2B date confirmed."
+    }
+   ],
+   "source_url": "https://static.anaf.ro/static/10/Iasi/material_informativ_13-08-2024.pdf",
+   "also_sources": [
+    "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/9a01ba53d5b39a5318341dc0e088a7a015fe789f/src/static/assets/tool.js"
+   ],
+   "source_fetched": "2026-12-06",
+   "source_sha256": "c6b14c5b6814506cf8cf8f7fc796cd815d5467e7fda8ddf7ae95cddf24558e48"
+  }
+ }
+}
