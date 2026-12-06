@@ -5,7 +5,9 @@ Usage: python3 tests/test_tool_gate.py     (about 3 minutes; needs Google Chrome
 
 1. A German page on a de-DE law record builds live and passes the browser gate. Proof that a country is data, not code.
 2. Gate 5 passes on the record data/law/<locale>.review.json. With the record missing, or with one fact unchecked, the page is blocked with noindex.
-3. An Arabic page keeps dir="rtl" and fails gate 3, because no PDF font has Arabic letters yet.
+3. Arabic (`ar-SA`) and Hebrew (`he-IL`) RTL pages pass the browser gate with `dir="rtl"`, Arabic contextual shaping + Lam-Alef ligatures,
+   embedded NotoSansArabic/NotoSansHebrew subsets and Arabic-Indic/ILS money formatting; Polish/Turkish Latin-Extended pages pass on
+   NotoSansLatinExt; a Thai (`th-TH`) control fails gate 3 because no Thai PDF font exists yet (NIK-866, 6 Dec 2026).
 3b. Japanese, Korean, Simplified and Traditional Chinese pages pass the browser gate on an embedded font subset (NIK-865, 5 Dec 2026):
     pdftotext finds the native customer, line and total, pdffonts shows an embedded subset, a Latin-1 page fetches no font,
     a failed font fetch still gives a PDF and a warning, and yen and won round to whole units in the PDF, Excel and paper.
@@ -88,6 +90,17 @@ def make_data(tmp: Path) -> Path:
                  "هذه الصفحة الرئيسية مخصصة لاختبار نموذج الفاتورة. افتح مثال أعمال السباكة ثم أدخل بيانات العمل والعميل "
                  "وراجع تفاصيل البنود في المعاينة. الأسماء والمبالغ الموجودة في المثال بيانات تجريبية للتحقق من الحساب "
                  "وليست أسعار خدمات مقترحة. بعد مراجعة البيانات يمكنك تنزيل المستند بصيغة PDF أو Word أو Excel."),
+                ("he", "דף הבית לבדיקת הצעת מחיר", "/he/hatsaat/instalatsia/",
+                 "דף בית זה מיועד לבדיקת טופס הצעת המחיר בעברית ובכיוון ימין לשמאל. פתחו את דוגמת האינסטלציה, הזינו "
+                 "את פרטי העבודה והלקוח ובדקו את הפירוט בתצוגה המקדימה. השמות והסכומים בדוגמה הם נתוני בדיקה בלבד "
+                 "ולא מחירי שוק. לאחר הבדיקה ניתן להוריד את המסמך כקובץ PDF, Word או Excel."),
+                ("pl", "Strona testowa kosztorysu", "/pl/kosztorys/hydraulik/",
+                 "Ta strona główna służy do sprawdzenia formularza kosztorysu z polskimi znakami diakrytycznymi i walutą zł. "
+                 "Otwórz przykład usług hydraulicznych, wpisz dane zlecenia i klienta oraz sprawdź podgląd dokumentu. "
+                 "Kwoty w przykładzie są fikcyjne i służą wyłącznie do sprawdzenia obliczeń oraz zapisu PDF, Word i Excel."),
+                ("th", "หน้าทดสอบใบเสนอราคา", "/th/test/plumbing/",
+                 "หน้านี้ใช้สำหรับทดสอบการตรวจสอบแบบอักษร PDF สำหรับภาษาไทยในระบบทดสอบเท่านั้น ข้อมูลและตัวเลขทั้งหมดเป็นข้อมูลสมมติ "
+                 "สำหรับการตรวจสอบระบบและไม่ได้เผยแพร่จริง ผู้ทดสอบสามารถเปิดแบบฟอร์มและตรวจสอบการแสดงผลได้จากลิงก์ด้านล่าง"),
             ) + CJK_ROOTS + (tuple(FRCA["root"][:2]) + (f"/fr-ca/{FRCA['slug']}/", FRCA["root"][2]),):
                 value["locales"][tag] = {
                     "slug": "", "title": title, "description": title, "h1": title,
@@ -95,15 +108,32 @@ def make_data(tmp: Path) -> Path:
                 }
         page_file.write_text(json.dumps(value, ensure_ascii=False), encoding="utf-8")
     locales = load(data / "locales.json")
-    for tag in ("de", "ar", "fr-CA", *CJK_PAGES):
+    for tag in ("de", "ar", "he", "pl", "th", "fr-CA", *CJK_PAGES):
         locales[tag]["ui"] = locales["en"]["ui"]
     save(data / "locales.json", locales)
     en = load(data / "law/en-US.json")  # en-US keeps its real check record: the tests below prove that it opens the real pages.
     law = load(FIX / "de-DE.law.json")
     law["ui"] = {**copy.deepcopy(en["ui"]), **law.pop("ui_overrides")}
     save(data / "law/de-DE.json", law)
-    ar = {**copy.deepcopy(law), "locale": "ar-SA", "country": "SA", "currency": "SAR", "dir": "rtl"}
+    # NIK-866 (6 Dec 2026): real SAR/ILS/PLN fmt blocks matching Chrome Intl for Arabic/Hebrew RTL and Polish Latin-Ext.
+    ar = {**copy.deepcopy(en), "locale": "ar-SA", "country": "SA", "currency": "SAR", "dir": "rtl", "dateFmt": "D/M/Y", "page": [595, 842],
+          "fmt": {"symbol": "ر.س.", "after": True, "thousands": "٬", "decimal": "٫", "digits": "arab"}}
+    ar["ui"].update({"title_invoice": "فاتورة", "inv_no": "رقم الفاتورة", "bill_to": "الفاتورة إلى", "desc": "الوصف", "qty": "الكمية",
+                     "unit": "الوحدة", "price": "السعر", "amount": "المبلغ", "labor_total": "أجور العمل", "parts_total": "المواد والقطع",
+                     "parts_short": "المواد", "net": "المجموع الفرعي", "taxLine": "ضريبة القيمة المضافة", "gross": "الإجمالي",
+                     "paid_line": "المدفوع", "balance_line": "الرصيد المستحق"})
     save(data / "law/ar-SA.json", ar)
+    he = {**copy.deepcopy(en), "locale": "he-IL", "country": "IL", "currency": "ILS", "dir": "rtl", "dateFmt": "D/M/Y", "page": [595, 842],
+          "fmt": {"symbol": "₪", "after": True, "thousands": ",", "decimal": "."}}
+    he["ui"].update({"title_invoice": "חשבונית", "inv_no": "מספר חשבונית", "gross": "סה\"כ", "net": "סכום ביניים", "taxLine": "מע\"מ"})
+    save(data / "law/he-IL.json", he)
+    pl = {**copy.deepcopy(en), "locale": "pl-PL", "country": "PL", "currency": "PLN", "dir": "ltr", "dateFmt": "D.M.Y", "page": [595, 842],
+          "fmt": {"symbol": "zł", "after": True, "thousands": " ", "decimal": ",", "group_min": 2}}
+    pl["ui"].update({"title_invoice": "FAKTURA", "inv_no": "Nr faktury", "gross": "Razem", "net": "Netto", "taxLine": "VAT"})
+    save(data / "law/pl-PL.json", pl)
+    th = {**copy.deepcopy(en), "locale": "th-TH", "country": "TH", "currency": "THB", "dir": "ltr", "dateFmt": "D/M/Y", "page": [595, 842],
+          "fmt": {"symbol": "฿", "after": False, "thousands": ",", "decimal": "."}}
+    save(data / "law/th-TH.json", th)
     sources = load(data / "sources.json")
     sources["fx-de"] = {"name": "Fixture source", "short": "Fixture", "url": "https://www.gesetze-im-internet.de/ustg_1980/__14.html", "checked": "2026-11-09", "used_for": "test"}
     save(data / "sources.json", sources)
@@ -131,10 +161,38 @@ def make_data(tmp: Path) -> Path:
     for part in ("must_show", "line_items", "rules", "faq"):
         arabic[part] = arabize(arabic[part])
     arabic["example"] = {**arabic["example"], "heading": "مثال", "intro_html": "فاتورة ثانية"}
-    arabic["form"]["sample"]["custName"] = "شركة السباكة"
-    arabic["form"]["sample"]["items"] = [{"d": "عمل السباكة", "q": 2, "u": "ساعة", "r": 90, "k": "L"}]
+    arabic["form"]["sample"].pop("mode", None)
+    arabic["form"]["sample"].update(bizName="مؤسسة السباكة", custName="شركة السلام للسباكة", rate="15", taxOn="all", paid="",
+                                    items=[{"d": "إصلاح تسرب الأنابيب الرئيسية", "q": 2, "u": "ساعة", "r": 90, "k": "L"}])
     arabic["example"]["items"] = [{"d": "صيانة السخان", "q": 1, "u": "وحدة", "r": 150, "k": "L"}]
     save(data / "tool-pages/fixture-ar.json", arabic)
+    def make_script_fixture(tag: str, law_id: str, slug: str, title: str, h1: str, word_prefix: str, sample_patch: dict, ex_items: list[dict]) -> dict:
+        out = copy.deepcopy(page)
+        out.update(id=f"fixture-{tag}", locale=tag, law=law_id, slug=slug, title=title, h1=h1, description=title, crumb=title)
+        cnt = [0]
+        def fill_own(node, key=""):
+            if isinstance(node, dict):
+                return {k: fill_own(v, k) if k in ("heading", "intro_html", "why_label", "rows", "items", "html", "title", "q", "a", "name", "line_items", "must_show", "rules", "faq", "lede_html") else v for k, v in node.items()}
+            if isinstance(node, list):
+                return [fill_own(v, key) for v in node]
+            cnt[0] += 1
+            return " ".join(f"{word_prefix}{cnt[0]}{i}" for i in range(8)) if isinstance(node, str) else node
+        for part in ("must_show", "line_items", "rules", "faq"):
+            out[part] = fill_own(out[part])
+        out["example"] = {**out["example"], "heading": f"{word_prefix}2", "intro_html": f"{word_prefix}3", "items": ex_items}
+        out["form"]["sample"].pop("mode", None)
+        out["form"]["sample"].update({"rate": "18", "taxOn": "all", "paid": "", **sample_patch})
+        save(data / f"tool-pages/fixture-{tag}.json", out)
+        return out
+    hebrew = make_script_fixture("he", "he-IL", "hatsaat/instalatsia", "חשבונית אינסטלציה", "תבנית חשבונית אינסטלציה", "בדיקה",
+                                 {"bizName": "אינסטלציה לדוגמה בע\"מ", "custName": "חברת שלום לבנייה", "items": [{"d": "החלפת ברז מטבח ובדיקת לחץ", "q": 1, "u": "עבודה", "r": 350, "k": "L"}]},
+                                 [{"d": "פתיחת סתימה בכיור", "q": 1, "u": "שעה", "r": 180, "k": "L"}])
+    polish = make_script_fixture("pl", "pl-PL", "kosztorys/hydraulik", "Faktura hydraulika", "Wzór faktury hydraulika", "próba",
+                                 {"bizName": "Usługi Hydrauliczne Łódź", "custName": "Janusz Żółć-Ćwikliński", "rate": "23", "items": [{"d": "Wymiana baterii łazienkowej z montażem", "q": 1, "u": "usługa", "r": 250, "k": "L"}]},
+                                 [{"d": "Udrażnianie odpływu kuchennego", "q": 1, "u": "usługa", "r": 180, "k": "L"}])
+    thai = make_script_fixture("th", "th-TH", "test/plumbing", "ใบแจ้งหนี้ช่างประปา", "แบบฟอร์มใบแจ้งหนี้ช่างประปา", "ทดสอบ",
+                               {"bizName": "บริษัทประปาตัวอย่าง", "custName": "ลูกค้าทดสอบ", "rate": "7", "items": [{"d": "ซ่อมท่อน้ำรั่วในห้องน้ำ", "q": 1, "u": "งาน", "r": 800, "k": "L"}]},
+                               [{"d": "เปลี่ยนก๊อกน้ำอ่างล้างหน้า", "q": 1, "u": "ชิ้น", "r": 500, "k": "L"}])
     cjk = []
     for tag, spec in [*CJK_PAGES.items(), ("fr-CA", FRCA)]:
         record = load(FIX / f"{spec['law']}.law.json")
@@ -145,7 +203,7 @@ def make_data(tmp: Path) -> Path:
         save(data / f"tool-pages/fixture-{tag}.json", cjk[-1][1])
     # Throwaway records use each law currency, matching the claims checked at the real build boundary.
     # The failures of gate 5 are tested on en-US.
-    for law_id, fixture in (("de-DE", page), ("ar-SA", arabic), *cjk):
+    for law_id, fixture in (("de-DE", page), ("ar-SA", arabic), ("he-IL", hebrew), ("pl-PL", polish), ("th-TH", thai), *cjk):
         record = load(data / f"law/{law_id}.json")
         rows = fact_review.law_statements(record) + fact_review.page_statements(fixture, sources, record["currency"])
         save(data / f"law/{law_id}.review.json", {"statements": {r["id"]: fixture_row(sources[fixture["source_ids"][0]]["url"], r["claim"]) for r in rows}})
@@ -370,7 +428,7 @@ def main() -> int:
         data, out = make_data(tmp), tmp / "dist"
         res = build(data, out)
         expect("fixture builds", res.returncode == 0, res.stderr)
-        de_path, ar_path = "/de/rechnung-vorlage/sanitaer/", "/ar/fatura/sibaka/"
+        de_path, ar_path, he_path, pl_path, th_path = "/de/rechnung-vorlage/sanitaer/", "/ar/fatura/sibaka/", "/he/hatsaat/instalatsia/", "/pl/kosztorys/hydraulik/", "/th/test/plumbing/"
         noindex, listed = blocked(out, de_path)
         expect("1 German page is live and in the sitemap", not noindex and listed, res.stderr[-600:])
         en_html = (out / SOME_PATH.strip("/") / "index.html").read_text(encoding="utf-8")
@@ -385,7 +443,7 @@ def main() -> int:
         server, base = serve(out)
         cjk_paths = {tag: f"/{tag.lower()}/{spec['slug']}/" for tag, spec in CJK_PAGES.items()}
         frca_path = f"/fr-ca/{FRCA['slug']}/"
-        results = gate_browser.run(base, [de_path, ar_path, SOME_PATH, frca_path, *cjk_paths.values()])
+        results = gate_browser.run(base, [de_path, ar_path, he_path, pl_path, th_path, SOME_PATH, frca_path, *cjk_paths.values()])
         expect("fr-CA page with tax rate 14,975 passes the browser gate (server paper = live paper)", results[frca_path] == [], results[frca_path])
         frca_html = (out / frca_path.strip("/") / "index.html").read_text(encoding="utf-8")
         expect("fr-CA server paper prints the rate with a decimal comma", "Taxes 14,975%" in frca_html, re.findall(r"Taxes[^<]{0,20}", frca_html))
@@ -395,9 +453,14 @@ def main() -> int:
         expect("1 German page passes the browser gate", results[de_path] == [], results[de_path])
         raw = (out / de_path.strip("/") / "index.html").read_text(encoding="utf-8")
         expect("1 German page carries the record: tax modes and A4", "§ 13b UStG" in raw and "595" in raw and "EUR" in raw, "")
-        expect("3 Arabic page fails gate 3", any("gate 3" in p for p in results[ar_path]), results[ar_path])
+        expect("3 Arabic RTL page passes the browser gate (shaping, Lam-Alef, Arabic-Indic digits)", results[ar_path] == [], results[ar_path])
+        expect("3 Hebrew RTL page passes the browser gate (RTL bidi + ILS)", results[he_path] == [], results[he_path])
+        expect("3 Polish Latin-Extended page passes the browser gate (NotoSansLatinExt)", results[pl_path] == [], results[pl_path])
+        expect("3 Thai control fails gate 3 (no Thai PDF font yet)", any("gate 3" in p for p in results[th_path]), results[th_path])
         raw = (out / ar_path.strip("/") / "index.html").read_text(encoding="utf-8")
         expect('3 Arabic page has dir="rtl"', 'lang="ar" dir="rtl"' in raw, raw[:200])
+        raw_he = (out / he_path.strip("/") / "index.html").read_text(encoding="utf-8")
+        expect('3 Hebrew page has dir="rtl"', 'lang="he" dir="rtl"' in raw_he, raw_he[:200])
         expect("control: an English page passes the browser gate", results[SOME_PATH] == [], results[SOME_PATH])
         check = run(str(ROOT / "check_site.py"), "--dir", str(out), "--data", str(data), "--no-browser")
         expect("control: check_site passes without browser", check.returncode == 0, check.stdout[-900:])
@@ -525,6 +588,10 @@ def main() -> int:
             ("a won estimate prints a wrong deposit", "fixed case: PDF lacks deposit", lambda s: s.replace("U.deposit_line+' '+pct(s.depositPct)+'%',fm(t.deposit)]", "U.deposit_line+' '+pct(s.depositPct)+'%',fm(t.deposit+1)]"), cjk_paths["ko"]),
             ("a fr-CA PDF prints US decimal points", "fixed case: PDF lacks", lambda s: s.replace("T(x[1],R-4,y,x[2]?11:9.5,x[2],1)", "T(String(x[1]).replace(/,/g,'.'),R-4,y,x[2]?11:9.5,x[2],1)"), frca_path),
             ("a Latin-1 page fetches a font", "a Latin-1 page loaded a PDF font", lambda s: s.replace("function makePdf(d){", "function makePdf(d){load(FONTS[0]).catch(function(){});"), SOME_PATH),
+            # NIK-866: Arabic, Hebrew and Latin-Extended PDF checks can fail too.
+            ("Arabic font removed from registry", "gate 3: PDF lost letters", lambda s: s.replace("file:'NotoSansArabic-PDF.ttf'", "file:'missing-arabic.ttf'"), ar_path),
+            ("Hebrew font removed from registry", "gate 3: PDF lost letters", lambda s: s.replace("file:'NotoSansHebrew-PDF.ttf'", "file:'missing-hebrew.ttf'"), he_path),
+            ("Latin-Ext font removed from registry", "gate 3: PDF lost letters", lambda s: s.replace("file:'NotoSansLatinExt-PDF.ttf'", "file:'missing-latinext.ttf'"), pl_path),
         ]:
             changed = change(original)
             expect(f"test can break: {name}", changed != original, "")

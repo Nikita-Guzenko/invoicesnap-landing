@@ -44,11 +44,17 @@ CACHE = Path.home() / ".cache/invoicesnap-facts"
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
 MAX_SOURCE = 60000  # Characters of source text in one packet. Longer sources keep only the windows around words of the claims.
 ADVICE = "advice"
-# OpenCode free models answered "Free usage limit reached" on 9 Nov 2026, so the second checker runs through pi on a paid plan that Nikita already holds.
-# Do not add a pay-per-use provider here: this work is $0 (Nikita, 8 Nov 2026).
-# Codex and Kimi logins through pi had expired that day. The other checker is a Claude subagent that writes results/claude/.
-MODELS = {"gemini": ("gemini-sub", "gemini-3.8-flash-high")}
+# OpenCode free models answered "Free usage limit reached" on 9 Nov 2026, so the second checker runs on a paid plan
+# that Nikita already holds ($0 marginal cost, Nikita 8 Nov 2026). Do not add a pay-per-use provider here.
+# NIK-866 (6 Dec 2026): pi gemini-sub/gemini-3.8-flash-high returned 404 in Wave 1/2; switch the default gemini checker
+# to AGY/gemini-4-neon-high (same Gemini route Wave 1/2 used, 0 Codex calls). Format: (runner, checker_prefix, model).
+MODELS = {
+    "gemini": ("agy", "AGY", "gemini-4-neon-high"),
+    "gemini-carbon": ("agy", "AGY", "gemini-4-carbon-high"),
+}
 WORKERS = 4
+# Linux MAX_ARG_STRLEN is 128 KB; keep each packet under 90 KB UTF-8 so --print=... never hits E2BIG even on multi-byte scripts.
+MAX_PACKET_BYTES = 90000
 
 
 def load(law_id: str = "en-US"):
@@ -92,7 +98,7 @@ def fetch(only: set[str], law_id: str = "en-US") -> int:
                 continue
             url, text, why = source["url"], "", ""
             try:
-                if url.lower().split("?")[0].endswith(".pdf"):
+                if url.lower().split("?")[0].endswith(".pdf") or url.lower().endswith(".pdf"):
                     req = urllib.request.Request(url, headers={"User-Agent": UA})
                     with tempfile.NamedTemporaryFile(suffix=".pdf", dir=CACHE) as f:
                         f.write(urllib.request.urlopen(req, timeout=60).read())
@@ -124,10 +130,15 @@ def fetch(only: set[str], law_id: str = "en-US") -> int:
     return 1 if bad else 0
 
 
+ARAB_HEB_MARKS = re.compile(r"[\u0591-\u05C7\u0640\u064B-\u065F\u0670]")
+
+
 def norm_q(s: str) -> str:
     # 2026-12-05 NIK-865: keep letters of every script. The old [a-z0-9] class turned a Japanese quote into "" and
     # "Retenção" into "reten o", so a real CJK quote could never match its source and every confirmed verdict became not_found.
-    out = " ".join(re.sub(r"[^\w$%]+", " ", unicodedata.normalize("NFKC", s).casefold()).replace("_", " ").split())
+    # 2026-12-06 NIK-866: strip optional Arabic/Hebrew vowel marks & tatweel before splitting so vocalized words stay whole.
+    cleaned = ARAB_HEB_MARKS.sub("", unicodedata.normalize("NFKC", s)).casefold()
+    out = " ".join(re.sub(r"[^\w$%]+", " ", cleaned).replace("_", " ").split())
     # Sources break lines inside CJK sentences ("應於\n會計年度", zh-TW law text, 5 Dec 2026) and CJK has no word spaces,
     # so a gap between two CJK characters carries no meaning: drop it on both sides of the comparison.
     return re.sub(rf"(?<=[{CJK}]) (?=[{CJK}])", "", out)
@@ -140,7 +151,8 @@ def trim_source(text: str, claims: list[str]) -> str:
     if len(text) <= MAX_SOURCE:
         return text
     # Only long PDFs (EY tracker, statutes) reach this. Windows around numbers and rare words of the claims.
-    words = {w for c in claims for w in re.findall(r"[A-Za-z$0-9][\w,.$-]{4,}", c)}
+    # 2026-12-06 NIK-866: match Unicode words too (Arabic, Hebrew, Polish, Turkish, Czech, Hungarian, Romanian, Nordic).
+    words = {w for c in claims for w in re.findall(r"[^\W_][\w,.$-]{3,}", c)}
     # CJK text has no spaces, so a "word" would be a whole clause: use 4-character pieces of each CJK run instead (NIK-865, 5 Dec 2026).
     for c in claims:
         for run in re.findall(r"[぀-ヿ㐀-鿿가-힯]{4,}", c):
@@ -255,6 +267,27 @@ def packets(retry: str = "", law_id: str = "en-US") -> int:
     return 1 if orphans else 0
 
 
+def quote_numbers(quote: str) -> set[float]:
+    """Parse numbers in a quote across US (1,500.50), European dot/space (1.500,50 / 1 500,50) and Arabic-Indic spellings."""
+    q = quote.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩٫٬", "0123456789.,")).replace("\u00a0", " ").replace("\u202f", " ").replace("\u2009", " ")
+    out: set[float] = set()
+    # Space/dot/comma grouped integers and decimals (e.g. "1 500", "1.500", "1 234,50", "1,500.50", "85.5")
+    for raw in re.findall(r"\d{1,3}(?:[ .,]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)?", q):
+        # Plain dot/comma parsing
+        s = raw.replace(" ", "")
+        if "." in s and "," in s:
+            s = s.replace(".", "").replace(",", ".") if s.rfind(",") > s.rfind(".") else s.replace(",", "")
+        elif "," in s:
+            s = s.replace(",", "") if re.fullmatch(r"\d{1,3}(?:,\d{3})+", s) else s.replace(",", ".")
+        elif "." in s and re.fullmatch(r"\d{1,3}(?:\.\d{3})+", s):
+            out.add(float(s.replace(".", "")))
+        try:
+            out.add(float(s))
+        except ValueError:
+            pass
+    return out
+
+
 def quote_ok(quote: str, source_norm: str, claim: str = "", kind: str = "") -> bool:
     """A confirmed verdict stands only on a real quote; a range quote must hold both numbers. 87.5 cents is written 87.5¢ in the source, so ends under $1 skip this."""
     q = norm_q(quote)
@@ -270,8 +303,8 @@ def quote_ok(quote: str, source_norm: str, claim: str = "", kind: str = "") -> b
     if kind == "range":
         low_high = re.match(r".*?: (?:\$|[A-Z]{3} )([\d.]+)-(?:\$|[A-Z]{3} )([\d.]+)", claim)
         if low_high and float(low_high.group(1)) >= 1:
-            # As numbers, not text: the page says $1.5 where a source says $1.50.
-            found = {float(n) for n in re.findall(r"\d+(?:\.\d+)?", quote.replace(",", ""))}
+            # As numbers, not text: supports US (1,500), European (1 500 / 1.500 / 150,50) and Arabic-Indic digits.
+            found = quote_numbers(quote)
             return all(float(n) in found for n in low_high.groups())
     return True
 
@@ -306,12 +339,30 @@ def pi_once(provider: str, model: str, packet: Path, out_file: Path) -> list[dic
             proc.wait()
 
 
+def agy_once(model: str, packet: Path, out_file: Path, work_dir: Path) -> list[dict] | None:
+    """One AGY print run from an isolated empty directory. Truncates only UTF-8 byte excess past MAX_PACKET_BYTES."""
+    env = {**os.environ, "PATH": f"{os.environ['HOME']}/.npm-global/bin:{os.environ['HOME']}/.local/bin:{os.environ['PATH']}"}
+    prompt = packet.read_text("utf-8")
+    raw = prompt.encode("utf-8")
+    if len(raw) > MAX_PACKET_BYTES:
+        prompt = raw[:MAX_PACKET_BYTES].decode("utf-8", "ignore")
+    iso = work_dir / f"iso-{packet.stem}"
+    iso.mkdir(parents=True, exist_ok=True)
+    cmd = ["agy", "--model", model, "--disable-slash-commands", f"--print={prompt}"]
+    try:
+        res = subprocess.run(cmd, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=240, env=env, cwd=iso)
+        out_file.write_text(res.stdout + ("\n--- STDERR ---\n" + res.stderr if res.stderr else ""), "utf-8")
+        return parse_json(res.stdout)
+    except (subprocess.TimeoutExpired, OSError):
+        return None
+
+
 def run_model(checker: str, only: set[str]) -> int:
-    provider, model = MODELS[checker]
+    runner, provider, model = MODELS[checker]
     results = CACHE / "results" / checker
     results.mkdir(parents=True, exist_ok=True)
     (results / "CHECKER").write_text(f"{provider}/{model}\n")
-    work = CACHE / "pi-work"
+    work = CACHE / f"{runner}-work"
     work.mkdir(exist_ok=True)
 
     def one(packet: Path) -> bool:
@@ -319,13 +370,14 @@ def run_model(checker: str, only: set[str]) -> int:
         if target.exists() or (only and packet.stem not in only):
             return True
         for attempt in range(3):
-            parsed = pi_once(provider, model, packet, work / f"{checker}-{packet.stem}.out")
+            out_file = work / f"{checker}-{packet.stem}.out"
+            parsed = agy_once(model, packet, out_file, work) if runner == "agy" else pi_once(provider, model, packet, out_file)
             if parsed is not None:
                 target.write_text(json.dumps(parsed, indent=1, ensure_ascii=False), "utf-8")
                 print(f"ok {checker} {packet.stem} {len(parsed)}", flush=True)
                 return True
             print(f"retry {checker} {packet.stem} attempt {attempt}", flush=True)
-            time.sleep(20)
+            time.sleep(15)
         return False
 
     with ThreadPoolExecutor(WORKERS) as pool:

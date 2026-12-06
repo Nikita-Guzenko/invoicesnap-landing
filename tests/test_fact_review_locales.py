@@ -101,6 +101,18 @@ class LocaleReviewBoundary(unittest.TestCase):
         kept = rc.trim_source(code, ['本页生成的 PDF 只是账单'])
         self.assertTrue(kept.startswith('/* PDF fonts header */'))
         self.assertLessEqual(len(kept), rc.MAX_SOURCE)
+        # NIK-866 (6 Dec 2026): Wave 3 Arabic/Hebrew/Latin-Ext quotes, European thousands separators, and working AGY Gemini model.
+        self.assertEqual(rc.MODELS['gemini'], ('agy', 'AGY', 'gemini-4-neon-high'))
+        self.assertTrue(rc.quote_ok('1 500–2 500 zł', rc.norm_q('Cena wynosi 1 500–2 500 zł za usługę'), 'Usługa: PLN 1500-PLN 2500 per job (column: x)', 'range'))
+        self.assertTrue(rc.quote_ok('1.500 - 2.500 TL', rc.norm_q('Ücret 1.500 - 2.500 TL arasıdır'), 'İş: TRY 1500-TRY 2500 per job (column: x)', 'range'))
+        self.assertTrue(rc.quote_ok('١٥٠ إلى ٣٠٠ ريال', rc.norm_q('السعر ١٥٠ إلى ٣٠٠ ريال سعودي'), 'عمل: SAR 150-SAR 300 per job (column: x)', 'range'))
+        self.assertFalse(rc.quote_ok('1 500 zł', rc.norm_q('Cena wynosi 1 500 zł za usługę'), 'Usługa: PLN 1500-PLN 2500 per job (column: x)', 'range'))
+        ar_src = 'يجب حفظ الفواتير لمدة ست سنوات من نهاية الفترة الضريبية.'
+        self.assertTrue(rc.quote_ok('حفظ الفواتير لمدة ست سنوات', rc.norm_q(ar_src)))
+        he_src = 'יש לשמור ספרי חשבונות במשך שבע שנים מתום שנת המס.'
+        self.assertTrue(rc.quote_ok('לשמור ספרי חשבונות במשך שבע שנים', rc.norm_q(he_src)))
+        long_ar = 'x' * 70000 + 'يجب حفظ الفواتير الضريبية ست سنوات' + 'y' * 70000
+        self.assertIn('الفواتير', rc.trim_source(long_ar, ['حفظ الفواتير الضريبية']))
 
 
 if __name__ == '__main__':

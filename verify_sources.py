@@ -20,11 +20,15 @@ UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chr
 
 
 def spellings(n: float) -> list[str]:
-    out = {f"{n:,.2f}", f"{n:.2f}"}
+    out = {f"{n:,.2f}", f"{n:.2f}", f"{n:.2f}".replace(".", ",")}
     if n == int(n):
-        out |= {f"{int(n):,}", str(int(n)), f"{int(n)}.00", f"{int(n):,}.00"}
+        i = int(n)
+        comma = f"{i:,}"
+        out |= {comma, comma.replace(",", "."), comma.replace(",", " "), comma.replace(",", "\u00a0"),
+                str(i), f"{i}.00", f"{i},00", f"{comma}.00"}
     else:
-        out |= {f"{n:g}", f"{n:.1f}"}
+        g, f1 = f"{n:g}", f"{n:.1f}"
+        out |= {g, g.replace(".", ","), f1, f1.replace(".", ",")}
     if n < 1:  # EFA prints 25 cents as 25.0¢, and the pages quote 0.25.
         out |= {f"{n * 100:.1f}¢", f"{n * 100:g}¢"}
     return sorted(out)
@@ -32,17 +36,20 @@ def spellings(n: float) -> list[str]:
 
 # Statutes write some amounts in words (NY GBL 1410: "eight hundred dollars").
 WORDS = {800.0: "eight hundred", 120.0: "one hundred twenty", 30.0: "thirty", 20.0: "twenty"}
+ARAB_NORM = str.maketrans("٠١٢٣٤٥٦٧٨٩٫٬\u00a0\u202f\u2009", "0123456789.,   ")
 
 
 def on_page(n: float, text: str) -> bool:
-    if n in WORDS and WORDS[n] in " ".join(text.lower().split()):  # The page breaks lines inside "one hundred\ntwenty".
+    norm = text.translate(ARAB_NORM)
+    if n in WORDS and WORDS[n] in " ".join(norm.lower().split()):  # The page breaks lines inside "one hundred\ntwenty".
         return True
-    return any(re.search(r"(?<![\d.,])" + re.escape(s) + r"(?![\d])", text) for s in spellings(n))
+    return any(re.search(r"(?<![\d.,])" + re.escape(s) + r"(?![\d])", norm) for s in spellings(n))
 
 
 def near(low: float, high: float, text: str, limit: int = 300) -> bool:
+    norm = text.translate(ARAB_NORM)
     def spots(n: float) -> list[int]:
-        return [m.start() for s in spellings(n) for m in re.finditer(r"(?<![\d.,])" + re.escape(s) + r"(?![\d])", text)]
+        return [m.start() for s in spellings(n) for m in re.finditer(r"(?<![\d.,])" + re.escape(s) + r"(?![\d])", norm)]
     return any(abs(a - b) <= limit for a in spots(low) for b in spots(high))
 
 
