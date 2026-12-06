@@ -31,6 +31,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import unicodedata
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -124,7 +125,15 @@ def fetch(only: set[str], law_id: str = "en-US") -> int:
 
 
 def norm_q(s: str) -> str:
-    return re.sub(r"[^a-z0-9$%]+", " ", s.casefold()).strip()
+    # 2026-12-05 NIK-865: keep letters of every script. The old [a-z0-9] class turned a Japanese quote into "" and
+    # "Retenção" into "reten o", so a real CJK quote could never match its source and every confirmed verdict became not_found.
+    out = " ".join(re.sub(r"[^\w$%]+", " ", unicodedata.normalize("NFKC", s).casefold()).replace("_", " ").split())
+    # Sources break lines inside CJK sentences ("應於\n會計年度", zh-TW law text, 5 Dec 2026) and CJK has no word spaces,
+    # so a gap between two CJK characters carries no meaning: drop it on both sides of the comparison.
+    return re.sub(rf"(?<=[{CJK}]) (?=[{CJK}])", "", out)
+
+
+CJK = "぀-ヿ㐀-鿿가-힯豈-﫿"
 
 
 def trim_source(text: str, claims: list[str]) -> str:
@@ -132,6 +141,10 @@ def trim_source(text: str, claims: list[str]) -> str:
         return text
     # Only long PDFs (EY tracker, statutes) reach this. Windows around numbers and rare words of the claims.
     words = {w for c in claims for w in re.findall(r"[A-Za-z$0-9][\w,.$-]{4,}", c)}
+    # CJK text has no spaces, so a "word" would be a whole clause: use 4-character pieces of each CJK run instead (NIK-865, 5 Dec 2026).
+    for c in claims:
+        for run in re.findall(r"[぀-ヿ㐀-鿿가-힯]{4,}", c):
+            words |= {run[i:i + 4] for i in range(0, len(run) - 3, 2)}
     keep: list[tuple[int, int]] = []
     low = text.casefold()
     for w in words:
@@ -144,7 +157,10 @@ def trim_source(text: str, claims: list[str]) -> str:
             merged[-1][1] = max(b, merged[-1][1])
         else:
             merged.append([a, b])
-    return "\n[...]\n".join(text[a:b] for a, b in merged)[:MAX_SOURCE]
+    out = "\n[...]\n".join(text[a:b] for a, b in merged)[:MAX_SOURCE]
+    # No claim word in the source (Chinese claims vs the English tool.js, 86,852 chars): the windows were empty and both
+    # checkers got "Source text is empty" (NIK-865, 5 Dec 2026). Keep the start of the source instead of nothing.
+    return out if len(out) >= 2000 else (out + "\n[...]\n" + text[:MAX_SOURCE - len(out) - 7])[:MAX_SOURCE] if out else text[:MAX_SOURCE]
 
 
 PROMPT = """You check facts for a website. Work only from the SOURCE TEXT below. Do not use memory. Do not open any other file or page.
@@ -243,6 +259,13 @@ def quote_ok(quote: str, source_norm: str, claim: str = "", kind: str = "") -> b
     """A confirmed verdict stands only on a real quote; a range quote must hold both numbers. 87.5 cents is written 87.5¢ in the source, so ends under $1 skip this."""
     q = norm_q(quote)
     if not q or q not in source_norm:
+        return False
+    # Review round 1 (5 Dec 2026): a short quote is in almost every source ("消費税" has 3 characters and no word gaps), so it
+    # confirms nothing. Need 8 CJK characters, or 3 words in other scripts. Exceptions: a range (both numbers are checked
+    # below), and a short name claim ("tax_name: 消費税", "tax_name: Btw") whose quote holds that name.
+    cjk = len(re.findall(f"[{CJK}]", q))
+    value = norm_q(claim.split(": ", 1)[1]) if kind == "law" and ": " in claim else ""
+    if kind != "range" and (cjk < 8 if cjk else len(q.split()) < 3) and not (value and value in q):
         return False
     if kind == "range":
         low_high = re.match(r".*?: (?:\$|[A-Z]{3} )([\d.]+)-(?:\$|[A-Z]{3} )([\d.]+)", claim)

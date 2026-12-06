@@ -42,9 +42,13 @@ SITE_HOST, APP_HOST = 'invoicesnap.work', 'app.invoicesnap.work'
 FUNNEL_SINCE = dt.date(2026, 11, 12)
 SHEET_ID = '1G1ijIEeZqvGLY3CUa4qd65HD7-d2dfXdD1qiAgvdY1Y'
 DASHBOARD = 'https://lookerstudio.google.com/reporting/80fe415d-f48f-449d-ab52-9b3ffb5516dc'
-REPORT_LOCALES = ('en', 'de', 'fr', 'es', 'it', 'nl', 'en-GB', 'en-AU', 'en-CA')
-LOCALE_PREFIXES = {value['prefix'] for value in json.loads(
-    (Path(__file__).resolve().parents[1] / 'data/locales.json').read_text()).values() if value['prefix']}
+REPORT_LOCALES = ('en', 'de', 'fr', 'es', 'it', 'nl', 'en-GB', 'en-AU', 'en-CA',
+                  'pt-BR', 'es-MX', 'fr-CA', 'ja', 'ko', 'zh-Hans', 'zh-Hant', 'pt-PT')  # Wave 2: NIK-865, 5 Dec 2026
+_LOCALES = json.loads((Path(__file__).resolve().parents[1] / 'data/locales.json').read_text())
+LOCALE_PREFIXES = {value['prefix'] for value in _LOCALES.values() if value['prefix']}
+# Live URLs use the registry prefix (/en-gb/, /zh-hant/), not the locale key (en-GB). Matching keys counted no regional
+# traffic at all (NIK-865, 5 Dec 2026). Exact case: GitHub Pages paths are case-sensitive, so /en-GB/ is not a live page.
+PREFIX_TO_LOCALE = {_LOCALES[key]['prefix']: key for key in REPORT_LOCALES[1:]}
 
 
 def post(url, data, token=None):
@@ -301,8 +305,8 @@ def locale_for_path(value):
     if parsed.netloc and parsed.hostname != SITE_HOST:
         return None
     first = urllib.parse.unquote(parsed.path).strip('/').split('/')[0]
-    if first in REPORT_LOCALES[1:]:
-        return first
+    if first in PREFIX_TO_LOCALE:
+        return PREFIX_TO_LOCALE[first]
     if first in LOCALE_PREFIXES or re.fullmatch(r'[a-z]{2}(?:-[A-Za-z]{2,4})?', first):
         return None
     return 'en'

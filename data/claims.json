@@ -493,6 +493,438 @@
           "absent": "service_date"
         }
       ]
+    },
+    "pt-BR": {
+      "not_advice": "Este conteúdo não é consultoria fiscal ou jurídica.",
+      "honest_line": "Nenhuma pessoa revisou esta página.",
+      "app_note": [
+        {
+          "text": "O aplicativo InvoiceSnap salva os clientes e as faturas anteriores.",
+          "file": "src/db/schema.ts",
+          "line": 84,
+          "proof": "export const clients"
+        },
+        {
+          "text": "Ele registra os pagamentos recebidos fora do aplicativo.",
+          "file": "src/features/invoices/recordPayment.ts",
+          "line": 16,
+          "proof": "export function recordPayment"
+        },
+        {
+          "text": "Uma IA on-line opcional sugere linhas de orçamento a partir da descrição do serviço. Você confere cada sugestão.",
+          "file": "src/features/invoices/aiEstimate.ts",
+          "line": 65,
+          "proof": "export interface AiPreviewItem"
+        },
+        {
+          "text": "O plano grátis inclui 3 faturas e 3 orçamentos no total, e não por mês.",
+          "file": "src/features/paywall/featureGate.ts",
+          "line": 126,
+          "proof": "FREE_INVOICE_LIMIT = 3",
+          "also": [
+            {
+              "file": "src/features/paywall/featureGate.ts",
+              "line": 136,
+              "proof": "FREE_ESTIMATE_LIMIT = 3"
+            }
+          ]
+        },
+        {
+          "text": "O aplicativo oferece 19 modelos de fatura.",
+          "dir": "src/templates/html",
+          "count": 19
+        },
+        {
+          "text": "Os planos e os preços aparecem no aplicativo.",
+          "file": "src/features/paywall/offerings.ts",
+          "line": 25,
+          "proof": "MAIN_OFFERING_ID = 'v2'"
+        },
+        {
+          "text": "O formulário desta página tem campos que o aplicativo não tem, como a data do serviço.",
+          "only_if_field": "svc",
+          "absent_in": "src/db/schema.ts",
+          "absent": "service_date"
+        }
+      ]
+    },
+    "zh-Hans": {
+      "not_advice": "本页面内容不构成税务或法律建议。",
+      "honest_line": "本页面没有经过人工核对。",
+      "app_note": [
+        {
+          "text": "InvoiceSnap 应用会保存客户和以往的单据。",
+          "file": "src/db/schema.ts",
+          "line": 84,
+          "proof": "export const clients"
+        },
+        {
+          "text": "它还能记录在应用以外收到的付款。",
+          "file": "src/features/invoices/recordPayment.ts",
+          "line": 16,
+          "proof": "export function recordPayment"
+        },
+        {
+          "text": "可选的在线 AI 会根据工作描述建议报价单明细，每条建议都由您自己确认。",
+          "file": "src/features/invoices/aiEstimate.ts",
+          "line": 65,
+          "proof": "export interface AiPreviewItem"
+        },
+        {
+          "text": "免费版一共可以制作 3 份账单和 3 份报价单，不是每月 3 份。",
+          "file": "src/features/paywall/featureGate.ts",
+          "line": 126,
+          "proof": "FREE_INVOICE_LIMIT = 3",
+          "also": [
+            {
+              "file": "src/features/paywall/featureGate.ts",
+              "line": 136,
+              "proof": "FREE_ESTIMATE_LIMIT = 3"
+            }
+          ]
+        },
+        {
+          "text": "应用提供 19 种单据版式。",
+          "dir": "src/templates/html",
+          "count": 19
+        },
+        {
+          "text": "套餐和价格以应用内显示为准。",
+          "file": "src/features/paywall/offerings.ts",
+          "line": 25,
+          "proof": "MAIN_OFFERING_ID = 'v2'"
+        },
+        {
+          "text": "本页表单包含应用中没有的字段，例如服务日期。",
+          "only_if_field": "svc",
+          "absent_in": "src/db/schema.ts",
+          "absent": "service_date"
+        }
+      ]
+    },
+    "zh-Hant": {
+      "not_advice": "本頁內容不構成稅務或法律建議。",
+      "honest_line": "本頁沒有經過人工核對。",
+      "app_note": [
+        {
+          "text": "InvoiceSnap App 會儲存客戶資料和過去的單據。",
+          "file": "src/db/schema.ts",
+          "line": 84,
+          "proof": "export const clients"
+        },
+        {
+          "text": "也能記錄在 App 以外收到的款項。",
+          "file": "src/features/invoices/recordPayment.ts",
+          "line": 16,
+          "proof": "export function recordPayment"
+        },
+        {
+          "text": "選用的線上 AI 會依工作描述建議報價單明細，每一筆建議都由您自行確認。",
+          "file": "src/features/invoices/aiEstimate.ts",
+          "line": 65,
+          "proof": "export interface AiPreviewItem"
+        },
+        {
+          "text": "免費方案總共可製作 3 張請款單和 3 張報價單，不是每月 3 張。",
+          "file": "src/features/paywall/featureGate.ts",
+          "line": 126,
+          "proof": "FREE_INVOICE_LIMIT = 3",
+          "also": [
+            {
+              "file": "src/features/paywall/featureGate.ts",
+              "line": 136,
+              "proof": "FREE_ESTIMATE_LIMIT = 3"
+            }
+          ]
+        },
+        {
+          "text": "App 提供 19 種單據版型。",
+          "dir": "src/templates/html",
+          "count": 19
+        },
+        {
+          "text": "方案與價格以 App 內顯示為準。",
+          "file": "src/features/paywall/offerings.ts",
+          "line": 25,
+          "proof": "MAIN_OFFERING_ID = 'v2'"
+        },
+        {
+          "text": "本頁表單有 App 裡沒有的欄位，例如施工日期。",
+          "only_if_field": "svc",
+          "absent_in": "src/db/schema.ts",
+          "absent": "service_date"
+        }
+      ]
+    },
+    "pt-PT": {
+      "not_advice": "Esta informação não constitui aconselhamento fiscal ou jurídico.",
+      "honest_line": "Esta página não foi revista por nenhuma pessoa.",
+      "app_note": [
+        {
+          "text": "A aplicação InvoiceSnap guarda os clientes e as faturas anteriores.",
+          "file": "src/db/schema.ts",
+          "line": 84,
+          "proof": "export const clients"
+        },
+        {
+          "text": "Regista os pagamentos recebidos fora da aplicação.",
+          "file": "src/features/invoices/recordPayment.ts",
+          "line": 16,
+          "proof": "export function recordPayment"
+        },
+        {
+          "text": "Uma IA online opcional propõe linhas de orçamento a partir da descrição do trabalho. É o utilizador que confirma cada proposta.",
+          "file": "src/features/invoices/aiEstimate.ts",
+          "line": 65,
+          "proof": "export interface AiPreviewItem"
+        },
+        {
+          "text": "O plano gratuito inclui 3 faturas e 3 orçamentos no total, e não por mês.",
+          "file": "src/features/paywall/featureGate.ts",
+          "line": 126,
+          "proof": "FREE_INVOICE_LIMIT = 3",
+          "also": [
+            {
+              "file": "src/features/paywall/featureGate.ts",
+              "line": 136,
+              "proof": "FREE_ESTIMATE_LIMIT = 3"
+            }
+          ]
+        },
+        {
+          "text": "A aplicação tem 19 modelos de fatura.",
+          "dir": "src/templates/html",
+          "count": 19
+        },
+        {
+          "text": "Os planos e os preços estão indicados na aplicação.",
+          "file": "src/features/paywall/offerings.ts",
+          "line": 25,
+          "proof": "MAIN_OFFERING_ID = 'v2'"
+        },
+        {
+          "text": "O formulário desta página tem campos que a aplicação não tem, como a data dos trabalhos.",
+          "only_if_field": "svc",
+          "absent_in": "src/db/schema.ts",
+          "absent": "service_date"
+        }
+      ]
+    },
+    "ja": {
+      "not_advice": "この情報は税務または法律に関する助言ではありません。",
+      "honest_line": "このページは人による確認を受けていません。",
+      "app_note": [
+        {
+          "text": "InvoiceSnapアプリには、取引先と過去の請求書が保存されます。",
+          "file": "src/db/schema.ts",
+          "line": 84,
+          "proof": "export const clients"
+        },
+        {
+          "text": "アプリの外で受け取った入金も記録できます。",
+          "file": "src/features/invoices/recordPayment.ts",
+          "line": 16,
+          "proof": "export function recordPayment"
+        },
+        {
+          "text": "任意で使えるオンラインのAIが、作業の説明から見積書の明細案を作ります。提案はひとつずつご自身で確認します。",
+          "file": "src/features/invoices/aiEstimate.ts",
+          "line": 65,
+          "proof": "export interface AiPreviewItem"
+        },
+        {
+          "text": "無料プランで作れるのは、請求書3件と見積書3件です。月ごとではなく、合計の件数です。",
+          "file": "src/features/paywall/featureGate.ts",
+          "line": 126,
+          "proof": "FREE_INVOICE_LIMIT = 3",
+          "also": [
+            {
+              "file": "src/features/paywall/featureGate.ts",
+              "line": 136,
+              "proof": "FREE_ESTIMATE_LIMIT = 3"
+            }
+          ]
+        },
+        {
+          "text": "アプリには19種類の請求書デザインがあります。",
+          "dir": "src/templates/html",
+          "count": 19
+        },
+        {
+          "text": "プランと料金はアプリ内に表示されます。",
+          "file": "src/features/paywall/offerings.ts",
+          "line": 25,
+          "proof": "MAIN_OFFERING_ID = 'v2'"
+        },
+        {
+          "text": "このページのフォームには、作業日など、アプリにない項目があります。",
+          "only_if_field": "svc",
+          "absent_in": "src/db/schema.ts",
+          "absent": "service_date"
+        }
+      ]
+    },
+    "ko": {
+      "not_advice": "이 정보는 세무 또는 법률 자문이 아닙니다.",
+      "honest_line": "이 페이지는 사람이 검토하지 않았습니다.",
+      "app_note": [
+        {
+          "text": "InvoiceSnap 앱은 고객과 이전 청구서를 저장합니다.",
+          "file": "src/db/schema.ts",
+          "line": 84,
+          "proof": "export const clients"
+        },
+        {
+          "text": "앱 밖에서 받은 결제도 기록합니다.",
+          "file": "src/features/invoices/recordPayment.ts",
+          "line": 16,
+          "proof": "export function recordPayment"
+        },
+        {
+          "text": "선택 기능인 온라인 AI가 작업 설명을 바탕으로 견적 항목을 제안합니다. 각 제안은 직접 확인합니다.",
+          "file": "src/features/invoices/aiEstimate.ts",
+          "line": 65,
+          "proof": "export interface AiPreviewItem"
+        },
+        {
+          "text": "무료 플랜에서는 청구서 3건과 견적서 3건을 만들 수 있습니다. 월별이 아니라 전체 건수입니다.",
+          "file": "src/features/paywall/featureGate.ts",
+          "line": 126,
+          "proof": "FREE_INVOICE_LIMIT = 3",
+          "also": [
+            {
+              "file": "src/features/paywall/featureGate.ts",
+              "line": 136,
+              "proof": "FREE_ESTIMATE_LIMIT = 3"
+            }
+          ]
+        },
+        {
+          "text": "앱에는 19가지 청구서 디자인이 있습니다.",
+          "dir": "src/templates/html",
+          "count": 19
+        },
+        {
+          "text": "플랜과 가격은 앱에서 확인할 수 있습니다.",
+          "file": "src/features/paywall/offerings.ts",
+          "line": 25,
+          "proof": "MAIN_OFFERING_ID = 'v2'"
+        },
+        {
+          "text": "이 페이지의 양식에는 작업일처럼 앱에 없는 항목이 있습니다.",
+          "only_if_field": "svc",
+          "absent_in": "src/db/schema.ts",
+          "absent": "service_date"
+        }
+      ]
+    },
+    "es-MX": {
+      "not_advice": "Esta información no es asesoría fiscal ni legal.",
+      "honest_line": "Ninguna persona revisó esta página.",
+      "app_note": [
+        {
+          "text": "La app InvoiceSnap guarda tus clientes y tus documentos de cobro anteriores.",
+          "file": "src/db/schema.ts",
+          "line": 84,
+          "proof": "export const clients"
+        },
+        {
+          "text": "Registra los pagos que recibes fuera de la app.",
+          "file": "src/features/invoices/recordPayment.ts",
+          "line": 16,
+          "proof": "export function recordPayment"
+        },
+        {
+          "text": "Una IA en línea opcional propone conceptos de cotización a partir de la descripción del trabajo. Tú revisas cada propuesta.",
+          "file": "src/features/invoices/aiEstimate.ts",
+          "line": 65,
+          "proof": "export interface AiPreviewItem"
+        },
+        {
+          "text": "El plan gratuito incluye 3 documentos de cobro y 3 cotizaciones en total, no por mes.",
+          "file": "src/features/paywall/featureGate.ts",
+          "line": 126,
+          "proof": "FREE_INVOICE_LIMIT = 3",
+          "also": [
+            {
+              "file": "src/features/paywall/featureGate.ts",
+              "line": 136,
+              "proof": "FREE_ESTIMATE_LIMIT = 3"
+            }
+          ]
+        },
+        {
+          "text": "La app ofrece 19 diseños de documento de cobro.",
+          "dir": "src/templates/html",
+          "count": 19
+        },
+        {
+          "text": "Los planes y precios están en la app.",
+          "file": "src/features/paywall/offerings.ts",
+          "line": 25,
+          "proof": "MAIN_OFFERING_ID = 'v2'"
+        },
+        {
+          "text": "El formulario de esta página tiene campos que la app no tiene, como la fecha del servicio.",
+          "only_if_field": "svc",
+          "absent_in": "src/db/schema.ts",
+          "absent": "service_date"
+        }
+      ]
+    },
+    "fr-CA": {
+      "not_advice": "Ces renseignements ne constituent pas un conseil fiscal ou juridique.",
+      "honest_line": "Aucune personne n’a vérifié cette page.",
+      "app_note": [
+        {
+          "text": "L’appli InvoiceSnap enregistre vos clients et vos factures précédentes.",
+          "file": "src/db/schema.ts",
+          "line": 84,
+          "proof": "export const clients"
+        },
+        {
+          "text": "Elle enregistre les paiements reçus en dehors de l’appli.",
+          "file": "src/features/invoices/recordPayment.ts",
+          "line": 16,
+          "proof": "export function recordPayment"
+        },
+        {
+          "text": "Une IA en ligne facultative propose des lignes de soumission à partir d’une description du travail. Vous vérifiez chaque proposition.",
+          "file": "src/features/invoices/aiEstimate.ts",
+          "line": 65,
+          "proof": "export interface AiPreviewItem"
+        },
+        {
+          "text": "L’offre gratuite comprend 3 factures et 3 soumissions au total, et non par mois.",
+          "file": "src/features/paywall/featureGate.ts",
+          "line": 126,
+          "proof": "FREE_INVOICE_LIMIT = 3",
+          "also": [
+            {
+              "file": "src/features/paywall/featureGate.ts",
+              "line": 136,
+              "proof": "FREE_ESTIMATE_LIMIT = 3"
+            }
+          ]
+        },
+        {
+          "text": "L’appli propose 19 présentations de facture.",
+          "dir": "src/templates/html",
+          "count": 19
+        },
+        {
+          "text": "Les forfaits et les prix figurent dans l’appli.",
+          "file": "src/features/paywall/offerings.ts",
+          "line": 25,
+          "proof": "MAIN_OFFERING_ID = 'v2'"
+        },
+        {
+          "text": "Le formulaire de cette page contient des champs absents de l’appli, comme la date des travaux.",
+          "only_if_field": "svc",
+          "absent_in": "src/db/schema.ts",
+          "absent": "service_date"
+        }
+      ]
     }
   }
 }

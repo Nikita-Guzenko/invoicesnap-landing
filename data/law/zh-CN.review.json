@@ -1,0 +1,3425 @@
+{
+ "locale": "zh-CN",
+ "method": "Automated. Each checker model read the fetched source text on its own and did not see the other verdicts. No person reviewed these facts.",
+ "updated": "2026-12-05",
+ "checkers": [
+  "AGY/gemini-4-neon-high",
+  "Claude/claude-sonnet-5-5"
+ ],
+ "statements": {
+  "law-13e8f62568e0": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "tax_name: 增值税",
+   "pages": [
+    "data/law/zh-CN.json#tax_name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "第一条 为了健全有利于高质量发展的增值税制度，规范增值税的征收和缴纳，保护纳税人的合法权益，制定本法。",
+     "note": "The law title and Article 1 explicitly name the tax 增值税."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "为了健全有利于高质量发展的增值税制度，规范增值税的征收和缴纳，保护纳税人的合法权益，制定本法。",
+     "note": "The source is the VAT law; tax name is 增值税."
+    }
+   ],
+   "source_url": "https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "be8aca16ed658127d28d621503c8318debbcb19ca4f87a7ed583a4f88e440563"
+  },
+  "law-16b482f89e0a": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "tax_rate: 增值税的税率和征收率因业务和计税方法而不同，请填写适用于您业务的比率。",
+   "pages": [
+    "data/law/zh-CN.json#tax_rate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "第十一条 适用简易计税方法计算缴纳增值税的征收率为百分之三。 第十二条 纳税人发生两项以上应税交易涉及不同税率、征收率的，应当分别核算适用不同税率、征收率的销售额；未分别核算的，从高适用税率。 第十三条 纳税人发生一项应税交易涉及两个以上税率、征收率的，按照应税交易的主要业务适用税率、征收率。",
+     "note": "Articles 8 and 10–13 confirm VAT rates and collection rates vary by transaction type and calculation method."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "适用简易计税方法计算缴纳增值税的征收率为百分之三。",
+     "note": "Rates vary by business type (Art. 10) and method (Art. 8, 11); the instruction part is ignored."
+    }
+   ],
+   "source_url": "https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "be8aca16ed658127d28d621503c8318debbcb19ca4f87a7ed583a4f88e440563"
+  },
+  "law-1f7447e048e2": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "required_fields: 发票的种类、联次和内容由国务院税务主管部门规定。报价单和账单上需要写明的信息，请按您的业务和客户要求核对。",
+   "pages": [
+    "data/law/zh-CN.json#required_fields"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "发票的种类、联次、内容、编码规则、数据标准、使用范围等具体管理办法由国务院税务主管部门规定。",
+     "note": "Article 5 confirms types, copies, and contents are set by State Council tax authorities; second sentence is user guidance."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "发票的种类、联次、内容、编码规则、数据标准、使用范围等具体管理办法由国务院税务主管部门规定。",
+     "note": "Article 5 covers type, copies, content set by State Council tax authority; the quote/bill instruction is plain advice."
+    }
+   ],
+   "source_url": "https://fgk.chinatax.gov.cn/zcfgk/c100010/c5195084/content.html",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "9e7d0aa52dc600bcf3e24860aeaf99fd1151ec7b3e7b62989af9de952c57c1e1"
+  },
+  "law-504ce57e1e65": {
+   "type": "advice",
+   "kind": "law",
+   "claim": "estimate_word_html: 报价单： 开工前写明工作内容、价格、工期和有效期，请客户确认后再施工。",
+   "pages": [
+    "data/law/zh-CN.json#estimate_word_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to write scope, price, schedule, and validity before starting."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "报价单： 开工前写明工作内容、价格、工期和有效期，请客户确认后再施工。",
+     "note": "Instruction in document template."
+    }
+   ]
+  },
+  "law-8903f520b4be": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "e_invoice: 数电发票是《中华人民共和国发票管理办法》中“电子发票”的一种。税务机关建设全国统一的电子发票服务平台，提供免费的数电发票开票、用票服务。数电发票与纸质发票具有同等法律效力。",
+   "pages": [
+    "data/law/zh-CN.json#e_invoice"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "数电发票是《中华人民共和国发票管理办法》中“电子发票”的一种，是将发票的票面要素全面数字化、号码全国统一赋予、开票额度智能授予、信息通过税务数字账户等方式在征纳主体之间自动流转的新型发票。数电发票与纸质发票具有同等法律效力。",
+     "note": "Confirmed verbatim across Articles 1 and 5, including the free nationwide e-invoice service platform."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "数电发票是《中华人民共和国发票管理办法》中“电子发票”的一种",
+     "note": "Source states all three parts: e-invoice type, free unified platform, equal legal effect with paper invoices."
+    }
+   ],
+   "source_url": "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5236067/content.html",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "a44a96ef63dc51258a141152c1f614e595a9074d226fd0af95561700b3630c9e"
+  },
+  "law-e5f91ee250cb": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "retention: 已经开具的发票存根联，应当保存5年。",
+   "pages": [
+    "data/law/zh-CN.json#retention"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "已经开具的发票存根联，应当保存5年。",
+     "note": "Article 28 states verbatim that already-issued invoice stubs must be preserved for 5 years."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "已经开具的发票存根联，应当保存5年。",
+     "note": "Article 28 matches: issued invoice stubs retained 5 years."
+    }
+   ],
+   "source_url": "https://fgk.chinatax.gov.cn/zcfgk/c100010/c5195084/content.html",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "9e7d0aa52dc600bcf3e24860aeaf99fd1151ec7b3e7b62989af9de952c57c1e1"
+  },
+  "prose-02dd98ded5ba": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "发账单前再核对一遍",
+   "pages": [
+    "zh-Hans-invoice-generator#body[8]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Heading instructing the reader to double-check before sending an invoice."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "发账单前再核对一遍",
+     "note": "Heading-style instruction; no factual claim."
+    }
+   ]
+  },
+  "prose-05a50136c645": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "计税范围",
+   "pages": [
+    "data/law/zh-CN.json#ui.fields.taxOn"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for taxable scope."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "计税范围",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-07053bd963d3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "人民币 · A4 · 增值税。您输入的内容只保存在浏览器中。",
+   "pages": [
+    "zh-Hans-invoice-generator#body[6]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes form settings and browser-only data storage."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "人民币 · A4 · 增值税。您输入的内容只保存在浏览器中。",
+     "note": "Describes page settings."
+    }
+   ]
+  },
+  "prose-0824b80ddd4b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "付款截止日",
+   "pages": [
+    "data/law/zh-CN.json#ui.due_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for payment due date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "付款截止日",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-082d3a8223bf": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "增值税",
+   "pages": [
+    "data/law/zh-CN.json#ui.taxLine"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for VAT."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "增值税",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-094782d63b31": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "材料与人工",
+   "pages": [
+    "data/law/zh-CN.json#ui.fieldsets.lines"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for materials and labor."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "材料与人工",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-0f9599a3c247": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "应付合计",
+   "pages": [
+    "data/law/zh-CN.json#ui.gross"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for total payable."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "应付合计",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-10b285ea3321": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "国家税务总局",
+   "pages": [
+    "zh-Hans-estimate-generator#source.law-zh-CN-2.short",
+    "zh-Hans-invoice-generator#source.law-zh-CN-1.short",
+    "zh-Hans-invoice-generator#source.law-zh-CN-2.short",
+    "zh-Hans-plumbing-estimate#source.law-zh-CN-1.short",
+    "zh-Hans-plumbing-estimate#source.law-zh-CN-2.short",
+    "zh-Hans-plumbing-estimate#source.law-zh-CN-3.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source agency name only; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "国家税务总局",
+     "note": "Source name."
+    }
+   ]
+  },
+  "prose-15857d02c6e3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "报价日期",
+   "pages": [
+    "data/law/zh-CN.json#ui.est_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for quote date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "报价日期",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-16de46b5227f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "参考价就是我的报价吗？ 不是。请先查看所附来源，再根据进场难度、材料、地区和现场条件确定您的价格。",
+   "pages": [
+    "zh-Hans-plumbing-estimate#faq[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Clarifies reference prices are not fixed quotes and advises verifying conditions."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "请先查看所附来源，再根据进场难度、材料、地区和现场条件确定您的价格。",
+     "note": "Instruction."
+    }
+   ]
+  },
+  "prose-188ed5f6787d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "上门维修、局部装修或按小时收费的服务，都可以分别列出材料和工时。示例金额只用来演示计算，请换成您自己的价格。",
+   "pages": [
+    "zh-Hans-invoice-generator#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes form flexibility and clarifies sample figures are for demonstration."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "示例金额只用来演示计算，请换成您自己的价格。",
+     "note": "Instruction; sample amounts are fiction."
+    }
+   ]
+  },
+  "prose-19a483162dda": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "完工后制作账单",
+   "pages": [
+    "zh-Hans-estimate-generator#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructional link text describing creating a bill after completion."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "完工后制作账单",
+     "note": "Instruction heading."
+    }
+   ]
+  },
+  "prose-1c0baab8930d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "付款期限（天）",
+   "pages": [
+    "data/law/zh-CN.json#ui.fields.dueDays"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for payment term in days."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "付款期限（天）",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-231cd17805b7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "InvoiceSnap export code",
+   "pages": [
+    "zh-Hans-estimate-generator#source.product-browser-exports-cjk.short",
+    "zh-Hans-invoice-generator#source.product-browser-exports-cjk.short",
+    "zh-Hans-plumbing-estimate#source.product-browser-exports-cjk.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source name referencing internal export code."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "InvoiceSnap export code",
+     "note": "Source title."
+    }
+   ]
+  },
+  "prose-248ab15492b3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "完工后列出已完成的工作和费用，制作账单交给客户核对付款，再下载为 PDF、Word 或 Excel 文件。",
+   "pages": [
+    "zh-Hans-invoice-generator#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions on creating an invoice after work and exporting files."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction on making a bill after work and downloading; no rule stated."
+    }
+   ]
+  },
+  "prose-27375b325d9d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "客户名称",
+   "pages": [
+    "data/law/zh-CN.json#ui.required.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for client name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "客户名称",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-27af9c7b2622": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "电话或邮箱",
+   "pages": [
+    "data/law/zh-CN.json#ui.fields.bizContact"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for phone or email."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "电话或邮箱",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-29f6370848c5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "这些金额是虚构的，只用来演示第二个示例的计算。",
+   "pages": [
+    "zh-Hans-plumbing-estimate#example.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes fictional demo amounts used in a page example."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "States amounts are fictional demo values; no real-world rule."
+    }
+   ]
+  },
+  "prose-2d34893b06a1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "主要信息已填写。",
+   "pages": [
+    "data/law/zh-CN.json#ui.complete"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form status label indicating key fields are filled."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "主要信息已填写。",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-2dc9c9e50735": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "在线制作账单",
+   "pages": [
+    "zh-Hans-invoice-generator#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Heading describing the online bill creation page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "在线制作账单",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-2f070e617086": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "记下发出日期，有效期快到时提醒客户，客户要求修改时，另存一个新版本，在新版本上写明改动的项目、数量、金额，客户签字确认后，再安排开工时间。",
+   "pages": [
+    "zh-Hans-estimate-generator#body[6]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Step-by-step instructions to the reader for tracking quotes, revisions, and confirmation."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "记下发出日期，有效期快到时提醒客户，客户要求修改时，另存一个新版本",
+     "note": "Purely instructions to the reader; no law, rate, or authority claim."
+    }
+   ]
+  },
+  "prose-30cf9264bf2b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "PDF、Word 和 Excel",
+   "pages": [
+    "zh-Hans-invoice-generator#body[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Lists file formats supported by the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "PDF、Word 和 Excel",
+     "note": "Format names."
+    }
+   ]
+  },
+  "prose-34a7a75c59b9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "项目或订单号",
+   "pages": [
+    "data/law/zh-CN.json#ui.fields.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for project or order number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "项目或订单号",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-34fc7deacb23": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "一步到家",
+   "pages": [
+    "zh-Hans-plumbing-estimate#source.prices-zh-CN.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source publisher name only."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "一步到家",
+     "note": "Source name."
+    }
+   ]
+  },
+  "prose-37aac5b4e639": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "地址",
+   "pages": [
+    "data/law/zh-CN.json#ui.fields.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "地址",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-39fc00ba1209": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "至少一项明细",
+   "pages": [
+    "data/law/zh-CN.json#ui.required.items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label indicating a field rule, not a legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming a field requirement; no law stated."
+    }
+   ]
+  },
+  "prose-3f7d7bf68f01": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "包含的工作: 把检测和修复分开写。",
+   "pages": [
+    "zh-Hans-plumbing-estimate#must_show[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructs the user to list inspection and repair separately."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "包含的工作: 把检测和修复分开写。",
+     "note": "Field guidance."
+    }
+   ]
+  },
+  "prose-41c7311f8646": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "条款",
+   "pages": [
+    "data/law/zh-CN.json#ui.fieldsets.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form section label for terms."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "条款",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-42e5b0ff81ca": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "工作项目",
+   "pages": [
+    "data/law/zh-CN.json#ui.fieldsets.lines_plain"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for work items."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "工作项目",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-483f74183209": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "报价单发出之后",
+   "pages": [
+    "zh-Hans-estimate-generator#body[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading introducing instructions for actions after sending a quote."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "报价单发出之后",
+     "note": "Section heading only; states no rule or fact."
+    }
+   ]
+  },
+  "prose-4874fa5d4b3a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "有效期至",
+   "pages": [
+    "data/law/zh-CN.json#ui.valid_until"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for valid-until date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "有效期至",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-4a059ebb4876": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "开工预付款",
+   "pages": [
+    "data/law/zh-CN.json#ui.deposit_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for upfront deposit."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "开工预付款",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-4bf3c13e5809": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "账单",
+   "pages": [
+    "data/law/zh-CN.json#ui.title_invoice"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for bill document type."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "账单",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-4bf67a811b1c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "中华人民共和国发票管理办法（国家税务总局政策法规库）",
+   "pages": [
+    "zh-Hans-invoice-generator#source.law-zh-CN-1.name",
+    "zh-Hans-plumbing-estimate#source.law-zh-CN-1.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source title only; states no rule itself."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "中华人民共和国发票管理办法（国家税务总局政策法规库）",
+     "note": "Source title."
+    }
+   ]
+  },
+  "prose-4e3c13589f98": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "付款方式",
+   "pages": [
+    "data/law/zh-CN.json#ui.pay_by"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for payment method."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "付款方式",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-4fd6172951d7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "在线制作报价单 | InvoiceSnap",
+   "pages": [
+    "zh-Hans-estimate-generator#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page title describing the online quote tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "在线制作报价单 | InvoiceSnap",
+     "note": "Page title."
+    }
+   ]
+  },
+  "prose-535fc3f21ea8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "请检查这个数字：{value}",
+   "pages": [
+    "data/law/zh-CN.json#ui.bad_number"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form validation prompt asking the user to check a number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "请检查这个数字：{value}",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-581701a5ddad": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "人工费",
+   "pages": [
+    "data/law/zh-CN.json#ui.labor_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for labor cost."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "人工费",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-5c55a67935af": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "全部",
+   "pages": [
+    "data/law/zh-CN.json#ui.fields.taxOn_all"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form option label for all items."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "全部",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-5e1dddad0bb1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "施工地址（如不同）",
+   "pages": [
+    "data/law/zh-CN.json#ui.fields.siteAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for job site address if different."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "施工地址（如不同）",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-5e29d121dda0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "数量",
+   "pages": [
+    "data/law/zh-CN.json#ui.qty"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for quantity."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "数量",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-5f60ffcf600a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "不包含",
+   "pages": [
+    "data/law/zh-CN.json#ui.fields.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for exclusions."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "不包含",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-653e5cc54602": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "中华人民共和国增值税法（国家税务总局政策法规库）",
+   "pages": [
+    "zh-Hans-plumbing-estimate#source.law-zh-CN-3.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited law title only; states no rule itself."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "中华人民共和国增值税法（国家税务总局政策法规库）",
+     "note": "Source title."
+    }
+   ]
+  },
+  "prose-6648b2159fa6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "报价单编号",
+   "pages": [
+    "data/law/zh-CN.json#ui.est_no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for quote number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "报价单编号",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-68b95d650f3b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "水电维修报价单模板",
+   "pages": [
+    "zh-Hans-plumbing-estimate#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Heading naming the plumbing and electrical quote template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "水电维修报价单模板",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-69211530fe25": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "企业名称",
+   "pages": [
+    "data/law/zh-CN.json#ui.required.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for business name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "企业名称",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-69d2658b8f9f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "客户确认（签名）：______________________ 日期：____________",
+   "pages": [
+    "data/law/zh-CN.json#ui.accept_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for customer signature and date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "客户确认（签名）：______________________ 日期：____________",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-6a62d6395ad0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "客户要能分清检测、维修和材料三部分。写明哪些部位可以直接维修，哪些工作需要另外报价。",
+   "pages": [
+    "zh-Hans-plumbing-estimate#must_show.intro"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructs the user to separate inspection, repair, materials, and exclusions."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "写明哪些部位可以直接维修，哪些工作需要另外报价。",
+     "note": "Instruction."
+    }
+   ]
+  },
+  "prose-70b4cf1bbace": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "需要先报价？ 在线制作报价单",
+   "pages": [
+    "zh-Hans-invoice-generator#body[7]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Navigation prompt linking to the quote creation page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "需要先报价？ 在线制作报价单",
+     "note": "Navigation prompt."
+    }
+   ]
+  },
+  "prose-70d0c1b33626": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "日期",
+   "pages": [
+    "data/law/zh-CN.json#ui.fields.date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "日期",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-70e9af21c3a4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "装修、维修和自由职业都能用",
+   "pages": [
+    "zh-Hans-invoice-generator#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes which service types can use the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "装修、维修和自由职业都能用",
+     "note": "Describes page use."
+    }
+   ]
+  },
+  "prose-754ae9e27165": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "添加一行",
+   "pages": [
+    "data/law/zh-CN.json#ui.buttons.add"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form button label to add a row."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "添加一行",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-75bdbe56226e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "每个金额都可以点开来源核对。报价前，请核对材料、税费和现场条件。",
+   "pages": [
+    "zh-Hans-plumbing-estimate#line_items.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes clickable source links and advises checking costs before quoting."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "报价前，请核对材料、税费和现场条件。",
+     "note": "Instruction to verify."
+    }
+   ]
+  },
+  "prose-76f3d4c8ebd9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "逾期费用",
+   "pages": [
+    "data/law/zh-CN.json#ui.late_fee"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for late fee."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "逾期费用",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-7725bcb29aa3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "项目说明",
+   "pages": [
+    "data/law/zh-CN.json#ui.desc"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for item description."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "项目说明",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-7849f59ed9a2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "计税",
+   "pages": [
+    "data/law/zh-CN.json#ui.taxed"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for tax calculation."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "计税",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-7908a179ff25": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "写清工作内容，填好单价，在开工前把报价单交给客户确认。",
+   "pages": [
+    "zh-Hans-estimate-generator#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction telling the reader how to prepare and share a quote."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "写清工作内容，填好单价，在开工前把报价单交给客户确认。",
+     "note": "Instruction to the reader."
+    }
+   ]
+  },
+  "prose-79f326be4409": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "项目",
+   "pages": [
+    "data/law/zh-CN.json#ui.required.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "项目",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-7a8a11ead507": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "添加",
+   "pages": [
+    "data/law/zh-CN.json#ui.buttons.add_item"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form button label to add an item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "添加",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-7bc893a3ce4e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "让客户一眼看懂的报价",
+   "pages": [
+    "zh-Hans-estimate-generator#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Heading describing the goal of writing a clear quote."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "让客户一眼看懂的报价",
+     "note": "Heading about clarity."
+    }
+   ]
+  },
+  "prose-7dcfe29a3191": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "服务日期",
+   "pages": [
+    "data/law/zh-CN.json#ui.service_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for service date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "服务日期",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-80b19d68b149": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "单位",
+   "pages": [
+    "data/law/zh-CN.json#ui.unit"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for unit."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "单位",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-825a35730061": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "施工地址",
+   "pages": [
+    "data/law/zh-CN.json#ui.service_at"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for job site address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "施工地址",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-834dab8a179f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "有效期（天）",
+   "pages": [
+    "data/law/zh-CN.json#ui.fields.validDays"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for validity period in days."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "有效期（天）",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-83f4e2ae7bf6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "和客户一起过一遍施工步骤，标出涉及的房间、需要准备的设备和进场条件。可选项目要和报价内的工作分开列。拆开之前无法判断的问题，写成前提条件，不要为未知的范围承诺固定价格。另外说明发生变更时怎样重新计价。每一版报价单都保留日期，以后才能说清改了什么、为什么改。",
+   "pages": [
+    "zh-Hans-estimate-generator#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions on structuring quotes and explaining why dating versions helps."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "和客户一起过一遍施工步骤，标出涉及的房间、需要准备的设备和进场条件。",
+     "note": "Instructions on writing the quote."
+    }
+   ]
+  },
+  "prose-8463bc2ecfd5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "账单日期",
+   "pages": [
+    "data/law/zh-CN.json#ui.inv_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for bill date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "账单日期",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-86870b28bf4e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "先把报价范围说清楚",
+   "pages": [
+    "zh-Hans-estimate-generator#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructional heading advising the reader to clarify scope first."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "先把报价范围说清楚",
+     "note": "Instruction heading."
+    }
+   ]
+  },
+  "prose-8837b1679e27": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "完工以后，列出已经完成的工作和费用，做成一份账单交给客户核对付款。",
+   "pages": [
+    "zh-Hans-invoice-generator#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to list completed work and send a bill."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "完工以后，列出已经完成的工作和费用，做成一份账单交给客户核对付款。",
+     "note": "Instruction."
+    }
+   ]
+  },
+  "prose-889749d99050": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "写明包含哪些工作、不包含什么、报价有效多少天、是否收预付款。范围有变化时，先改报价单，请客户确认后再继续施工。",
+   "pages": [
+    "zh-Hans-estimate-generator#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Gives instructions on documenting scope, validity, deposit, and changes."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "写明包含哪些工作、不包含什么、报价有效多少天、是否收预付款。",
+     "note": "Instructions only."
+    }
+   ]
+  },
+  "prose-889839915c3f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "已添加",
+   "pages": [
+    "data/law/zh-CN.json#ui.added"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form UI label indicating an item was added."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "已添加",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-892f07a62991": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "成都水管维修常见服务项目与收费标准（一步到家）",
+   "pages": [
+    "zh-Hans-plumbing-estimate#source.prices-zh-CN.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source title only; states no rule or amount."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "成都水管维修常见服务项目与收费标准（一步到家）",
+     "note": "Source title."
+    }
+   ]
+  },
+  "prose-89d12dd21257": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "统一社会信用代码或纳税人识别号",
+   "pages": [
+    "data/law/zh-CN.json#ui.fields.bizId"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for business credit code or tax ID."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "统一社会信用代码或纳税人识别号",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-8a61ea2fb255": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "文档预览",
+   "pages": [
+    "data/law/zh-CN.json#ui.preview"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form section label for document preview."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "文档预览",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-8ac9720c501e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "请勿把本页生成的 PDF 当作发票使用。",
+   "pages": [
+    "zh-Hans-invoice-generator#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction telling the reader not to use the generated PDF as an invoice."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to reader not to use the generated PDF as an invoice; states no law or rule."
+    }
+   ]
+  },
+  "prose-8c31ccf10c79": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "仅材料",
+   "pages": [
+    "data/law/zh-CN.json#ui.fields.taxOn_parts"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form option label for materials only."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "仅材料",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-8e0126e6527c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "InvoiceSnap browser export implementation (Unicode/CJK PDF fonts)",
+   "pages": [
+    "zh-Hans-estimate-generator#source.product-browser-exports-cjk.name",
+    "zh-Hans-invoice-generator#source.product-browser-exports-cjk.name",
+    "zh-Hans-plumbing-estimate#source.product-browser-exports-cjk.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source title; states no legal rule or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Source title marker; names an implementation, states no rule."
+    }
+   ]
+  },
+  "prose-911fec0a6d3e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "税率 %",
+   "pages": [
+    "data/law/zh-CN.json#ui.fields.rate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for tax rate percentage."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "税率 %",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-97b4ec1bf985": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "还缺少",
+   "pages": [
+    "data/law/zh-CN.json#ui.missing"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form status label indicating missing fields."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "还缺少",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-98c1eb4ee934": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Word",
+   "pages": [
+    "data/law/zh-CN.json#ui.buttons.docx"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for Word export."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Word",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-9b563ffc4827": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "报价单",
+   "pages": [
+    "data/law/zh-CN.json#ui.title_estimate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for quote document type."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "报价单",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-9b729a3d186e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "报价对象",
+   "pages": [
+    "data/law/zh-CN.json#ui.prepared_for"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for quote recipient."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "报价对象",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-9c9eb7f79383": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "空白 PDF",
+   "pages": [
+    "data/law/zh-CN.json#ui.buttons.blank"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form button label for a blank PDF."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "空白 PDF",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-9d33078cf61c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "PDF 无法显示这些字符：{chars}。请改用 Word 或 Excel 处理这段文字。",
+   "pages": [
+    "data/law/zh-CN.json#ui.pdf_lost"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form warning describing PDF font limits and suggesting Word or Excel."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "PDF 无法显示这些字符：{chars}。请改用 Word 或 Excel 处理这段文字。",
+     "note": "Tool message; instruction."
+    }
+   ]
+  },
+  "prose-9de7d82f6519": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "删除此行",
+   "pages": [
+    "data/law/zh-CN.json#ui.remove"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form button label to delete a row."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "删除此行",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-a0c8c6f96bcf": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "您的企业",
+   "pages": [
+    "data/law/zh-CN.json#ui.your_biz"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form section label for user's business."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "您的企业",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-a750f5fba154": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "表单已预填示例数据，请改成您自己的内容。",
+   "pages": [
+    "data/law/zh-CN.json#ui.sample_hint"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form notice stating sample data is prefilled for replacement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "表单已预填示例数据，请改成您自己的内容。",
+     "note": "Instruction."
+    }
+   ]
+  },
+  "prose-a8a2bb8a9ae8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "工作内容",
+   "pages": [
+    "data/law/zh-CN.json#ui.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for work scope."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "工作内容",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-ab2656bdd01d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "小计",
+   "pages": [
+    "data/law/zh-CN.json#ui.net"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for subtotal."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "小计",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-ad4af312dbc2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "客户",
+   "pages": [
+    "data/law/zh-CN.json#ui.fieldsets.customer"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form section label for client."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "客户",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-ad7a0e000b63": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "下载 PDF",
+   "pages": [
+    "data/law/zh-CN.json#ui.buttons.pdf"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form button label to download PDF."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "下载 PDF",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-af05b87cf68d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "单价",
+   "pages": [
+    "data/law/zh-CN.json#ui.price"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for unit price."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "单价",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-af2338d5f4ae": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "清空表单",
+   "pages": [
+    "data/law/zh-CN.json#ui.buttons.clear"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form button label to clear the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "清空表单",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-b1031cefec31": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "请填写适用于您业务的税率或征收率，并核对您的纳税人类型和适用的优惠政策。",
+   "pages": [
+    "data/law/zh-CN.json#ui.tax_hint"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form helper instruction to enter applicable rate and check taxpayer status."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "请填写适用于您业务的税率或征收率，并核对您的纳税人类型和适用的优惠政策。",
+     "note": "Instruction; no specific rule stated."
+    }
+   ]
+  },
+  "prose-b2e9d5bea305": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "在线制作报价单",
+   "pages": [
+    "zh-Hans-estimate-generator#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Heading describing the online quote creation page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "在线制作报价单",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-b3402a0186a3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "付款方",
+   "pages": [
+    "data/law/zh-CN.json#ui.bill_to"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for payer."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "付款方",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-b4fc92e97996": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "逐行对照报价单，核对数量、单价、已收的预付款，实际多做或少做的项目单独标出，付款期限、收款账户也写上，确认无误后，再发给客户。",
+   "pages": [
+    "zh-Hans-invoice-generator#body[9]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Step-by-step instructions to the reader for checking invoice fields before sending."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "逐行对照报价单，核对数量、单价、已收的预付款",
+     "note": "Only instructions on checking an invoice; no law, amount, or authority requirement."
+    }
+   ]
+  },
+  "prose-ba40014ff496": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "类型",
+   "pages": [
+    "data/law/zh-CN.json#ui.kind"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for type."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "类型",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-bc2274073fef": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "在线制作账单 | InvoiceSnap",
+   "pages": [
+    "zh-Hans-invoice-generator#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page title describing the online bill creation tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "在线制作账单 | InvoiceSnap",
+     "note": "Page title."
+    }
+   ]
+  },
+  "prose-be7de97b5f4e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "材料: 写明龙头或配件由谁购买。",
+   "pages": [
+    "zh-Hans-plumbing-estimate#must_show[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructs the user to specify who buys materials."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "材料: 写明龙头或配件由谁购买。",
+     "note": "Field guidance."
+    }
+   ]
+  },
+  "prose-bf90029daafb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "尚需支付",
+   "pages": [
+    "data/law/zh-CN.json#ui.balance_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for balance due."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "尚需支付",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-c36bc82109e8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "施工地址: 写明漏水或故障所在的房屋。",
+   "pages": [
+    "zh-Hans-plumbing-estimate#must_show[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Explains what information to put in the site address field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "施工地址: 写明漏水或故障所在的房屋。",
+     "note": "Field guidance."
+    }
+   ]
+  },
+  "prose-c3aeb67522b2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "有效期和预付款: 写明您给客户的条件。",
+   "pages": [
+    "zh-Hans-plumbing-estimate#must_show[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructs the user to state validity and deposit terms."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "有效期和预付款: 写明您给客户的条件。",
+     "note": "Field guidance."
+    }
+   ]
+  },
+  "prose-c556376f565c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "用这个水电维修报价单模板写明水管维修的工作内容、不包含的项目和预付款，再下载为 PDF、Word 或 Excel 文件。",
+   "pages": [
+    "zh-Hans-plumbing-estimate#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction describing how to fill out and download the template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction on using the template and download formats; states no law or amount."
+    }
+   ]
+  },
+  "prose-c7485a628408": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "查漏后发现还要做更多工作，怎么办？ 写明新增的工作范围和价格，请客户确认后再做额外的工作。",
+   "pages": [
+    "zh-Hans-plumbing-estimate#faq[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Advises documenting extra work and getting customer approval first."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "写明新增的工作范围和价格，请客户确认后再做额外的工作。",
+     "note": "Instruction."
+    }
+   ]
+  },
+  "prose-c7c380cfb2b5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "预计开工",
+   "pages": [
+    "data/law/zh-CN.json#ui.start_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for expected start date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "预计开工",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-ca5694ef1ba2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "账单编号",
+   "pages": [
+    "data/law/zh-CN.json#ui.inv_no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for bill number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "账单编号",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-d0e89e13c35d": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "按照发票管理办法，对外发生经营业务收取款项，收款方应当向付款方开具发票；特殊情况下，由付款方向收款方开具发票。税务机关建设全国统一的电子发票服务平台，提供数电发票开票服务。",
+   "pages": [
+    "zh-Hans-invoice-generator#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "对外发生经营业务收取款项，收款方应当向付款方开具发票；特殊情况下，由付款方向收款方开具发票。",
+     "note": "Matches Invoice Measures Article 18 and STA Announcement 2024 No. 11 Item 5."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "收款方应当向付款方开具发票；特殊情况下，由付款方向收款方开具发票。",
+     "note": "Article 18 matches; the 2024 No.11 notice says the national platform provides digital invoice issuing."
+    }
+   ],
+   "source_url": "https://fgk.chinatax.gov.cn/zcfgk/c100010/c5195084/content.html",
+   "also_sources": [
+    "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5236067/content.html"
+   ],
+   "source_fetched": "2026-12-05",
+   "source_sha256": "9e7d0aa52dc600bcf3e24860aeaf99fd1151ec7b3e7b62989af9de952c57c1e1"
+  },
+  "prose-d2b74f90d2ce": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "材料／费用",
+   "pages": [
+    "data/law/zh-CN.json#ui.material"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for materials or expenses."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "材料／费用",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-d44e9b3d3b31": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "名称",
+   "pages": [
+    "data/law/zh-CN.json#ui.fields.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "名称",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-da4da0d83201": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "材料及其他费用",
+   "pages": [
+    "data/law/zh-CN.json#ui.parts_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for materials and other costs."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "材料及其他费用",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-daede9881787": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "备注",
+   "pages": [
+    "data/law/zh-CN.json#ui.fields.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for notes."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "备注",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-e009c148d189": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "合计",
+   "pages": [
+    "data/law/zh-CN.json#ui.total_small"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for total."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "合计",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-e140c977bfb9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "材料",
+   "pages": [
+    "data/law/zh-CN.json#ui.parts_short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for materials."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "材料",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-e3df815f3f74": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "使用权",
+   "pages": [
+    "data/law/zh-CN.json#ui.rights"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for usage rights."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "使用权",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-e3e33b54f472": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "写清工作内容和单价，开工前把报价单交给客户确认，再下载为 PDF、Word 或 Excel 文件。",
+   "pages": [
+    "zh-Hans-estimate-generator#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions on filling out a quote and exporting files."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to list work and prices, get client confirmation, download file; no rule or amount stated."
+    }
+   ]
+  },
+  "prose-e75f54d9e030": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "预计合计",
+   "pages": [
+    "data/law/zh-CN.json#ui.estimate_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for estimated total."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "预计合计",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-e8a9f63cd0a5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "账单与发票",
+   "pages": [
+    "zh-Hans-invoice-generator#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page section heading; states no rule or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page heading only; states no rule or amount."
+    }
+   ]
+  },
+  "prose-f21f45e79864": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "人工",
+   "pages": [
+    "data/law/zh-CN.json#ui.labor"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form option label for labor."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "人工",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-f22967643b81": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "已付金额",
+   "pages": [
+    "data/law/zh-CN.json#ui.fields.paid"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for amount paid."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "已付金额",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-f835e616808e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "开工前先给客户报价。表单里是一个示例维修项目，下面还有第二个不同的示例，方便您参考填写自己的报价单。",
+   "pages": [
+    "zh-Hans-plumbing-estimate#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to quote before starting work and description of page examples."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to quote before starting work and a description of the form's examples; no legal claim."
+    }
+   ]
+  },
+  "prose-f83d5175e638": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "国家税务总局关于推广应用全面数字化电子发票的公告（2024年第11号）",
+   "pages": [
+    "zh-Hans-estimate-generator#source.law-zh-CN-2.name",
+    "zh-Hans-invoice-generator#source.law-zh-CN-2.name",
+    "zh-Hans-plumbing-estimate#source.law-zh-CN-2.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source title only; states no rule itself."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "国家税务总局关于推广应用全面数字化电子发票的公告（2024年第11号）",
+     "note": "Source title only."
+    }
+   ]
+  },
+  "prose-faba1e00af8e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Excel",
+   "pages": [
+    "data/law/zh-CN.json#ui.buttons.xlsx"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for Excel export."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Excel",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-fc14772145c2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "编号",
+   "pages": [
+    "data/law/zh-CN.json#ui.required.no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for document number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "编号",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-fc6661433619": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "预付款比例 %",
+   "pages": [
+    "data/law/zh-CN.json#ui.fields.depositPct"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for deposit percentage."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "预付款比例 %",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-ff29a300c6a1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "水电维修报价单模板，在线填写",
+   "pages": [
+    "zh-Hans-plumbing-estimate#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page title describing the plumbing and electrical quote template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "水电维修报价单模板，在线填写",
+     "note": "Page title."
+    }
+   ]
+  },
+  "prose-ff545512905c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "已付",
+   "pages": [
+    "data/law/zh-CN.json#ui.paid_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for paid amount."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "已付",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-ffc624300de8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "金额",
+   "pages": [
+    "data/law/zh-CN.json#ui.amount"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for amount."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "金额",
+     "note": "Form label."
+    }
+   ]
+  },
+  "range-8e39b9d17769": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "更换角阀: CNY 40-CNY 60 per 个 (column: 人民币（元）· 中国成都参考价 · 仅人工及服务费，材料另计 · 来源未说明是否含税)",
+   "pages": [
+    "zh-Hans-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "角阀更换\t单个更换，含生料带等辅料\t40-60元/个",
+     "note": "Chengdu table lists angle valve replacement at 40-60 RMB each; table note states labor/service only (minor tape included)."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "角阀更换单个更换，含生料带等辅料40-60元/个",
+     "note": "Angle valve replacement 40-60 yuan per unit matches."
+    }
+   ],
+   "source_url": "https://www.yibufuwu.com/zhishi/5318595.html",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "c919f4eee15b9d982899fd2bde70d2811216bd18d86781ff29053e47648282d7"
+  },
+  "range-b7dba0fccf3a": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "更换水龙头: CNY 50-CNY 80 (column: 人民币（元）· 中国成都参考价 · 仅人工及服务费，材料另计 · 来源未说明是否含税)",
+   "pages": [
+    "zh-Hans-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "更换水龙头\t含人工费，材料费另计或自备\t50-80元",
+     "note": "Chengdu table lists faucet replacement at 50-80 RMB for labor and basic service, materials separate, tax unstated."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "更换水龙头含人工费，材料费另计或自备50-80元",
+     "note": "Faucet replacement 50-80 yuan, materials extra; Chengdu reference price; tax inclusion unstated."
+    }
+   ],
+   "source_url": "https://www.yibufuwu.com/zhishi/5318595.html",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "c919f4eee15b9d982899fd2bde70d2811216bd18d86781ff29053e47648282d7"
+  },
+  "range-dd4969bfb832": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "普通管道疏通: CNY 80-CNY 120 (column: 人民币（元）· 中国成都参考价 · 仅人工及服务费，材料另计 · 来源未说明是否含税)",
+   "pages": [
+    "zh-Hans-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "普通疏通\t机械疏通，非严重堵塞\t80-120元",
+     "note": "Chengdu table lists standard unclogging at 80-120 RMB; table note states labor and basic service only, tax unstated."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "普通疏通机械疏通，非严重堵塞80-120元",
+     "note": "Ordinary unclogging 80-120 yuan matches."
+    }
+   ],
+   "source_url": "https://www.yibufuwu.com/zhishi/5318595.html",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "c919f4eee15b9d982899fd2bde70d2811216bd18d86781ff29053e47648282d7"
+  },
+  "range-e005aaadce89": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "暗管测漏: CNY 100-CNY 200 (column: 人民币（元）· 中国成都参考价 · 仅人工及服务费，材料另计 · 来源未说明是否含税)",
+   "pages": [
+    "zh-Hans-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "暗管测漏\t使用专业仪器定位漏点\t100-200元",
+     "note": "Chengdu table lists hidden pipe leak detection at 100-200 RMB; note states labor/basic service only, tax unstated."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "暗管测漏使用专业仪器定位漏点100-200元",
+     "note": "Hidden pipe leak detection 100-200 yuan matches."
+    }
+   ],
+   "source_url": "https://www.yibufuwu.com/zhishi/5318595.html",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "c919f4eee15b9d982899fd2bde70d2811216bd18d86781ff29053e47648282d7"
+  },
+  "rule-021105800b26": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "数电发票. 税务机关建设全国统一的电子发票服务平台，提供免费的数电发票开票、用票服务。数电发票与纸质发票具有同等法律效力。",
+   "pages": [
+    "zh-Hans-plumbing-estimate#rules[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "税务机关建设全国统一的电子发票服务平台，提供免费的数电发票开票、用票服务。",
+     "note": "Both claims appear verbatim in Articles 1 and 5 of Announcement 2024 No. 11."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "税务机关建设全国统一的电子发票服务平台，提供免费的数电发票开票、用票服务。",
+     "note": "Clause 1 states equal legal effect with paper invoices; clause 5 states the free national platform."
+    }
+   ],
+   "source_url": "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5236067/content.html",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "a44a96ef63dc51258a141152c1f614e595a9074d226fd0af95561700b3630c9e"
+  },
+  "rule-1be852086a1e": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "增值税税率和征收率. 增值税税率分为百分之十三、百分之九、百分之六和零税率；适用简易计税方法计算缴纳增值税的征收率为百分之三。",
+   "pages": [
+    "zh-Hans-plumbing-estimate#rules[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "（三）纳税人销售服务、无形资产，除本条第一项、第二项、第五项规定外，税率为百分之六。 （四）纳税人出口货物，税率为零；国务院另有规定的除外。 （五）境内单位和个人跨境销售国务院规定范围内的服务、无形资产，税率为零。 第十一条 适用简易计税方法计算缴纳增值税的征收率为百分之三。",
+     "note": "Articles 10–11 set VAT rates at 13%, 9%, 6%, and 0%, and the simplified levy rate at 3%."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "税率为百分之十三。 （二）纳税人销售交通运输、邮政、基础电信、建筑、不动产租赁服务，销售不动产，转让土地使用权，销售或者进口下列货物，除本条第四项、第五项规定外，税率为百分之九",
+     "note": "Art. 10 lists 13%, 9%, 6%, zero rate; Art. 11 sets simplified-method rate at 3%."
+    }
+   ],
+   "source_url": "https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "be8aca16ed658127d28d621503c8318debbcb19ca4f87a7ed583a4f88e440563"
+  },
+  "rule-f86d47310638": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "发票存根联的保存. 开具发票的单位和个人应当按照国家有关规定存放和保管发票；已经开具的发票存根联，应当保存5年。",
+   "pages": [
+    "zh-Hans-plumbing-estimate#rules[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "开具发票的单位和个人应当按照国家有关规定存放和保管发票，不得擅自损毁。已经开具的发票存根联，应当保存5年。",
+     "note": "Article 28 confirms issuers must store invoices per national rules and keep issued invoice stubs for 5 years."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "已经开具的发票存根联，应当保存5年。",
+     "note": "Article 28 states stub copies must be kept 5 years and invoices stored per state rules."
+    }
+   ],
+   "source_url": "https://fgk.chinatax.gov.cn/zcfgk/c100010/c5195084/content.html",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "9e7d0aa52dc600bcf3e24860aeaf99fd1151ec7b3e7b62989af9de952c57c1e1"
+  }
+ }
+}

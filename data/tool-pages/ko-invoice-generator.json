@@ -1,0 +1,64 @@
+{
+  "id": "ko-invoice-generator",
+  "checked": "2026-12-05",
+  "locale": "ko",
+  "law": "ko-KR",
+  "type": "tool",
+  "slug": "invoice-generator",
+  "title": "청구서 무료 작성 | InvoiceSnap",
+  "description": "마친 작업과 금액을 입력해 고객에게 보낼 청구서를 작성하세요.",
+  "h1": "청구서 무료 작성",
+  "crumb": "청구서 작성",
+  "link_text": "청구서 작성",
+  "lede_html": "마친 작업과 금액을 항목별로 적어 고객에게 보낼 청구서를 만드세요.",
+  "demand": [
+    "ko-KR:공사 청구서"
+  ],
+  "parent": null,
+  "related": [
+    "ko-estimate-generator"
+  ],
+  "form": {
+    "kind": "invoice",
+    "sample": {
+      "bizName": "예시설비(작성 예)",
+      "bizAddr": "서울특별시 예시구 견본로 12",
+      "bizId": "",
+      "bizContact": "info@example.com",
+      "custName": "작성 예시 고객",
+      "custAddr": "서울특별시 예시구 견본로 34",
+      "pay": "계좌 이체",
+      "siteAddr": "",
+      "no": "1001",
+      "date": "2026-12-05",
+      "svc": "2026-12-05",
+      "dueDays": "30",
+      "paid": "",
+      "rate": "10",
+      "taxOn": "all",
+      "terms": "결제 조건은 계약 내용에 따릅니다.",
+      "items": [
+        {
+          "d": "작업 인건비",
+          "q": 4,
+          "u": "시간",
+          "r": 40000,
+          "k": "L"
+        },
+        {
+          "d": "사용한 자재",
+          "q": 1,
+          "u": "식",
+          "r": 85000,
+          "k": "M"
+        }
+      ]
+    }
+  },
+  "body_html": "<h2>청구서와 세금계산서</h2><p>법인사업자와 직전 연도 공급가액(과세·면세) 합계가 8천만원 이상인 개인사업자는 전자세금계산서 발급의무자입니다. 전자세금계산서는 홈택스나 발급대행시스템으로 따로 발급합니다. <a href=\"https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2228&cntntsId=7786\">국세청 전자세금계산서 안내</a></p><p>이 도구로 만든 PDF를 세금계산서로 사용하지 마세요.</p><h2>항목 나누어 적기</h2><p>집수리, 설비 수리, 프리랜서 작업은 자재와 작업 시간을 나누어 적습니다. 예시 금액은 계산을 보여 주는 값이므로 실제 금액으로 바꾸세요.</p><h2>PDF, Word, Excel</h2><p>입력한 내용은 브라우저 안에만 머뭅니다.</p><p>견적서를 먼저 만들려면: <a href=\"/ko/estimate-generator/\">견적서 작성</a></p>",
+  "source_ids": [
+    "law-ko-KR-1",
+    "product-browser-exports-cjk"
+  ],
+  "translation_group": "invoice-generator"
+}

@@ -1,10 +1,19 @@
 /* InvoiceSnap free form (NIK-547, 8 Nov 2026). One document model feeds the live paper, PDF, Word and Excel.
    No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.
    Country facts come from a law record (data/law/<locale>.json) in the page config, never from this file: tax modes,
-   labels, notes, currency, date order, paper size, text direction. tests/fixtures holds a German and an Arabic record.
-   PDF limit (8 Nov 2026): base Helvetica + WinAnsi covers Latin-1 only. Locales with other scripts or letters
-   (ar, he, hi, ja, ko, th, zh, el, ru, uk, pl, cs, hr, hu, ro, sk, tr, vi) need an embedded font subset before launch.
-   gate_browser.py blocks those pages, and the form warns a user who types such a letter on an English page. */
+   labels, notes, currency, decimals, date order, paper size, text direction. tests/fixtures holds German, Arabic, Japanese and Korean records.
+   PDF fonts (5 Dec 2026, NIK-865): text that base Helvetica + WinAnsi (Latin-1) can show stays Helvetica, and the page loads no font.
+   Other letters use FONTS below: Noto Sans JP/KR/SC/TC subsets built by fonts/build_fonts.py into /assets/fonts/ (SIL OFL, OFL.txt).
+   A font is fetched only when the PDF text holds a letter WinAnsi cannot show, and only an entry whose `may` range matches it:
+   at the download click, or after the first edit. Order: the page law locale, then the script (Hangul -> KR, kana -> JP), then
+   the reader's browser language for Han, then SC. Each font goes into the PDF as Type0/CIDFontType2, Identity-H, CIDToGIDMap
+   Identity, with /W widths and a ToUnicode CMap (pdftotext gets the native text), cut to the glyphs used (glyf/loca rewrite).
+   Bold in an embedded font = fill + stroke (2 Tr): one weight per script. If a fetch or a parse fails, or the fetch takes over
+   12 s (FONT_MS), the PDF falls back to Helvetica with "?" and the pdf_lost warning names the letters; the download never breaks.
+   Add a script (Wave 3/4: Devanagari, Thai, Greek, Cyrillic, Vietnamese, Latin Extended): add a set in fonts/build_fonts.py
+   and an entry here ({id, file, lang, own, may}). Limit: glyphs are placed one per character, left to right, with no
+   GSUB/GPOS. That is right for CJK, Greek, Cyrillic and Latin; Arabic and Hebrew (joining, RTL order) and Devanagari/Thai
+   (shaping, mark placement) need a shaping step before an entry can claim them. gate_browser.py blocks pages that lose letters. */
 (function(){
 'use strict';
 var C=JSON.parse(document.getElementById('tool-cfg').textContent),L=C.law,U=L.ui,TAX=L.tax;
@@ -14,17 +23,21 @@ var S=JSON.parse(JSON.stringify(C.sample));
    Keep this outside bind/render: edited dates, cleared fields and restored page state must stay intact. */
 var today=new Date(),localDay=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
 ['date','svc','start'].forEach(function(k){if(Object.prototype.hasOwnProperty.call(S,k))S[k]=localDay});
-var money=new Intl.NumberFormat(L.locale,{style:'currency',currency:L.currency});
+/* Minor unit (NIK-865, 5 Dec 2026): law fmt.decimals (0 for JPY, KRW) rounds every amount, prints it, and sets Excel ROUND and
+   number formats. tool_pages.py money() prints the same text for the server paper; gate_browser.py compares both with Intl. */
+var DEC=L.fmt.decimals!=null?+L.fmt.decimals:2,UNIT=Math.pow(10,DEC);
+var money=new Intl.NumberFormat(L.locale,{style:'currency',currency:L.currency,minimumFractionDigits:DEC,maximumFractionDigits:DEC});
 var num=new Intl.NumberFormat(L.locale,{maximumFractionDigits:2});
-var unitMoney=new Intl.NumberFormat(L.locale,{style:'currency',currency:L.currency,minimumFractionDigits:2,maximumFractionDigits:4});
+var unitMoney=new Intl.NumberFormat(L.locale,{style:'currency',currency:L.currency,minimumFractionDigits:DEC,maximumFractionDigits:Math.max(DEC,4)});
 function fm(n){return money.format(n||0)}
 /* A unit price can be below a cent: 0.875 per word must not print as 0.88 beside 1,000 words = 875.00. */
 function fu(n){return unitMoney.format(n||0)}
 function fd(v){if(!v)return '';var p=v.split('-');return L.dateFmt.replace('Y',p[0]).replace('M',p[1]).replace('D',p[2])}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function addDays(v,d){if(!v||d===''||d==null)return '';var t=new Date(v+'T12:00:00Z'),n=Math.max(-36500,Math.min(36500,parseNum(d)));if(isNaN(t))return '';t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)}
-/* toPrecision: 102*8.25/100 is 8.414999... in floating point, and must round to 8.42 like Excel and tool_pages.py (review, 9 Nov 2026). */
-function cents(n){return Math.round(+(n*100).toPrecision(12))/100}
+/* toPrecision: 102*8.25/100 is 8.414999... in floating point, and must round to 8.42 like Excel and tool_pages.py (review, 9 Nov 2026).
+   The step is the currency minor unit (UNIT = 10^DEC), so yen and won round to whole units. */
+function cents(n){return Math.round(+(n*UNIT).toPrecision(12))/UNIT}
 /* People type "1,250.50", "$100", "8.25%", "2 hrs" or, in another country, "1.250,50". With both marks the last one is the decimal.
    With one mark: the country's decimal mark is decimal; the other mark is thousands only in groups of 3 digits, so "1,5" stays 1.5. */
 /* Anything else ("1/2", "5-10", "1.2.3", "approx. 100") is not guessed: it counts as 0 and the form says to check it (review, 9 Nov 2026). */
@@ -33,6 +46,8 @@ function numOk(v){return NUM_OK.test(String(v==null?'':v).trim())}
 function parseNum(v){if(!numOk(v))return 0;var s=String(v).replace(/[^\d.,-]/g,'');var dot=s.lastIndexOf('.'),com=s.lastIndexOf(','),dec;
  if(dot>=0&&com>=0)dec=dot>com?'.':',';else if(dot<0&&com<0)dec='';else{var one=dot>=0?'.':',';dec=one===L.fmt.decimal||!new RegExp('^-?\\d{1,3}(\\'+one+'\\d{3})+$').test(s)?one:''}
  var parts=dec?[s.slice(0,s.lastIndexOf(dec)),s.slice(s.lastIndexOf(dec)+1)]:[s,''];return +(parts[0].replace(/[.,]/g,'')+'.'+parts[1])||0}
+/* A percent in a totals line uses the law's decimal mark: "14,975%" in fr-CA. tool_pages.py pct() prints the same (NIK-865, 5 Dec 2026). */
+function pct(v){return String(parseNum(v)).replace('.',L.fmt.decimal)}
 function mode(s){return TAX.type==='modes'?TAX.modes[s.mode]:null}
 function totals(s){var t={net:0,labor:0,mat:0,tax:0};
  s.items.forEach(function(i){var a=cents(parseNum(i.q)*parseNum(i.r));t.net+=a;if(i.k==='L')t.labor+=a;else t.mat+=a});
@@ -47,9 +62,9 @@ function lawNotes(s,t,due){var m=mode(s),out=[];if(m&&m.note)out.push(m.note);
 function compose(s,t){var k=C.kind,due=k==='estimate'?'':addDays(s.date,s.dueDays),m=mode(s),tot=[],meta,sec=[],notes=[];
  if(C.split)tot.push([U.labor_total,fm(t.labor)],[U.parts_total,fm(t.mat)]);
  tot.push([U.net,fm(t.net)]);
- if(m){if(m.line)tot.push([m.line,fm(t.tax)])}else if(parseNum(s.rate))tot.push([U.taxLine+' '+parseNum(s.rate)+'%'+(C.taxBase&&s.taxOn==='parts'?' ('+U.parts_short+')':''),fm(t.tax)]);
+ if(m){if(m.line)tot.push([m.line,fm(t.tax)])}else if(parseNum(s.rate))tot.push([U.taxLine+' '+pct(s.rate)+'%'+(C.taxBase&&s.taxOn==='parts'?' ('+U.parts_short+')':''),fm(t.tax)]);
  tot.push([(m&&m.total)||(k==='estimate'?U.estimate_total:U.gross),fm(t.gross),1]);
- if(k==='estimate'){if(parseNum(s.depositPct))tot.push([U.deposit_line+' '+parseNum(s.depositPct)+'%',fm(t.deposit)])}
+ if(k==='estimate'){if(parseNum(s.depositPct))tot.push([U.deposit_line+' '+pct(s.depositPct)+'%',fm(t.deposit)])}
  else if(t.paid){tot.push([U.paid_line,fm(t.paid)],[U.balance_line,fm(t.balance),1])}
  if(k==='estimate'){meta=[[U.est_no,s.no],[U.est_date,fd(s.date)],[U.valid_until,fd(addDays(s.date,s.validDays))],[U.start_date,fd(s.start)]];
   if(s.scope)sec.push([U.scope,s.scope]);if(s.exclusions)sec.push([U.exclusions,s.exclusions])}
@@ -87,10 +102,12 @@ function paperHTML(d){var h='<div class="p-top"><div><b class="p-co">'+esc(d.fro
  h+=d.sections.map(function(x){return '<p class="p-note"><b>'+esc(x[0])+':</b> '+esc(x[1])+'</p>'}).join('');
  h+=d.notes.map(function(n){return '<p class="p-note">'+esc(n)+'</p>'}).join('');
  if(d.accept)h+='<p class="p-note p-accept">'+esc(d.accept)+'</p>';return h}
-function lost(d){var txt=[d.title].concat(d.from,d.to,d.notes).concat(d.meta.map(function(m){return m[1]})).concat(d.sections.map(function(x){return x[1]})).concat(d.rows.map(function(r){return r.d+r.u})).join(' ');
- var bad={};String(txt).split('').forEach(function(ch){if(ch.charCodeAt(0)>255&&PDFMAP[ch.charCodeAt(0)]===undefined&&!/\s/.test(ch))bad[ch]=1});return Object.keys(bad).join(' ')}
+/* Letters that the PDF cannot show: not WinAnsi, and no registry font has them (a loaded font answers from its cmap; one not
+   loaded yet answers from its `may` range; a failed one answers no). NIK-865, 5 Dec 2026: was "any letter over 255". */
+function lost(d){return needs(docText(d)).filter(function(ch){return !covered(ch)}).join(' ')}
 function badNumber(){var vals=[S.rate,S.paid,S.depositPct];S.items.forEach(function(i){vals.push(i.q,i.r)});return vals.filter(function(v){return v!==''&&v!=null&&!numOk(v)})[0]||''}
-function render(){var d=doc(S);$('#paper').innerHTML=paperHTML(d);$$('[data-total]').forEach(function(e){e.textContent=fm(d.t.gross)});
+var touched=false;
+function render(){var d=doc(S);if(touched&&untried(needs(docText(d))))fontsFor(needs(docText(d))).then(function(){render()});$('#paper').innerHTML=paperHTML(d);$$('[data-total]').forEach(function(e){e.textContent=fm(d.t.gross)});
  var miss=C.required.filter(function(k){return k==='items'?!S.items.some(function(i){return i.d}):!S[k]}).map(function(k){return U.required[k]}),b=$('#missing'),gone=lost(d),badNum=badNumber();
  b.className=(miss.length||gone||badNum)?'miss':'miss ok';b.textContent=gone?U.pdf_lost.replace('{chars}',gone):badNum?U.bad_number.replace('{value}',badNum):(miss.length?(U.missing+': '+miss.join(', ')):U.complete);
  $$('[data-show]').forEach(function(e){var p=e.getAttribute('data-show').split('=');e.hidden=S[p[0]]!==p[1]})}
@@ -98,12 +115,98 @@ function render(){var d=doc(S);$('#paper').innerHTML=paperHTML(d);$$('[data-tota
 /* ---------- PDF: hand-written, so the page needs no library ---------- */
 var W=[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
 var PDFMAP={0x20AC:0x80,0x2013:0x96,0x2014:0x97,0x2022:0x95,0x201E:0x84,0x201C:0x93,0x201D:0x94,0x2018:0x91,0x2019:0x92,0x2026:0x85,0x2122:0x99,0x0160:0x8A,0x0161:0x9A,0x0152:0x8C,0x0153:0x9C,0x017D:0x8E,0x017E:0x9E,0x0178:0x9F};
-function tw(s,sz,b){var w=0,n=String(s).normalize('NFD').replace(/[̀-ͯ]/g,'');for(var i=0;i<n.length;i++){var c=n.charCodeAt(i);w+=(c>=32&&c<=126)?W[c-32]:556}return w*sz/1000*(b?1.06:1)}
-function pe(s){var o='';s=String(s).replace(/[   ]/g,' ');for(var i=0;i<s.length;i++){var c=s.charCodeAt(i),ch;if(PDFMAP[c]!==undefined)c=PDFMAP[c];else if(c>255)c=0x3F;ch=String.fromCharCode(c);if(ch==='('||ch===')'||ch==='\\')o+='\\'+ch;else o+=ch}return o}
-function wrap(s,sz,max){var out=[],line='';String(s).split(/\s+/).forEach(function(w){while(tw(w,sz)>max&&w.length>1){var n=Math.max(1,Math.floor(w.length*max/tw(w,sz)));if(line){out.push(line);line=''}out.push(w.slice(0,n));w=w.slice(n)}var t=line?line+' '+w:w;if(tw(t,sz)>max&&line){out.push(line);line=w}else line=t});if(line)out.push(line);return out.length?out:['']}
-function pdf(d){var PW=L.page[0],PH=L.page[1],M=50,pages=[],c='',y=PH-M;
- function color(r,g,b){c+=r+' '+g+' '+b+' rg\n'}
- function T(s,x,yy,sz,b,right){if(right)x-=tw(s,sz,b);c+='BT /'+(b?'F2':'F1')+' '+sz+' Tf '+x.toFixed(2)+' '+yy.toFixed(2)+' Td ('+pe(s)+') Tj ET\n'}
+/* Font registry (header): lang = page law locale or browser language; own = letters only this script uses; may = what the file can hold,
+   used before it is loaded (afterwards its real cmap decides). Order matters for lang: zh-TW must meet TC before SC. */
+var PUNCT=' -⁯₠-⃏℀-⅏←-⇿①-⓿■-◿　-〿＀-￯';
+var FONTS=[
+ {id:'JP',file:'NotoSansJP-PDF.ttf',lang:/^ja/i,own:/[぀-ヿㇰ-ㇿｦ-ﾟ]/,may:new RegExp('[぀-ヿㇰ-ㇿ一-鿿'+PUNCT+']')},
+ {id:'KR',file:'NotoSansKR-PDF.ttf',lang:/^ko/i,own:/[ᄀ-ᇿ㄰-㆏가-힣]/,may:new RegExp('[㄰-㆏가-힣'+PUNCT+']')},
+ {id:'TC',file:'NotoSansTC-PDF.ttf',lang:/^zh-(TW|HK|MO|Hant)/i,own:null,may:new RegExp('[一-鿿'+PUNCT+']')},
+ {id:'SC',file:'NotoSansSC-PDF.ttf',lang:/^zh/i,own:null,may:new RegExp('[一-鿿'+PUNCT+']')}];
+var FONT_DIR='/assets/fonts/',PF=[];/* PF: the fonts of the PDF being written, in priority order; empty = Helvetica only. */
+function clean(s){return String(s==null?'':s).replace(/[\u00A0\u202F\u2009]/g,' ').normalize('NFC')}
+function winAnsi(cp){return cp<=255||PDFMAP[cp]!==undefined}
+function needs(txt){var o={};Array.from(clean(txt)).forEach(function(ch){if(!winAnsi(ch.codePointAt(0))&&!/\s/.test(ch))o[ch]=1});return Object.keys(o)}
+function rank(need){var out=[],langs=[L.locale].concat(navigator.languages||[navigator.language||'']);function add(f){if(f&&out.indexOf(f)<0)out.push(f)}
+ function byLang(l){return FONTS.filter(function(f){return f.lang.test(l)})[0]}
+ add(byLang(L.locale));FONTS.forEach(function(f){if(f.own&&need.some(function(ch){return f.own.test(ch)}))add(f)});langs.forEach(function(l){add(byLang(l))});add(FONTS.filter(function(f){return f.id==='SC'})[0]);FONTS.forEach(add);return out}
+/* Review round 1 (5 Dec 2026): one .catch() after the parse, so a 200 answer that is not a font (an HTML page, a cut file) also
+   marks the font failed: then lost() names the letters. A fetch that stalls is aborted after FONT_MS, so the download never hangs.
+   A failed font stays failed for this page view. */
+var FONT_MS=12000;
+function load(f,ms){if(f.state==='failed')return Promise.reject(new Error('font failed'));
+ if(!f.p){f.state='loading';var ac=typeof AbortController==='function'?new AbortController():null,tm=ac?setTimeout(function(){ac.abort()},ms||FONT_MS):0;
+  f.p=fetch(FONT_DIR+f.file,ac?{signal:ac.signal}:{}).then(function(r){if(!r.ok)throw new Error('font '+r.status);return r.arrayBuffer()})
+   .then(function(b){clearTimeout(tm);f.font=ttf(b);f.state='ok';return f.font}).catch(function(e){clearTimeout(tm);f.font=null;f.state='failed';throw e})}return f.p}
+/* Loads, in rank order, each font that can hold a letter that the fonts loaded so far lack. A failed font is skipped, never fatal.
+   One deadline (FONT_MS) covers all fonts of one call: a stalled network must not cost 12 s for each of JP, KR, TC and SC (review round 1). */
+function fontsFor(need){var end=Date.now()+FONT_MS;return rank(need).reduce(function(p,f){return p.then(function(got){var left=need.filter(function(ch){var cp=ch.codePointAt(0);return !got.some(function(F){return F.map.has(cp)})});
+  if(!left.some(function(ch){return f.may.test(ch)}))return got;
+  if(Date.now()>=end-200){if(!f.state)f.state='skipped';return got}/* out of time: its letters count as lost now; an edit tries it again */
+  return load(f,end-Date.now()).then(function(F){return got.concat([F])},function(){return got})})},Promise.resolve([]))}
+function covered(ch){var cp=ch.codePointAt(0);return FONTS.some(function(f){return f.font?f.font.map.has(cp):f.state!=='failed'&&f.state!=='skipped'&&f.may.test(ch)})}
+function untried(need){return need.some(function(ch){var cp=ch.codePointAt(0);return !FONTS.some(function(f){return f.font&&f.font.map.has(cp)})&&FONTS.some(function(f){return (!f.state||f.state==='skipped')&&f.may.test(ch)})})}
+/* The TrueType tables that the PDF needs; cmap 4 and 12 give code point -> glyph. */
+function ttf(buf){var v=new DataView(buf),n=v.getUint16(4),T={},i,s,cp;for(i=0;i<n;i++){var o=12+i*16;T[String.fromCharCode(v.getUint8(o),v.getUint8(o+1),v.getUint8(o+2),v.getUint8(o+3))]={o:v.getUint32(o+8),l:v.getUint32(o+12)}}
+ ['head','hhea','hmtx','loca','glyf','maxp','cmap'].forEach(function(t){if(!T[t])throw new Error('font lacks '+t)});
+ var h=T.head.o,upm=v.getUint16(h+18),longLoca=v.getInt16(h+50),ng=v.getUint16(T.maxp.o+4),nh=v.getUint16(T.hhea.o+34),adv=new Uint16Array(ng),loca=new Uint32Array(ng+1),map=new Map();
+ for(i=0;i<ng;i++)adv[i]=v.getUint16(T.hmtx.o+4*Math.min(i,nh-1));
+ for(i=0;i<=ng;i++)loca[i]=longLoca?v.getUint32(T.loca.o+4*i):v.getUint16(T.loca.o+2*i)*2;
+ var c=T.cmap.o,best=0,fmt=0;for(i=0;i<v.getUint16(c+2);i++){var pid=v.getUint16(c+4+i*8),eid=v.getUint16(c+6+i*8),at=c+v.getUint32(c+8+i*8),f=v.getUint16(at);
+  if((pid===0||pid===3&&(eid===1||eid===10))&&(f===4||f===12)&&f>fmt){best=at;fmt=f}}
+ if(!fmt)throw new Error('font has no Unicode cmap');
+ if(fmt===4){var seg=v.getUint16(best+6)/2,ends=best+14,starts=ends+seg*2+2,deltas=starts+seg*2,ros=deltas+seg*2;
+  for(s=0;s<seg;s++){var e=v.getUint16(ends+2*s),st=v.getUint16(starts+2*s),dl=v.getInt16(deltas+2*s),ro=v.getUint16(ros+2*s);if(st===0xFFFF)continue;
+   for(cp=st;cp<=e;cp++){var g=ro?v.getUint16(ros+2*s+ro+2*(cp-st)):cp;if(g)g=(g+dl)&0xFFFF;if(g&&!map.has(cp))map.set(cp,g)}}}
+ else for(s=0;s<v.getUint32(best+12);s++){var q=best+16+s*12,sc=v.getUint32(q),ec=v.getUint32(q+4),sg=v.getUint32(q+8);for(cp=sc;cp<=ec;cp++)map.set(cp,sg+cp-sc)}
+ var os=T['OS/2']?T['OS/2'].o:0,asc=v.getInt16(T.hhea.o+4),cap=os&&v.getUint16(os)>=2?v.getInt16(os+88):Math.round(asc*0.7);
+ return {buf:buf,v:v,T:T,upm:upm,ng:ng,adv:adv,loca:loca,map:map,bbox:[v.getInt16(h+36),v.getInt16(h+38),v.getInt16(h+40),v.getInt16(h+42)],asc:asc,desc:v.getInt16(T.hhea.o+6),cap:cap}}
+/* Face of one code point: the first loaded font that has it, else Helvetica for WinAnsi, else "?" in the first font. */
+function faceOf(cp){for(var i=0;i<PF.length;i++)if(PF[i].map.has(cp))return i+1;return winAnsi(cp)||!PF.length?0:1}
+function gidOf(F,cp){return F.map.get(cp)||F.map.get(63)||0}
+function tw(s,sz,b){var w=0;Array.from(clean(s)).forEach(function(ch){var cp=ch.codePointAt(0),f=faceOf(cp);if(f){var F=PF[f-1];w+=F.adv[gidOf(F,cp)]*1000/F.upm*(b?1.02:1)}
+  else{var c=ch.normalize('NFD').charCodeAt(0);w+=((c>=32&&c<=126)?W[c-32]:556)*(b?1.06:1)}});return w*sz/1000}
+function pe(s){var o='';Array.from(s).forEach(function(ch){var c=ch.codePointAt(0);if(PDFMAP[c]!==undefined)c=PDFMAP[c];else if(c>255)c=0x3F;ch=String.fromCharCode(c);if(ch==='('||ch===')'||ch==='\\')o+='\\'+ch;else o+=ch});return o}
+/* Runs of one face. An embedded font is written as 4-hex-digit glyph ids, and each glyph remembers its letter for ToUnicode. */
+function runs(s){var out=[];Array.from(clean(s)).forEach(function(ch){var cp=ch.codePointAt(0),f=faceOf(cp),r=out[out.length-1],piece=ch;
+  if(f){var F=PF[f-1],g=gidOf(F,cp);F.used[g]=F.used[g]||(F.map.has(cp)?cp:63);piece=('000'+g.toString(16)).slice(-4)}
+  if(r&&r.f===f)r.s+=piece;else out.push({f:f,s:piece})});return out}
+/* Char-split wrap: CJK text has no spaces, so a long run is cut where it fits (whole code points, never half a pair). */
+function wrap(s,sz,max){var out=[],line='';clean(s).split(/\s+/).forEach(function(w){while(tw(w,sz)>max&&Array.from(w).length>1){var cs=Array.from(w),n=Math.max(1,Math.floor(cs.length*max/tw(w,sz)));
+  while(n>1&&tw(cs.slice(0,n).join(''),sz)>max)n--;while(n<cs.length-1&&tw(cs.slice(0,n+1).join(''),sz)<=max)n++;if(line){out.push(line);line=''}out.push(cs.slice(0,n).join(''));w=cs.slice(n).join('')}
+  var t=line?line+' '+w:w;if(tw(t,sz)>max&&line){out.push(line);line=w}else line=t});if(line)out.push(line);return out.length?out:['']}
+/* Every string that the PDF writes: the fonts it needs and the pdf_lost warning both read this. */
+function docText(d){return [d.title,d.toLabel,d.accept,U.desc,U.qty,U.unit,U.price,U.amount].concat(d.from,d.to,d.notes).concat(d.meta.map(function(m){return m[0]+' '+m[1]})).concat(d.tot.map(function(x){return x[0]+' '+x[1]}))
+ .concat(d.sections.map(function(x){return x[0]+' '+x[1]})).concat(d.rows.map(function(r){return [r.d,r.q,r.u,r.r,r.a].join(' ')})).join(' ')}
+function bytes(s){var u=new Uint8Array(s.length);for(var k=0;k<s.length;k++)u[k]=s.charCodeAt(k)&255;return u}
+function deflate(u){if(typeof CompressionStream!=='function')return Promise.resolve(null);
+ return new Response(new Blob([u]).stream().pipeThrough(new CompressionStream('deflate'))).arrayBuffer().then(function(b){return new Uint8Array(b)},function(){return null})}
+/* The font file with only the glyphs used: glyph ids stay (CIDToGIDMap Identity), unused glyphs become empty. Composite parts are kept. */
+function subsetFont(F){var keep={},v=F.v,G=F.T.glyf.o;function add(g){if(keep[g]||g>=F.ng)return;keep[g]=1;var o=G+F.loca[g];if(F.loca[g+1]>F.loca[g]&&v.getInt16(o)<0){var p=o+10,fl;
+  do{fl=v.getUint16(p);add(v.getUint16(p+2));p+=4+(fl&1?4:2)+(fl&8?2:fl&0x40?4:fl&0x80?8:0)}while(fl&0x20)}}
+ add(0);Object.keys(F.used).forEach(function(g){add(+g)});
+ var size=0,g;for(g=0;g<F.ng;g++)if(keep[g])size+=(F.loca[g+1]-F.loca[g]+3)&~3;
+ var glyf=new Uint8Array(size),loca=new Uint8Array(4*(F.ng+1)),lv=new DataView(loca.buffer),src=new Uint8Array(F.buf),off=0;
+ for(g=0;g<F.ng;g++){lv.setUint32(4*g,off);if(keep[g]){glyf.set(src.subarray(G+F.loca[g],G+F.loca[g+1]),off);off+=(F.loca[g+1]-F.loca[g]+3)&~3}}lv.setUint32(4*F.ng,off);
+ var t={glyf:glyf,loca:loca};['head','hhea','hmtx','maxp','cvt ','fpgm','prep'].forEach(function(n){if(F.T[n])t[n]=src.slice(F.T[n].o,F.T[n].o+F.T[n].l)});
+ var hv=new DataView(t.head.buffer);hv.setUint32(8,0);hv.setInt16(50,1);
+ var tags=Object.keys(t).sort(),n=tags.length,len=12+16*n;tags.forEach(function(k){len+=(t[k].length+3)&~3});
+ var out=new Uint8Array(len),ov=new DataView(out.buffer),es=Math.floor(Math.log2(n)),sr=16<<es,at=12+16*n;
+ ov.setUint32(0,0x00010000);ov.setUint16(4,n);ov.setUint16(6,sr);ov.setUint16(8,es);ov.setUint16(10,n*16-sr);
+ tags.forEach(function(k,i){var d=t[k],sum=0,r=12+16*i;for(var j=0;j<d.length;j+=4)sum=(sum+(((d[j]<<24)|((d[j+1]||0)<<16)|((d[j+2]||0)<<8)|(d[j+3]||0))>>>0))>>>0;
+  for(j=0;j<4;j++)out[r+j]=k.charCodeAt(j);ov.setUint32(r+4,sum);ov.setUint32(r+8,at);ov.setUint32(r+12,d.length);out.set(d,at);at+=(d.length+3)&~3});return out}
+function toUnicode(F){var e=Object.keys(F.used).map(Number).sort(function(a,b){return a-b}),body='';function hex(n,l){return ('0000'+n.toString(16)).slice(-l)}
+ function u16(cp){return cp>0xFFFF?hex(0xD800+((cp-0x10000)>>10),4)+hex(0xDC00+((cp-0x10000)&0x3FF),4):hex(cp,4)}
+ for(var i=0;i<e.length;i+=100){var part=e.slice(i,i+100);body+=part.length+' beginbfchar\n'+part.map(function(g){return '<'+hex(g,4)+'> <'+u16(F.used[g])+'>'}).join('\n')+'\nendbfchar\n'}
+ return '/CIDInit /ProcSet findresource begin\n12 dict begin\nbegincmap\n/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def\n/CMapName /Adobe-Identity-UCS def\n/CMapType 2 def\n1 begincodespacerange\n<0000> <FFFF>\nendcodespacerange\n'+body+'endcmap\nCMapName currentdict /CMap defineresource pop\nend\nend\n'}
+function widths(F){var e=Object.keys(F.used).map(Number).sort(function(a,b){return a-b}).concat([0]).filter(function(g,i,a){return a.indexOf(g)===i}).sort(function(a,b){return a-b}),out='',run=null;
+ e.forEach(function(g){var w=Math.round(F.adv[g]*1000/F.upm);if(run&&g===run.last+1){run.w.push(w);run.last=g}else{if(run)out+=run.first+' ['+run.w.join(' ')+'] ';run={first:g,last:g,w:[w]}}});
+ return '['+out+(run?run.first+' ['+run.w.join(' ')+']':'')+']'}
+/* fonts = loaded registry fonts (fontsFor). With none, the file is the old Helvetica PDF and is returned at once (no await: the click stays a user gesture). */
+function pdf(d,fonts){PF=(fonts||[]).map(function(F){F.used={};return F});var PW=L.page[0],PH=L.page[1],M=50,pages=[],c='',y=PH-M,fill='0 0 0';
+ function color(r,g,b){fill=r+' '+g+' '+b;c+=fill+' rg\n'}
+ function T(s,x,yy,sz,b,right){if(right)x-=tw(s,sz,b);var o='BT '+x.toFixed(2)+' '+yy.toFixed(2)+' Td ';
+  runs(s).forEach(function(r){if(!r.f)o+='/'+(b?'F2':'F1')+' '+sz+' Tf '+(PF.length?'0 Tr ':'')+'('+pe(r.s)+') Tj ';else o+='/U'+r.f+' '+sz+' Tf '+(b?fill+' RG '+(sz*0.035).toFixed(2)+' w 2 Tr ':'0 Tr ')+'<'+r.s+'> Tj '});c+=o+'ET\n'}
  function LN(x1,yy,x2,g){c+=(g||0.82)+' G 0.6 w '+x1+' '+yy.toFixed(2)+' m '+x2+' '+yy.toFixed(2)+' l S\n'}
  function next(){pages.push(c);c='';y=PH-M}
  function need(h){if(y-h<M+10)next()}
@@ -121,14 +224,28 @@ function pdf(d){var PW=L.page[0],PH=L.page[1],M=50,pages=[],c='',y=PH-M;
  d.notes.forEach(para);
  if(d.accept){need(30);y-=12;T(d.accept,M,y,9.5);y-=12}
  pages.push(c);
- var objs=[],n=pages.length,kids=[];for(var i=0;i<n;i++)kids.push((5+i*2)+' 0 R');
+ var objs=[],n=pages.length,kids=[],fontRes='/F1 3 0 R /F2 4 0 R';for(var i=0;i<n;i++)kids.push((5+i*2)+' 0 R');
  objs[1]='<< /Type /Catalog /Pages 2 0 R >>';objs[2]='<< /Type /Pages /Kids ['+kids.join(' ')+'] /Count '+n+' >>';
  objs[3]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';objs[4]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
- pages.forEach(function(p,i){objs[5+i*2]='<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+PW+' '+PH+'] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents '+(6+i*2)+' 0 R >>';objs[6+i*2]='<< /Length '+p.length+' >>\nstream\n'+p+'endstream'});
- var out='%PDF-1.4\n%\xE2\xE3\xCF\xD3\n',xref=[0];for(var k=1;k<objs.length;k++){xref[k]=out.length;out+=k+' 0 obj\n'+objs[k]+'\nendobj\n'}
- var xr=out.length;out+='xref\n0 '+objs.length+'\n0000000000 65535 f \n';for(k=1;k<objs.length;k++)out+=('0000000000'+xref[k]).slice(-10)+' 00000 n \n';
- out+='trailer\n<< /Size '+objs.length+' /Root 1 0 R >>\nstartxref\n'+xr+'\n%%EOF\n';
- var u=new Uint8Array(out.length);for(k=0;k<out.length;k++)u[k]=out.charCodeAt(k)&255;return new Blob([u],{type:'application/pdf'})}
+ var streams=[];/* [object number, dict without Length, bytes, compress] for the embedded fonts */
+ PF.forEach(function(F,i){var k=5+n*2+i*5,tag=Object.keys(F.used).reduce(function(h,g){return (h*31+(+g))%308915776},F.ng),name='',j;
+  for(j=0;j<6;j++){name+=String.fromCharCode(65+tag%26);tag=Math.floor(tag/26)}name+='+NotoSans'+FONTS.filter(function(f){return f.font===F})[0].id+'-PDF';
+  fontRes+=' /U'+(i+1)+' '+k+' 0 R';
+  objs[k]='<< /Type /Font /Subtype /Type0 /BaseFont /'+name+' /Encoding /Identity-H /DescendantFonts ['+(k+1)+' 0 R] /ToUnicode '+(k+4)+' 0 R >>';
+  objs[k+1]='<< /Type /Font /Subtype /CIDFontType2 /BaseFont /'+name+' /CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> /FontDescriptor '+(k+2)+' 0 R /DW 1000 /W '+widths(F)+' /CIDToGIDMap /Identity >>';
+  objs[k+2]='<< /Type /FontDescriptor /FontName /'+name+' /Flags 4 /FontBBox ['+F.bbox.join(' ')+'] /ItalicAngle 0 /Ascent '+F.asc+' /Descent '+F.desc+' /CapHeight '+F.cap+' /StemV 80 /FontFile2 '+(k+3)+' 0 R >>';
+  var file=subsetFont(F);streams.push([k+3,'/Length1 '+file.length,file]);streams.push([k+4,'',bytes(toUnicode(F))])});
+ pages.forEach(function(p,i){objs[5+i*2]='<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+PW+' '+PH+'] /Resources << /Font << '+fontRes+' >> >> /Contents '+(6+i*2)+' 0 R >>';objs[6+i*2]='<< /Length '+p.length+' >>\nstream\n'+p+'endstream'});
+ function assemble(){var parts=[],len=0,xref=[0];function put(x){var u=typeof x==='string'?bytes(x):x;parts.push(u);len+=u.length}
+  put('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');for(var k=1;k<objs.length;k++){xref[k]=len;put(k+' 0 obj\n');if(typeof objs[k]==='string')put(objs[k]);else{put('<< '+objs[k][0]+' /Length '+objs[k][1].length+' >>\nstream\n');put(objs[k][1]);put('\nendstream')}put('\nendobj\n')}
+  var xr=len,t='xref\n0 '+objs.length+'\n0000000000 65535 f \n';for(k=1;k<objs.length;k++)t+=('0000000000'+xref[k]).slice(-10)+' 00000 n \n';
+  put(t+'trailer\n<< /Size '+objs.length+' /Root 1 0 R >>\nstartxref\n'+xr+'\n%%EOF\n');return new Blob(parts,{type:'application/pdf'})}
+ if(!streams.length)return assemble();
+ return Promise.all(streams.map(function(st){return deflate(st[2]).then(function(z){objs[st[0]]=z?[st[1]+' /Filter /FlateDecode',z]:[st[1],st[2]]})})).then(assemble)}
+/* Blob now (Helvetica only) or a Promise of a Blob (fonts first). A broken font file falls back to Helvetica: never a broken download. */
+function makePdf(d){var need=needs(docText(d));if(!need.length)return pdf(d,[]);
+ return fontsFor(need).then(function(fs){return fs.length?pdf(d,fs):pdf(d,[])}).catch(function(){FONTS.forEach(function(f){if(f.font&&PF.indexOf(f.font)>=0){f.font=null;f.state='failed'}});return pdf(d,[])})
+  .then(function(b){render();return b})}
 
 /* ---------- ZIP (stored) for Word and Excel ---------- */
 var CRC=(function(){var t=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
@@ -141,6 +258,8 @@ function zip(files){var enc=new TextEncoder(),chunks=[],cd=[],off=0;function h(a
  return chunks.concat(cd,[new Uint8Array(e)])}
 /* XML 1.0 forbids control characters; one pasted U+000B made the Word and Excel files unreadable (review, 9 Nov 2026). */
 function x(s){return esc(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g,' ').replace(/'/g,'&apos;')}
+/* Excel number formats follow the minor unit: #,##0.00 for cents, #,##0 for yen and won (unit price of yen: whole yen shown, full value kept). */
+var XF=DEC?'#,##0.'+'0'.repeat(DEC):'#,##0';
 var XH='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',RELS='http://schemas.openxmlformats.org/package/2006/relationships';
 function docx(d){var rtl=L.dir==='rtl';function P(t,b,sz,al){return '<w:p><w:pPr>'+(rtl?'<w:bidi/>':'')+(al?'<w:jc w:val="'+al+'"/>':'')+'</w:pPr><w:r><w:rPr>'+(b?'<w:b/>':'')+(sz?'<w:sz w:val="'+sz+'"/>':'')+(rtl?'<w:rtl/>':'')+'</w:rPr><w:t xml:space="preserve">'+x(t)+'</w:t></w:r></w:p>'}
  function Cell(t,w,b,al){return '<w:tc><w:tcPr><w:tcW w:w="'+w+'" w:type="dxa"/></w:tcPr>'+P(t,b,18,al)+'</w:tc>'}
@@ -155,32 +274,33 @@ function xlsx(d,s){var out=[],n=0;function sc(col,t,st){return '<c r="'+col+n+'"
  function add(cs){n++;out.push('<row r="'+n+'">'+cs()+'</row>')}var t=d.t,m=mode(s),taxPart=!m&&C.taxBase&&s.taxOn==='parts',rate=m?m.rate:parseNum(s.rate);
  add(function(){return sc('A',d.title,1)});d.from.forEach(function(l){add(function(){return sc('A',l)})});add(function(){return ''});add(function(){return sc('A',d.toLabel,1)});d.to.forEach(function(l){add(function(){return sc('A',l)})});add(function(){return ''});d.meta.forEach(function(q){add(function(){return sc('A',q[0],1)+sc('B',q[1])})});add(function(){return ''});
  add(function(){return sc('A',U.desc,1)+sc('B',U.qty,1)+sc('C',U.unit,1)+sc('D',U.price,1)+sc('E',U.amount,1)+sc('F',U.taxed,1)});var first=n+1;
- var rs=d.rows.slice();while(rs.length<12)rs.push({d:'',qn:'',u:'',rn:'',k:'M'});rs.forEach(function(r){add(function(){var v=r.qn===''?0:cents(r.qn*r.rn);return sc('A',r.d)+(r.qn===''?'':nc('B',r.qn))+sc('C',r.u)+(r.rn===''?'':nc('D',r.rn,5))+fc('E','ROUND(B'+n+'*D'+n+',2)',v)+nc('F',(taxPart&&r.k==='L')?0:1,4)})});var last=n;
+ var rs=d.rows.slice();while(rs.length<12)rs.push({d:'',qn:'',u:'',rn:'',k:'M'});rs.forEach(function(r){add(function(){var v=r.qn===''?0:cents(r.qn*r.rn);return sc('A',r.d)+(r.qn===''?'':nc('B',r.qn))+sc('C',r.u)+(r.rn===''?'':nc('D',r.rn,5))+fc('E','ROUND(B'+n+'*D'+n+','+DEC+')',v)+nc('F',(taxPart&&r.k==='L')?0:1,4)})});var last=n;
  add(function(){return ''});add(function(){return sc('D',U.net,1)+fc('E','SUM(E'+first+':E'+last+')',t.net)});var net=n;
  add(function(){return sc('D',U.taxLine+' %',1)+nc('E',rate,5)});var rt=n;
- add(function(){return sc('D',U.taxLine,1)+fc('E','ROUND(SUMPRODUCT(E'+first+':E'+last+',F'+first+':F'+last+')*E'+rt+'/100,2)',t.tax)});var tx=n;
+ add(function(){return sc('D',U.taxLine,1)+fc('E','ROUND(SUMPRODUCT(E'+first+':E'+last+',F'+first+':F'+last+')*E'+rt+'/100,'+DEC+')',t.tax)});var tx=n;
  add(function(){return sc('D',d.tot.filter(function(q){return q[2]})[0][0],1)+fc('E','E'+net+'+E'+tx,t.gross,3)});var gr=n;
- if(C.kind==='estimate'){if(parseNum(s.depositPct)){add(function(){return sc('D',U.deposit_line+' %',1)+nc('E',parseNum(s.depositPct))});var dp=n;add(function(){return sc('D',U.deposit_line,1)+fc('E','ROUND(E'+gr+'*E'+dp+'/100,2)',t.deposit)})}}
+ if(C.kind==='estimate'){if(parseNum(s.depositPct)){add(function(){return sc('D',U.deposit_line+' %',1)+nc('E',parseNum(s.depositPct))});var dp=n;add(function(){return sc('D',U.deposit_line,1)+fc('E','ROUND(E'+gr+'*E'+dp+'/100,'+DEC+')',t.deposit)})}}
  else if(t.paid){add(function(){return sc('D',U.paid_line,1)+nc('E',t.paid)});var pd=n;add(function(){return sc('D',U.balance_line,1)+fc('E','E'+gr+'-E'+pd,t.balance,3)})}
  add(function(){return ''});d.sections.forEach(function(q){add(function(){return sc('A',q[0],1)});add(function(){return sc('A',q[1])})});d.notes.forEach(function(l){add(function(){return sc('A',l)})});if(d.accept){add(function(){return sc('A',d.accept)})}
  return zip({'[Content_Types].xml':XH+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>',
  '_rels/.rels':XH+'<Relationships xmlns="'+RELS+'"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>',
  'xl/workbook.xml':XH+'<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="'+x(d.title.slice(0,30))+'" sheetId="1" r:id="rId1"/></sheets><calcPr fullCalcOnLoad="1"/></workbook>',
  'xl/_rels/workbook.xml.rels':XH+'<Relationships xmlns="'+RELS+'"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>',
- 'xl/styles.xml':XH+'<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="2"><numFmt numFmtId="164" formatCode="#,##0.00"/><numFmt numFmtId="165" formatCode="#,##0.00##"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="6"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="164" fontId="1" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1"/><xf numFmtId="1" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="165" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>',
+ 'xl/styles.xml':XH+'<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="2"><numFmt numFmtId="164" formatCode="'+XF+'"/><numFmt numFmtId="165" formatCode="'+XF+(DEC?'##':'')+'"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="6"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="164" fontId="1" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1"/><xf numFmtId="1" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="165" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>',
  'xl/worksheets/sheet1.xml':XH+'<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><cols><col min="1" max="1" width="48" customWidth="1"/><col min="2" max="3" width="10" customWidth="1"/><col min="4" max="5" width="14" customWidth="1"/><col min="6" max="6" width="8" customWidth="1"/></cols><sheetData>'+out.join('')+'</sheetData></worksheet>'})}
 
 /* ---------- downloads ---------- */
 function track(name,params){if(typeof gtag==='function')gtag('event',name,params)}
 /* tool_used (NIK-634): the first edit or download on this page view; ga.js sends it once. */
 function used(action,format){if(typeof window.trackToolUsed==='function')window.trackToolUsed(action,format)}
-['input','change'].forEach(function(t){document.addEventListener(t,function(e){if(e.target&&e.target.closest&&e.target.closest('[data-f],[data-i]'))used('edit')},true)});
+['input','change'].forEach(function(t){document.addEventListener(t,function(e){if(e.target&&e.target.closest&&e.target.closest('[data-f],[data-i]')){touched=true;used('edit')}},true)});
 function save(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)}
 function dl(kind,src){var s=src||S,d=src?blankDoc(src):doc(s),base=C.slug+(src?'-blank':'-'+String(s.no||'draft').replace(/[^\w-]+/g,'-'));
  /* Only the file type and page go to GA4, for the weekly download count. Never a form value. */
  track('tool_download',{file_format:kind,blank:!!src,tool_page:location.pathname});
  used('download',kind);
- if(kind==='pdf')save(pdf(d),base+'.pdf');
+ /* The PDF waits for its fonts only when the text needs one (makePdf); Word and Excel use the reader's fonts. */
+ if(kind==='pdf'){var f=makePdf(d);if(f instanceof Blob)save(f,base+'.pdf');else f.then(function(b){save(b,base+'.pdf')})}
  if(kind==='docx')save(new Blob(docx(d),{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}),base+'.docx');
  if(kind==='xlsx')save(new Blob(xlsx(d,s),{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),base+'.xlsx')}
 $$('[data-dl]').forEach(function(b){b.addEventListener('click',function(){dl(b.getAttribute('data-dl'),b.hasAttribute('data-blank')?blank():null)})});

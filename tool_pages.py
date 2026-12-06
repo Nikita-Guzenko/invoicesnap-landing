@@ -33,14 +33,53 @@ def d(value) -> Decimal:
         return Decimal(0)
 
 
-def cents(value: Decimal) -> Decimal:
-    return value.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+def decimals(law: dict | None) -> int:
+    """Minor unit of the law currency: fmt.decimals (0 for JPY, KRW; NIK-865, 5 Dec 2026), else 2. tool.js reads the same key."""
+    return int(((law or {}).get("fmt") or {}).get("decimals", 2))
 
 
-def money(value, law: dict) -> str:
-    f = law["fmt"]
-    text = f"{cents(d(value)):,.2f}".replace(",", "\0").replace(".", f["decimal"]).replace("\0", f["thousands"])
-    return f"{text} {f['symbol']}" if f["after"] else f"{f['symbol']}{text}"
+def cents(value: Decimal, law: dict | None = None) -> Decimal:
+    """Round half up to the currency minor unit (cents, or whole yen and won), like cents() in tool.js."""
+    return value.quantize(Decimal(1).scaleb(-decimals(law)), rounding=ROUND_HALF_UP)
+
+
+def group(digits: str, law: dict) -> str:
+    """Thousands groups as Intl prints them. fmt.group_min 2 = no separator in a 4-digit number (Intl es-ES, it-IT, pt-PT: 1234,50 €)."""
+    if len(digits) < 3 + int(law["fmt"].get("group_min", 1)):
+        return digits
+    head = len(digits) % 3 or 3
+    return law["fmt"]["thousands"].join([digits[:head]] + [digits[i:i + 3] for i in range(head, len(digits), 3)])
+
+
+def local_number(value: Decimal, law: dict) -> str:
+    sign, text = ("-", f"{-value:f}") if value < 0 else ("", f"{value:f}")
+    whole, _, frac = text.partition(".")
+    return sign + group(whole, law) + (law["fmt"]["decimal"] + frac if frac else "")
+
+
+def money(value, law: dict, unit: bool = False) -> str:
+    """The text of Intl.NumberFormat(locale, currency) in tool.js fm()/fu(), so the server paper equals the live paper.
+    unit=True is fu(): at least the minor unit, up to 4 decimals (0.875 a word stays 0.875). fmt keys: symbol, after, thousands,
+    decimal, decimals, group_min, space (a space between a leading symbol and the number: Intl nl-NL "€ 60,00", pt-BR "R$ 60,00").
+    gate_browser.py compares this with the browser's Intl for each page, so a wrong key fails the gate."""
+    f, dec = law["fmt"], decimals(law)
+    v = d(value)
+    if unit:
+        v = v.quantize(Decimal("0.0001"), rounding=ROUND_HALF_UP).normalize()
+        if -v.as_tuple().exponent < dec:
+            v = v.quantize(Decimal(1).scaleb(-dec))
+    else:
+        v = cents(v, law)
+    text = local_number(v, law)
+    if f["after"]:
+        return f"{text} {f['symbol']}"
+    sign, text = ("-", text[1:]) if text.startswith("-") else ("", text)
+    return f"{sign}{f['symbol']}{' ' if f.get('space') else ''}{text}"
+
+
+def pct(value, law: dict) -> str:
+    """A percent in a totals line, as pct() in tool.js: the number as typed, with the law's decimal mark ("14,975%" in fr-CA)."""
+    return f"{d(value).normalize():f}".replace(".", law["fmt"]["decimal"])
 
 
 def number(value) -> str:
@@ -48,9 +87,9 @@ def number(value) -> str:
 
 
 def thousands(value, law: dict) -> str:
-    v = d(value).quantize(Decimal("0.01")).normalize()
-    text = f"{v:,f}"
-    return text.replace(",", "\0").replace(".", law["fmt"]["decimal"]).replace("\0", law["fmt"]["thousands"])
+    """A quantity as tool.js num.format() prints it: up to 2 decimals, the country's marks."""
+    v = d(value).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP).normalize()
+    return local_number(v.quantize(Decimal(1)) if v == v.to_integral() else v, law)
 
 
 def date(value: str, law: dict) -> str:
@@ -69,15 +108,15 @@ def add_days(value: str, days) -> str:
 def totals(s: dict, cfg: dict, law: dict) -> dict:
     t = {"net": Decimal(0), "labor": Decimal(0), "mat": Decimal(0)}
     for item in s["items"]:
-        amount = cents(d(item["q"]) * d(item["r"]))
+        amount = cents(d(item["q"]) * d(item["r"]), law)
         t["net"] += amount
         t["labor" if item.get("k") == "L" else "mat"] += amount
     base = t["mat"] if cfg["taxBase"] and s.get("taxOn") == "parts" else t["net"]
-    t["tax"] = cents(base * d(s.get("rate")) / 100)
+    t["tax"] = cents(base * d(s.get("rate")) / 100, law)
     t["gross"] = t["net"] + t["tax"]
-    t["paid"] = cents(d(s.get("paid")))
+    t["paid"] = cents(d(s.get("paid")), law)
     t["balance"] = t["gross"] - t["paid"]
-    t["deposit"] = cents(t["gross"] * d(s.get("depositPct")) / 100)
+    t["deposit"] = cents(t["gross"] * d(s.get("depositPct")) / 100, law)
     return t
 
 
@@ -92,12 +131,12 @@ def paper_html(s: dict, cfg: dict, law: dict) -> str:
     tot.append((u["net"], fm(t["net"]), 0))
     if d(s.get("rate")):
         part = f" ({u['parts_short']})" if cfg["taxBase"] and s.get("taxOn") == "parts" else ""
-        tot.append((f"{u['taxLine']} {s['rate']}%{part}", fm(t["tax"]), 0))
+        tot.append((f"{u['taxLine']} {pct(s['rate'], law)}%{part}", fm(t["tax"]), 0))
     tot.append((u["estimate_total"] if kind == "estimate" else u["gross"], fm(t["gross"]), 1))
     sections, due = [], ""
     if kind == "estimate":
         if d(s.get("depositPct")):
-            tot.append((f"{u['deposit_line']} {s['depositPct']}%", fm(t["deposit"]), 0))
+            tot.append((f"{u['deposit_line']} {pct(s['depositPct'], law)}%", fm(t["deposit"]), 0))
         meta = [(u["est_no"], s.get("no")), (u["est_date"], fd(s.get("date"))),
                 (u["valid_until"], fd(add_days(s.get("date"), s.get("validDays")))), (u["start_date"], fd(s.get("start")))]
         sections += [(u["scope"], s.get("scope")), (u["exclusions"], s.get("exclusions"))]
@@ -120,7 +159,7 @@ def paper_html(s: dict, cfg: dict, law: dict) -> str:
     out += '</div><table class="p-meta">' + "".join(f"<tr><th>{e(a)}</th><td>{e(b)}</td></tr>" for a, b in meta if b) + "</table></div>"
     out += f'<table class="p-items"><thead><tr><th>{e(u["desc"])}</th><th class="n">{e(u["qty"])}</th><th>{e(u["unit"])}</th><th class="n">{e(u["price"])}</th><th class="n">{e(u["amount"])}</th></tr></thead><tbody>'
     for i in s["items"]:
-        out += f'<tr><td>{e(i["d"])}</td><td class="n">{thousands(i["q"], law)}</td><td>{e(i.get("u"))}</td><td class="n">{fm(i["r"])}</td><td class="n">{fm(cents(d(i["q"]) * d(i["r"])))}</td></tr>'
+        out += f'<tr><td>{e(i["d"])}</td><td class="n">{thousands(i["q"], law)}</td><td>{e(i.get("u"))}</td><td class="n">{money(i["r"], law, unit=True)}</td><td class="n">{fm(cents(d(i["q"]) * d(i["r"]), law))}</td></tr>'
     out += '</tbody></table><table class="p-tot">' + "".join(f'<tr{" class=\"b\"" if b else ""}><th>{e(a)}</th><td>{e(c)}</td></tr>' for a, c, b in tot) + "</table>"
     out += "".join(f'<p class="p-note"><b>{e(a)}:</b> {e(b)}</p>' for a, b in sections if b)
     if s.get("terms"):
@@ -260,7 +299,7 @@ def example_html(page: dict, law: dict) -> str:
     total = Decimal(0)
     rows = []
     for it in ex["items"]:
-        amount = cents(d(it["q"]) * d(it["r"]))
+        amount = cents(d(it["q"]) * d(it["r"]), law)
         total += amount
         rows.append([e(it["d"]), thousands(it["q"], law), e(it.get("u")), money(it["r"], law), money(amount, law)])
     rows.append([f"<b>{e(ex.get('total_label', law['ui']['net']))}</b>", "", "", "", f"<b>{money(total, law)}</b>"])
@@ -273,7 +312,7 @@ def range_text(it: dict, law: dict) -> str:
     if it.get("low") is None:
         return law["ui"]["price"]
     def m(v):
-        if d(v) != cents(d(v)):  # EFA gives 87.5 cents a word. Rounding to $0.88 would print a number that the source does not hold.
+        if d(v) != cents(d(v), law):  # EFA gives 87.5 cents a word. Rounding to $0.88 would print a number that the source does not hold.
             return f"{law['fmt']['symbol']}{d(v).normalize():f}"
         text = money(v, law)
         return text[:-3] if text.endswith(".00") else text

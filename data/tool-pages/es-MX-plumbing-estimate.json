@@ -1,0 +1,216 @@
+{
+  "id": "es-MX-plumbing-estimate",
+  "checked": "2026-12-05",
+  "locale": "es-MX",
+  "law": "es-MX",
+  "type": "trade_estimate",
+  "slug": "estimate-template/plumbing",
+  "title": "Formato de cotización para plomero, listo para llenar",
+  "description": "Cotiza tu trabajo de plomería con materiales, anticipo y vigencia, y compara tu precio con los rangos de la Ciudad de México que citamos abajo.",
+  "h1": "Formato de cotización para plomero",
+  "crumb": "Cotización de plomería",
+  "link_text": "Formato de cotización para plomero",
+  "lede_html": "Para fugas, calentadores, mezcladoras o la instalación de un baño: llena el formato con tus precios. Trae un trabajo ficticio y un segundo ejemplo distinto.",
+  "demand": [
+    "es-MX:presupuesto plomero"
+  ],
+  "parent": null,
+  "related": [
+    "es-MX-estimate-generator",
+    "es-MX-invoice-generator"
+  ],
+  "form": {
+    "kind": "estimate",
+    "sample": {
+      "bizName": "Plomería Ejemplo",
+      "bizAddr": "Calle Ficticia 45, Col. Muestra, Ciudad de México",
+      "bizId": "",
+      "bizContact": "contacto@example.com",
+      "custName": "Cliente Ejemplo",
+      "custAddr": "Av. Modelo 210, Col. Ejemplo, Ciudad de México",
+      "siteAddr": "Av. Modelo 210, Col. Ejemplo, Ciudad de México",
+      "no": "COT-0102",
+      "date": "2026-12-05",
+      "validDays": "10",
+      "start": "2027-01-11",
+      "depositPct": "50",
+      "rate": "16",
+      "taxOn": "all",
+      "scope": "Cambio de piezas del tinaco y prueba de llenado.",
+      "exclusions": "No incluye resanes de muro ni pintura.",
+      "terms": "El anticipo cubre la compra de materiales.",
+      "items": [
+        {
+          "d": "Cambiar flotador y válvula de llenado del tinaco",
+          "q": 1,
+          "u": "servicio",
+          "r": 650,
+          "k": "L"
+        },
+        {
+          "d": "Flotador de repuesto para tinaco",
+          "q": 1,
+          "u": "pieza",
+          "r": 240,
+          "k": "M"
+        }
+      ]
+    }
+  },
+  "source_ids": [
+    "prices-es-MX",
+    "prices-es-MX-2",
+    "law-es-MX-3",
+    "law-es-MX-2",
+    "law-es-MX-1",
+    "product-browser-exports"
+  ],
+  "translation_group": "plumbing-estimate",
+  "must_show": {
+    "heading": "Qué debe quedar claro en la cotización",
+    "intro_html": "El cliente tiene que distinguir la revisión, la reparación y los materiales. Si algo solo se sabe al abrir, dilo y cotízalo aparte.",
+    "why_label": "Para evitar malentendidos",
+    "rows": [
+      [
+        "Domicilio del trabajo",
+        "Indica la casa o el departamento donde está la fuga o el equipo."
+      ],
+      [
+        "Qué incluye",
+        "Separa la revisión de la reparación y de la prueba final."
+      ],
+      [
+        "Materiales",
+        "Aclara quién compra la mezcladora, el calentador o las piezas."
+      ],
+      [
+        "Vigencia y anticipo",
+        "Anota cuántos días respetas el precio y cuánto pides para empezar."
+      ]
+    ]
+  },
+  "example": {
+    "heading": "Otro trabajo ficticio: coladera tapada en el patio",
+    "intro_html": "Estos importes solo muestran el cálculo de un segundo trabajo.",
+    "items": [
+      {
+        "d": "Destapar coladera del patio con guía metálica",
+        "q": 1,
+        "u": "servicio",
+        "r": 700,
+        "k": "L"
+      },
+      {
+        "d": "Rejilla nueva para coladera de patio",
+        "q": 1,
+        "u": "pieza",
+        "r": 180,
+        "k": "M"
+      }
+    ],
+    "total_label": "Subtotal"
+  },
+  "line_items": {
+    "heading": "Trabajos de plomería y precios de referencia",
+    "intro_html": "Cada rango viene de la fuente enlazada. Antes de dar tu precio, revisa el IVA, los materiales y el acceso al lugar.",
+    "range_label": "MXN por trabajo · Ciudad de México · IVA no indicado en la fuente",
+    "items": [
+      {
+        "name": "Reparación de fuga visible en unión o codo (con materiales básicos)",
+        "unit": "servicio",
+        "range_unit": "servicio",
+        "kind": "L",
+        "low": 900,
+        "high": 1200,
+        "sample": 1050.0,
+        "src": "prices-es-MX",
+        "plus": false
+      },
+      {
+        "name": "Instalación de calentador de paso",
+        "unit": "servicio",
+        "range_unit": "servicio",
+        "kind": "L",
+        "low": 1200,
+        "high": 1400,
+        "sample": 1300.0,
+        "src": "prices-es-MX",
+        "plus": false
+      },
+      {
+        "name": "Cambio de mezcladora de lavabo (sin la grifería)",
+        "unit": "servicio",
+        "range_unit": "servicio",
+        "kind": "L",
+        "low": 1000,
+        "high": 1300,
+        "sample": 1150.0,
+        "src": "prices-es-MX",
+        "plus": false
+      },
+      {
+        "name": "Instalación de baño (llaves de paso e inodoro)",
+        "unit": "trabajo",
+        "range_unit": "trabajo",
+        "kind": "L",
+        "low": 800,
+        "high": 1200,
+        "sample": 1000.0,
+        "src": "prices-es-MX-2",
+        "plus": false
+      },
+      {
+        "name": "Ejemplo: Manguera flexible para lavabo",
+        "unit": "pieza",
+        "kind": "M"
+      },
+      {
+        "name": "Ejemplo: Cinta teflón y sellador para roscas",
+        "unit": "juego",
+        "kind": "M"
+      },
+      {
+        "name": "Ejemplo: Retiro y desecho de la pieza vieja",
+        "unit": "servicio",
+        "kind": "L"
+      },
+      {
+        "name": "Ejemplo: Limpieza del área al terminar",
+        "unit": "servicio",
+        "kind": "L"
+      }
+    ]
+  },
+  "rules": {
+    "heading": "IVA, CFDI y conservación de documentos",
+    "items": [
+      {
+        "title": "IVA",
+        "html": "La Ley del IVA fija la tasa del 16% sobre los valores que señala, y el impuesto se traslada en forma expresa y por separado.",
+        "src": "law-es-MX-3"
+      },
+      {
+        "title": "CFDI",
+        "html": "Los comprobantes fiscales digitales (CFDI) deben llevar, entre otros requisitos, el número de folio y el sello digital del SAT. Este PDF se arma en tu navegador y no lleva folio ni sello del SAT, así que no es un CFDI.",
+        "src": "law-es-MX-1"
+      },
+      {
+        "title": "Conservación",
+        "html": "La documentación y la contabilidad se conservan durante un plazo de cinco años, contado desde que se presentaron o debieron presentarse las declaraciones relacionadas.",
+        "src": "law-es-MX-2"
+      }
+    ]
+  },
+  "faq_heading": "Preguntas sobre la cotización de plomería",
+  "faq": [
+    {
+      "q": "¿Qué hago si al abrir encuentro más daño?",
+      "a": "Detén el trabajo, explica al cliente lo que encontraste y dale una cotización nueva por lo adicional. Sigue solo cuando la acepte."
+    },
+    {
+      "q": "¿Los precios de referencia son mi tarifa?",
+      "a": "No. Revisa la fuente enlazada y ajusta por distancia, acceso, urgencia y materiales antes de dar tu precio."
+    }
+  ],
+  "body_html": ""
+}

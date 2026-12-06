@@ -1,0 +1,4260 @@
+{
+ "locale": "fr-CA",
+ "method": "Automated. Each checker model read the fetched source text on its own and did not see the other verdicts. No person reviewed these facts.",
+ "updated": "2026-12-05",
+ "checkers": [
+  "AGY/gemini-4-neon-high",
+  "Claude/claude-sonnet-5-5"
+ ],
+ "statements": {
+  "law-1a5944756b1c": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "tax_name: TPS et TVQ",
+   "pages": [
+    "data/law/fr-CA.json#tax_name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "taxe de vente du\nQuébec (TVQ) au régime fédéral de la taxe sur les produits et services (TPS)",
+     "note": "Source confirms federal TPS and Quebec TVQ as the applicable sales taxes."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "la TPS sera retirée de l’assiette de la TVQ à compter du 1er janvier 2013",
+     "note": "Sources cover both TPS (Excise Tax Act s.165) and TVQ (Québec bulletin)."
+    }
+   ],
+   "source_url": "https://laws-lois.justice.gc.ca/fra/lois/E-15/section-165.html",
+   "also_sources": [
+    "https://www.finances.gouv.qc.ca/documents/bulletins/fr/BULFR_2012-4-f-b.pdf"
+   ],
+   "source_fetched": "2026-12-05",
+   "source_sha256": "cbd975c8bb5762e6b79183acb07874d4012ec08ba64cc3393eeb9aa52a0aa679"
+  },
+  "law-43f19e5245a8": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "required_fields: Pour qu’un client inscrit puisse demander un crédit de taxe sur les intrants, la pièce justificative doit contenir des renseignements qui dépendent du montant total : moins de 100 $, de 100 $ à moins de 500 $, ou 500 $ et plus. À partir de 100 $, elle indique le numéro d’inscription du fournisseur.",
+   "pages": [
+    "data/law/fr-CA.json#required_fields"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "fournitures est de 100 $ ou plus et de moins de 500 $ :(i) le nom ou le nom commercial du fournisseur ou de l’intermédiaire et le numéro d’inscription",
+     "note": "Article 3 sets ITC tiers under $100, $100 to under $500, and $500+, requiring registration number from $100."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "est de 100 $ ou plus et de moins de 500 $ :\n\n(i) le nom ou le nom commercial du fournisseur ou de l’intermédiaire et le numéro d’inscription",
+     "note": "Tiers under $100, $100–<$500, $500+ match; registration number required from $100 (500+ includes para b info)."
+    }
+   ],
+   "source_url": "https://laws-lois.justice.gc.ca/fra/reglements/DORS-91-45/TexteComplet.html",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "cbcd299705ee009af9e2eadb76b82427bf760faf1431ebb138938dfd1f3089a7"
+  },
+  "law-5cdd6e45ac85": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "retention: Les registres liés à la TPS/TVH se conservent pendant six ans suivant la fin de l’année qu’ils visent, sauf autre période fixée par règlement.",
+   "pages": [
+    "data/law/fr-CA.json#retention"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "La personne obligée de tenir des registres doit les conserver pendant la période de six ans suivant la fin de l’année qu’ils visent ou pendant toute autre période fixée par règlement.",
+     "note": "Article 286(3) requires keeping records six years after the year covered, unless another period is prescribed."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "doit les conserver pendant la période de six ans suivant la fin de l’année qu’ils visent ou pendant toute autre période fixée par règlement.",
+     "note": "Section 286(3) matches: six years after end of year covered, unless regulation sets another period."
+    }
+   ],
+   "source_url": "https://laws-lois.justice.gc.ca/fra/lois/E-15/section-286.html",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "00cc28dd0def4ba38754038a2003745abc2e2d49d690090b0fb33f7315472c4e"
+  },
+  "law-780fd465f394": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "e_invoice: La Loi sur la taxe d’accise exige de tenir les registres qui permettent d’établir vos obligations liées à la TPS. Ce PDF est un document que vous remplissez vous-même dans votre navigateur; ce que vous tapez reste dans votre navigateur.",
+   "pages": [
+    "data/law/fr-CA.json#e_invoice"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "doit tenir les registres permettant d’établir ses obligations et responsabilités aux termes de la présente partie",
+     "note": "s. 286(1) (Part IX, TPS) mandates records; tool.js builds PDFs in-browser without sending form data."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Law part: s.286(1) requires records to establish obligations. Browser part: no typed values sent over network."
+    }
+   ],
+   "source_url": "https://laws-lois.justice.gc.ca/fra/lois/E-15/section-286.html",
+   "also_sources": [
+    "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/038183491b24aeffa19eb5b48fd891b5c0828610/src/static/assets/tool.js"
+   ],
+   "source_fetched": "2026-12-05",
+   "source_sha256": "00cc28dd0def4ba38754038a2003745abc2e2d49d690090b0fb33f7315472c4e"
+  },
+  "law-8ffd1e98d940": {
+   "type": "advice",
+   "kind": "law",
+   "claim": "estimate_word_html: Soumission : Décrivez les travaux, le prix en dollars canadiens, la durée de validité et les taxes prévues avant de demander l’accord du client.",
+   "pages": [
+    "data/law/fr-CA.json#estimate_word_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to describe work, price, validity, and taxes before approval."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Décrivez les travaux, le prix en dollars canadiens, la durée de validité et les taxes prévues avant de demander l’accord du client.",
+     "note": "Instruction only."
+    }
+   ]
+  },
+  "law-93175b594aaf": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "tax_rate: La TPS est de 5 %. Au Québec, la TVQ de 9,975 % s’applique sur le prix qui exclut la TPS.",
+   "pages": [
+    "data/law/fr-CA.json#tax_rate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Il en résulte qu’à compter du 1er janvier 2013, la TVQ au taux de 9,975 % se calculera sur une\ncontrepartie excluant la TPS.",
+     "note": "Art. 165(1) sets TPS at 5%; Bulletin 2012-4 sets TVQ at 9.975% excluding TPS from 2013."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "à compter du 1er janvier 2013, la TVQ au taux de 9,975 % se calculera sur une contrepartie excluant la TPS.",
+     "note": "TPS 5% per s.165(1); TVQ 9.975% on base excluding TPS."
+    }
+   ],
+   "source_url": "https://laws-lois.justice.gc.ca/fra/lois/E-15/section-165.html",
+   "also_sources": [
+    "https://www.finances.gouv.qc.ca/documents/bulletins/fr/BULFR_2012-4-f-b.pdf"
+   ],
+   "source_fetched": "2026-12-05",
+   "source_sha256": "cbd975c8bb5762e6b79183acb07874d4012ec08ba64cc3393eeb9aa52a0aa679"
+  },
+  "prose-01e5b6ef0390": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Déjà payé",
+   "pages": [
+    "data/law/fr-CA.json#ui.paid_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for amount already paid."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Déjà payé",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-042442138ec1": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Entrez le taux total que vous facturez. La TPS est de 5 %; au Québec, la TVQ de 9,975 % se calcule sur le prix sans la TPS. Le formulaire n’a qu’une ligne de taxes : au besoin, détaillez la TPS et la TVQ dans les notes ou dans Word ou Excel.",
+   "pages": [
+    "data/law/fr-CA.json#ui.tax_hint"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Il en résulte qu’à compter du 1er janvier 2013, la TVQ au taux de 9,975 % se calculera sur une\ncontrepartie excluant la TPS.",
+     "note": "5% GST (art. 165(1)) and 9.975% QST excluding GST (Bulletin 2012-4) confirmed; rest is form guidance."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "à compter du 1er janvier 2013, la TVQ au taux de 9,975 % se calculera sur une contrepartie excluant la TPS.",
+     "note": "GST 5% and QST 9.975% on price excluding GST confirmed; form-line instructions are not factual claims."
+    }
+   ],
+   "source_url": "https://laws-lois.justice.gc.ca/fra/lois/E-15/section-165.html",
+   "also_sources": [
+    "https://www.finances.gouv.qc.ca/documents/bulletins/fr/BULFR_2012-4-f-b.pdf"
+   ],
+   "source_fetched": "2026-12-05",
+   "source_sha256": "cbd975c8bb5762e6b79183acb07874d4012ec08ba64cc3393eeb9aa52a0aa679"
+  },
+  "prose-0474f45b0b75": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Mode de paiement",
+   "pages": [
+    "data/law/fr-CA.json#ui.pay_by"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for payment method."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Mode de paiement",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-05165a81d2d2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Date des travaux",
+   "pages": [
+    "data/law/fr-CA.json#ui.service_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for date of work."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Date des travaux",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-058869cd2c11": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Travaux de plomberie et prix indicatifs",
+   "pages": [
+    "fr-CA-plumbing-estimate#line_items.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading for plumbing work and indicative prices."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Travaux de plomberie et prix indicatifs",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-075e26b90d6b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Le client doit distinguer le diagnostic, la réparation et les matériaux. Si un problème ne se voit qu’en ouvrant, dites-le et chiffrez-le à part.",
+   "pages": [
+    "fr-CA-plumbing-estimate#must_show.intro"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Practical advice to separate diagnosis, repair, materials, and hidden issues."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Si un problème ne se voit qu’en ouvrant, dites-le et chiffrez-le à part.",
+     "note": "Instruction and rationale, no rule."
+    }
+   ]
+  },
+  "prose-08ba44f86f03": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Le PDF ne peut pas afficher ces caractères : {chars}. Utilisez Word ou Excel pour ce texte.",
+   "pages": [
+    "data/law/fr-CA.json#ui.pdf_lost"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form export warning about unsupported PDF characters."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Le PDF ne peut pas afficher ces caractères : {chars}. Utilisez Word ou Excel pour ce texte.",
+     "note": "Form message, no legal rule."
+    }
+   ]
+  },
+  "prose-0c0152ba3537": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Le permis municipal, s’il est requis, n’est pas inclus.",
+   "pages": [
+    "fr-CA-plumbing-estimate#form.sample.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample exclusion clause; states no municipal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Le permis municipal, s’il est requis, n’est pas inclus.",
+     "note": "Sample exclusion, not a stated legal requirement."
+    }
+   ]
+  },
+  "prose-0e87632cd46b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Date",
+   "pages": [
+    "data/law/fr-CA.json#ui.fields.date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Date",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-11239872d178": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Total",
+   "pages": [
+    "data/law/fr-CA.json#ui.total_small"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form summary label for total."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Total",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-1303c06b0b01": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Type",
+   "pages": [
+    "data/law/fr-CA.json#ui.kind"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form column label for item type."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Type",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-149023469cff": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Soumission de plomberie",
+   "pages": [
+    "fr-CA-plumbing-estimate#crumb"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Heading naming plumbing estimate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Soumission de plomberie",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-163dffc78d0f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Les prix indicatifs sont-ils mon tarif? Non. Consultez la source liée, puis ajustez selon la distance, l’accès, l’urgence et les matériaux.",
+   "pages": [
+    "fr-CA-plumbing-estimate#faq[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "FAQ disclaimer and instruction to adjust indicative prices."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Consultez la source liée, puis ajustez selon la distance, l’accès, l’urgence et les matériaux.",
+     "note": "Instruction."
+    }
+   ]
+  },
+  "prose-17b9dfee0636": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Rénover la plomberie de votre maison : quels tarifs prévoir en 2026 ? (Soumission Rénovation)",
+   "pages": [
+    "fr-CA-plumbing-estimate#source.prices-fr-CA.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source article title only; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Rénover la plomberie de votre maison : quels tarifs prévoir en 2026 ? (Soumission Rénovation)",
+     "note": "Source title."
+    }
+   ]
+  },
+  "prose-17dd8bb7bb26": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Pour éviter les malentendus",
+   "pages": [
+    "fr-CA-plumbing-estimate#must_show.why_label"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading about avoiding misunderstandings."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Pour éviter les malentendus",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-192b69d3e9d9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Adresse",
+   "pages": [
+    "data/law/fr-CA.json#ui.fields.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Adresse",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-1fb0bcc0b600": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Vider le formulaire",
+   "pages": [
+    "data/law/fr-CA.json#ui.buttons.clear"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form button label to clear the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Vider le formulaire",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-2064ef1f0436": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Prix avant taxes.",
+   "pages": [
+    "fr-CA-plumbing-estimate#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample note stating pre-tax pricing."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Prix avant taxes.",
+     "note": "Sample text."
+    }
+   ]
+  },
+  "prose-21a230eda39e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Sous-total",
+   "pages": [
+    "data/law/fr-CA.json#ui.net"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form summary label for subtotal."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Sous-total",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-21c1fc606ea8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Retirer cette ligne",
+   "pages": [
+    "data/law/fr-CA.json#ui.remove"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form button label to remove a line."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Retirer cette ligne",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-224aa9b28bf7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Poser une nouvelle crépine de drain de douche",
+   "pages": [
+    "fr-CA-plumbing-estimate#example.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample line item for installing a drain strainer."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Poser une nouvelle crépine de drain de douche",
+     "note": "Sample line item."
+    }
+   ]
+  },
+  "prose-231cd17805b7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "InvoiceSnap export code",
+   "pages": [
+    "fr-CA-invoice-generator#source.product-browser-exports.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Abbreviated cited source name only."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "InvoiceSnap export code",
+     "note": "Source title."
+    }
+   ]
+  },
+  "prose-2391ff048cd3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Les champs principaux sont remplis.",
+   "pages": [
+    "data/law/fr-CA.json#ui.complete"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form status message indicating main fields are filled."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Les champs principaux sont remplis.",
+     "note": "Form status label."
+    }
+   ]
+  },
+  "prose-2592cdcd436e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "LTA, art. 286",
+   "pages": [
+    "fr-CA-plumbing-estimate#source.law-fr-CA-2.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Abbreviated cited source title only."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "LTA, art. 286",
+     "note": "Source title."
+    }
+   ]
+  },
+  "prose-25db1bcea536": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Indiquez les travaux compris, ce qui est exclu, la durée de validité du prix et le dépôt demandé, s’il y a lieu. Si le client change d’idée en cours de route, faites une nouvelle soumission et obtenez son accord avant de continuer.",
+   "pages": [
+    "fr-CA-estimate-generator#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions on what to include and handling scope changes."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Indiquez les travaux compris, ce qui est exclu, la durée de validité du prix et le dépôt demandé, s’il y a lieu.",
+     "note": "Instructions only."
+    }
+   ]
+  },
+  "prose-2955c9d0ed74": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Matériaux seulement",
+   "pages": [
+    "data/law/fr-CA.json#ui.fields.taxOn_parts"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form option label for materials only."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Matériaux seulement",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-2aa77a7c4be4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ces montants servent seulement à montrer le calcul d’un deuxième chantier.",
+   "pages": [
+    "fr-CA-plumbing-estimate#example.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes the purpose of the demo amounts on the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Ces montants servent seulement à montrer le calcul d’un deuxième chantier.",
+     "note": "Describes demo amounts."
+    }
+   ]
+  },
+  "prose-2cb97364cd61": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Questions sur la soumission de plomberie",
+   "pages": [
+    "fr-CA-plumbing-estimate#faq_heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "FAQ section heading for plumbing estimates."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Questions sur la soumission de plomberie",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-2f588afe14a6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Nom",
+   "pages": [
+    "data/law/fr-CA.json#ui.fields.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Nom",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-31656c2d0f28": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Travaux convenus avec le client",
+   "pages": [
+    "fr-CA-estimate-generator#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample line item for agreed work."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Travaux convenus avec le client",
+     "note": "Sample text."
+    }
+   ]
+  },
+  "prose-347b3e96304e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Date d’échéance",
+   "pages": [
+    "data/law/fr-CA.json#ui.due_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for due date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Date d’échéance",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-37a89b572539": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Décrivez les travaux et vos prix, puis téléchargez la soumission en PDF, Word ou Excel.",
+   "pages": [
+    "fr-CA-estimate-generator#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to the reader describing how to fill out and download the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to the reader on describing work and downloading the quote in PDF, Word or Excel; states no law or rate."
+    }
+   ]
+  },
+  "prose-40067af33fad": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ajouter",
+   "pages": [
+    "data/law/fr-CA.json#ui.buttons.add_item"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form button label to add."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Ajouter",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-401b43adca03": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Unité",
+   "pages": [
+    "data/law/fr-CA.json#ui.unit"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form column label for unit."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Unité",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-40929ac06371": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "nom de l’entreprise",
+   "pages": [
+    "data/law/fr-CA.json#ui.required.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for company name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "nom de l’entreprise",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-40994a7b3fee": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Modèle de soumission de plomberie",
+   "pages": [
+    "fr-CA-plumbing-estimate#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page heading for plumbing estimate template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Modèle de soumission de plomberie",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-420f2f50a189": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Exemple : Tuyau d’alimentation flexible",
+   "pages": [
+    "fr-CA-plumbing-estimate#line_items.items[4].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Example item label for a flexible supply hose."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Exemple : Tuyau d’alimentation flexible",
+     "note": "Example item label."
+    }
+   ]
+  },
+  "prose-4560fecb4bf7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Nettoyer le drain de douche au furet",
+   "pages": [
+    "fr-CA-plumbing-estimate#example.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample line item for snaking a shower drain."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Nettoyer le drain de douche au furet",
+     "note": "Sample line item."
+    }
+   ]
+  },
+  "prose-4639a16740d7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Raccorder le nouveau chauffe-eau et vérifier la soupape",
+   "pages": [
+    "fr-CA-plumbing-estimate#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample line item for connecting new water heater."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Raccorder le nouveau chauffe-eau et vérifier la soupape",
+     "note": "Sample line item."
+    }
+   ]
+  },
+  "prose-48c877031e58": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "une ligne",
+   "pages": [
+    "data/law/fr-CA.json#ui.required.items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for a line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "une ligne",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-490ab8e86198": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Adresse de facturation",
+   "pages": [
+    "data/law/fr-CA.json#ui.fields.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for billing address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Adresse de facturation",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-4a63c47dc959": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Travaux inclus: Séparez la recherche de fuite, la réparation et l’essai final.",
+   "pages": [
+    "fr-CA-plumbing-estimate#must_show[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Field instruction to separate leak search, repair, and final test."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Séparez la recherche de fuite, la réparation et l’essai final.",
+     "note": "Field instruction."
+    }
+   ]
+  },
+  "prose-4b7c6123b203": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Plomberie Exemple inc.",
+   "pages": [
+    "fr-CA-plumbing-estimate#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional plumbing company name form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Plomberie Exemple inc.",
+     "note": "Fictional sample."
+    }
+   ]
+  },
+  "prose-4c3d1b364eb5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ce qu’une bonne soumission précise",
+   "pages": [
+    "fr-CA-estimate-generator#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading introducing estimate writing guidance."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Ce qu’une bonne soumission précise",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-4c7f587b7a52": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ce que la soumission doit rendre clair",
+   "pages": [
+    "fr-CA-plumbing-estimate#must_show.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading on what an estimate should clarify."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Ce que la soumission doit rendre clair",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-4daa1b89621e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Inscrivez votre main-d’œuvre et les matériaux sur des lignes distinctes. Si le prix des matériaux peut changer, écrivez-le dans les notes et gardez une validité courte. Quand un problème ne se voit qu’après l’ouverture d’un mur, précisez que le prix couvre seulement ce qui est visible.",
+   "pages": [
+    "fr-CA-estimate-generator#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Gives conditional instructions on listing labor, materials, validity, and visible-only scope on a quote."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Inscrivez votre main-d’œuvre et les matériaux sur des lignes distinctes.",
+     "note": "Pure instructions on how to fill the quote; no law or rate stated."
+    }
+   ]
+  },
+  "prose-4e13256dc863": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Valide jusqu’au",
+   "pages": [
+    "data/law/fr-CA.json#ui.valid_until"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for valid until date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Valide jusqu’au",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-4f76f07dbe11": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Travaux prévus",
+   "pages": [
+    "data/law/fr-CA.json#ui.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for planned work."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Travaux prévus",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-52490ff84270": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "SOUMISSION POUR",
+   "pages": [
+    "data/law/fr-CA.json#ui.prepared_for"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form section label for estimate recipient."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "SOUMISSION POUR",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-558ee481f07e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Des données d’exemple sont déjà remplies. Remplacez-les par celles de votre contrat.",
+   "pages": [
+    "data/law/fr-CA.json#ui.sample_hint"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form notice instructing user to replace sample data."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Des données d’exemple sont déjà remplies. Remplacez-les par celles de votre contrat.",
+     "note": "Form instruction."
+    }
+   ]
+  },
+  "prose-562a77a7ae22": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Conditions",
+   "pages": [
+    "data/law/fr-CA.json#ui.fieldsets.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form section label for terms."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Conditions",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-58d0c54147e4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Téléphone ou courriel",
+   "pages": [
+    "data/law/fr-CA.json#ui.fields.bizContact"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for phone or email."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Téléphone ou courriel",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-596867f2e215": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Début prévu",
+   "pages": [
+    "data/law/fr-CA.json#ui.start_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for planned start date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Début prévu",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-5bc3285a78ed": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "nom du client",
+   "pages": [
+    "data/law/fr-CA.json#ui.required.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for client name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "nom du client",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-5cf2d7674fc7": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Le formulaire crée le fichier dans votre navigateur; ce que vous saisissez y reste.",
+   "pages": [
+    "fr-CA-invoice-generator#body[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "One document model feeds the live paper, PDF, Word and Excel. No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Files are generated client-side as browser Blobs, and no typed form values are sent over the network."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Files are generated in-browser (PDF/Word/Excel via Blob); typed values never go on the network."
+    }
+   ],
+   "source_url": "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/038183491b24aeffa19eb5b48fd891b5c0828610/src/static/assets/tool.js",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "5f9a8828f252f92369aea6099dded5b728bdc0272e81badc92a3da5f9fd2afda"
+  },
+  "prose-5dd3f651d63a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Passer à la facture · Soumission de plomberie",
+   "pages": [
+    "fr-CA-estimate-generator#body[6]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page navigation links to invoice and plumbing estimate pages."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Passer à la facture · Soumission de plomberie",
+     "note": "Navigation link text."
+    }
+   ]
+  },
+  "prose-5e3318266f84": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Exemple : Joint de cire pour toilette",
+   "pages": [
+    "fr-CA-plumbing-estimate#line_items.items[5].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Example item label for a toilet wax ring."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Exemple : Joint de cire pour toilette",
+     "note": "Example item label."
+    }
+   ]
+  },
+  "prose-5e43db569a09": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Rénovations Exemple inc.",
+   "pages": [
+    "fr-CA-estimate-generator#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional company name form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Rénovations Exemple inc.",
+     "note": "Fictional sample."
+    }
+   ]
+  },
+  "prose-5eb4b481ae10": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Pour la TPS/TVH, les renseignements exigés sur la pièce justificative dépendent du montant total : moins de 100 $, de 100 $ à moins de 500 $, ou 500 $ et plus. À partir de 100 $, la pièce indique le numéro d’inscription du fournisseur. Vérifiez aussi les exigences de Revenu Québec pour la TVQ.",
+   "pages": [
+    "fr-CA-invoice-generator#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "fournitures est de 100 $ ou plus et de moins de 500 $ :(i) le nom ou le nom commercial du fournisseur ou de l’intermédiaire et le numéro d’inscription",
+     "note": "Article 3 sets tiers under $100, $100 to under $500, and $500+, requiring registration number from $100."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "est de 100 $ ou plus et de moins de 500 $ :\n\n(i) le nom ou le nom commercial du fournisseur ou de l’intermédiaire et le numéro d’inscription",
+     "note": "Three tiers and supplier registration number from $100 confirmed; Revenu Québec/TVQ advice is an instruction, not judged."
+    }
+   ],
+   "source_url": "https://laws-lois.justice.gc.ca/fra/reglements/DORS-91-45/TexteComplet.html",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "cbcd299705ee009af9e2eadb76b82427bf760faf1431ebb138938dfd1f3089a7"
+  },
+  "prose-6019bcad8094": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "N° de TPS et n° de TVQ",
+   "pages": [
+    "data/law/fr-CA.json#ui.fields.bizId"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for GST and QST numbers."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "N° de TPS et n° de TVQ",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-60457ba96891": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "DORS/91-45, art. 3",
+   "pages": [
+    "fr-CA-invoice-generator#source.law-fr-CA-3.short",
+    "fr-CA-plumbing-estimate#source.law-fr-CA-3.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Abbreviated cited regulation reference only."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "DORS/91-45, art. 3",
+     "note": "Source citation."
+    }
+   ]
+  },
+  "prose-6098d4764046": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Délai de paiement (jours)",
+   "pages": [
+    "data/law/fr-CA.json#ui.fields.dueDays"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for payment term in days."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Délai de paiement (jours)",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-64df7d56f621": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Relisez le nom et l’adresse du client, puis comparez chaque ligne avec la soumission acceptée. Ajoutez les extras approuvés en cours de chantier sur des lignes séparées. Indiquez le mode de paiement et la date d’échéance, puis gardez une copie du PDF avec la soumission signée.",
+   "pages": [
+    "fr-CA-invoice-generator#body[8]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Imperative instructions telling the reader what to review, add, include, and save; states no legal or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Relisez le nom et l’adresse du client, puis comparez chaque ligne avec la soumission acceptée.",
+     "note": "Only instructions to the reader; no law, rate, amount or authority requirement stated."
+    }
+   ]
+  },
+  "prose-65ad27d67e80": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Date de la soumission",
+   "pages": [
+    "data/law/fr-CA.json#ui.est_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for estimate date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Date de la soumission",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-65ec763622bc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Client Exemple",
+   "pages": [
+    "fr-CA-estimate-generator#form.sample.custName",
+    "fr-CA-invoice-generator#form.sample.custName",
+    "fr-CA-plumbing-estimate#form.sample.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional client name form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Client Exemple",
+     "note": "Fictional sample."
+    }
+   ]
+  },
+  "prose-69f16c1626b1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Loi sur la taxe d’accise, article 286 (Justice Canada)",
+   "pages": [
+    "fr-CA-plumbing-estimate#source.law-fr-CA-2.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source title only; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Loi sur la taxe d’accise, article 286 (Justice Canada)",
+     "note": "Source title."
+    }
+   ]
+  },
+  "prose-6ae6230d7f90": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Pas encore de prix convenu? Faire une soumission",
+   "pages": [
+    "fr-CA-invoice-generator#body[9]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Navigation link to the estimate tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Pas encore de prix convenu? Faire une soumission",
+     "note": "Navigation prompt."
+    }
+   ]
+  },
+  "prose-6f60b60d1504": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Votre entreprise",
+   "pages": [
+    "data/law/fr-CA.json#ui.your_biz"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form section label for your business."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Votre entreprise",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-6fc221931c34": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Faire une soumission en ligne | InvoiceSnap",
+   "pages": [
+    "fr-CA-estimate-generator#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page title describing the online estimate tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Faire une soumission en ligne | InvoiceSnap",
+     "note": "Page title."
+    }
+   ]
+  },
+  "prose-700705415442": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "FACTURE",
+   "pages": [
+    "data/law/fr-CA.json#ui.title_invoice"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form document header label for invoice."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "FACTURE",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-718a4033705d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Projet ou bon de commande",
+   "pages": [
+    "data/law/fr-CA.json#ui.fields.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for project or PO."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Projet ou bon de commande",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-72f129464423": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Matériaux et frais",
+   "pages": [
+    "data/law/fr-CA.json#ui.parts_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for materials and expenses."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Matériaux et frais",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-7611c40f71ca": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Séparer la main-d’œuvre et les matériaux",
+   "pages": [
+    "fr-CA-estimate-generator#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading advising separation of labor and materials."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Séparer la main-d’œuvre et les matériaux",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-77dc499f4f54": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Droits d’utilisation",
+   "pages": [
+    "data/law/fr-CA.json#ui.rights"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for usage rights."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Droits d’utilisation",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-783df3db3dd1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Matériaux fournis",
+   "pages": [
+    "fr-CA-invoice-generator#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Materials line item form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Matériaux fournis",
+     "note": "Sample text."
+    }
+   ]
+  },
+  "prose-798fac6667b1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "N° de facture",
+   "pages": [
+    "data/law/fr-CA.json#ui.inv_no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for invoice number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "N° de facture",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-7c166a169c61": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Non inclus",
+   "pages": [
+    "data/law/fr-CA.json#ui.fields.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for exclusions."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Non inclus",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-7f4fd91f2c42": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Matériaux du chantier",
+   "pages": [
+    "fr-CA-estimate-generator#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample line item for jobsite materials."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Matériaux du chantier",
+     "note": "Sample text."
+    }
+   ]
+  },
+  "prose-80335de8d430": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Taux total en %",
+   "pages": [
+    "data/law/fr-CA.json#ui.fields.rate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for total tax rate percentage."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Taux total en %",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-844160fc09f0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Indiquez ce qui n’est pas compris dans le prix.",
+   "pages": [
+    "fr-CA-estimate-generator#form.sample.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample placeholder instructing where to list exclusions."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Indiquez ce qui n’est pas compris dans le prix.",
+     "note": "Sample placeholder."
+    }
+   ]
+  },
+  "prose-84444dec0aa6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Le formulaire a un seul champ de taux : entrez le taux total que vous facturez, puis vérifiez le montant des taxes avant l’envoi.",
+   "pages": [
+    "fr-CA-invoice-generator#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes the form's single rate field and instructs the reader to enter and check taxes."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Le formulaire a un seul champ de taux : entrez le taux total que vous facturez",
+     "note": "Describes the form and instructs the reader; no rule or amount asserted."
+    }
+   ]
+  },
+  "prose-8827cf6f3a0e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Prix unitaire",
+   "pages": [
+    "data/law/fr-CA.json#ui.price"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form column label for unit price."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Prix unitaire",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-8defe16910e2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "123, rue Fictive, Québec (Québec)",
+   "pages": [
+    "fr-CA-estimate-generator#form.sample.bizAddr",
+    "fr-CA-invoice-generator#form.sample.bizAddr",
+    "fr-CA-plumbing-estimate#form.sample.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional street address form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "123, rue Fictive, Québec (Québec)",
+     "note": "Fictional sample."
+    }
+   ]
+  },
+  "prose-948fe603f61d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Client",
+   "pages": [
+    "data/law/fr-CA.json#ui.fieldsets.customer"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form section label for client."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Client",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-972317065515": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Prix valide pendant la durée indiquée.",
+   "pages": [
+    "fr-CA-estimate-generator#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample validity note."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Prix valide pendant la durée indiquée.",
+     "note": "Sample text, no legal requirement stated."
+    }
+   ]
+  },
+  "prose-97279ef9b18c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Taxes, renseignements et conservation",
+   "pages": [
+    "fr-CA-plumbing-estimate#rules.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading for taxes, details, and recordkeeping."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Taxes, renseignements et conservation",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-972835fdc73f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Dépôt au début des travaux",
+   "pages": [
+    "data/law/fr-CA.json#ui.deposit_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for deposit at start of work."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Dépôt au début des travaux",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-98c1eb4ee934": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Word",
+   "pages": [
+    "data/law/fr-CA.json#ui.buttons.docx"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form export button label for Word."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Word",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-990010f18b44": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "PDF vierge",
+   "pages": [
+    "data/law/fr-CA.json#ui.buttons.blank"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form button label for blank PDF."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "PDF vierge",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-9b4ceb251e53": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Taxable",
+   "pages": [
+    "data/law/fr-CA.json#ui.taxed"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form column label for taxable flag."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Taxable",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-9d2d5b2341d0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Aperçu de votre document",
+   "pages": [
+    "data/law/fr-CA.json#ui.preview"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for document preview."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Aperçu de votre document",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-9f3f5ed33669": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Les taxes sur la soumission",
+   "pages": [
+    "fr-CA-estimate-generator#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading introducing tax information on estimates."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Les taxes sur la soumission",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-9fecee218fbd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Il manque",
+   "pages": [
+    "data/law/fr-CA.json#ui.missing"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form status label indicating missing fields."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Il manque",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-a1e191d7acd9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Total de la soumission",
+   "pages": [
+    "data/law/fr-CA.json#ui.estimate_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for estimate total."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Total de la soumission",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-a4f5649cf925": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Règlement sur les renseignements nécessaires à une demande de crédit de taxe sur les intrants (TPS/TVH)",
+   "pages": [
+    "fr-CA-invoice-generator#source.law-fr-CA-3.name",
+    "fr-CA-plumbing-estimate#source.law-fr-CA-3.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited regulation title only; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Règlement sur les renseignements nécessaires à une demande de crédit de taxe sur les intrants (TPS/TVH)",
+     "note": "Source title."
+    }
+   ]
+  },
+  "prose-a67b3b3767be": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "FACTURER À",
+   "pages": [
+    "data/law/fr-CA.json#ui.bill_to"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form section label for billing recipient."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "FACTURER À",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-a7f5680dfea0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Vérifiez ce nombre : {value}",
+   "pages": [
+    "data/law/fr-CA.json#ui.bad_number"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form validation prompt label."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Vérifiez ce nombre : {value}",
+     "note": "Form prompt."
+    }
+   ]
+  },
+  "prose-aa96aeab72e5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Modèle de soumission de plomberie à remplir",
+   "pages": [
+    "fr-CA-plumbing-estimate#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page title for fillable plumbing estimate template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Modèle de soumission de plomberie à remplir",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-ab5aa97074c4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Notes",
+   "pages": [
+    "data/law/fr-CA.json#ui.fields.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for notes."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Notes",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-abe5637883a7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Quantité",
+   "pages": [
+    "data/law/fr-CA.json#ui.qty"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form column label for quantity."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Quantité",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-ace9977c367c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Travaux exécutés selon l’entente",
+   "pages": [
+    "fr-CA-invoice-generator#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Work description form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Travaux exécutés selon l’entente",
+     "note": "Sample text."
+    }
+   ]
+  },
+  "prose-ad300f3d8c88": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "matériaux",
+   "pages": [
+    "data/law/fr-CA.json#ui.parts_short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for materials."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "matériaux",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-ae45b6755cae": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Faire une soumission",
+   "pages": [
+    "fr-CA-estimate-generator#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page heading naming the estimate creation task."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Faire une soumission",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-aee7ba1b1c53": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Exemple : Déplacement et protection des lieux",
+   "pages": [
+    "fr-CA-plumbing-estimate#line_items.items[7].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Example item label for travel and site protection."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Exemple : Déplacement et protection des lieux",
+     "note": "Example item label."
+    }
+   ]
+  },
+  "prose-af035f772097": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "SOUMISSION",
+   "pages": [
+    "data/law/fr-CA.json#ui.title_estimate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form document header label for estimate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "SOUMISSION",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-afe76aa75cd7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Solde à payer",
+   "pages": [
+    "data/law/fr-CA.json#ui.balance_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for balance due."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Solde à payer",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-b06d27b5b008": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Dépôt en %",
+   "pages": [
+    "data/law/fr-CA.json#ui.fields.depositPct"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for deposit percentage."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Dépôt en %",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-b0f0c801b72a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "projet",
+   "pages": [
+    "data/law/fr-CA.json#ui.required.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for project."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "projet",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-b0f5184c7276": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "InvoiceSnap browser export implementation",
+   "pages": [
+    "fr-CA-invoice-generator#source.product-browser-exports.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Title of a cited source marked [source name]; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Source name title only; states no rule."
+    }
+   ]
+  },
+  "prose-b123fc41e05a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Matériaux et main-d’œuvre",
+   "pages": [
+    "data/law/fr-CA.json#ui.fieldsets.lines"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form section label for materials and labor."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Matériaux et main-d’œuvre",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-b144eafaa961": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Décrivez ici les travaux prévus.",
+   "pages": [
+    "fr-CA-estimate-generator#form.sample.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample placeholder instructing where to describe planned work."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Décrivez ici les travaux prévus.",
+     "note": "Sample placeholder."
+    }
+   ]
+  },
+  "prose-b146b705fc54": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Date de la facture",
+   "pages": [
+    "data/law/fr-CA.json#ui.inv_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for invoice date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Date de la facture",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-b37619c2503d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Autre chantier fictif : drain de douche lent",
+   "pages": [
+    "fr-CA-plumbing-estimate#example.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Heading introducing a fictional slow shower drain example."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Autre chantier fictif : drain de douche lent",
+     "note": "Heading for fictional example."
+    }
+   ]
+  },
+  "prose-b3efcaa9181f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Remplacement du chauffe-eau du sous-sol et essai.",
+   "pages": [
+    "fr-CA-plumbing-estimate#form.sample.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional water heater job description form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Remplacement du chauffe-eau du sous-sol et essai.",
+     "note": "Sample text."
+    }
+   ]
+  },
+  "prose-b4a074d1d2c7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Indiquez si vos prix sont avant taxes et quelles taxes s’ajoutent. Gardez chaque version datée pour expliquer plus tard ce qui a changé.",
+   "pages": [
+    "fr-CA-estimate-generator#body[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions on indicating pre-tax prices and keeping dated versions."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Indiquez si vos prix sont avant taxes et quelles taxes s’ajoutent.",
+     "note": "Instruction only."
+    }
+   ]
+  },
+  "prose-b50c6c559b58": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ce que votre client inscrit cherchera",
+   "pages": [
+    "fr-CA-invoice-generator#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading introducing details relevant to registered clients."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Ce que votre client inscrit cherchera",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-b8c6b78f8c08": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Débrancher et vidanger l’ancien chauffe-eau du sous-sol",
+   "pages": [
+    "fr-CA-plumbing-estimate#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample line item for disconnecting old water heater."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Débrancher et vidanger l’ancien chauffe-eau du sous-sol",
+     "note": "Sample line item."
+    }
+   ]
+  },
+  "prose-baca1821b0ef": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Faites une facture gratuite, sans compte, en dollars canadiens. Ajoutez vos numéros de TPS et de TVQ, puis téléchargez le PDF, Word ou Excel.",
+   "pages": [
+    "fr-CA-invoice-generator#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes the page tool and gives export instructions."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Ajoutez vos numéros de TPS et de TVQ, puis téléchargez le PDF, Word ou Excel.",
+     "note": "Describes the tool and instructs."
+    }
+   ]
+  },
+  "prose-bc5ca05d7b9e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Conservez une copie avec vos registres.",
+   "pages": [
+    "fr-CA-invoice-generator#body[6]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Direct instruction to keep a copy with your records, with no legal or retention rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Conservez une copie avec vos registres.",
+     "note": "Instruction to the reader only; no requirement or deadline claimed."
+    }
+   ]
+  },
+  "prose-bfdc9cb8b7c8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "LTA, art. 165",
+   "pages": [
+    "fr-CA-estimate-generator#source.law-fr-CA-1.short",
+    "fr-CA-invoice-generator#source.law-fr-CA-1.short",
+    "fr-CA-plumbing-estimate#source.law-fr-CA-1.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Abbreviated cited source title only."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "LTA, art. 165",
+     "note": "Source title."
+    }
+   ]
+  },
+  "prose-c06dc8cc1725": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Taxes",
+   "pages": [
+    "data/law/fr-CA.json#ui.taxLine"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form section label for taxes."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Taxes",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-c2617421fcda": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Appliquer à",
+   "pages": [
+    "data/law/fr-CA.json#ui.fields.taxOn"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for tax application scope."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Appliquer à",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-c2b948774a84": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Validité et dépôt: Inscrivez la durée de validité du prix et le dépôt demandé.",
+   "pages": [
+    "fr-CA-plumbing-estimate#must_show[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Field instruction to enter price validity and requested deposit."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Inscrivez la durée de validité du prix et le dépôt demandé.",
+     "note": "Field instruction."
+    }
+   ]
+  },
+  "prose-c7ff9c9c1b7b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Toilette, lavabo, évier de cuisine ou travail à l’heure : remplissez le modèle avec vos prix. Il contient un chantier fictif et un deuxième exemple distinct.",
+   "pages": [
+    "fr-CA-plumbing-estimate#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes the template examples and instructs user to fill prices."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "remplissez le modèle avec vos prix.",
+     "note": "Instruction and page description."
+    }
+   ]
+  },
+  "prose-c9046f7a37ad": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Description",
+   "pages": [
+    "data/law/fr-CA.json#ui.desc"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form column label for description."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Description",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-c907133f4db6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Loi sur la taxe d’accise, article 165 (Justice Canada)",
+   "pages": [
+    "fr-CA-estimate-generator#source.law-fr-CA-1.name",
+    "fr-CA-invoice-generator#source.law-fr-CA-1.name",
+    "fr-CA-plumbing-estimate#source.law-fr-CA-1.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source title only; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Loi sur la taxe d’accise, article 165 (Justice Canada)",
+     "note": "Source title."
+    }
+   ]
+  },
+  "prose-c91d0154e107": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Faire une facture",
+   "pages": [
+    "fr-CA-invoice-generator#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page heading naming invoice creation."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Faire une facture",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-cda94257afaa": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Détaillez les travaux faits, vos prix et les taxes, puis téléchargez la facture à remettre à votre client.",
+   "pages": [
+    "fr-CA-invoice-generator#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions to detail work, prices, taxes, and download."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Détaillez les travaux faits, vos prix et les taxes, puis téléchargez la facture à remettre à votre client.",
+     "note": "Instructions."
+    }
+   ]
+  },
+  "prose-cdf3472fce5e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Adresse des travaux",
+   "pages": [
+    "data/law/fr-CA.json#ui.service_at"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for work address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Adresse des travaux",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-cf075e23cf44": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Faire une facture en ligne | InvoiceSnap",
+   "pages": [
+    "fr-CA-invoice-generator#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page title describing the online invoice tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Faire une facture en ligne | InvoiceSnap",
+     "note": "Page title."
+    }
+   ]
+  },
+  "prose-d0255c4a50a2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Matériaux: Précisez qui achète la toilette, le robinet ou les pièces.",
+   "pages": [
+    "fr-CA-plumbing-estimate#must_show[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Field instruction to specify who buys fixtures or parts."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Précisez qui achète la toilette, le robinet ou les pièces.",
+     "note": "Field instruction."
+    }
+   ]
+  },
+  "prose-d44636c08a3b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Un document à conserver",
+   "pages": [
+    "fr-CA-invoice-generator#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Short heading advising that the document should be kept, stating no law, authority, or deadline."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Un document à conserver",
+     "note": "Heading-style phrase, no law or rate stated."
+    }
+   ]
+  },
+  "prose-d68681e891ce": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Validité (jours)",
+   "pages": [
+    "data/law/fr-CA.json#ui.fields.validDays"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for validity in days."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Validité (jours)",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-d6a52369c681": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "numéro",
+   "pages": [
+    "data/law/fr-CA.json#ui.required.no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "numéro",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-d7032b1ce7cc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Adresse des travaux: Indiquez la maison ou le logement visé.",
+   "pages": [
+    "fr-CA-plumbing-estimate#must_show[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Field instruction to enter the work address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Indiquez la maison ou le logement visé.",
+     "note": "Field instruction."
+    }
+   ]
+  },
+  "prose-d71f1afdeb81": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Que faire si je découvre d’autres travaux une fois sur place? Arrêtez-vous, expliquez au client ce que vous avez trouvé et préparez une nouvelle soumission pour l’extra. Continuez seulement après son accord.",
+   "pages": [
+    "fr-CA-plumbing-estimate#faq[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "FAQ instruction on handling extra work discovered on site."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Arrêtez-vous, expliquez au client ce que vous avez trouvé et préparez une nouvelle soumission pour l’extra.",
+     "note": "Instructions."
+    }
+   ]
+  },
+  "prose-d7d660c9420d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Mettez par écrit les travaux, les matériaux et le prix avant de commencer le chantier, pour que le client sache ce qu’il accepte.",
+   "pages": [
+    "fr-CA-estimate-generator#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to write down work, materials, and price beforehand."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Mettez par écrit les travaux, les matériaux et le prix avant de commencer le chantier",
+     "note": "Instruction to the reader, no rule stated."
+    }
+   ]
+  },
+  "prose-d9067a693f76": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "N° de soumission",
+   "pages": [
+    "data/law/fr-CA.json#ui.est_no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for estimate number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "N° de soumission",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-d9e23d8df84b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ajouté",
+   "pages": [
+    "data/law/fr-CA.json#ui.added"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form status label."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Ajouté",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-da3e25d36b0a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Soumission acceptée (nom et signature) : ______________________ Date : ____________",
+   "pages": [
+    "data/law/fr-CA.json#ui.accept_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for estimate acceptance signature and date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Soumission acceptée (nom et signature) : ______________________ Date : ____________",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-db83dce8021f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Services Exemple inc.",
+   "pages": [
+    "fr-CA-invoice-generator#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional company name form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Services Exemple inc.",
+     "note": "Fictional sample."
+    }
+   ]
+  },
+  "prose-dbe205095432": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Exemple : Retrait et élimination de l’ancien appareil",
+   "pages": [
+    "fr-CA-plumbing-estimate#line_items.items[6].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Provides an example line-item description with no factual, legal, or monetary claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Exemple : Retrait et élimination de l’ancien appareil",
+     "note": "Sample line item text; no law or amount."
+    }
+   ]
+  },
+  "prose-dcf251307f8d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Télécharger le PDF",
+   "pages": [
+    "data/law/fr-CA.json#ui.buttons.pdf"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form export button label to download PDF."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Télécharger le PDF",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-e015707f245d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Avant d’envoyer la facture",
+   "pages": [
+    "fr-CA-invoice-generator#body[7]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading introducing pre-sending instructions; states no law, rule, amount, or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Avant d’envoyer la facture",
+     "note": "Heading only; instructs timing, states no law, amount or rule."
+    }
+   ]
+  },
+  "prose-e0698440fecb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Les taxes sur la facture",
+   "pages": [
+    "fr-CA-invoice-generator#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading introducing taxes on invoices."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Les taxes sur la facture",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-e20ea778bc4e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Montant",
+   "pages": [
+    "data/law/fr-CA.json#ui.amount"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for amount."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Montant",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-e83f6cab48a8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Frais de retard",
+   "pages": [
+    "data/law/fr-CA.json#ui.late_fee"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for late fees."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Frais de retard",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-e995d6bdcf75": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Total à payer",
+   "pages": [
+    "data/law/fr-CA.json#ui.gross"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form summary label for total due."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Total à payer",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-e9f7813f3493": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Main-d’œuvre",
+   "pages": [
+    "data/law/fr-CA.json#ui.labor_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form option label for labor."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Main-d’œuvre",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-eea818ffa931": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Préparez votre soumission de plomberie avec matériaux, dépôt et validité, puis comparez votre prix aux fourchettes indicatives citées plus bas.",
+   "pages": [
+    "fr-CA-plumbing-estimate#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructs the reader to prepare a plumbing quote and compare against ranges listed below."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Préparez votre soumission de plomberie avec matériaux, dépôt et validité",
+     "note": "Instruction to prepare a quote and compare to cited ranges; no figures stated."
+    }
+   ]
+  },
+  "prose-f076b994bfc2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tout",
+   "pages": [
+    "data/law/fr-CA.json#ui.fields.taxOn_all"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form option label for all items."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Tout",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-f3ad3ffdbe88": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Matériaux / frais",
+   "pages": [
+    "data/law/fr-CA.json#ui.material"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form option label for materials and expenses."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Matériaux / frais",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-f4df346f8e17": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Virement Interac",
+   "pages": [
+    "fr-CA-invoice-generator#form.sample.pay"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Payment method form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Virement Interac",
+     "note": "Sample text."
+    }
+   ]
+  },
+  "prose-f4ef7da778ec": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Travaux",
+   "pages": [
+    "data/law/fr-CA.json#ui.fieldsets.lines_plain"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form section label for work."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Travaux",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-f52fb481abc7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Adresse des travaux, si différente",
+   "pages": [
+    "data/law/fr-CA.json#ui.fields.siteAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for jobsite address if different."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Adresse des travaux, si différente",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-f6999431e4d8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "45, avenue Modèle, Québec (Québec)",
+   "pages": [
+    "fr-CA-estimate-generator#form.sample.custAddr",
+    "fr-CA-invoice-generator#form.sample.custAddr",
+    "fr-CA-plumbing-estimate#form.sample.custAddr",
+    "fr-CA-plumbing-estimate#form.sample.siteAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional client address form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "45, avenue Modèle, Québec (Québec)",
+     "note": "Fictional sample."
+    }
+   ]
+  },
+  "prose-f6d9e933973a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Consultez la source liée à chaque fourchette. Avant de donner votre prix, vérifiez les taxes, les matériaux et l’accès au chantier.",
+   "pages": [
+    "fr-CA-plumbing-estimate#line_items.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructs the reader to check linked sources and verify taxes, materials, and site access."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Consultez la source liée à chaque fourchette.",
+     "note": "Instructions to check sources and verify items; no rule or amount stated."
+    }
+   ]
+  },
+  "prose-f6dc5ff79673": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Soumission Rénovation",
+   "pages": [
+    "fr-CA-plumbing-estimate#source.prices-fr-CA.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited publisher name only."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Soumission Rénovation",
+     "note": "Source name."
+    }
+   ]
+  },
+  "prose-faba1e00af8e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Excel",
+   "pages": [
+    "data/law/fr-CA.json#ui.buttons.xlsx"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form export button label for Excel."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Excel",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-fb08aa81b3ed": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ajouter une ligne",
+   "pages": [
+    "data/law/fr-CA.json#ui.buttons.add"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form button label to add a line."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Ajouter une ligne",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-fd56cfa3376e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Payable dans les 30 jours suivant la date de la facture.",
+   "pages": [
+    "fr-CA-invoice-generator#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample demo payment-term text stating no law, state, or authority requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Payable dans les 30 jours suivant la date de la facture.",
+     "note": "Form sample demo text; does not state what a law or authority requires."
+    }
+   ]
+  },
+  "range-1c20fcd72004": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Remplacer une toilette: CAD 250-CAD 700 per forfait (column: CAD par forfait (ou par heure) · Québec · taxes non précisées par la source)",
+   "pages": [
+    "fr-CA-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Pour le remplacement de votre ancienne toilette par une neuve, il vous faudra débourser environ 250 à 700$, si vous vous appuyez sur l’aide d’un professionnel.",
+     "note": "Matches Quebec table and prose range of 250 to 700 CAD for toilet replacement; taxes unspecified."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Remplacer une toilette 250 - 700 $",
+     "note": "Table and text give 250 to 700 $ for toilet replacement in Québec."
+    }
+   ],
+   "source_url": "https://soumissionrenovation.ca/fr/blogue/couts-des-renovations-de-plomberie",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "5d74ea63b8ceda14eb39bfcad58a94fb1babe9a08e0d181f5b0b3aa234477658"
+  },
+  "range-8ee514880a27": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Installer un évier de cuisine: CAD 250-CAD 700 per forfait (column: CAD par forfait (ou par heure) · Québec · taxes non précisées par la source)",
+   "pages": [
+    "fr-CA-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Si vous souhaitez installer un nouvel évier de cuisine chez vous avec l’aide professionnel, comptez autour de 250 à 700$ de budget à cet effet.",
+     "note": "Matches Quebec table and prose range of 250 to 700 CAD for kitchen sink installation; taxes unspecified."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Installer un évier de cuisine 250 - 700 $",
+     "note": "Table and text give 250 to 700 $ for kitchen sink installation."
+    }
+   ],
+   "source_url": "https://soumissionrenovation.ca/fr/blogue/couts-des-renovations-de-plomberie",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "5d74ea63b8ceda14eb39bfcad58a94fb1babe9a08e0d181f5b0b3aa234477658"
+  },
+  "range-d43009dcad5b": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Remplacer un lavabo: CAD 200-CAD 600 per forfait (column: CAD par forfait (ou par heure) · Québec · taxes non précisées par la source)",
+   "pages": [
+    "fr-CA-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Le remplacement de votre lavabo nécessite des connaissances en matière de plomberie et de sécurité. L’aide d’un professionnel pourra vous être offerte pour un montant entre 200 et 600$.",
+     "note": "Matches Quebec table and prose range of 200 to 600 CAD for sink replacement; taxes unspecified."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Remplacer un lavabo 200 - 600 $",
+     "note": "Table and text give 200 to 600 $ for sink replacement."
+    }
+   ],
+   "source_url": "https://soumissionrenovation.ca/fr/blogue/couts-des-renovations-de-plomberie",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "5d74ea63b8ceda14eb39bfcad58a94fb1babe9a08e0d181f5b0b3aa234477658"
+  },
+  "range-efddf015e059": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Taux horaire d’un plombier: CAD 42-CAD 180 per heure (column: CAD par forfait (ou par heure) · Québec · taxes non précisées par la source)",
+   "pages": [
+    "fr-CA-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Le taux horaire d’un plombier au Québec varie généralement entre 42 $ et 180 $ de l’heure",
+     "note": "Matches Quebec table and FAQ hourly plumber rate of 42 to 180 CAD per hour; taxes unspecified."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Le taux horaire d’un plombier au Québec varie généralement entre 42 $ et 180 $ de l’heure",
+     "note": "FAQ and table both give 42 to 180 $/h for plumber hourly rate."
+    }
+   ],
+   "source_url": "https://soumissionrenovation.ca/fr/blogue/couts-des-renovations-de-plomberie",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "5d74ea63b8ceda14eb39bfcad58a94fb1babe9a08e0d181f5b0b3aa234477658"
+  },
+  "rule-0b6fb930d274": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Conservation des registres. Les registres liés à la TPS/TVH se conservent pendant six ans suivant la fin de l’année qu’ils visent, sauf autre période fixée par règlement.",
+   "pages": [
+    "fr-CA-plumbing-estimate#rules[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "La personne obligée de tenir des registres doit les conserver pendant la période de six ans suivant la fin de l’année qu’ils visent ou pendant toute autre période fixée par règlement.",
+     "note": "Article 286(3) requires keeping records six years after the year covered, unless another period is prescribed."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "doit les conserver pendant la période de six ans suivant la fin de l’année qu’ils visent ou pendant toute autre période fixée par règlement.",
+     "note": "Section 286(3) matches: six years after end of year covered, unless regulation sets another period."
+    }
+   ],
+   "source_url": "https://laws-lois.justice.gc.ca/fra/lois/E-15/section-286.html",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "00cc28dd0def4ba38754038a2003745abc2e2d49d690090b0fb33f7315472c4e"
+  },
+  "rule-2b5fc4a944bd": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Taux de TPS et de TVQ. La TPS est calculée au taux de 5 % sur la valeur de la contrepartie d’une fourniture taxable effectuée au Canada. Au Québec, depuis le 1er janvier 2013, la TVQ de 9,975 % se calcule sur une contrepartie qui exclut la TPS ( Finances Québec, bulletin 2012-4 ).",
+   "pages": [
+    "fr-CA-plumbing-estimate#rules[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "Il en résulte qu’à compter du 1er janvier 2013, la TVQ au taux de 9,975 % se calculera sur une\ncontrepartie excluant la TPS.",
+     "note": "Art. 165(1) sets 5% GST; Bulletin 2012-4 sets 9.975% QST excluding GST from Jan 1, 2013."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "à compter du 1er janvier 2013, la TVQ au taux de 9,975 % se calculera sur une contrepartie excluant la TPS.",
+     "note": "Federal 5% rate on taxable supplies in Canada (s.165(1)) and Quebec 9.975% excluding GST from 2013 both match."
+    }
+   ],
+   "source_url": "https://laws-lois.justice.gc.ca/fra/lois/E-15/section-165.html",
+   "also_sources": [
+    "https://www.finances.gouv.qc.ca/documents/bulletins/fr/BULFR_2012-4-f-b.pdf"
+   ],
+   "source_fetched": "2026-12-05",
+   "source_sha256": "cbd975c8bb5762e6b79183acb07874d4012ec08ba64cc3393eeb9aa52a0aa679"
+  },
+  "rule-d119850a20f3": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Renseignements selon le montant. Pour qu’un client inscrit puisse demander un crédit de taxe sur les intrants, la pièce justificative doit contenir des renseignements qui dépendent du montant total : moins de 100 $, de 100 $ à moins de 500 $, ou 500 $ et plus. À partir de 100 $, elle indique le numéro d’inscription du fournisseur.",
+   "pages": [
+    "fr-CA-plumbing-estimate#rules[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "fournitures est de 100 $ ou plus et de moins de 500 $ :(i) le nom ou le nom commercial du fournisseur ou de l’intermédiaire et le numéro d’inscription",
+     "note": "Article 3 sets ITC tiers under $100, $100 to under $500, and $500+, requiring registration number from $100."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "est de 100 $ ou plus et de moins de 500 $ :\n\n(i) le nom ou le nom commercial du fournisseur ou de l’intermédiaire et le numéro d’inscription",
+     "note": "Tiers under $100, $100–<$500, $500+ match; registration number required from $100 (500+ includes para b info)."
+    }
+   ],
+   "source_url": "https://laws-lois.justice.gc.ca/fra/reglements/DORS-91-45/TexteComplet.html",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "cbcd299705ee009af9e2eadb76b82427bf760faf1431ebb138938dfd1f3089a7"
+  }
+ }
+}
