@@ -7,7 +7,9 @@ Usage: python3 tests/test_tool_gate.py     (about 3 minutes; needs Google Chrome
 2. Gate 5 passes on the record data/law/<locale>.review.json. With the record missing, or with one fact unchecked, the page is blocked with noindex.
 3. Arabic (`ar-SA`) and Hebrew (`he-IL`) RTL pages pass the browser gate with `dir="rtl"`, Arabic contextual shaping + Lam-Alef ligatures,
    embedded NotoSansArabic/NotoSansHebrew subsets and Arabic-Indic/ILS money formatting; Polish/Turkish Latin-Extended pages pass on
-   NotoSansLatinExt; a Thai (`th-TH`) control fails gate 3 because no Thai PDF font exists yet (NIK-866, 6 Dec 2026).
+   NotoSansLatinExt (NIK-866, 6 Dec 2026).
+3c. Devanagari (`hi`), Thai (`th`), Greek (`el`), Cyrillic (`ru`, `uk`), Vietnamese (`vi`), and Latin-Extended (`sk`, `hr`) pass on
+    embedded subsets + lazy HarfBuzz WASM (`hb.wasm`) for Devanagari/Thai, Indian lakhs/crores grouping, and graceful `hb.wasm` fallback (NIK-867).
 3b. Japanese, Korean, Simplified and Traditional Chinese pages pass the browser gate on an embedded font subset (NIK-865, 5 Dec 2026):
     pdftotext finds the native customer, line and total, pdffonts shows an embedded subset, a Latin-1 page fetches no font,
     a failed font fetch still gives a PDF and a warning, and yen and won round to whole units in the PDF, Excel and paper.
@@ -98,17 +100,14 @@ def make_data(tmp: Path) -> Path:
                  "Ta strona główna służy do sprawdzenia formularza kosztorysu z polskimi znakami diakrytycznymi i walutą zł. "
                  "Otwórz przykład usług hydraulicznych, wpisz dane zlecenia i klienta oraz sprawdź podgląd dokumentu. "
                  "Kwoty w przykładzie są fikcyjne i służą wyłącznie do sprawdzenia obliczeń oraz zapisu PDF, Word i Excel."),
-                ("th", "หน้าทดสอบใบเสนอราคา", "/th/test/plumbing/",
-                 "หน้านี้ใช้สำหรับทดสอบการตรวจสอบแบบอักษร PDF สำหรับภาษาไทยในระบบทดสอบเท่านั้น ข้อมูลและตัวเลขทั้งหมดเป็นข้อมูลสมมติ "
-                 "สำหรับการตรวจสอบระบบและไม่ได้เผยแพร่จริง ผู้ทดสอบสามารถเปิดแบบฟอร์มและตรวจสอบการแสดงผลได้จากลิงก์ด้านล่าง"),
-            ) + CJK_ROOTS + (tuple(FRCA["root"][:2]) + (f"/fr-ca/{FRCA['slug']}/", FRCA["root"][2]),):
+            ) + CJK_ROOTS + WAVE4_ROOTS + (tuple(FRCA["root"][:2]) + (f"/fr-ca/{FRCA['slug']}/", FRCA["root"][2]),):
                 value["locales"][tag] = {
                     "slug": "", "title": title, "description": title, "h1": title,
                     "body_html": f'<p>{introduction}</p><p><a href="{path}">{title}</a></p>',
                 }
         page_file.write_text(json.dumps(value, ensure_ascii=False), encoding="utf-8")
     locales = load(data / "locales.json")
-    for tag in ("de", "ar", "he", "pl", "th", "fr-CA", *CJK_PAGES):
+    for tag in ("de", "ar", "he", "pl", "fr-CA", *CJK_PAGES, *WAVE4_PAGES):
         locales[tag]["ui"] = locales["en"]["ui"]
     save(data / "locales.json", locales)
     en = load(data / "law/en-US.json")  # en-US keeps its real check record: the tests below prove that it opens the real pages.
@@ -131,9 +130,6 @@ def make_data(tmp: Path) -> Path:
           "fmt": {"symbol": "zł", "after": True, "thousands": " ", "decimal": ",", "group_min": 2}}
     pl["ui"].update({"title_invoice": "FAKTURA", "inv_no": "Nr faktury", "gross": "Razem", "net": "Netto", "taxLine": "VAT"})
     save(data / "law/pl-PL.json", pl)
-    th = {**copy.deepcopy(en), "locale": "th-TH", "country": "TH", "currency": "THB", "dir": "ltr", "dateFmt": "D/M/Y", "page": [595, 842],
-          "fmt": {"symbol": "฿", "after": False, "thousands": ",", "decimal": "."}}
-    save(data / "law/th-TH.json", th)
     sources = load(data / "sources.json")
     sources["fx-de"] = {"name": "Fixture source", "short": "Fixture", "url": "https://www.gesetze-im-internet.de/ustg_1980/__14.html", "checked": "2026-11-09", "used_for": "test"}
     save(data / "sources.json", sources)
@@ -190,9 +186,6 @@ def make_data(tmp: Path) -> Path:
     polish = make_script_fixture("pl", "pl-PL", "kosztorys/hydraulik", "Faktura hydraulika", "Wzór faktury hydraulika", "próba",
                                  {"bizName": "Usługi Hydrauliczne Łódź", "custName": "Janusz Żółć-Ćwikliński", "rate": "23", "items": [{"d": "Wymiana baterii łazienkowej z montażem", "q": 1, "u": "usługa", "r": 250, "k": "L"}]},
                                  [{"d": "Udrażnianie odpływu kuchennego", "q": 1, "u": "usługa", "r": 180, "k": "L"}])
-    thai = make_script_fixture("th", "th-TH", "test/plumbing", "ใบแจ้งหนี้ช่างประปา", "แบบฟอร์มใบแจ้งหนี้ช่างประปา", "ทดสอบ",
-                               {"bizName": "บริษัทประปาตัวอย่าง", "custName": "ลูกค้าทดสอบ", "rate": "7", "items": [{"d": "ซ่อมท่อน้ำรั่วในห้องน้ำ", "q": 1, "u": "งาน", "r": 800, "k": "L"}]},
-                               [{"d": "เปลี่ยนก๊อกน้ำอ่างล้างหน้า", "q": 1, "u": "ชิ้น", "r": 500, "k": "L"}])
     cjk = []
     for tag, spec in [*CJK_PAGES.items(), ("fr-CA", FRCA)]:
         record = load(FIX / f"{spec['law']}.law.json")
@@ -201,9 +194,24 @@ def make_data(tmp: Path) -> Path:
         save(data / f"law/{spec['law']}.json", record)
         cjk.append((spec["law"], cjk_page(page, tag, spec)))
         save(data / f"tool-pages/fixture-{tag}.json", cjk[-1][1])
+    for tag, spec in WAVE4_PAGES.items():
+        ld = copy.deepcopy(spec["law_def"])
+        record = {
+            "locale": ld["locale"], "country": ld["country"], "dir": "ltr", "page": [595, 842],
+            "tax": {"type": "rate"}, "notes": [], "paper_size": "A4",
+            "official_urls": ["https://www.gesetze-im-internet.de/ustg_1980/__14.html"],
+            "e_invoice": {"status": "fixture", "as_of": TODAY, "source": "https://www.gesetze-im-internet.de/ustg_1980/__14.html"},
+            "exemption_text": None, "reverse_charge": None,
+            "currency": ld["currency"], "dateFmt": ld["dateFmt"], "fmt": ld["fmt"],
+            "tax_name": ld["tax_name"], "tax_rate": spec["pool"], "required_fields": spec["pool"], "retention": spec["pool"],
+            "ui": {**copy.deepcopy(en["ui"]), **ld["ui_overrides"]},
+        }
+        save(data / f"law/{spec['law']}.json", record)
+        cjk.append((spec["law"], cjk_page(page, tag, spec)))
+        save(data / f"tool-pages/fixture-{tag}.json", cjk[-1][1])
     # Throwaway records use each law currency, matching the claims checked at the real build boundary.
     # The failures of gate 5 are tested on en-US.
-    for law_id, fixture in (("de-DE", page), ("ar-SA", arabic), ("he-IL", hebrew), ("pl-PL", polish), ("th-TH", thai), *cjk):
+    for law_id, fixture in (("de-DE", page), ("ar-SA", arabic), ("he-IL", hebrew), ("pl-PL", polish), *cjk):
         record = load(data / f"law/{law_id}.json")
         rows = fact_review.law_statements(record) + fact_review.page_statements(fixture, sources, record["currency"])
         save(data / f"law/{law_id}.review.json", {"statements": {r["id"]: fixture_row(sources[fixture["source_ids"][0]]["url"], r["claim"]) for r in rows}})
@@ -211,7 +219,9 @@ def make_data(tmp: Path) -> Path:
 
 
 CJK_PAGES = load(FIX / "cjk.pages.json")["pages"]
+WAVE4_PAGES = load(FIX / "wave4.pages.json")["pages"]
 FRCA = load(FIX / "fr-CA.page.json")  # 5 Dec 2026: a tax rate typed "14,975" must print "14,975%" on the server paper and the live paper.
+WAVE4_ROOTS = tuple((tag, spec["root"][0], f"/{tag.lower()}/{spec['slug']}/", spec["root"][1]) for tag, spec in WAVE4_PAGES.items())
 # Native roots, so the fixture breadcrumbs have real sitemap roots (as de/ar above). Each says what the test page is for.
 ROOT_TITLES = {"ja": "請求書テストのトップ", "ko": "청구서 테스트 첫 화면", "zh-Hans": "收款单测试首页", "zh-Hant": "請款單測試首頁"}
 CJK_ROOTS = tuple((tag, ROOT_TITLES[tag], f"/{tag.lower()}/{spec['slug']}/", text) for (tag, spec), text in zip(CJK_PAGES.items(), (
@@ -421,6 +431,130 @@ def cjk_proof(base: str, data: Path, paths: dict[str, str]) -> None:
         browser.close()
 
 
+def hb_failures(browser, base: str, hi: str, hi_law: dict, th: str, th_law: dict, tmp: Path, download) -> None:
+    """When hb.wasm fails (404, 200 HTML, or stalled fetch), shaped scripts degrade gracefully without breaking download."""
+    def stall(route):
+        pass
+    cases = [
+        ("hi", hi, hi_law, "HI-2026-0147", "प", "404", lambda route: route.fulfill(status=404, body="gone")),
+        ("th", th, th_law, "TH-2026-0147", "ใ", "200 with HTML", lambda route: route.fulfill(status=200, body="<html><body>wait</body></html>", content_type="text/html")),
+        ("th", th, th_law, "TH-2026-0147", "ใ", "stalled fetch", stall),
+    ]
+    for tag, path, law, marker, lost_char, name, handler in cases:
+        ctx = browser.new_context(accept_downloads=True)
+        ctx.route("**/assets/fonts/hb.wasm", handler)
+        pg, errors, fonts = ctx.new_page(), [], []
+        pg.on("pageerror", lambda err, errors=errors: errors.append(str(err)))
+        pg.on("request", lambda r, fonts=fonts: fonts.append(r.url) if "/assets/fonts/" in r.url else None)
+        pg.goto(base + path)
+        pg.wait_for_function("window.__invoice!==undefined")
+        try:
+            broken = download(pg, tmp / f"no-hb-{tag}.pdf")
+        except Exception as err:
+            expect(f"3c hb.wasm {name} ({tag}): PDF still downloads within 20 s", False, str(err)[:200])
+            ctx.close()
+            continue
+        text = gate_browser.pdf_text(broken)
+        expect(f"3c hb.wasm {name} ({tag}): PDF opens with Latin text and no JS error", marker in text and not errors, (errors, text[:200]))
+        cjk = [u for u in fonts if any(f"NotoSans{k}-PDF" in u for k in ("JP", "KR", "SC", "TC"))]
+        expect(f"3c hb.wasm {name} ({tag}): never cascades to CJK fonts", not cjk, fonts)
+        if tag == "th":
+            expect(f"3c hb.wasm {name} ({tag}): falls back to Helvetica", "CID" not in pdf_fonts(broken), pdf_fonts(broken))
+        else:
+            expect(f"3c hb.wasm {name} ({tag}): embeds at most LGC for ₹", all(k not in pdf_fonts(broken) for k in ("JP", "KR", "SC", "TC", "Deva")), pdf_fonts(broken))
+        missing = pg.inner_text("#missing")
+        expect(f"3c hb.wasm {name} ({tag}): form warns about lost letters", law["ui"]["pdf_lost"].split("{chars}")[0] in missing and lost_char in missing, missing)
+        ctx.close()
+
+
+def wave4_proof(base: str, data: Path, paths: dict[str, str]) -> None:
+    """3c (NIK-867): Devanagari, Thai, Greek, Cyrillic (ru/uk), Vietnamese, Latin-Ext (sk/hr), hb.wasm lazy-load and fallback."""
+    from playwright.sync_api import sync_playwright
+    keep = Path(os.environ["WAVE4_PROOF_DIR"]) if os.environ.get("WAVE4_PROOF_DIR") else None
+    if keep:
+        keep.mkdir(parents=True, exist_ok=True)
+
+    def download(pg, out: Path) -> Path:
+        with pg.expect_download(timeout=20000) as info:
+            pg.click("#dl-pdf")
+        info.value.save_as(out)
+        if keep:
+            shutil.copy(out, keep / out.name)
+        return out
+
+    with sync_playwright() as pw, tempfile.TemporaryDirectory(dir=Path.home() / ".cache", prefix="invoicesnap-w4-") as t:
+        tmp = Path(t)
+        browser = pw.chromium.launch(headless=True, channel="chrome")
+        for tag, path in paths.items():
+            spec, law = WAVE4_PAGES[tag], load(data / f"law/{WAVE4_PAGES[tag]['law']}.json")
+            ctx = browser.new_context(accept_downloads=True)
+            pg, fonts = ctx.new_page(), []
+            pg.on("request", lambda r, fonts=fonts: fonts.append(r.url) if "/assets/fonts/" in r.url else None)
+            pg.goto(base + path)
+            pg.wait_for_function("window.__invoice!==undefined")
+            expect(f"3c {tag}: no font or wasm fetched before edit or download", fonts == [], fonts)
+            sample = download(pg, tmp / f"sample-{tag}.pdf")
+            text, info = gate_browser.pdf_text(sample), pdf_fonts(sample)
+            compact = "".join(text.split())
+            left_col = "".join("".join(re.split(r" {2,}", ln.strip())[0].split()) for ln in text.splitlines() if ln.strip())
+            native = [spec["sample"]["custName"], spec["sample"]["bizName"], law["ui"]["title_invoice"], law["ui"]["gross"]] + [i["d"] for i in spec["sample"]["items"]]
+            expect(f"3c {tag}: pdftotext finds native customer, lines and labels", all("".join(n.split()) in compact or "".join(n.split()) in left_col for n in native), [n for n in native if "".join(n.split()) not in compact and "".join(n.split()) not in left_col])
+            lost = sorted({c for n in native for c in n if not c.isspace() and c not in text})
+            expect(f"3c {tag}: zero lost code points (including combining marks)", not lost and "?" not in text, lost)
+            total = pg.evaluate("window.__invoice.totals().gross")
+            expect(f"3c {tag}: pdftotext finds the total", gate_browser.has_money(text, total, law), (total, text[-300:]))
+            if tag == "hi":
+                expect("3c hi: Indian lakhs/crores grouping ₹12,34,567.89 in sample PDF", "₹12,34,567.89" in text, text[-400:])
+            if tag == "th":
+                bad_starts = [ln for ln in text.splitlines() if re.match(r"^\s*[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]", ln)]
+                expect("3c th: wrapped Thai lines never start with a combining mark", not bad_starts, bad_starts)
+            expect(f"3c {tag}: pdffonts shows embedded subset {spec['font']}", re.search(r"[A-Z]{6}\+" + re.escape(spec["font"]) + r"\s+CID TrueType\s+Identity-H\s+yes yes yes", info) is not None, info)
+            want_urls = {f"{base}/assets/fonts/{spec['font']}.ttf"} | ({f"{base}/assets/fonts/hb.wasm"} if spec["shape"] else set())
+            expect(f"3c {tag}: exact font/wasm fetch set (hb.wasm only for hi/th)", set(fonts) == want_urls and len(fonts) == len(want_urls), fonts)
+            size = sample.stat().st_size
+            print(f"     3c {tag}: sample PDF {size:,} bytes", flush=True)
+            expect(f"3c {tag}: sample PDF stays under 300 KB", size < 300_000, size)
+            pg.click("#clear")
+            pg.fill('[data-f="custName"]', spec["typed"]["custName"])
+            row = pg.locator("#items .row").first
+            row.locator('[data-i="d"]').fill(spec["typed"]["line"])
+            if tag == "hi":
+                pg.fill('[data-f="rate"]', "0")
+                row.locator('[data-i="q"]').fill("1")
+                row.locator('[data-i="r"]').fill(spec["typed"]["price"])
+                pg.fill('[data-f="terms"]', "constructor toString __proto__")
+                want_total = 1234567.89
+            elif tag == "hr":
+                row.locator('[data-i="q"]').fill("2")
+                row.locator('[data-i="r"]').fill("1250")
+                pg.fill('[data-f="paid"]', "3000")
+                want_total = 2500
+            else:
+                row.locator('[data-i="q"]').fill("2")
+                row.locator('[data-i="r"]').fill("1250")
+                want_total = 2500
+            warning = law["ui"]["pdf_lost"].split("{chars}")[0]
+            pg.wait_for_timeout(300)
+            expect(f"3c {tag}: no lost-letter warning for typed native text", warning not in pg.inner_text("#missing"), pg.inner_text("#missing"))
+            typed = gate_browser.pdf_text(download(pg, tmp / f"typed-{tag}.pdf"))
+            typed_compact = "".join(typed.split())
+            typed_left = "".join("".join(re.split(r" {2,}", ln.strip())[0].split()) for ln in typed.splitlines() if ln.strip())
+            line_flat = "".join(spec["typed"]["line"].split())
+            expect(f"3c {tag}: typed native text reaches PDF", spec["typed"]["custName"] in typed and (line_flat in typed_compact or line_flat in typed_left), typed[:400])
+            expect(f"3c {tag}: typed total reaches PDF", gate_browser.has_money(typed, want_total, law), typed[-300:])
+            if tag == "hi":
+                expect("3c hi: Object.prototype keys render without breaking shaping", "constructor toString __proto__" in typed and "?" not in typed, typed[-300:])
+            if tag == "hr":
+                expect("3c hr: negative balance normalizes U+2212 without '?'", "?" not in typed and "-500,00" in typed, typed[-300:])
+            if tag == "th":
+                bad_starts = [ln for ln in typed.splitlines() if re.match(r"^\s*[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]", ln)]
+                wrapped = spec["typed"]["line"] not in typed and line_flat in typed_left
+                expect("3c th: typed long spaceless Thai wraps across lines without splitting marks", wrapped and not bad_starts, (wrapped, bad_starts))
+            ctx.close()
+        hb_failures(browser, base, paths["hi"], load(data / "law/hi-IN.json"), paths["th"], load(data / "law/th-TH.json"), tmp, download)
+        browser.close()
+
+
 def main() -> int:
     check_merge()
     with tempfile.TemporaryDirectory(dir=Path.home() / ".cache", prefix="invoicesnap-test-") as t:
@@ -428,7 +562,7 @@ def main() -> int:
         data, out = make_data(tmp), tmp / "dist"
         res = build(data, out)
         expect("fixture builds", res.returncode == 0, res.stderr)
-        de_path, ar_path, he_path, pl_path, th_path = "/de/rechnung-vorlage/sanitaer/", "/ar/fatura/sibaka/", "/he/hatsaat/instalatsia/", "/pl/kosztorys/hydraulik/", "/th/test/plumbing/"
+        de_path, ar_path, he_path, pl_path = "/de/rechnung-vorlage/sanitaer/", "/ar/fatura/sibaka/", "/he/hatsaat/instalatsia/", "/pl/kosztorys/hydraulik/"
         noindex, listed = blocked(out, de_path)
         expect("1 German page is live and in the sitemap", not noindex and listed, res.stderr[-600:])
         en_html = (out / SOME_PATH.strip("/") / "index.html").read_text(encoding="utf-8")
@@ -442,21 +576,24 @@ def main() -> int:
 
         server, base = serve(out)
         cjk_paths = {tag: f"/{tag.lower()}/{spec['slug']}/" for tag, spec in CJK_PAGES.items()}
+        wave4_paths = {tag: f"/{tag.lower()}/{spec['slug']}/" for tag, spec in WAVE4_PAGES.items()}
         frca_path = f"/fr-ca/{FRCA['slug']}/"
-        results = gate_browser.run(base, [de_path, ar_path, he_path, pl_path, th_path, SOME_PATH, frca_path, *cjk_paths.values()])
+        results = gate_browser.run(base, [de_path, ar_path, he_path, pl_path, SOME_PATH, frca_path, *cjk_paths.values(), *wave4_paths.values()])
         expect("fr-CA page with tax rate 14,975 passes the browser gate (server paper = live paper)", results[frca_path] == [], results[frca_path])
         frca_html = (out / frca_path.strip("/") / "index.html").read_text(encoding="utf-8")
         expect("fr-CA server paper prints the rate with a decimal comma", "Taxes 14,975%" in frca_html, re.findall(r"Taxes[^<]{0,20}", frca_html))
         for tag, path in cjk_paths.items():
             expect(f"3b {tag} page passes the browser gate on an embedded font", results[path] == [], results[path])
         cjk_proof(base, data, cjk_paths)
+        for tag, path in wave4_paths.items():
+            expect(f"3c {tag} page passes the browser gate on an embedded font", results[path] == [], results[path])
+        wave4_proof(base, data, wave4_paths)
         expect("1 German page passes the browser gate", results[de_path] == [], results[de_path])
         raw = (out / de_path.strip("/") / "index.html").read_text(encoding="utf-8")
         expect("1 German page carries the record: tax modes and A4", "§ 13b UStG" in raw and "595" in raw and "EUR" in raw, "")
         expect("3 Arabic RTL page passes the browser gate (shaping, Lam-Alef, Arabic-Indic digits)", results[ar_path] == [], results[ar_path])
         expect("3 Hebrew RTL page passes the browser gate (RTL bidi + ILS)", results[he_path] == [], results[he_path])
         expect("3 Polish Latin-Extended page passes the browser gate (NotoSansLatinExt)", results[pl_path] == [], results[pl_path])
-        expect("3 Thai control fails gate 3 (no Thai PDF font yet)", any("gate 3" in p for p in results[th_path]), results[th_path])
         raw = (out / ar_path.strip("/") / "index.html").read_text(encoding="utf-8")
         expect('3 Arabic page has dir="rtl"', 'lang="ar" dir="rtl"' in raw, raw[:200])
         raw_he = (out / he_path.strip("/") / "index.html").read_text(encoding="utf-8")
@@ -591,7 +728,7 @@ def main() -> int:
             # NIK-866: Arabic, Hebrew and Latin-Extended PDF checks can fail too.
             ("Arabic font removed from registry", "gate 3: PDF lost letters", lambda s: s.replace("file:'NotoSansArabic-PDF.ttf'", "file:'missing-arabic.ttf'"), ar_path),
             ("Hebrew font removed from registry", "gate 3: PDF lost letters", lambda s: s.replace("file:'NotoSansHebrew-PDF.ttf'", "file:'missing-hebrew.ttf'"), he_path),
-            ("Latin-Ext font removed from registry", "gate 3: PDF lost letters", lambda s: s.replace("file:'NotoSansLatinExt-PDF.ttf'", "file:'missing-latinext.ttf'"), pl_path),
+            ("Latin-Ext font removed from registry", "gate 3: PDF lost letters", lambda s: s.replace("file:'NotoSansLatinExt-PDF.ttf'", "file:'missing-latinext.ttf'").replace("file:'NotoSansLGC-PDF.ttf'", "file:'missing-lgc.ttf'"), pl_path),
         ]:
             changed = change(original)
             expect(f"test can break: {name}", changed != original, "")
@@ -609,7 +746,7 @@ def main() -> int:
             pg = browser.new_page()
             pg.goto(base + SOME_PATH)
             pg.wait_for_function("window.__invoice!==undefined")
-            for typed, value in [("1,250.50", 1250.5), ("1,250", 1250), ("$100", 100), ("8.25%", 8.25), ("2 hrs", 2), ("1,5", 1.5), ("1.250,50", 1250.5), ("0.875", 0.875), ("abc", 0), ("", 0), ("1/2", 0), ("1.2.3", 0), ("5-10", 0), ("3 1/2", 0), ("approx. 100", 0), ("2 x 3", 0), ("100 €", 100)]:
+            for typed, value in [("1,250.50", 1250.5), ("1,250", 1250), ("1,00,000", 100000), ("12,34,567.89", 1234567.89), ("1,2,3", 0), ("$100", 100), ("8.25%", 8.25), ("2 hrs", 2), ("1,5", 1.5), ("1.250,50", 1250.5), ("0.875", 0.875), ("abc", 0), ("", 0), ("1/2", 0), ("1.2.3", 0), ("5-10", 0), ("3 1/2", 0), ("approx. 100", 0), ("2 x 3", 0), ("100 €", 100)]:
                 got = pg.evaluate("v=>window.__invoice.parse(v)", typed)
                 expect(f"number parse: {typed!r}", got == value, got)
             pg.locator('#items .row [data-i="q"]').first.fill("1/2")
@@ -623,6 +760,10 @@ def main() -> int:
             d.value.save_as(tmp / "ctrl.xlsx")
             expect("a control character does not break Excel", bool(gate_browser.xlsx_values(tmp / "ctrl.xlsx")), "")
             pg.goto(base + de_path)
+            pg.wait_for_function("window.__invoice!==undefined")
+            for typed, value in [("1,5", 1.5), ("1,250", 1.25), ("1,00,000", 100000), ("1,000,000", 1000000), ("1.250,50", 1250.5)]:
+                got = pg.evaluate("v=>window.__invoice.parse(v)", typed)
+                expect(f"de-DE number parse: {typed!r}", got == value, got)
             summary = pg.locator(".languages summary")
             summary.focus()
             pg.keyboard.press("Enter")
@@ -674,6 +815,21 @@ def main() -> int:
                     if tag == "ar":
                         # Verify Lam-Alef ligature ToUnicode (U+FEF5..U+FEFC) emitted in inflated ToUnicode CMap stream.
                         expect("w3 ar: PDF emits Arabic Lam-Alef ligature ToUnicode", bool(re.search(r"<[0-9a-f]{4}>\s*<fef[5-9a-c]>", all_streams, re.I)), "")
+                        # Round 2 regression (NIK-867): mixed RTL Arabic + Devanagari keeps Arabic Lam-Alef shaping and RTL order.
+                        pg.fill('[data-f="custName"]', 'شركة السلام للسباكة नमस्ते')
+                        with pg.expect_download() as dl_mix:
+                            pg.click("#dl-pdf")
+                        mix_f = tmp / "w3-ar-deva.pdf"
+                        dl_mix.value.save_as(mix_f)
+                        mix_txt = gate_browser.pdf_text(mix_f)
+                        mix_streams = "\n".join(
+                            (zlib.decompress(m.group(1)).decode("latin1") if m.group(1).startswith(b"\x78") else m.group(1).decode("latin1"))
+                            for m in re.finditer(rb"stream\r?\n(.*?)\r?\nendstream", mix_f.read_bytes(), re.S)
+                        )
+                        expect("w3+w4 mixed ar+Deva: keeps Arabic Lam-Alef + Devanagari text",
+                               "السلام" in mix_txt and all(ch in mix_txt for ch in "नमस्ते")
+                               and "feff0928092e0938094d09240947" in mix_streams.lower()
+                               and bool(re.search(r"<[0-9a-f]{4}>\s*<fef[5-9a-c]>", mix_streams, re.I)), mix_txt[:300])
                     with pg.expect_download() as dl_doc:
                         pg.click("#dl-docx")
                     doc_f = tmp / f"w3-{tag}.docx"

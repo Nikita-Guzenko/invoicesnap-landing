@@ -78,9 +78,17 @@ def has_money(text: str, value, law: dict) -> bool:
     # NIK-866 (6 Dec 2026): Poppler pdftotext emits RTL currency either before or after digits (and may drop the space next to Arabic letters).
     v = round_to(value, law)
     hay = flat(text)
-    want = re.escape(flat(tool_pages.money(v, law)))
+    raw_money = flat(tool_pages.money(v, law))
+    want = re.escape(raw_money)
     if re.search(rf"(?<![\d.,٫٬]){want}(?![\d.,٫٬])", hay) is not None:
         return True
+    # NIK-867: Poppler pdftotext -layout coalesces a space between two 1-char tokens ("8 ₫" -> "8₫").
+    if " " in raw_money:
+        parts = raw_money.split(" ")
+        if len(parts) == 2 and len(parts[0]) == 1 and len(parts[1]) == 1:
+            joined = re.escape(parts[0]) + r"\s*" + re.escape(parts[1])
+            if re.search(rf"(?<![\d.,٫٬]){joined}(?![\d.,٫٬])", hay) is not None:
+                return True
     if law.get("dir") == "rtl":
         num = re.escape(flat(tool_pages.local_number(v, law)))
         sym = re.escape(flat(law["fmt"]["symbol"]))

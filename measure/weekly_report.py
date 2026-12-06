@@ -44,7 +44,8 @@ SHEET_ID = '1G1ijIEeZqvGLY3CUa4qd65HD7-d2dfXdD1qiAgvdY1Y'
 DASHBOARD = 'https://lookerstudio.google.com/reporting/80fe415d-f48f-449d-ab52-9b3ffb5516dc'
 REPORT_LOCALES = ('en', 'de', 'fr', 'es', 'it', 'nl', 'en-GB', 'en-AU', 'en-CA',
                   'pt-BR', 'es-MX', 'fr-CA', 'ja', 'ko', 'zh-Hans', 'zh-Hant', 'pt-PT',  # Wave 2: NIK-865, 5 Dec 2026
-                  'pl', 'tr', 'ar', 'he', 'sv', 'nb', 'da', 'fi', 'cs', 'hu', 'ro')  # Wave 3: NIK-866, 6 Dec 2026
+                  'pl', 'tr', 'ar', 'he', 'sv', 'nb', 'da', 'fi', 'cs', 'hu', 'ro',      # Wave 3: NIK-866, 6 Dec 2026
+                  'hi', 'id', 'ms', 'th', 'vi', 'el', 'ru', 'uk', 'sk', 'hr', 'ca')      # Wave 4: NIK-867, 6 Dec 2026
 _LOCALES = json.loads((Path(__file__).resolve().parents[1] / 'data/locales.json').read_text())
 LOCALE_PREFIXES = {value['prefix'] for value in _LOCALES.values() if value['prefix']}
 # Live URLs use the registry prefix (/en-gb/, /zh-hant/), not the locale key (en-GB). Matching keys counted no regional

@@ -44,11 +44,19 @@ def cents(value: Decimal, law: dict | None = None) -> Decimal:
 
 
 def group(digits: str, law: dict) -> str:
-    """Thousands groups as Intl prints them. fmt.group_min 2 = no separator in a 4-digit number (Intl es-ES, it-IT, pt-PT: 1234,50 €)."""
+    """Thousands groups as Intl prints them. fmt.group_min 2 = no separator in a 4-digit number (Intl es-ES, it-IT, pt-PT: 1234,50 €).
+    fmt.group_secondary 2 = Indian lakhs/crores grouping after the final 3 digits (Intl hi-IN: ₹12,34,567.89)."""
     if len(digits) < 3 + int(law["fmt"].get("group_min", 1)):
         return digits
+    sep = law["fmt"]["thousands"]
+    sec = int(law["fmt"].get("group_secondary", 3))
+    if sec != 3 and len(digits) > 3:
+        rest, tail = digits[:-3], digits[-3:]
+        head = len(rest) % sec or sec
+        parts = [rest[:head]] + [rest[i:i + sec] for i in range(head, len(rest), sec)] + [tail]
+        return sep.join(parts)
     head = len(digits) % 3 or 3
-    return law["fmt"]["thousands"].join([digits[:head]] + [digits[i:i + 3] for i in range(head, len(digits), 3)])
+    return sep.join([digits[:head]] + [digits[i:i + 3] for i in range(head, len(digits), 3)])
 
 
 ARAB_DIGITS = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")

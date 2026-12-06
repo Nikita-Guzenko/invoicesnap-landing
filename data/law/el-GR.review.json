@@ -1,0 +1,6189 @@
+{
+ "locale": "el-GR",
+ "method": "Automated. Each checker model read the fetched source text on its own and did not see the other verdicts. No person reviewed these facts.",
+ "updated": "2026-12-06",
+ "checkers": [
+  "AGY/gemini-4-neon-high",
+  "Claude/claude-sonnet-5-5"
+ ],
+ "statements": {
+  "law-175bdaef383c": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "e_invoice: Στα Ηλεκτρονικά Βιβλία myDATA της ΑΑΔΕ διαβιβάζεται και καταχωρείται η σύνοψη των παραστατικών εσόδων και εξόδων των επιχειρήσεων. Τα δεδομένα που πληκτρολογείτε στη φόρμα δεν αποστέλλονται στο δίκτυο.",
+   "pages": [
+    "data/law/el-GR.json#e_invoice"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Στα Ηλεκτρονικά Βιβλία της ΑΑΔΕ: Διαβιβάζεται και καταχωρείται η Σύνοψη των Παραστατικών εσόδων / εξόδων των Επιχειρήσεων",
+     "note": "AADE states myDATA receives revenue/expense document summaries; tool.js confirms form data stays off the network."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Διαβιβάζεται και καταχωρείται η Σύνοψη των Παραστατικών εσόδων / εξόδων των Επιχειρήσεων",
+     "note": "AADE page confirms summary of income/expense documents is transmitted and registered; tool.js confirms typed data stays off the network."
+    }
+   ],
+   "source_url": "https://www.aade.gr/mydata-ilektronika-biblia",
+   "also_sources": [
+    "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/038183491b24aeffa19eb5b48fd891b5c0828610/src/static/assets/tool.js"
+   ],
+   "source_fetched": "2026-12-06",
+   "source_sha256": "dd8320fcc91c8e1d7453b0b79f2944d9eaa51f9fea72ab1dd162a3e01abdf023"
+  },
+  "law-1d5a6fa2fc57": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "required_fields: Κατά το άρθρο 9 του ν. 4308/2014, το τιμολόγιο περιλαμβάνει υποχρεωτικά ημερομηνία έκδοσης, μοναδικό αύξοντα αριθμό, Α.Φ.Μ., πλήρη επωνυμία και διεύθυνση πωλητή και πελάτη, είδος και ποσότητα αγαθών ή έκταση και είδος υπηρεσιών, αξία ανά συντελεστή, συντελεστή και ποσό Φ.Π.Α.",
+   "pages": [
+    "data/law/el-GR.json#required_fields"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "1. Το τιμολόγιο φέρει υποχρεωτικά τις ακόλουθες ενδείξεις: α) Την ημερομηνία έκδοσης του τιμολογίου.",
+     "note": "Article 9(1)(α–ι) of Law 4308/2014 confirms all listed mandatory invoice fields."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "στ) Την ποσότητα και το είδος των παραδιδόμενων αγαθών ή την έκταση και το είδος των παρεχόμενων υπηρεσιών",
+     "note": "All listed fields match article 9 par. 1 items α, β, γ, δ, ε, στ, η, θ, ι."
+    }
+   ],
+   "source_url": "https://www.lawspot.gr/nomothesia/n-4308-2014/arthro-9-nomos-4308-2014-periehomeno-timologioy/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "95a919088f98bb1fa2efa5d12a8b881a209aac75afe507abcff650f28e23bbbd"
+  },
+  "law-4d6004a5474e": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "tax_rate: Καταχωρίστε τον συντελεστή που ισχύει για τη συναλλαγή σας. Στην Ελλάδα ο κανονικός συντελεστής ΦΠΑ είναι 24%, ο μειωμένος 13% και ο υπερμειωμένος 6%, ενώ στα νησιά Λέρο, Λέσβο, Κω, Σάμο και Χίο εφαρμόζονται μειωμένοι συντελεστές 17%, 9% και 4%.",
+   "pages": [
+    "data/law/el-GR.json#tax_rate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "οι ανωτέρω συντελεστές εφαρμόζονται μειωμένοι κατά 30% και ορίζονται σε 17%, 9% και 4% αντίστοιχα στα νησιά Λέρο, Λέσβο, Κω, Σάμο, Χίο.",
+     "note": "Matches 24%, 13%, 6% VAT rates and 17%, 9%, 4% reduced rates for Leros, Lesvos, Kos, Samos, and Chios."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "οι ανωτέρω συντελεστές εφαρμόζονται μειωμένοι κατά 30%  και ορίζονται σε 17%, 9% και  4% αντίστοιχα στα νησιά Λέρο, Λέσβο, Κω, Σάμο, Χίο.",
+     "note": "Rates 24/13/6 and island rates 17/9/4 match; the instruction to enter the applicable rate is plain guidance."
+    }
+   ],
+   "source_url": "https://www.aade.gr/exypiretisi-enimerosi/hristikoi-odigoi/enarxi-epiheirimatikis-drastiriotitas/basikoi-syntelestes-fpa",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "effe62960efa752389e6b874c83959a10cbbdb5870d4b0b0746e5e0ae4a160fa"
+  },
+  "law-5ba8fb2616f8": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "retention: Κατά το άρθρο 7 του ν. 4308/2014, τα λογιστικά αρχεία διαφυλάσσονται για το μεγαλύτερο χρονικό διάστημα μεταξύ πέντε (5) ετών από τη λήξη της περιόδου και του χρόνου που ορίζεται από άλλη νομοθεσία.",
+   "pages": [
+    "data/law/el-GR.json#retention"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "διαφυλάσσονται για το μεγαλύτερο χρονικό διάστημα από: α) Πέντε (5) έτη από τη λήξη της περιόδου. β) Το χρόνο που ορίζεται από άλλη νομοθεσία.",
+     "note": "Matches Article 7(1): 5 years from period end or longer if required by other legislation."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "διαφυλάσσονται για το μεγαλύτερο χρονικό διάστημα από: α) Πέντε (5) έτη από τη λήξη της περιόδου. β) Το χρόνο που ορίζεται από άλλη νομοθεσία.",
+     "note": "Matches: longer of 5 years from period end and time set by other law."
+    }
+   ],
+   "source_url": "https://www.lawspot.gr/nomothesia/n-4308-2014/arthro-7-nomos-4308-2014-diafylaxi-logistikon-arheion/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "ba0c5221333de758bdf359f5ca873d1050361a8d07761c7a971aa9eab4c51b7a"
+  },
+  "law-81cd5f128c29": {
+   "type": "advice",
+   "kind": "law",
+   "claim": "estimate_word_html: Προσφορά: περιγράψτε αναλυτικά τις εργασίες, τα υλικά, τις εξαιρέσεις, το κόστος και τη διάρκεια ισχύος πριν ξεκινήσετε το έργο.",
+   "pages": [
+    "data/law/el-GR.json#estimate_word_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to the reader on what to include in an estimate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to describe work, costs and validity in a quote; no law stated."
+    }
+   ]
+  },
+  "law-f556ef67c652": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "tax_name: Φ.Π.Α.",
+   "pages": [
+    "data/law/el-GR.json#tax_name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "σας παραθέτουμε τους συντελεστές Φ.Π.Α. που ισχύουν",
+     "note": "The source uses Φ.Π.Α. as the name of the tax."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "σας παραθέτουμε τους συντελεστές Φ.Π.Α. που ισχύουν",
+     "note": "Source uses 'Φ.Π.Α.' as the name of the tax (also in 'Κώδικα Φ.Π.Α.')."
+    }
+   ],
+   "source_url": "https://www.aade.gr/exypiretisi-enimerosi/hristikoi-odigoi/enarxi-epiheirimatikis-drastiriotitas/basikoi-syntelestes-fpa",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "effe62960efa752389e6b874c83959a10cbbdb5870d4b0b0746e5e0ae4a160fa"
+  },
+  "prose-034a266a1322": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Υλικά και ανταλλακτικά: Διευκρινίστε αν φέρνετε εσείς τη μπαταρία, τον μηχανισμό ή τις φλάντζες.",
+   "pages": [
+    "el-plumbing-estimate#must_show[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on clarifying materials and spare parts responsibility."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to clarify who supplies parts."
+    }
+   ]
+  },
+  "prose-042c7c06138b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Πελάτης",
+   "pages": [
+    "data/law/el-GR.json#ui.fieldsets.customer"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for client; states no rule or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-04389549dbd5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Συμπληρώστε συντελεστή ΦΠΑ μόνο αν υπολογίζετε φόρο ξεχωριστά επί του υποσυνόλου. Ελέγξτε ποιος συντελεστής ισχύει για τη δραστηριότητά σας.",
+   "pages": [
+    "data/law/el-GR.json#ui.tax_hint"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form instruction on when to enter VAT rate and to verify applicable rate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to fill VAT rate and check which rate applies; states no rate or rule."
+    }
+   ]
+  },
+  "prose-043b7f7905f5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ν. 4308/2014, άρθρο 9",
+   "pages": [
+    "el-freelancer-invoice#source.law-el-GR-4.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited law reference only; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title citing a law; states no rule."
+    }
+   ]
+  },
+  "prose-047b08660c46": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ideas Factory",
+   "pages": [
+    "el-freelancer-invoice#source.prices-el-GR-freelance-2.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source name only; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source name."
+    }
+   ]
+  },
+  "prose-05ed5f1a5199": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Εφαρμογή σε",
+   "pages": [
+    "data/law/el-GR.json#ui.fields.taxOn"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the apply-to selector field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-05ef6cb59d98": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Τεχνική Εταιρεία Δομή Αττικής",
+   "pages": [
+    "el-estimate-generator#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample company name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional company name."
+    }
+   ]
+  },
+  "prose-06783166e8bc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ΠΡΟΧΕΙΡΟ ΤΙΜΟΛΟΓΙΟ",
+   "pages": [
+    "data/law/el-GR.json#ui.title_invoice"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Document title label for a draft invoice."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a document title."
+    }
+   ]
+  },
+  "prose-0741b5dfa6f0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ΠΡΟΣΦΟΡΑ",
+   "pages": [
+    "data/law/el-GR.json#ui.title_estimate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Document title label for a quote."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a document title."
+    }
+   ]
+  },
+  "prose-074371d66399": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ΦΠΑ και ισχύς τιμής: Δηλώστε αν οι τιμές περιλαμβάνουν ΦΠΑ και για πόσες ημέρες ισχύουν.",
+   "pages": [
+    "el-plumbing-estimate#must_show[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to state VAT inclusion and quote validity period."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to state whether prices include VAT and validity period; no rule stated."
+    }
+   ]
+  },
+  "prose-09085c664a73": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Διάρκεια ισχύος (ημέρες)",
+   "pages": [
+    "data/law/el-GR.json#ui.fields.validDays"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for validity period in days; states no specific deadline or rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-0d553e76acf7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Επισκευή υγρασίας σε τοιχοποιία, ηλεκτρολογικές τροποποιήσεις και μεταφορά επίπλων.",
+   "pages": [
+    "el-estimate-generator#form.sample.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample exclusions text."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample exclusions text."
+    }
+   ]
+  },
+  "prose-0eed4813c4d3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Χρησιμοποιήστε τη σελίδα για να συγκεντρώσετε αναλυτικά τις εργασίες που παραδώσατε, τα υλικά και το υπόλοιπο ποσό πριν εκδώσετε το επίσημο παραστατικό σας.",
+   "pages": [
+    "el-invoice-generator#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction explaining how to use the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on how to use the page."
+    }
+   ]
+  },
+  "prose-0fd2e139b89a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Τόκοι υπερημερίας",
+   "pages": [
+    "data/law/el-GR.json#ui.late_fee"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for late payment interest; states no rate or legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field, no rate stated."
+    }
+   ]
+  },
+  "prose-0fe38d55dc2d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Υπόλοιπο πληρωμής",
+   "pages": [
+    "data/law/el-GR.json#ui.balance_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for payment balance."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-10870e8f8616": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Στην ηλεκτρονική πλατφόρμα myDATA της ΑΑΔΕ διαβιβάζεται και καταχωρείται η σύνοψη των παραστατικών εσόδων και εξόδων των επιχειρήσεων.",
+   "pages": [
+    "el-estimate-generator#body[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Στα Ηλεκτρονικά Βιβλία της ΑΑΔΕ: Διαβιβάζεται και καταχωρείται η Σύνοψη των Παραστατικών εσόδων / εξόδων των Επιχειρήσεων",
+     "note": "Source confirms revenue and expense document summaries are transmitted and registered in AADE's myDATA platform."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Διαβιβάζεται και καταχωρείται η Σύνοψη των Παραστατικών εσόδων / εξόδων των Επιχειρήσεων",
+     "note": "Source states summary of income/expense documents is transmitted and registered in the AADE electronic books (myDATA platform)."
+    }
+   ],
+   "source_url": "https://www.aade.gr/mydata-ilektronika-biblia",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "dd8320fcc91c8e1d7453b0b79f2944d9eaa51f9fea72ab1dd162a3e01abdf023"
+  },
+  "prose-10c7c51d1336": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Πώς εμφανίζω μια προκαταβολή που έλαβα πριν την παράδοση; Καταχωρίστε το ποσό στο πεδίο Ποσό που έχει πληρωθεί. Η προεπισκόπηση και τα αρχεία θα δείχνουν ξεχωριστά το σύνολο, την προκαταβολή και το υπόλοιπο.",
+   "pages": [
+    "el-freelancer-invoice#faq[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on entering an advance payment and how the form displays totals."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Explains how the form displays an advance payment."
+    }
+   ]
+  },
+  "prose-1178b8327ab4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Τι να γράψω στο πεδίο δικαιωμάτων χρήσης; Μεταφέρετε όσα έχετε συμφωνήσει εγγράφως με τον πελάτη για τα τελικά παραδοτέα και τα πηγαία αρχεία, ώστε να αποφεύγονται απορίες μετά την εξόφληση.",
+   "pages": [
+    "el-freelancer-invoice#faq[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on filling the usage rights field and why it prevents confusion."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on filling a field."
+    }
+   ]
+  },
+  "prose-16e9c97841e0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Σπάσιμο πλακιδίων ή τοίχου, παροχή νέας μπαταρίας και αντικατάσταση λεκάνης.",
+   "pages": [
+    "el-plumbing-estimate#form.sample.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional exclusions text in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample exclusions text."
+    }
+   ]
+  },
+  "prose-1718707bfdcb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Πρόχειρο τιμολόγιο οικοδομικών εργασιών",
+   "pages": [
+    "el-invoice-generator#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page heading naming the draft invoice form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading only."
+    }
+   ]
+  },
+  "prose-17787e7ad3d5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Αφού παραδώσετε τις εργασίες, συνοψίστε τα εκτελεσμένα είδη, τυχόν προκαταβολή και το υπόλοιπο προς πληρωμή.",
+   "pages": [
+    "el-invoice-generator#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction telling the reader what items and balance details to summarize after delivering work."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on what to summarize."
+    }
+   ]
+  },
+  "prose-179ec5136a7a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Δικαιώματα χρήσης: Καθορίστε ποια αρχεία παραδίδονται και πότε μεταβιβάζεται η χρήση.",
+   "pages": [
+    "el-freelancer-invoice#must_show[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to specify delivered files and when usage rights transfer."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field instruction."
+    }
+   ]
+  },
+  "prose-1928d456baf7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Συχνές ερωτήσεις για προσφορές υδραυλικού",
+   "pages": [
+    "el-plumbing-estimate#faq_heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading for plumber estimate FAQs."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "FAQ section heading; states no fact."
+    }
+   ]
+  },
+  "prose-1b1df27413fe": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Παράδειγμα: Αποξήλωση παλαιού εξαρτήματος",
+   "pages": [
+    "el-plumbing-estimate#line_items.items[7].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Illustrative example item for the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item label; no rule or amount."
+    }
+   ]
+  },
+  "prose-1bf189c9cc26": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Όσα πληκτρολογείτε στη φόρμα παραμένουν στον περιηγητή σας και δεν αποστέλλονται σε εξωτερικό διακομιστή.",
+   "pages": [
+    "el-invoice-generator#body[9]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Source confirms typed form values never leave the browser in any network request."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Typed values never appear in any request, so they stay in the browser."
+    }
+   ],
+   "source_url": "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/038183491b24aeffa19eb5b48fd891b5c0828610/src/static/assets/tool.js",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "5f9a8828f252f92369aea6099dded5b728bdc0272e81badc92a3da5f9fd2afda"
+  },
+  "prose-1d285d09c4b2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Αλλαγή μπαταρίας νιπτήρα στο κυρίως λουτρό",
+   "pages": [
+    "el-plumbing-estimate#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional service line item in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item."
+    }
+   ]
+  },
+  "prose-205e94f27e5b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Σύνολο",
+   "pages": [
+    "data/law/el-GR.json#ui.total_small"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for total amount."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-209b3472560d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Το PDF δεν μπορεί να εμφανίσει αυτούς τους χαρακτήρες: {chars}. Χρησιμοποιήστε Word ή Excel για αυτό το κείμενο.",
+   "pages": [
+    "data/law/el-GR.json#ui.pdf_lost"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form export UI warning and instruction to use Word or Excel."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form message about PDF characters; tells reader to use Word or Excel. No law or rate."
+    }
+   ]
+  },
+  "prose-20ed3a6fd258": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Προκαταβολή (%)",
+   "pages": [
+    "data/law/el-GR.json#ui.fields.depositPct"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the deposit percentage field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field name only."
+    }
+   ]
+  },
+  "prose-2135b99903cd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Τιμή μονάδας",
+   "pages": [
+    "data/law/el-GR.json#ui.price"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for unit price."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-22ae21d1b91d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Κατασκευή εταιρικής ιστοσελίδας βασικής δομής",
+   "pages": [
+    "el-freelancer-invoice#example.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Invented form sample line item with no legal or authority requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented demo text."
+    }
+   ]
+  },
+  "prose-231cd17805b7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "InvoiceSnap export code",
+   "pages": [
+    "el-estimate-generator#source.product-browser-exports.short",
+    "el-freelancer-invoice#source.product-browser-exports.short",
+    "el-invoice-generator#source.product-browser-exports.short",
+    "el-plumbing-estimate#source.product-browser-exports.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only."
+    }
+   ]
+  },
+  "prose-2515df35af5e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Τρόπος πληρωμής / IBAN",
+   "pages": [
+    "data/law/el-GR.json#ui.fields.pay"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the payment method or IBAN field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field name only."
+    }
+   ]
+  },
+  "prose-2640bc088cc2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Προστέθηκε",
+   "pages": [
+    "data/law/el-GR.json#ui.added"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form status label."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-2760c246c4c2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Καθαρισμός φόρμας",
+   "pages": [
+    "data/law/el-GR.json#ui.buttons.clear"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label to clear the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-27bb0191b960": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "DigitalBang",
+   "pages": [
+    "el-freelancer-invoice#source.prices-el-GR-freelance-3.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source name only; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source name."
+    }
+   ]
+  },
+  "prose-2852d7547844": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "όνομα πελάτη",
+   "pages": [
+    "data/law/el-GR.json#ui.required.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for client name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-295085e337a3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Έχει καταβληθεί προκαταβολή 300,00 € κατά την έναρξη του έργου.",
+   "pages": [
+    "el-freelancer-invoice#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample text with a demo deposit amount."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample with fictional amount."
+    }
+   ]
+  },
+  "prose-2ade7ce58595": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Γράψτε κάθε εργασία σε δική της γραμμή με ποσότητα και μονάδα μέτρησης, όπως τετραγωνικό μέτρο, ώρα, τεμάχιο ή πακέτο. Ξεχωρίστε την εργασία από τα υλικά ώστε ο ιδιοκτήτης να βλέπει τι προμηθεύεστε εσείς και τι αναλαμβάνει ο ίδιος. Προσθέστε διάρκεια ισχύος και ποσοστό προκαταβολής για να δεσμεύσετε ημερομηνία έναρξης.",
+   "pages": [
+    "el-estimate-generator#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on structuring line items, materials, validity, and deposit fields."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on filling the form fields."
+    }
+   ]
+  },
+  "prose-2cbf110126a6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Οδός Φιλελλήνων 19, 185 36 Πειραιάς",
+   "pages": [
+    "el-plumbing-estimate#form.sample.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional address in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample address."
+    }
+   ]
+  },
+  "prose-2e95e58e3515": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Επωνυμία ή ονοματεπώνυμο",
+   "pages": [
+    "data/law/el-GR.json#ui.fields.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the business or full name field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field name only."
+    }
+   ]
+  },
+  "prose-2f61183b8285": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Παράδειγμα: Εύκαμπτο σπιράλ σύνδεσης μπαταρίας",
+   "pages": [
+    "el-plumbing-estimate#line_items.items[5].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Illustrative example item for the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item label; no rule or amount."
+    }
+   ]
+  },
+  "prose-2f76d2c12c6b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Δεύτερο φανταστικό παράδειγμα: απόφραξη και διαρροή κουζίνας",
+   "pages": [
+    "el-plumbing-estimate#example.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading describing a fictional example on the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading introducing a fictional example."
+    }
+   ]
+  },
+  "prose-2fa030cced8a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Τα τελικά αρχεία και τα κείμενα μεταβιβάζονται στον πελάτη μετά την πλήρη εξόφληση.",
+   "pages": [
+    "el-freelancer-invoice#form.sample.rights"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample text describing sample file transfer terms, not a legal rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample terms text; no legal requirement stated."
+    }
+   ]
+  },
+  "prose-2fdf9006ea3d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Βασικοί Συντελεστές ΦΠΑ (ΑΑΔΕ)",
+   "pages": [
+    "el-plumbing-estimate#source.law-el-GR-2.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only; states no specific VAT rate or rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only."
+    }
+   ]
+  },
+  "prose-308c90431391": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Κενό PDF",
+   "pages": [
+    "data/law/el-GR.json#ui.buttons.blank"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label for a blank PDF."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-3248b761973f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "αριθμός",
+   "pages": [
+    "data/law/el-GR.json#ui.required.no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a number field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field name only."
+    }
+   ]
+  },
+  "prose-330d0b7273cd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ΣΤΟΙΧΕΙΑ ΠΕΛΑΤΗ",
+   "pages": [
+    "data/law/el-GR.json#ui.bill_to"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form section label for client details."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-338a4b4cfa93": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Οδός Μητροπόλεως 34, 546 23 Θεσσαλονίκη",
+   "pages": [
+    "el-invoice-generator#form.sample.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional client address in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional address."
+    }
+   ]
+  },
+  "prose-36959c3578e5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Προθεσμία και IBAN: Δώστε ακριβή ημερομηνία εξόφλησης και στοιχεία τραπεζικού λογαριασμού.",
+   "pages": [
+    "el-freelancer-invoice#must_show[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to include an exact payment due date and bank account details."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field instruction."
+    }
+   ]
+  },
+  "prose-36e8bf1c0e6b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Τι να ξεκαθαρίζετε σε μια τεχνική προσφορά υδραυλικού",
+   "pages": [
+    "el-plumbing-estimate#must_show.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading introducing quoting tips."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading advising what to clarify."
+    }
+   ]
+  },
+  "prose-376db3d45812": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Περιγραφή",
+   "pages": [
+    "data/law/el-GR.json#ui.desc"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for description."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field name only."
+    }
+   ]
+  },
+  "prose-37c2c875f401": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ΑΑΔΕ: timologio",
+   "pages": [
+    "el-freelancer-invoice#source.law-el-GR-5.short",
+    "el-invoice-generator#source.law-el-GR-5.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source name only; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title, no rule stated."
+    }
+   ]
+  },
+  "prose-37f31dc15292": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Οδός Τσιμισκή 82, 546 22 Θεσσαλονίκη",
+   "pages": [
+    "el-invoice-generator#form.sample.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional street address in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional address."
+    }
+   ]
+  },
+  "prose-37f826852b0e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ΦΠΑ",
+   "pages": [
+    "data/law/el-GR.json#ui.taxLine"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for VAT; names a field without stating a rate or legal rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field (VAT), no rate stated."
+    }
+   ]
+  },
+  "prose-38244d7c7786": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Προετοιμασία επιφανειών, σπατουλάρισμα και βάψιμο σαλονιού δύο χέρια.",
+   "pages": [
+    "el-estimate-generator#form.sample.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample work scope description."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample job description."
+    }
+   ]
+  },
+  "prose-38e3b287375c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Διαφορά πρόχειρου τιμολογίου και διαβίβασης myDATA",
+   "pages": [
+    "el-invoice-generator#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading describing page content without stating a rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading naming a topic; no claim stated."
+    }
+   ]
+  },
+  "prose-3a72200da988": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Υδραυλικές Εργασίες Αιγαίου",
+   "pages": [
+    "el-plumbing-estimate#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional company name in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample business name."
+    }
+   ]
+  },
+  "prose-3c58e0d42cc2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ενδεικτικοί αριθμοί υπολογισμού για ένα ξεχωριστό περιστατικό σε κουζίνα.",
+   "pages": [
+    "el-plumbing-estimate#example.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes an illustrative example on the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes the page's illustrative numbers; no rule or amount stated."
+    }
+   ]
+  },
+  "prose-3cb5f5ceb21f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Προσφορά και Ηλεκτρονικά Βιβλία myDATA",
+   "pages": [
+    "el-estimate-generator#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading naming estimates and myDATA without stating a rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading naming myDATA; states no rule."
+    }
+   ]
+  },
+  "prose-3d4a46bd05f3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Όταν προκύπτουν πρόσθετες εργασίες στο έργο",
+   "pages": [
+    "el-estimate-generator#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading framing guidance for extra work."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading only."
+    }
+   ]
+  },
+  "prose-3d9583561f3a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Κωνσταντίνος Παπαδόπουλος",
+   "pages": [
+    "el-estimate-generator#form.sample.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample client name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample name."
+    }
+   ]
+  },
+  "prose-3e009e887aa2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Δεν περιλαμβάνονται",
+   "pages": [
+    "data/law/el-GR.json#ui.fields.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the exclusions field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field name only."
+    }
+   ]
+  },
+  "prose-3e60255ed9e6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Οδός Φιλελλήνων 19, 3ος όροφος, Πειραιάς",
+   "pages": [
+    "el-plumbing-estimate#form.sample.siteAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional service address in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample location."
+    }
+   ]
+  },
+  "prose-3f4a6e700ce4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Αναλύστε κάθε στάδιο της ανακαίνισης ή της τεχνικής εργασίας σε ξεχωριστές γραμμές, καταχωρίστε τις τιμές σας σε ευρώ και στείλτε καθαρή γραπτή προσφορά πριν την έναρξη του έργου.",
+   "pages": [
+    "el-estimate-generator#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions to the user on filling and sending an estimate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on itemizing and sending a quote."
+    }
+   ]
+  },
+  "prose-407cfb247768": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Παράδειγμα: Καθαρισμός χώρου μετά την ολοκλήρωση",
+   "pages": [
+    "el-plumbing-estimate#line_items.items[8].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example text illustrating a work item description."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item label; no rule or amount."
+    }
+   ]
+  },
+  "prose-4152e807b679": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Διαχωρίστε την επίσκεψη διάγνωσης, την καθαρή εργασία και το κόστος ανταλλακτικών. Για τεχνικές δουλειές όπου η βλάβη μπορεί να κρύβεται μέσα σε τοίχο, σημειώστε ότι η αποκατάσταση πλακιδίων κοστολογείται χωριστά.",
+   "pages": [
+    "el-plumbing-estimate#must_show.intro"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Drafting instructions on itemizing costs and noting exclusions on a quote."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on separating cost items and noting tile repair is priced separately; no law or rate stated."
+    }
+   ]
+  },
+  "prose-416ecd5aef66": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Προσφορά εργολάβου",
+   "pages": [
+    "el-estimate-generator#crumb"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading naming the contractor estimate document."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading only."
+    }
+   ]
+  },
+  "prose-4200bc06d326": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ΑΦΜ",
+   "pages": [
+    "data/law/el-GR.json#ui.fields.bizId"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the tax ID field with no legal claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field name (tax ID); states no rule."
+    }
+   ]
+  },
+  "prose-42fbdd72aa56": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Πρόχειρο τιμολόγιο ελεύθερου επαγγελματία",
+   "pages": [
+    "el-freelancer-invoice#link_text"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Title describing the draft freelancer invoice template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-4386b2bf0aee": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ερωτήσεις για πρόχειρα τιμολόγια ελεύθερων επαγγελματιών",
+   "pages": [
+    "el-freelancer-invoice#faq_heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "FAQ section heading describing the page content."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading for a questions section; no claim."
+    }
+   ]
+  },
+  "prose-43efa66133f7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Τρόπος πληρωμής",
+   "pages": [
+    "data/law/el-GR.json#ui.pay_by"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for payment method; states no rule or requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-457a0c4f7fc7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Φτιάξτε προσφορά υδραυλικού σε ευρώ με εργασία, υλικά, εξαιρέσεις και ΦΠΑ. Ενδεικτικά εύρη τιμών Ελλάδας με πηγή, PDF, Word και Excel.",
+   "pages": [
+    "el-plumbing-estimate#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes template features, export formats, and page contents without stating rates."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction and page description; no figures stated."
+    }
+   ]
+  },
+  "prose-45da92d0d5b7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ελεύθερος επαγγελματίας",
+   "pages": [
+    "el-freelancer-invoice#crumb"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Category label naming the freelancer page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Label/heading."
+    }
+   ]
+  },
+  "prose-4667b46dda21": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Εξαγωγή αρχείων στη συσκευή σας",
+   "pages": [
+    "el-invoice-generator#body[7]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading describing file export functionality."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading about file export."
+    }
+   ]
+  },
+  "prose-480518c57404": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Φορολογικοί κανόνες για τιμολόγηση, ΦΠΑ και αρχεία",
+   "pages": [
+    "el-plumbing-estimate#rules.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading describing page content; states no specific rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading only; states no specific rule."
+    }
+   ]
+  },
+  "prose-481f0b07f7e2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ΠΡΟΣΦΟΡΑ ΠΡΟΣ",
+   "pages": [
+    "data/law/el-GR.json#ui.prepared_for"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form section label for quote recipient."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-497cc3b40aed": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Συγγραφή κειμένων προώθησης για πέντε ενότητες",
+   "pages": [
+    "el-freelancer-invoice#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample text for a line item description."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented demo text."
+    }
+   ]
+  },
+  "prose-4baeb87cbc2b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Συντελεστής (%)",
+   "pages": [
+    "data/law/el-GR.json#ui.fields.rate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a percentage rate field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field name only; no rate stated."
+    }
+   ]
+  },
+  "prose-4c608d674538": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Αποστέλλονται τα στοιχεία του πελάτη σε κάποιον διακομιστή; Όχι. Τα δεδομένα που πληκτρολογείτε στη φόρμα δεν αποστέλλονται στο δίκτυο. Ελέγξτε τις απαιτήσεις διαβίβασης που ισχύουν για τη δραστηριότητά σας.",
+   "pages": [
+    "el-freelancer-invoice#faq[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "tool.js keeps all form values client-side and sends no typed data over the network."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Source states typed form data is not sent on the network. The advice to check transmission rules is an instruction, not judged."
+    }
+   ],
+   "source_url": "https://www.aade.gr/mydata-ilektronika-biblia",
+   "also_sources": [
+    "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/038183491b24aeffa19eb5b48fd891b5c0828610/src/static/assets/tool.js"
+   ],
+   "source_fetched": "2026-12-06",
+   "source_sha256": "dd8320fcc91c8e1d7453b0b79f2944d9eaa51f9fea72ab1dd162a3e01abdf023"
+  },
+  "prose-4f7e2cea9372": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Γιατί διευκολύνει τη συνεργασία",
+   "pages": [
+    "el-freelancer-invoice#must_show.why_label"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading introducing why a feature helps collaboration; states no factual claim or rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading explaining why a field helps; no rule or amount."
+    }
+   ]
+  },
+  "prose-4fbfdebcc6bb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ημερομηνία προσφοράς",
+   "pages": [
+    "data/law/el-GR.json#ui.est_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the quote date field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field name only."
+    }
+   ]
+  },
+  "prose-52a87a2c0b43": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Τι κάνω αν ανοίγοντας τον τοίχο φανεί μεγαλύτερη διαρροή; Σταματήστε την εργασία, δείξτε τη βλάβη στον πελάτη και δώστε νέα γραπτή προσφορά για το επιπλέον μέρος. Προχωρήστε μόνο αφού συμφωνήσει.",
+   "pages": [
+    "el-plumbing-estimate#faq[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Practical instructions for handling additional work with a client."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Practical instruction on handling bigger leak; no law or amount."
+    }
+   ]
+  },
+  "prose-52d30c18f88d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Διαφορετικό σενάριο υπηρεσιών με ενδεικτικά ποσά υπολογισμού.",
+   "pages": [
+    "el-freelancer-invoice#example.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page description introducing an alternative service scenario with sample amounts."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes a demo scenario with sample amounts, no rule."
+    }
+   ]
+  },
+  "prose-5631cdf6c62e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Διεύθυνση τιμολόγησης",
+   "pages": [
+    "data/law/el-GR.json#ui.fields.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the billing address field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field name only."
+    }
+   ]
+  },
+  "prose-58a056d922b2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Χρησιμοποιήστε την προσφορά για να συμφωνήσετε το εύρος και το κόστος πριν ξεκινήσετε την εργασία.",
+   "pages": [
+    "el-estimate-generator#body[7]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction explaining how to use a quote to agree on scope and cost beforehand."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to use the quote to agree scope and cost."
+    }
+   ]
+  },
+  "prose-5977897873ca": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ελέγξτε αυτόν τον αριθμό: {value}",
+   "pages": [
+    "data/law/el-GR.json#ui.bad_number"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form validation prompt asking the user to check a number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label prompting a check; no rule."
+    }
+   ]
+  },
+  "prose-5a371cae0d0c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ολοκληρώσατε το έργο και θέλετε πρόχειρη ανάλυση χρέωσης; Άνοιγμα πρόχειρου τιμολογίου",
+   "pages": [
+    "el-estimate-generator#body[8]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Navigation prompt linking to the draft invoice page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Prompt and link to open a draft invoice."
+    }
+   ]
+  },
+  "prose-5a48d3180598": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Όλα",
+   "pages": [
+    "data/law/el-GR.json#ui.fields.taxOn_all"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label meaning 'All'; states no legal rule or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label option, no rule stated."
+    }
+   ]
+  },
+  "prose-5aa566d2eda2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Προκαταβολή και υπόλοιπο: Αφαιρέστε ρητά το ποσό που έχει ήδη εξοφληθεί.",
+   "pages": [
+    "el-freelancer-invoice#must_show[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to explicitly deduct any amount already paid."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field instruction."
+    }
+   ]
+  },
+  "prose-603ba2863114": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Σχεδιασμός και υλοποίηση μονοσέλιδης ιστοσελίδας παρουσίασης",
+   "pages": [
+    "el-freelancer-invoice#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample text for a line item description."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample service description."
+    }
+   ]
+  },
+  "prose-64ce0cf0c113": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Πρόχειρο τιμολόγιο διαφήμισης και ελεύθερου επαγγελματία",
+   "pages": [
+    "el-freelancer-invoice#title",
+    "el-freelancer-invoice#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page or link label describing another invoice form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title, no rule or amount."
+    }
+   ]
+  },
+  "prose-650dea0b4456": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Δημήτρης Νικολάου",
+   "pages": [
+    "el-plumbing-estimate#form.sample.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional client name in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample name."
+    }
+   ]
+  },
+  "prose-67d1162bfa61": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Υποσύνολο",
+   "pages": [
+    "data/law/el-GR.json#ui.net"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for subtotal; states no amount or rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-686f9f651b01": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Έργο ή παραγγελία",
+   "pages": [
+    "data/law/el-GR.json#ui.fields.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the project or order field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field name only."
+    }
+   ]
+  },
+  "prose-6a5362463863": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Παράδειγμα: Επιπλέον γύρος διορθώσεων",
+   "pages": [
+    "el-freelancer-invoice#line_items.items[5].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item label on the page; states no amount, rate, or rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example label only."
+    }
+   ]
+  },
+  "prose-6c50b4114cd4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Επωνυμία και ΑΦΜ: Σημειώστε τα στοιχεία που αντιστοιχούν στο λογιστήριο του πελάτη.",
+   "pages": [
+    "el-freelancer-invoice#must_show[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to note the client's company name and tax ID for their accounting department."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field instruction."
+    }
+   ]
+  },
+  "prose-6de2820e809a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Εργασίες σπατουλαρίσματος και βαφής σαλονιού",
+   "pages": [
+    "el-estimate-generator#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample labor line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item."
+    }
+   ]
+  },
+  "prose-6efb00b5411c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Προκαταβολή κατά την ανάθεση",
+   "pages": [
+    "data/law/el-GR.json#ui.deposit_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for deposit upon assignment."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field name only."
+    }
+   ]
+  },
+  "prose-6f09f646a34c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Οδός Ερμού 45, 105 63 Αθήνα",
+   "pages": [
+    "el-estimate-generator#form.sample.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample address."
+    }
+   ]
+  },
+  "prose-6faa565446fd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Πρέπει να χρεώσω ακριβώς τα ποσά του πίνακα; Όχι. Τα ποσά δείχνουν ενδεικτικά εύρη μιας εξωτερικής πηγής. Υπολογίστε τα δικά σας έξοδα μετακίνησης, υλικών και ωραρίου πριν ορίσετε τιμή.",
+   "pages": [
+    "el-plumbing-estimate#faq[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Explains the table on the page and instructs on pricing."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to calculate own costs; ranges described as indicative, no rule stated."
+    }
+   ]
+  },
+  "prose-701654df15e0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Σημειώσεις",
+   "pages": [
+    "data/law/el-GR.json#ui.fields.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label meaning 'Notes'; states no rule or requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-70c2ff6ba06b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Εκτιμώμενη έναρξη",
+   "pages": [
+    "data/law/el-GR.json#ui.start_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the estimated start date field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-7123fa085fda": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ετήσια τεχνική συντήρηση και ενημερώσεις ασφαλείας ιστοσελίδας",
+   "pages": [
+    "el-freelancer-invoice#example.items[2].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Invented form sample line item with no legal or authority requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented demo text."
+    }
+   ]
+  },
+  "prose-7134afc4600f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Όταν συνεργάζεστε ως ανεξάρτητος επαγγελματίας διαφήμισης, σχεδιασμού ή ανάπτυξης, καταγράψτε καθαρά τα παραδοτέα, το υπόλοιπο μετά την προκαταβολή και τους όρους χρήσης πριν από την έκδοση του επίσημου παραστατικού.",
+   "pages": [
+    "el-freelancer-invoice#must_show.intro"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Practical instruction on what freelancers should record before issuing an official invoice."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to record deliverables and terms; no legal claim."
+    }
+   ]
+  },
+  "prose-716babf5752b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Τόκοι ή όροι καθυστέρησης",
+   "pages": [
+    "data/law/el-GR.json#ui.fields.lateFee"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the late interest or delay terms field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field name only."
+    }
+   ]
+  },
+  "prose-76c306a072cc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Συντάξτε πρόχειρο τιμολόγιο ελεύθερου επαγγελματία σε ευρώ και κατεβάστε PDF, Word ή Excel.",
+   "pages": [
+    "el-freelancer-invoice#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Tool description instructing the user to draft a freelancer invoice in euros and download files."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes the tool and download formats."
+    }
+   ]
+  },
+  "prose-76f08678c5c2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Δεύτερο φανταστικό παράδειγμα: καμπάνια και εταιρική σελίδα",
+   "pages": [
+    "el-freelancer-invoice#example.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading introducing a fictional example on the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading for an invented example."
+    }
+   ]
+  },
+  "prose-7898124720ca": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Προθεσμία πληρωμής (ημέρες)",
+   "pages": [
+    "data/law/el-GR.json#ui.fields.dueDays"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the payment term in days field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field name only."
+    }
+   ]
+  },
+  "prose-78d4de7e2dcc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ν. 4308/2014, άρθρο 7",
+   "pages": [
+    "el-freelancer-invoice#source.law-el-GR-3.short",
+    "el-plumbing-estimate#source.law-el-GR-3.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited law reference only; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title, a law citation only."
+    }
+   ]
+  },
+  "prose-7998d7fddf18": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Εφαρμογή timologio (ΑΑΔΕ)",
+   "pages": [
+    "el-freelancer-invoice#source.law-el-GR-5.name",
+    "el-invoice-generator#source.law-el-GR-5.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title only; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title, no rule stated."
+    }
+   ]
+  },
+  "prose-7a52aed54054": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Δώστε γραπτή εκτίμηση κόστους πριν πιάσετε εργαλεία: αλλαγή μπαταρίας, επισκευή καζανακιού, απόφραξη νεροχύτη ή αντικατάσταση θερμοσίφωνα. Η φόρμα περιέχει ένα ενδεικτικό έργο και παρακάτω θα βρείτε δεύτερο διαφορετικό παράδειγμα.",
+   "pages": [
+    "el-plumbing-estimate#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to give written estimates and description of form examples."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to give a written estimate; describes the form."
+    }
+   ]
+  },
+  "prose-7a5530957781": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Κόστος κατασκευής ιστοσελίδας 2026 (WebMarketing Greece)",
+   "pages": [
+    "el-freelancer-invoice#source.prices-el-GR-freelance.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title only; states no rule or amount."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title, no rule stated."
+    }
+   ]
+  },
+  "prose-7a8a4074a978": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Παράδειγμα: Ταινία τεφλόν και στεγανοποιητικές φλάντζες",
+   "pages": [
+    "el-plumbing-estimate#line_items.items[6].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Illustrative example item for the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item label; no rule or amount."
+    }
+   ]
+  },
+  "prose-7b61c29dbccb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Κρατήστε ενιαία αρίθμηση και μεταφέρετε επακριβώς τις γραμμές που εγκρίθηκαν στην αρχική προσφορά. Συμπληρώστε την προκαταβολή στο πεδίο Ποσό που έχει πληρωθεί, ώστε να υπολογιστεί αυτόματα το υπόλοιπο. Αναφέρετε καθαρά το IBAN και την ημερομηνία εξόφλησης.",
+   "pages": [
+    "el-invoice-generator#body[6]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions for filling fields and describing automatic balance calculation."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form-filling instructions only."
+    }
+   ]
+  },
+  "prose-7ccbe87abf53": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Στοιχεία επιχείρησης",
+   "pages": [
+    "data/law/el-GR.json#ui.fieldsets.business"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form section label for business details; states no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-7e6ca4a7b7ec": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Αναλυτικά παραδοτέα: Κατονομάστε σελίδες, καμπάνιες, ώρες ή τελικά αρχεία αντί για γενικό τίτλο.",
+   "pages": [
+    "el-freelancer-invoice#must_show[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to list specific deliverables rather than a general title."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field instruction."
+    }
+   ]
+  },
+  "prose-7fc595b35b37": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Είδη υδραυλικών εργασιών για προσθήκη",
+   "pages": [
+    "el-plumbing-estimate#line_items.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading describing types of plumbing jobs to add to the invoice; states no factual claim or rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a list of plumbing work items to add; states no rule or amount."
+    }
+   ]
+  },
+  "prose-804950470b8e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Προσφορά",
+   "pages": [
+    "data/law/el-GR.json#ui.fieldsets.document_estimate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for quote/estimate; states no rule or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-81b0703aa138": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Επισκευή διαρροής σε ορατό σωλήνα κάτω από τον πάγκο",
+   "pages": [
+    "el-plumbing-estimate#example.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional service line item in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item."
+    }
+   ]
+  },
+  "prose-82438bbb9397": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Υπηρεσίες",
+   "pages": [
+    "data/law/el-GR.json#ui.fieldsets.lines_plain"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for services; states no rule or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-839753856241": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Όροι",
+   "pages": [
+    "data/law/el-GR.json#ui.fieldsets.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for terms; states no legal requirement or rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-8476d18075e8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Αποδοχή προσφοράς (ονοματεπώνυμο και υπογραφή): ______________________ Ημερομηνία: ____________",
+   "pages": [
+    "data/law/el-GR.json#ui.accept_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for estimate acceptance signature and date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-860f24fe8fd2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Πρόχειρο τιμολόγιο",
+   "pages": [
+    "data/law/el-GR.json#ui.fieldsets.document_invoice"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for draft invoice; states no rule or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-86a54ec5697d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Κανόνες έκδοσης, περιεχομένου και φύλαξης τιμολογίων",
+   "pages": [
+    "el-freelancer-invoice#rules.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading describing the invoice rules section without stating any rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading naming a topic; states no specific rule."
+    }
+   ]
+  },
+  "prose-8727f6063670": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Καμπάνια προώθησης και ανανέωση σελίδας",
+   "pages": [
+    "el-freelancer-invoice#form.sample.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample text for a project title."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item."
+    }
+   ]
+  },
+  "prose-8a07ddf09e36": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Εξόφληση με την ολοκλήρωση της εργασίας και τον έλεγχο διαρροής.",
+   "pages": [
+    "el-plumbing-estimate#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional payment terms in form sample with no legal claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample payment terms."
+    }
+   ]
+  },
+  "prose-8abab6ada651": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ημερομηνία",
+   "pages": [
+    "data/law/el-GR.json#ui.fields.date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the date field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field name only."
+    }
+   ]
+  },
+  "prose-8ba35b6039ee": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Σχεδιασμός μακέτας — ενδεικτικός τιμοκατάλογος (Ideas Factory)",
+   "pages": [
+    "el-freelancer-invoice#source.prices-el-GR-freelance-2.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title only; states no rule or amount."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title, no rule stated."
+    }
+   ]
+  },
+  "prose-8bad72d3a04a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ισχύει έως",
+   "pages": [
+    "data/law/el-GR.json#ui.valid_until"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for validity expiration date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-8cdc4f359712": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "υλικά",
+   "pages": [
+    "data/law/el-GR.json#ui.parts_short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label meaning materials; states no rule or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-8e23d1962e70": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Προσθήκη",
+   "pages": [
+    "data/law/el-GR.json#ui.buttons.add_item"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label to add an item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-8ebee722327a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "myDATA - Ηλεκτρονικά Βιβλία (ΑΑΔΕ)",
+   "pages": [
+    "el-estimate-generator#source.law-el-GR-1.name",
+    "el-freelancer-invoice#source.law-el-GR-1.name",
+    "el-invoice-generator#source.law-el-GR-1.name",
+    "el-plumbing-estimate#source.law-el-GR-1.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only."
+    }
+   ]
+  },
+  "prose-8ee3f8ee6e4f": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Το timologio είναι η εφαρμογή που παρέχει δωρεάν η ΑΑΔΕ για ψηφιακή έκδοση των παραστατικών της επιχείρησης και την ταυτόχρονη διαβίβασή τους στο myDATA.",
+   "pages": [
+    "el-invoice-generator#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Το timologio είναι η εφαρμογή που παρέχει δωρεάν η ΑΑΔΕ για ψηφιακή έκδοση των παραστατικών της επιχείρησης και την ταυτόχρονη διαβίβασή τους στo myDATA.",
+     "note": "Matches the source description of AADE's free timologio app for digital document issuance and simultaneous myDATA transmission."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Το timologio είναι η εφαρμογή που παρέχει δωρεάν η ΑΑΔΕ για ψηφιακή έκδοση των παραστατικών της επιχείρησης και την ταυτόχρονη διαβίβασή τους στo myDATA.",
+     "note": "Matches the source sentence exactly."
+    }
+   ],
+   "source_url": "https://www.aade.gr/timologio",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "950575282d19d831d9b0625be268a74273b690e9bc950082aea0e5d6c8187b69"
+  },
+  "prose-8f9d720e9a89": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ημερομηνία λήξης",
+   "pages": [
+    "data/law/el-GR.json#ui.due_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for expiration or due date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field name only."
+    }
+   ]
+  },
+  "prose-8ff9e710203e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ποσό",
+   "pages": [
+    "data/law/el-GR.json#ui.amount"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for amount."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-9065e52f874b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ΑΑΔΕ: Συντελεστές ΦΠΑ",
+   "pages": [
+    "el-plumbing-estimate#source.law-el-GR-2.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only; states no specific VAT rate or rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only."
+    }
+   ]
+  },
+  "prose-91776d499a0f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Θέλετε πρώτα να συμφωνήσετε την τιμή πριν την εκτέλεση; Δημιουργία προσφοράς εργολάβου",
+   "pages": [
+    "el-invoice-generator#body[10]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Prompt linking to the contractor quote page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Question and link to another page."
+    }
+   ]
+  },
+  "prose-971e84f98132": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Αριθμός προσφοράς",
+   "pages": [
+    "data/law/el-GR.json#ui.est_no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the quote number field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field name only."
+    }
+   ]
+  },
+  "prose-978fd081241d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Λεωφόρος Κηφισίας 118, 115 26 Αθήνα",
+   "pages": [
+    "el-estimate-generator#form.sample.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample street address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample address."
+    }
+   ]
+  },
+  "prose-989be2af63a0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Η επιχείρησή σας",
+   "pages": [
+    "data/law/el-GR.json#ui.your_biz"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form section label for user business details."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field (Greek: 'Your business'); states no rule or fact."
+    }
+   ]
+  },
+  "prose-98a6a9c85ba1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Κόλλα πλακιδίων εξωτερικού χώρου και αρμόστοκος",
+   "pages": [
+    "el-invoice-generator#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional materials description in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, demo material line."
+    }
+   ]
+  },
+  "prose-98c1eb4ee934": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Word",
+   "pages": [
+    "data/law/el-GR.json#ui.buttons.docx"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form export label for Word format."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-9b0bd291022f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Νόμος 4308/2014, Άρθρο 7: Διαφύλαξη λογιστικών αρχείων (Lawspot)",
+   "pages": [
+    "el-freelancer-invoice#source.law-el-GR-3.name",
+    "el-plumbing-estimate#source.law-el-GR-3.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited law title only; does not state the rule itself."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Title of a cited source; states no rule itself."
+    }
+   ]
+  },
+  "prose-9c076bd1b315": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ποσό που έχει πληρωθεί",
+   "pages": [
+    "data/law/el-GR.json#ui.fields.paid"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the amount already paid field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field name only."
+    }
+   ]
+  },
+  "prose-9c5a9b2303b2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Προσθήκη γραμμής",
+   "pages": [
+    "data/law/el-GR.json#ui.buttons.add"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label to add a line."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-9c7baa3c3ecd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Επισκευή μηχανισμού και αλλαγή φλοτέρ σε καζανάκι μπάνιου",
+   "pages": [
+    "el-plumbing-estimate#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional service line item in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item."
+    }
+   ]
+  },
+  "prose-9d8689857e1f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ισχύουν οι όροι καθυστέρησης που συμφωνήθηκαν στο ιδιωτικό συμφωνητικό.",
+   "pages": [
+    "el-freelancer-invoice#form.sample.lateFee"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample text referencing private agreement delay terms, not a law."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample; refers to private agreement, no law."
+    }
+   ]
+  },
+  "prose-9e2e6acc1864": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Υλικά και έξοδα",
+   "pages": [
+    "data/law/el-GR.json#ui.parts_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for materials and expenses; states no rule or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-9e37d30d76f5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Αφαίρεση αυτής της γραμμής",
+   "pages": [
+    "data/law/el-GR.json#ui.remove"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label to remove a line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a button."
+    }
+   ]
+  },
+  "prose-a366f1965a83": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Υπαγόμενο σε ΦΠΑ",
+   "pages": [
+    "data/law/el-GR.json#ui.taxed"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for VAT-taxable toggle."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-a4364e49d8a1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Αριθμός εγγράφου",
+   "pages": [
+    "data/law/el-GR.json#ui.inv_no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for document number; states no authority requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-a4a66a26d38e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Παράδειγμα: Συγγραφή προωθητικών κειμένων",
+   "pages": [
+    "el-freelancer-invoice#line_items.items[8].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item label on the page; states no amount, rate, or rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example label only."
+    }
+   ]
+  },
+  "prose-a5867cd68769": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Επισκευή μηχανισμού καζανακιού και αλλαγή μπαταρίας νιπτήρα στο κυρίως λουτρό με έλεγχο στεγανότητας.",
+   "pages": [
+    "el-plumbing-estimate#form.sample.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional work scope in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample job description."
+    }
+   ]
+  },
+  "prose-a593e3d73e44": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Τι βοηθά τον πελάτη να εγκρίνει την προσφορά",
+   "pages": [
+    "el-estimate-generator#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading introducing estimate preparation tips."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading only."
+    }
+   ]
+  },
+  "prose-a776d8b76df6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Σύνολο προσφοράς",
+   "pages": [
+    "data/law/el-GR.json#ui.estimate_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the quote total field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field name only."
+    }
+   ]
+  },
+  "prose-ac59b10ff84f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Πόσο κοστίζει ένας υδραυλικός: ενδεικτικές τιμές 2026 (VresYdrauliko)",
+   "pages": [
+    "el-plumbing-estimate#source.prices-el-GR.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only; states no rule or amount."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title; states no rule itself."
+    }
+   ]
+  },
+  "prose-ad6e7e8516ac": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ποσότητα",
+   "pages": [
+    "data/law/el-GR.json#ui.qty"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for quantity."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-afd24db0fa08": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Επίσκεψη και εργασία: Διαχωρίστε τη διάγνωση από την επισκευή και γράψτε αν συμψηφίζεται.",
+   "pages": [
+    "el-plumbing-estimate#must_show[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on separating visit and labor fields."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to separate diagnosis from repair."
+    }
+   ]
+  },
+  "prose-b0bf58516f15": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Η φόρμα περιέχει ενδεικτικά στοιχεία. Αντικαταστήστε τα με τα δικά σας.",
+   "pages": [
+    "data/law/el-GR.json#ui.sample_hint"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes sample form data and instructs user to replace it."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Says form has sample data to replace; no law or rate."
+    }
+   ]
+  },
+  "prose-b0db608c023c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Προεπισκόπηση εγγράφου",
+   "pages": [
+    "data/law/el-GR.json#ui.preview"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "UI label for document preview."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-b0f5184c7276": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "InvoiceSnap browser export implementation",
+   "pages": [
+    "el-estimate-generator#source.product-browser-exports.name",
+    "el-freelancer-invoice#source.product-browser-exports.name",
+    "el-invoice-generator#source.product-browser-exports.name",
+    "el-plumbing-estimate#source.product-browser-exports.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only."
+    }
+   ]
+  },
+  "prose-b1883f3d4a73": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Δημιουργία προσφοράς εργολάβου σε ευρώ | InvoiceSnap",
+   "pages": [
+    "el-estimate-generator#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title describing the contractor estimate tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title naming a tool; no rule or amount stated."
+    }
+   ]
+  },
+  "prose-b19e1cd9a7df": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Οδός Πανεπιστημίου 54, 106 78 Αθήνα",
+   "pages": [
+    "el-freelancer-invoice#form.sample.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample text for a client address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample address."
+    }
+   ]
+  },
+  "prose-b1b08a36b1f1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Κατάθεση του υπολοίπου εντός 10 ημερών με αναφορά του αριθμού εγγράφου.",
+   "pages": [
+    "el-invoice-generator#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional payment terms in form sample, not a legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample; demo payment term, not a legal claim."
+    }
+   ]
+  },
+  "prose-b4fd4eeb8c83": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Νέο διπλό σιφόνι νεροχύτη και ελαστικές φλάντζες",
+   "pages": [
+    "el-plumbing-estimate#example.items[2].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional materials line item in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample demo text; no rule or amount stated."
+    }
+   ]
+  },
+  "prose-b57d650518ba": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Αποστέλλονται τα στοιχεία της φόρμας στο διαδίκτυο; Όχι. Η φόρμα δημιουργεί αρχεία PDF, Word και Excel στη συσκευή σας και δεν αποστέλλει δεδομένα φόρμας στο δίκτυο.",
+   "pages": [
+    "el-plumbing-estimate#faq[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "One document model feeds the live paper, PDF, Word and Excel. No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Form values are never sent over the network; PDF, Word, and Excel files are generated locally in the browser."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Same fact: files are built in the browser, and no form values are sent."
+    }
+   ],
+   "source_url": "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/038183491b24aeffa19eb5b48fd891b5c0828610/src/static/assets/tool.js",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "5f9a8828f252f92369aea6099dded5b728bdc0272e81badc92a3da5f9fd2afda"
+  },
+  "prose-b5c999bf5832": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Υλικά / έξοδα",
+   "pages": [
+    "data/law/el-GR.json#ui.material"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for materials/expenses; states no rule or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-b607fa7d8c7d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "WebMarketing Greece",
+   "pages": [
+    "el-freelancer-invoice#source.prices-el-GR-freelance.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source name only; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source name."
+    }
+   ]
+  },
+  "prose-b6b4cc0f6339": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Τραπεζικό έμβασμα σε IBAN",
+   "pages": [
+    "el-freelancer-invoice#form.sample.pay"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample text for a payment method."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample payment method."
+    }
+   ]
+  },
+  "prose-b870d6c022f5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Τόπος εκτέλεσης: Γράψτε τη διεύθυνση, τον όροφο και τον χώρο όπου βρίσκεται η βλάβη.",
+   "pages": [
+    "el-plumbing-estimate#must_show[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on how to fill the location field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field instruction on writing address and location."
+    }
+   ]
+  },
+  "prose-b95eb7fa6664": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Οδός Σόλωνος 92, 106 80 Αθήνα",
+   "pages": [
+    "el-freelancer-invoice#form.sample.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample text for an address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional address."
+    }
+   ]
+  },
+  "prose-b9c1a70a85de": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ημερομηνία έκδοσης",
+   "pages": [
+    "data/law/el-GR.json#ui.inv_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for issue date; states no deadline or rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-ba358b70fd31": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Πριν δώσετε τελική τιμή ανακαίνισης, σημειώστε στο πεδίο εξαιρέσεων όσα δεν φαίνονται πριν ανοίξει τοίχος ή δάπεδο, όπως παλαιές σωληνώσεις, ηλεκτρικά καλώδια ή επιχρίσματα. Αν το αντικείμενο μεγαλώσει κατά την εκτέλεση, συντάξτε συμπληρωματική προσφορά και ζητήστε γραπτή έγκριση πριν συνεχίσετε.",
+   "pages": [
+    "el-estimate-generator#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on using the exclusions field and writing supplementary estimates."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Practical instructions on exclusions and supplementary quotes; no law stated."
+    }
+   ]
+  },
+  "prose-ba3f15d8a851": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Πατήστε Προσθήκη για να περάσετε μια γραμμή στη φόρμα. Ανοίξτε την πηγή κάθε εύρους και προσαρμόστε την τιμή ανάλογα με τη μετακίνηση, τα υλικά και την πρόσβαση στον χώρο.",
+   "pages": [
+    "el-plumbing-estimate#line_items.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions for using the form and adjusting prices."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on using the form and adjusting prices."
+    }
+   ]
+  },
+  "prose-ba99ab9b76b6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Συντάξτε προσφορά τεχνικών εργασιών σε ευρώ στον περιηγητή και κατεβάστε PDF, Word ή Excel.",
+   "pages": [
+    "el-estimate-generator#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Tool description instructing the user to draft a technical work quote in euros and download files."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes what the tool does; instruction to the reader."
+    }
+   ]
+  },
+  "prose-baceeb92823d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Τόπος εκτέλεσης εργασίας",
+   "pages": [
+    "data/law/el-GR.json#ui.service_at"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for place of work."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-bacfb8597244": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Πλαστικό χρώμα, αστάρι και υλικά κάλυψης",
+   "pages": [
+    "el-estimate-generator#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample materials line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item."
+    }
+   ]
+  },
+  "prose-bbdfc0a4a67a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Τα βασικά πεδία έχουν συμπληρωθεί.",
+   "pages": [
+    "data/law/el-GR.json#ui.complete"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form status message describing completed basic fields."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form status label; no law or amount stated."
+    }
+   ]
+  },
+  "prose-bd68a2fc2b50": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Μόνο υλικά",
+   "pages": [
+    "data/law/el-GR.json#ui.fields.taxOn_parts"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label meaning 'Materials only'; states no legal rule or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label option, no rule stated."
+    }
+   ]
+  },
+  "prose-be1856ba0359": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Κατεβάστε PDF για αποστολή ή Word και Excel για επεξεργασία.",
+   "pages": [
+    "el-invoice-generator#body[8]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction describing which file formats to download for sending or editing."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on download formats."
+    }
+   ]
+  },
+  "prose-be68c1a5df15": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Μαρία Κωνσταντίνου — Ψηφιακή Προώθηση",
+   "pages": [
+    "el-freelancer-invoice#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample text for sender name and business."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional name."
+    }
+   ]
+  },
+  "prose-c015c12e3cde": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Προκαταβολή 30% με την αποδοχή και εξόφληση με την παράδοση των εργασιών.",
+   "pages": [
+    "el-estimate-generator#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample payment terms stating no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample payment terms; fictional demo text."
+    }
+   ]
+  },
+  "prose-c36ecc85afbe": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Τοποθέτηση πλακιδίων δαπέδου σε μπαλκόνι",
+   "pages": [
+    "el-invoice-generator#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional work description in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, demo job description."
+    }
+   ]
+  },
+  "prose-c41bf887df7d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Έχει πληρωθεί",
+   "pages": [
+    "data/law/el-GR.json#ui.paid_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form status label meaning paid; states no rule or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-c48feb79334d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Δικαιώματα χρήσης",
+   "pages": [
+    "data/law/el-GR.json#ui.rights"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the usage rights field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field name only."
+    }
+   ]
+  },
+  "prose-c4cdedf2c867": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Απόφραξη σιφωνιού και αποχέτευσης νεροχύτη κουζίνας",
+   "pages": [
+    "el-plumbing-estimate#example.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional service line item in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item."
+    }
+   ]
+  },
+  "prose-c67276937545": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Εργολαβίες Κατασκευών Βορράς",
+   "pages": [
+    "el-invoice-generator#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional company name in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional company name."
+    }
+   ]
+  },
+  "prose-c99dc44a1a62": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "VresYdrauliko (2026)",
+   "pages": [
+    "el-plumbing-estimate#source.prices-el-GR.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source name citation; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only."
+    }
+   ]
+  },
+  "prose-ca3f813b2c09": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Οργανώστε σε μία σελίδα παραδοτέα διαφήμισης, κατασκευής ιστοσελίδας, SEO, κειμενογραφίας ή σχεδιασμού με δικαιώματα χρήσης και υπόλοιπο πληρωμής.",
+   "pages": [
+    "el-freelancer-invoice#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on organizing creative deliverables, usage rights, and payment balance on one page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes what the page lets you organize."
+    }
+   ]
+  },
+  "prose-caaa08b826ce": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ελέγξτε με τον λογιστή σας ποια μέθοδο έκδοσης και διαβίβασης παραστατικών χρησιμοποιεί η επιχείρησή σας.",
+   "pages": [
+    "el-invoice-generator#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction telling the reader to check with their accountant; states no specific law or rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to ask the accountant."
+    }
+   ]
+  },
+  "prose-cb7cccf49d07": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Υπηρεσίες και κόστος SEO στην Ελλάδα (DigitalBang)",
+   "pages": [
+    "el-freelancer-invoice#source.prices-el-GR-freelance-3.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title only; states no rule or amount."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title, no rule stated."
+    }
+   ]
+  },
+  "prose-cdd1c323f5fa": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Νόμος 4308/2014, Άρθρο 9: Περιεχόμενο τιμολογίου (Lawspot)",
+   "pages": [
+    "el-freelancer-invoice#source.law-el-GR-4.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited law title only; does not state the rule itself."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title naming a law; states no rule itself."
+    }
+   ]
+  },
+  "prose-cf6d4cd6c4aa": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Τραπεζική κατάθεση σε IBAN",
+   "pages": [
+    "el-invoice-generator#form.sample.pay"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Sample payment method text in form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, payment method text."
+    }
+   ]
+  },
+  "prose-d05d69807a7a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Έλεγχος πεδίων πριν στείλετε την ανάλυση",
+   "pages": [
+    "el-invoice-generator#body[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading for checking form fields."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading about checking fields."
+    }
+   ]
+  },
+  "prose-d07a78c9a2e4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Κατηγορία",
+   "pages": [
+    "data/law/el-GR.json#ui.kind"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for category; states no rule or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-d09c99d4111c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Εργασία",
+   "pages": [
+    "data/law/el-GR.json#ui.labor_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for labor; states no rule or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-d0c8a1042c76": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Διεύθυνση",
+   "pages": [
+    "data/law/el-GR.json#ui.fields.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the address field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field name only."
+    }
+   ]
+  },
+  "prose-d14f711df934": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Λείπουν στοιχεία",
+   "pages": [
+    "data/law/el-GR.json#ui.missing"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form status label meaning missing details; states no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-d263c3f2e1a3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Οδός Πειραιώς 64, 185 35 Πειραιάς",
+   "pages": [
+    "el-plumbing-estimate#form.sample.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional address in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample address."
+    }
+   ]
+  },
+  "prose-d27c5ee7dbe2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Είδη ψηφιακών υπηρεσιών για προσθήκη",
+   "pages": [
+    "el-freelancer-invoice#line_items.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading describing types of digital services to add to the invoice; states no factual claim or rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a list of services to add; states no law, rule or amount."
+    }
+   ]
+  },
+  "prose-d2892605df72": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Μονάδα",
+   "pages": [
+    "data/law/el-GR.json#ui.unit"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for unit of measurement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-d294a0ca5d90": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ημερομηνία παροχής",
+   "pages": [
+    "data/law/el-GR.json#ui.service_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for date of supply."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-d302b82b2cb4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Για αποφυγή παρεξηγήσεων",
+   "pages": [
+    "el-plumbing-estimate#must_show.why_label"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Subheading explaining why clarifying details is useful."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading; no factual claim."
+    }
+   ]
+  },
+  "prose-d7cba1eaa54e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Παράδειγμα: Επείγουσα παράδοση εκτός προγράμματος",
+   "pages": [
+    "el-freelancer-invoice#line_items.items[6].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item label on the page; states no amount, rate, or rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example label only."
+    }
+   ]
+  },
+  "prose-d88dc9859fe2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "μία γραμμή",
+   "pages": [
+    "data/law/el-GR.json#ui.required.items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label indicating one line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-dc4d960c2f83": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Εκδόσεις Φάρος ΙΚΕ",
+   "pages": [
+    "el-freelancer-invoice#form.sample.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample text for a client company name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample company name."
+    }
+   ]
+  },
+  "prose-de283a8707c9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Προσφορά υδραυλικού",
+   "pages": [
+    "el-plumbing-estimate#crumb"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page or document heading."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title."
+    }
+   ]
+  },
+  "prose-e0827d38e6ce": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Σύνολο πληρωμής",
+   "pages": [
+    "data/law/el-GR.json#ui.gross"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for payment total; states no amount or rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-e22e224856db": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Τόπος εκτέλεσης εργασίας, αν διαφέρει",
+   "pages": [
+    "data/law/el-GR.json#ui.fields.siteAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the place of work field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-e2d1a738a50f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Υλικά και εργασία",
+   "pages": [
+    "data/law/el-GR.json#ui.fieldsets.lines"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for materials and labor; states no rule or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-e3fb4f2e7dd4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Παράδειγμα: Διαχείριση διαφημιστικού λογαριασμού",
+   "pages": [
+    "el-freelancer-invoice#line_items.items[7].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item label on the page; states no amount, rate, or rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example label only."
+    }
+   ]
+  },
+  "prose-e7595dd7015a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ημερομηνία παροχής υπηρεσίας",
+   "pages": [
+    "data/law/el-GR.json#ui.fields.svc"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the service delivery date field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-e7d43e505d84": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ετοιμάστε πρόχειρο τιμολόγιο σε ευρώ στον περιηγητή και κατεβάστε PDF, Word ή Excel.",
+   "pages": [
+    "el-invoice-generator#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Tool description instructing the user to prepare a draft invoice in euros and download files."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction describing what the page does."
+    }
+   ]
+  },
+  "prose-e8ae78f3b559": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Πρόχειρο τιμολόγιο οικοδομικών εργασιών | InvoiceSnap",
+   "pages": [
+    "el-invoice-generator#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title describing the draft invoice page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title."
+    }
+   ]
+  },
+  "prose-ebcca30d0deb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Πρότυπο προσφοράς υδραυλικού για συμπλήρωση",
+   "pages": [
+    "el-plumbing-estimate#title",
+    "el-plumbing-estimate#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page heading describing the plumber quote template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page heading."
+    }
+   ]
+  },
+  "prose-ec2539810887": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ΑΑΔΕ: myDATA",
+   "pages": [
+    "el-estimate-generator#source.law-el-GR-1.short",
+    "el-freelancer-invoice#source.law-el-GR-1.short",
+    "el-invoice-generator#source.law-el-GR-1.short",
+    "el-plumbing-estimate#source.law-el-GR-1.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only."
+    }
+   ]
+  },
+  "prose-ecc309b085a2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Όνομα ή επωνυμία πελάτη",
+   "pages": [
+    "data/law/el-GR.json#ui.fields.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the client name field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field name only."
+    }
+   ]
+  },
+  "prose-ecc81d1f3b28": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Λήψη PDF",
+   "pages": [
+    "data/law/el-GR.json#ui.buttons.pdf"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label to download PDF."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-f06b32739f15": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Χρησιμοποιήστε το κουμπί Προσθήκη για να βάλετε μια υπηρεσία στη φόρμα. Ανοίξτε την πηγή κάθε γραμμής και διαμορφώστε την αμοιβή σας ανάλογα με τον όγκο εργασίας και τα έξοδά σας.",
+   "pages": [
+    "el-freelancer-invoice#line_items.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions for adding a service in the form and adjusting fees."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Button and pricing instructions; no rule stated."
+    }
+   ]
+  },
+  "prose-f09f3ba5327c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Μηνιαία διαχείριση τοπικού SEO και παρακολούθηση κατατάξεων",
+   "pages": [
+    "el-freelancer-invoice#form.sample.items[2].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample text for a line item description."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented demo text."
+    }
+   ]
+  },
+  "prose-f0db520d95c6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "επωνυμία επιχείρησης",
+   "pages": [
+    "data/law/el-GR.json#ui.required.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for business name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-f41d656478c8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Περιλαμβανόμενες εργασίες",
+   "pages": [
+    "data/law/el-GR.json#ui.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the included tasks field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-f50d3ae27565": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "έργο",
+   "pages": [
+    "data/law/el-GR.json#ui.required.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for project."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-f6bec03f6564": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Η φόρμα δημιουργεί αρχεία PDF, Word και Excel στη συσκευή σας και δεν αποστέλλει δεδομένα φόρμας στο δίκτυο.",
+   "pages": [
+    "el-estimate-generator#body[6]",
+    "el-invoice-generator#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "One document model feeds the live paper, PDF, Word and Excel. No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Browser JS builds PDF, Word, and Excel blobs locally and sends no form data over the network."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Code builds PDF, Word and Excel as browser Blobs; only file type and page path go to GA4."
+    }
+   ],
+   "source_url": "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/038183491b24aeffa19eb5b48fd891b5c0828610/src/static/assets/tool.js",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "5f9a8828f252f92369aea6099dded5b728bdc0272e81badc92a3da5f9fd2afda"
+  },
+  "prose-f9e8b78d5ed0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Δημιουργία προσφοράς εργολάβου σε ευρώ",
+   "pages": [
+    "el-estimate-generator#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading describing the contractor estimate page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading only."
+    }
+   ]
+  },
+  "prose-f9ed0f9c0f8f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ελένη Γεωργίου",
+   "pages": [
+    "el-invoice-generator#form.sample.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional client name in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional name."
+    }
+   ]
+  },
+  "prose-faba1e00af8e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Excel",
+   "pages": [
+    "data/law/el-GR.json#ui.buttons.xlsx"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form export label for Excel format."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a format."
+    }
+   ]
+  },
+  "prose-fd238ce8a56b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Τι στοιχεία να περιλαμβάνει η ανάλυση παροχής υπηρεσιών",
+   "pages": [
+    "el-freelancer-invoice#must_show.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading introducing what details to include in the service breakdown."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading telling what to include; no factual claim."
+    }
+   ]
+  },
+  "prose-fed9d122d769": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Τηλέφωνο ή email",
+   "pages": [
+    "data/law/el-GR.json#ui.fields.bizContact"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the phone or email field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field name only."
+    }
+   ]
+  },
+  "prose-ffca51a57d47": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Επαγγελματική φωτογράφιση προϊόντων για διαφημιστική καμπάνια",
+   "pages": [
+    "el-freelancer-invoice#example.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Invented form sample line item with no legal or authority requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented demo text."
+    }
+   ]
+  },
+  "range-3c61a008f7f1": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Αλλαγή ηλεκτρικού θερμοσίφωνα: EUR 60-EUR 120 (column: EUR (€), μόνο εργασία εκτός αν αναφέρεται αλλιώς · Ελλάδα · ο ΦΠΑ δεν διευκρινίζεται από την πηγή)",
+   "pages": [
+    "el-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Αλλαγή ηλεκτρικού θερμοσίφωνα: 60 έως 120 € εργασία, χωρίς τη συσκευή.",
+     "note": "Matches exact labor-only EUR 60-120 range (excluding unit) for Greece; VAT unspecified."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Αλλαγή ηλεκτρικού θερμοσίφωνα: 60 έως 120 € εργασία, χωρίς τη συσκευή.",
+     "note": "Range 60-120 € labour matches."
+    }
+   ],
+   "source_url": "https://vresydrauliko.gr/odigoi/poso-kostizei-ydraulikos",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "a7744117add7a0e0fea9dddc433cadc4196d146e919f8fe05e25f9f24eabf8c8"
+  },
+  "range-56e5e689712c": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Σχεδιασμός πολυσέλιδου καταλόγου (+ΦΠΑ): EUR 10-EUR 14 per σελίδα (column: EUR (€) · Ελλάδα · ελέγξτε την πηγή για τον ΦΠΑ)",
+   "pages": [
+    "el-freelancer-invoice#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Πολυσέλιδοι κατάλογοι 10-14€ +ΦΠΑ /σελ Σχεδιασμός πολυσέλιδων εντύπων. Σχεδιασμός καταλόγων προιόντων, τιμοκαταλόγων κλπ",
+     "note": "Source lists multi-page catalog design at 10-14 EUR plus VAT per page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "ΠΟΛΥΣΕΛΙΔΟΙ ΚΑΤΑΛΟΓΟΙ  \n10-14€  +ΦΠΑ  /ΣΕΛ",
+     "note": "Source gives 10-14€ + VAT per page for multi-page catalog design."
+    }
+   ],
+   "source_url": "https://ideasfactory.gr/%CF%83%CF%87%CE%B5%CE%B4%CE%B9%CE%B1%CF%83%CE%BC%CE%BF%CF%82-%CE%BC%CE%B1%CE%BA%CE%B5%CF%84%CE%B1%CF%82-%CF%84%CE%B9%CE%BC%CE%B7",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "6c29135f31ed0a85aeba5451dbb9fa3e9a3ea90f8eac67db4fb2d6d602a729f7"
+  },
+  "range-7557b15897fd": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Local SEO (μηνιαία διαχείριση): EUR 500-EUR 750 per μήνας (column: EUR (€) · Ελλάδα · ελέγξτε την πηγή για τον ΦΠΑ)",
+   "pages": [
+    "el-freelancer-invoice#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Πόσο κοστίζει το SEO στην Ελλάδα; Το ongoing SEO ξεκινά από 500€ τον μήνα. Τα βασικά budget bands είναι 500-750€ για focused Local SEO",
+     "note": "Source confirms monthly Local SEO in Greece costs 500-750€ per month."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Local SEO 500-750€ / μήνα",
+     "note": "Source gives Local SEO band 500-750€ per month; currency euro. VAT not addressed, but that is a source-check instruction."
+    }
+   ],
+   "source_url": "https://digitalbang.gr/seo/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "616f31532c58279ebb10de6b2482015437ab59424715a5af6a5dcf5df3abe6eb"
+  },
+  "range-8abb711c55be": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Μακέτα εντύπου Α4 μπρος-πίσω: EUR 40-EUR 50 (column: EUR (€) · Ελλάδα · ελέγξτε την πηγή για τον ΦΠΑ)",
+   "pages": [
+    "el-freelancer-invoice#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Έντυπο Α4 μπρος-πίσω με μέχρι 5 φωτογραφίες (μαζί με ξεγυρίσματα). τιμή μακέτας Α4 40-50€",
+     "note": "Source lists A4 double-sided leaflet layout at 40-50 EUR (for up to 5 photos)."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Έντυπο Α4 μπρος-πίσω με μέχρι 5 φωτογραφίες (μαζί με ξεγυρίσματα). τιμή μακέτας Α4 40-50€",
+     "note": "A4 front-back layout priced 40-50€; matches the range."
+    }
+   ],
+   "source_url": "https://ideasfactory.gr/%CF%83%CF%87%CE%B5%CE%B4%CE%B9%CE%B1%CF%83%CE%BC%CE%BF%CF%82-%CE%BC%CE%B1%CE%BA%CE%B5%CF%84%CE%B1%CF%82-%CF%84%CE%B9%CE%BC%CE%B7",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "6c29135f31ed0a85aeba5451dbb9fa3e9a3ea90f8eac67db4fb2d6d602a729f7"
+  },
+  "range-aa3278f2de54": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Επισκευή διαρροής σε ορατό σωλήνα: EUR 40-EUR 100 (column: EUR (€), μόνο εργασία εκτός αν αναφέρεται αλλιώς · Ελλάδα · ο ΦΠΑ δεν διευκρινίζεται από την πηγή)",
+   "pages": [
+    "el-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Επισκευή διαρροής σε ορατό σωλήνα: 40 έως 100 €.",
+     "note": "Matches exact EUR 40-100 range under the labor-only default for Greece; VAT unspecified."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Επισκευή διαρροής σε ορατό σωλήνα: 40 έως 100 €.",
+     "note": "Range 40-100 € matches."
+    }
+   ],
+   "source_url": "https://vresydrauliko.gr/odigoi/poso-kostizei-ydraulikos",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "a7744117add7a0e0fea9dddc433cadc4196d146e919f8fe05e25f9f24eabf8c8"
+  },
+  "range-b7435330f97d": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Εταιρική Ιστοσελίδα (Basic): EUR 650-EUR 850 (column: EUR (€) · Ελλάδα · ελέγξτε την πηγή για τον ΦΠΑ)",
+   "pages": [
+    "el-freelancer-invoice#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Εταιρική Ιστοσελίδα (Basic)\t650€ – 850€",
+     "note": "Table lists Εταιρική Ιστοσελίδα (Basic) indicative cost at 650€ – 850€."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Εταιρική Ιστοσελίδα (Basic)\t650€ – 850€",
+     "note": "Table row gives 650€–850€ for Basic corporate site; euros, Greece."
+    }
+   ],
+   "source_url": "https://webmarketing-greece.eu/poso-tha-mou-kostisi-na-ftiaxo-tin-istoselida-mou/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "348646cc81226e327ee7c250f2a855a4940a35be1719c10c2cb62a0d5bce52b6"
+  },
+  "range-cc3c0adeb548": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Onepage / Landing Page: EUR 350-EUR 450 (column: EUR (€) · Ελλάδα · ελέγξτε την πηγή για τον ΦΠΑ)",
+   "pages": [
+    "el-freelancer-invoice#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Onepage / Landing Page\t350€ – 450€",
+     "note": "Table lists Onepage / Landing Page indicative cost at 350€ – 450€."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Onepage / Landing Page\t350€ – 450€",
+     "note": "Table row gives 350€–450€ for Onepage / Landing Page; euros, Greece. VAT status not stated, but not required to match."
+    }
+   ],
+   "source_url": "https://webmarketing-greece.eu/poso-tha-mou-kostisi-na-ftiaxo-tin-istoselida-mou/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "348646cc81226e327ee7c250f2a855a4940a35be1719c10c2cb62a0d5bce52b6"
+  },
+  "range-d5b75a6d566c": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Αλλαγή μπαταρίας νιπτήρα ή νεροχύτη: EUR 30-EUR 60 (column: EUR (€), μόνο εργασία εκτός αν αναφέρεται αλλιώς · Ελλάδα · ο ΦΠΑ δεν διευκρινίζεται από την πηγή)",
+   "pages": [
+    "el-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Αλλαγή μπαταρίας νιπτήρα ή νεροχύτη: 30 έως 60 € εργασία.",
+     "note": "Matches exact labor-only EUR 30-60 range for Greece; source notes VAT inclusion must be confirmed."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Αλλαγή μπαταρίας νιπτήρα ή νεροχύτη: 30 έως 60 € εργασία.",
+     "note": "Range 30-60 € labour matches."
+    }
+   ],
+   "source_url": "https://vresydrauliko.gr/odigoi/poso-kostizei-ydraulikos",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "a7744117add7a0e0fea9dddc433cadc4196d146e919f8fe05e25f9f24eabf8c8"
+  },
+  "range-da45961352d1": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Επισκευή ή αλλαγή μηχανισμού καζανακιού: EUR 40-EUR 80 (column: EUR (€), μόνο εργασία εκτός αν αναφέρεται αλλιώς · Ελλάδα · ο ΦΠΑ δεν διευκρινίζεται από την πηγή)",
+   "pages": [
+    "el-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Επισκευή ή αλλαγή μηχανισμού καζανακιού: 40 έως 80 € εργασία, συν το ανταλλακτικό.",
+     "note": "Matches exact labor-only EUR 40-80 range (plus spare part) for Greece; VAT unspecified."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Επισκευή ή αλλαγή μηχανισμού καζανακιού: 40 έως 80 € εργασία, συν το ανταλλακτικό.",
+     "note": "Range 40-80 € labour, part extra; matches."
+    }
+   ],
+   "source_url": "https://vresydrauliko.gr/odigoi/poso-kostizei-ydraulikos",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "a7744117add7a0e0fea9dddc433cadc4196d146e919f8fe05e25f9f24eabf8c8"
+  },
+  "range-e2c1c804655d": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Απόφραξη νεροχύτη, νιπτήρα ή λεκάνης: EUR 50-EUR 120 (column: EUR (€), μόνο εργασία εκτός αν αναφέρεται αλλιώς · Ελλάδα · ο ΦΠΑ δεν διευκρινίζεται από την πηγή)",
+   "pages": [
+    "el-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Απόφραξη νεροχύτη, νιπτήρα ή λεκάνης: 50 έως 120 €, ανάλογα με το αν αρκεί ελατήριο χειρός ή χρειάζεται μηχάνημα.",
+     "note": "Matches exact EUR 50-120 range under the labor-only default for Greece; VAT unspecified."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Απόφραξη νεροχύτη, νιπτήρα ή λεκάνης: 50 έως 120 €, ανάλογα με το αν αρκεί ελατήριο χειρός ή χρειάζεται μηχάνημα.",
+     "note": "Range 50-120 € matches."
+    }
+   ],
+   "source_url": "https://vresydrauliko.gr/odigoi/poso-kostizei-ydraulikos",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "a7744117add7a0e0fea9dddc433cadc4196d146e919f8fe05e25f9f24eabf8c8"
+  },
+  "rule-0b2b777757ab": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Ηλεκτρονικά Βιβλία myDATA της ΑΑΔΕ. Στα Ηλεκτρονικά Βιβλία myDATA της ΑΑΔΕ διαβιβάζεται και καταχωρείται η σύνοψη των παραστατικών εσόδων και εξόδων των επιχειρήσεων μέσω παρόχου ηλεκτρονικής τιμολόγησης, προγράμματος ERP, ειδικής φόρμας καταχώρισης ή Φ.Η.Μ.",
+   "pages": [
+    "el-plumbing-estimate#rules[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Πάροχοι Υπηρεσιών Ηλεκτρονικής Τιμολόγησης Εμπορικά /λογιστικά προγράμματα διαχείρισης (ERP) Ειδική Φόρμα Καταχώρισης Φορολογικοί Ηλεκτρονικοί Μηχανισμοί (Φ.Η.Μ.)",
+     "note": "Source confirms summaries are transmitted to AADE myDATA via e-invoicing providers, ERP, special entry form, or F.H.M."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Διαβιβάζεται και καταχωρείται η Σύνοψη των Παραστατικών εσόδων / εξόδων των Επιχειρήσεων",
+     "note": "Source lists e-invoicing providers, ERP, special entry form and Φ.Η.Μ. as transmission channels, but does not say 'μέσω' explicitly for the summary; transmission means match."
+    }
+   ],
+   "source_url": "https://www.aade.gr/mydata-ilektronika-biblia",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "dd8320fcc91c8e1d7453b0b79f2944d9eaa51f9fea72ab1dd162a3e01abdf023"
+  },
+  "rule-7a3515a4ed27": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Πενταετής διαφύλαξη λογιστικών αρχείων. Σύμφωνα με το άρθρο 7 του ν. 4308/2014, το σύνολο των λογιστικών αρχείων διαφυλάσσεται για το μεγαλύτερο χρονικό διάστημα μεταξύ πέντε (5) ετών από τη λήξη της περιόδου και του χρόνου που ορίζεται από άλλη νομοθεσία.",
+   "pages": [
+    "el-plumbing-estimate#rules[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "διαφυλάσσονται για το μεγαλύτερο χρονικό διάστημα από: α) Πέντε (5) έτη από τη λήξη της περιόδου. β) Το χρόνο που ορίζεται από άλλη νομοθεσία.",
+     "note": "Article 7(1) requires keeping all accounting records for the longer of 5 years post-period or other legal periods."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "διαφυλάσσονται για το μεγαλύτερο χρονικό διάστημα από: α) Πέντε (5) έτη από τη λήξη της περιόδου. β) Το χρόνο που ορίζεται από άλλη νομοθεσία.",
+     "note": "Matches: longer of 5 years from period end and time set by other law."
+    }
+   ],
+   "source_url": "https://www.lawspot.gr/nomothesia/n-4308-2014/arthro-7-nomos-4308-2014-diafylaxi-logistikon-arheion/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "ba0c5221333de758bdf359f5ca873d1050361a8d07761c7a971aa9eab4c51b7a"
+  },
+  "rule-92d10b70663f": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Υποχρεωτικό περιεχόμενο τιμολογίου (άρθρο 9 ν. 4308/2014). Κατά το άρθρο 9 του ν. 4308/2014, το τιμολόγιο περιλαμβάνει ημερομηνία έκδοσης, αύξοντα αριθμό, Α.Φ.Μ. και πλήρη επωνυμία και διεύθυνση πωλητή και πελάτη, την ποσότητα και το είδος των παραδιδόμενων αγαθών ή την έκταση και το είδος των παρεχόμενων υπηρεσιών, την αξία, τον συντελεστή και το ποσό Φ.Π.Α., ενώ δεν απαιτείται υπογραφή για τους σκοπούς του νόμου.",
+   "pages": [
+    "el-freelancer-invoice#rules[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "3. Το τιμολόγιο δεν απαιτείται να φέρει υπογραφή για τους σκοπούς αυτού του νόμου.",
+     "note": "Article 9(1)(α-ι) lists all stated mandatory invoice fields, and Article 9(3) confirms no signature is required."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Το τιμολόγιο δεν απαιτείται να φέρει υπογραφή για τους σκοπούς αυτού του νόμου.",
+     "note": "Article 9 lists date, serial number, AFM, names/addresses, quantity/type, VAT value/rate/amount; no signature needed. All elements match."
+    }
+   ],
+   "source_url": "https://www.lawspot.gr/nomothesia/n-4308-2014/arthro-9-nomos-4308-2014-periehomeno-timologioy/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "95a919088f98bb1fa2efa5d12a8b881a209aac75afe507abcff650f28e23bbbd"
+  },
+  "rule-9f4df02fbe54": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Ψηφιακή έκδοση και διαβίβαση με το timologio της ΑΑΔΕ. Η ΑΑΔΕ παρέχει δωρεάν την εφαρμογή timologio για ψηφιακή έκδοση των παραστατικών της επιχείρησης και την ταυτόχρονη διαβίβασή τους στην πλατφόρμα του myDATA.",
+   "pages": [
+    "el-freelancer-invoice#rules[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Το timologio είναι η εφαρμογή που παρέχει δωρεάν η ΑΑΔΕ για ψηφιακή έκδοση των παραστατικών της επιχείρησης και την ταυτόχρονη διαβίβασή τους στo myDATA.",
+     "note": "Source states AADE provides timologio free for digital document issuance and simultaneous transmission to the myDATA platform."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Το timologio είναι η εφαρμογή που παρέχει δωρεάν η ΑΑΔΕ για ψηφιακή έκδοση των παραστατικών της επιχείρησης και την ταυτόχρονη διαβίβασή τους στo myDATA.",
+     "note": "Source states free app for digital issuing and simultaneous transmission to myDATA."
+    }
+   ],
+   "source_url": "https://www.aade.gr/timologio",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "950575282d19d831d9b0625be268a74273b690e9bc950082aea0e5d6c8187b69"
+  },
+  "rule-e5c807f5b31d": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Συντελεστές ΦΠΑ στην Ελλάδα. Ο κανονικός συντελεστής ΦΠΑ ορίζεται σε 24%, ο μειωμένος σε 13% και ο υπερμειωμένος σε 6%, ενώ στα νησιά Λέρο, Λέσβο, Κω, Σάμο και Χίο εφαρμόζονται μειωμένοι κατά 30% συντελεστές 17%, 9% και 4%.",
+   "pages": [
+    "el-plumbing-estimate#rules[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "οι ανωτέρω συντελεστές εφαρμόζονται μειωμένοι κατά 30% και ορίζονται σε 17%, 9% και 4% αντίστοιχα στα νησιά Λέρο, Λέσβο, Κω, Σάμο, Χίο.",
+     "note": "Matches 24%, 13%, 6% VAT rates and 30%-reduced 17%, 9%, 4% rates for Leros, Lesvos, Kos, Samos, and Chios."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "οι ανωτέρω συντελεστές εφαρμόζονται μειωμένοι κατά 30%  και ορίζονται σε 17%, 9% και  4% αντίστοιχα στα νησιά Λέρο, Λέσβο, Κω, Σάμο, Χίο.",
+     "note": "24%, 13%, 6% and island rates 17%, 9%, 4% (30% reduction) all match; the source adds a ministerial decision condition."
+    }
+   ],
+   "source_url": "https://www.aade.gr/exypiretisi-enimerosi/hristikoi-odigoi/enarxi-epiheirimatikis-drastiriotitas/basikoi-syntelestes-fpa",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "effe62960efa752389e6b874c83959a10cbbdb5870d4b0b0746e5e0ae4a160fa"
+  },
+  "rule-f088f11efbbc": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Φύλαξη και ακεραιότητα τιμολογίων (άρθρο 7 παρ. 3 ν. 4308/2014). Κατά την παράγραφο 3 του άρθρου 7 του ν. 4308/2014, ειδικά για κάθε τιμολόγιο, διαφυλάσσονται επιπλέον τα δεδομένα που διασφαλίζουν την αυθεντικότητα και την ακεραιότητα του περιεχομένου του, σύμφωνα με τις παραγράφους (1) και (2) του ίδιου άρθρου.",
+   "pages": [
+    "el-freelancer-invoice#rules[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Ειδικά για κάθε τιμολόγιο, διαφυλάσσονται επιπλέον τα δεδομένα που διασφαλίζουν την αυθεντικότητα και την ακεραιότητα του περιεχομένου του, σύμφωνα με τις παραγράφους (1) και (2) του παρόντος άρθρου.",
+     "note": "Matches Article 7 paragraph 3 of Law 4308/2014 verbatim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Ειδικά για κάθε τιμολόγιο, διαφυλάσσονται επιπλέον τα δεδομένα που διασφαλίζουν την αυθεντικότητα και την ακεραιότητα του περιεχομένου του, σύμφωνα με τις παραγράφους (1) και (2) του παρόντος άρθρου.",
+     "note": "Paragraph 3 of Article 7 matches the statement exactly, including the reference to paragraphs 1 and 2."
+    }
+   ],
+   "source_url": "https://www.lawspot.gr/nomothesia/n-4308-2014/arthro-7-nomos-4308-2014-diafylaxi-logistikon-arheion/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "ba0c5221333de758bdf359f5ca873d1050361a8d07761c7a971aa9eab4c51b7a"
+  }
+ }
+}

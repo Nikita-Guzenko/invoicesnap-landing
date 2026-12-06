@@ -1,0 +1,6230 @@
+{
+ "locale": "uk-UA",
+ "method": "Automated. Each checker model read the fetched source text on its own and did not see the other verdicts. No person reviewed these facts.",
+ "updated": "2026-12-06",
+ "checkers": [
+  "AGY/gemini-4-neon-high",
+  "Claude/claude-sonnet-5-5"
+ ],
+ "statements": {
+  "law-00163aa50ab8": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "retention: Згідно з пунктом 44.3 статті 44 Податкового кодексу України платники податків зобов’язані забезпечити зберігання документів не менше 1825 днів (5 років) для первинних документів осіб, визначених п. 133.1, пп. 133.2.2 та п. 133.4 ст. 133 ПКУ, а також юридичних осіб, які обрали спрощену систему оподаткування, не менше 1095 днів (3 років) для інших документів та не менше 2555 днів (7 років) для документів контролю за статтями 39 і 39-2 ПКУ.",
+   "pages": [
+    "data/law/uk-UA.json#retention"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "але не менше: - 2555 днів (7 років)- для документів та інформації, необхідних для здійснення податкового контролю відповідно до статей 39 і 39 2 ПКУ; - 1825 днів (5 років)",
+     "note": "Matches Art. 44.3 ПКУ retention minimums of 1825, 1095, and 2555 days for all listed categories."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "2555 днів (7 років)- для документів та інформації, необхідних для здійснення податкового контролю відповідно до статей 39 і 39 2 ПКУ",
+     "note": "5y, 3y and 7y periods and the covered categories match the source."
+    }
+   ],
+   "source_url": "https://vin.tax.gov.ua/media-ark/news-ark/773718.html",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "e7aca8d42629fba4c7eac0c04c6f68a7dba0d24b867b2a150f1b2f65658118c6"
+  },
+  "law-0c9787fc77c3": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "tax_name: ПДВ",
+   "pages": [
+    "data/law/uk-UA.json#tax_name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "У разі звільнення від оподаткування у податковій накладній робиться запис «Без ПДВ»",
+     "note": "Source uses ПДВ as the short name for податок на додану вартість."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Податок на додану вартість становить 20 відсотків, 7 і 14 відсотків бази оподаткування податком на додану вартість",
+     "note": "Tax name ПДВ (tax on added value) is covered by the source."
+    }
+   ],
+   "source_url": "https://lv.tax.gov.ua/media-ark/news-ark/print-818613.html",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "65f0c53933fd759118235545e4400c77dc7a30dfee11192905f385bb19347fbf"
+  },
+  "law-4c663d39de59": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "required_fields: Відповідно до частини другої статті 9 Закону України № 996-XIV «Про бухгалтерський облік та фінансову звітність в Україні» первинні документи повинні мати такі обов’язкові реквізити: назву документа (форми), дату складання, назву суб’єкта господарювання, від імені якого складено документ, зміст та обсяг господарської операції, одиницю виміру господарської операції, посади і прізвища відповідальних осіб та особистий підпис або інші дані для ідентифікації особи.",
+   "pages": [
+    "data/law/uk-UA.json#required_fields"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Відповідно до частини другої ст. 9 Закону України від 16 липня 1999 року № 996-ХІV «Про бухгалтерський облік та фінансову звітність в Україні»",
+     "note": "Source matches all listed mandatory requisites under Art. 9(2) of Law 996-XIV."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Відповідно до частини другої ст. 9 Закону України від 16 липня 1999 року № 996-ХІV «Про бухгалтерський облік та фінансову звітність в Україні»",
+     "note": "Requisites list matches source; the quote supports the law's name and article."
+    }
+   ],
+   "source_url": "https://od.tax.gov.ua/media-ark/news-ark/1009403.html",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "026a2b43d540af47dfe4e0d92e360852b179a8669ef42067c823aaf1f6978162"
+  },
+  "law-9cb5aad4ae7a": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "tax_rate: За підпунктом «а» пункту 193.1 статті 193 Податкового кодексу України основна ставка ПДВ становить 20 відсотків; для окремих операцій застосовуються також ставки 7 відсотків, 14 відсотків та нульова ставка. Вкажіть ставку, яка стосується вашої операції, або залиште поле порожнім.",
+   "pages": [
+    "data/law/uk-UA.json#tax_rate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "нульова ставка та 7 і 14 відсотків, оподатковуються за ставкою, зазначеною у підпункті «а» пункту 193.1 статті 193 розділу V ПКУ, яка є основною. Податок на додану вартість становить 20 відсотків",
+     "note": "Confirms 20% main VAT rate under Art. 193.1(a) plus 7%, 14%, and 0% rates."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "операцій, до яких застосовується нульова ставка та 7 і 14 відсотків, оподатковуються за ставкою, зазначеною у підпункті «а» пункту 193.1 статті 193 розділу V ПКУ, яка є основною",
+     "note": "Main rate 20% under 193.1(a), plus 7%, 14%, zero. Instruction part ignored."
+    }
+   ],
+   "source_url": "https://lv.tax.gov.ua/media-ark/news-ark/print-818613.html",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "65f0c53933fd759118235545e4400c77dc7a30dfee11192905f385bb19347fbf"
+  },
+  "law-bf6be29a6de0": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "e_invoice: Згідно зі статтею 201 Податкового кодексу України платник ПДВ зобов’язаний скласти податкову накладну в електронній формі з електронним підписом та зареєструвати її в Єдиному реєстрі податкових накладних (ЄРПН), а розрахункові документи формуються із застосуванням РРО або ПРРО (або у передбачених законом випадках заповнюються вручну).",
+   "pages": [
+    "data/law/uk-UA.json#e_invoice"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "платник податку зобов’язаний скласти податкову накладну в електронній формі з використанням кваліфікованого електронного підпису",
+     "note": "Both DPS sources confirm art. 201 electronic tax invoices in ERPN and RRO, PRRO, or manual settlement documents."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "платник податку зобов’язаний скласти податкову накладну в електронній формі з використанням кваліфікованого електронного підпису або удосконаленого електронного підпису",
+     "note": "Art. 201 e-invoice and ЄРПН registration are in source 1; RRO/PRRO or manual settlement documents are in source 2 (Law 265/95-ВР)."
+    }
+   ],
+   "source_url": "https://lv.tax.gov.ua/media-ark/news-ark/print-818613.html",
+   "also_sources": [
+    "https://kh.tax.gov.ua/media-ark/news-ark/771143.html"
+   ],
+   "source_fetched": "2026-12-06",
+   "source_sha256": "65f0c53933fd759118235545e4400c77dc7a30dfee11192905f385bb19347fbf"
+  },
+  "law-d92af00e37e4": {
+   "type": "advice",
+   "kind": "law",
+   "claim": "estimate_word_html: Кошторис: розпишіть роботи, матеріали, одиниці виміру, ціни та строк дії пропозиції, щоб погодити обсяг із замовником до початку ремонту.",
+   "pages": [
+    "data/law/uk-UA.json#estimate_word_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on what to include in an estimate and why."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on filling the estimate; no law or amount stated."
+    }
+   ]
+  },
+  "prose-0328554da098": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Створити рахунок-фактуру онлайн у гривнях",
+   "pages": [
+    "uk-invoice-generator#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page heading describing the online invoice tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page heading."
+    }
+   ]
+  },
+  "prose-0367c6df4f7d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Роботи та матеріали",
+   "pages": [
+    "data/law/uk-UA.json#ui.fieldsets.lines"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for the labor and materials category."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a section."
+    }
+   ]
+  },
+  "prose-037249d005ee": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Штроблення стін, демонтаж кахлю, заміна стояків та придбання самого змішувача.",
+   "pages": [
+    "uk-plumbing-estimate#form.sample.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo exclusions list in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, demo exclusions text."
+    }
+   ]
+  },
+  "prose-048053d2c019": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Заміна зливної арматури у бачку унітазу з регулюванням рівня",
+   "pages": [
+    "uk-plumbing-estimate#example.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample text with no legal or factual rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented demo text."
+    }
+   ]
+  },
+  "prose-049606e0de42": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "вул. Князя Романа, 16, Львів",
+   "pages": [
+    "uk-invoice-generator#form.sample.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo address in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional."
+    }
+   ]
+  },
+  "prose-086b93343833": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Оформіть рахунок за електромонтажні, ремонтні чи інші виконані роботи, врахуйте отриманий аванс і збережіть документ на свій пристрій.",
+   "pages": [
+    "uk-invoice-generator#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions describing how to create and save an invoice."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on using the form."
+    }
+   ]
+  },
+  "prose-08a4476cec56": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Передоплата 30% перед початком етапу, остаточний розрахунок після приймання робіт.",
+   "pages": [
+    "uk-estimate-generator#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional payment terms in a form sample; states no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, demo payment terms."
+    }
+   ]
+  },
+  "prose-08ec555c4be6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Тип",
+   "pages": [
+    "data/law/uk-UA.json#ui.kind"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for selecting an item or document type."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-0d81a57678d9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Брошура та англійська версія, договір від 20.11.2026",
+   "pages": [
+    "uk-freelancer-invoice#form.sample.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample project and contract date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional description."
+    }
+   ]
+  },
+  "prose-0d82dc8b9a23": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Приклад: Винесення демонтованої сантехніки",
+   "pages": [
+    "uk-plumbing-estimate#line_items.items[8].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item for the form with no factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example heading."
+    }
+   ]
+  },
+  "prose-0e30eb9222b6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Перевірте число: {value}",
+   "pages": [
+    "data/law/uk-UA.json#ui.bad_number"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form validation prompt asking to check a number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label, validation message."
+    }
+   ]
+  },
+  "prose-0f41f562e414": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Шаблон рахунку для фрілансера в Україні — дизайн, переклад",
+   "pages": [
+    "uk-freelancer-invoice#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title describing the invoice template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title only."
+    }
+   ]
+  },
+  "prose-118f2110cf5b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Лише матеріали",
+   "pages": [
+    "data/law/uk-UA.json#ui.fields.taxOn_parts"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form option label meaning materials only."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming an option."
+    }
+   ]
+  },
+  "prose-12f4053d8dff": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Оплата після перевірки роботи вузлів на об’єкті.",
+   "pages": [
+    "uk-plumbing-estimate#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo payment terms in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, demo payment terms."
+    }
+   ]
+  },
+  "prose-1660901e7ee2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Навіщо фіксувати до старту",
+   "pages": [
+    "uk-plumbing-estimate#must_show.why_label"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Table header explaining why to record items before starting."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading asking why to record before start; no claim."
+    }
+   ]
+  },
+  "prose-17f8b7c6073d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "матеріали",
+   "pages": [
+    "data/law/uk-UA.json#ui.parts_short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the materials field; states no rule or fact."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label, sample word."
+    }
+   ]
+  },
+  "prose-1851682bde55": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Оплата залишку протягом 7 календарних днів із дати рахунку.",
+   "pages": [
+    "uk-invoice-generator#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo payment term in form sample; states no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional payment term."
+    }
+   ]
+  },
+  "prose-1b9dfae15b88": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Кошторис сантехніка",
+   "pages": [
+    "uk-plumbing-estimate#crumb"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page or form title for a plumber estimate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title."
+    }
+   ]
+  },
+  "prose-1d05b4de3e1d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ґрунтовка глибокого проникнення та фінішна шпаклівка",
+   "pages": [
+    "uk-estimate-generator#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Demo materials line item entered as a form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, demo line item."
+    }
+   ]
+  },
+  "prose-1d9eed6c6030": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ім’я замовника",
+   "pages": [
+    "data/law/uk-UA.json#ui.required.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for the client name input."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-21795e71692d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Вивезення будівельного сміття, заміна віконних укосів і купівля фінішної фарби замовником.",
+   "pages": [
+    "uk-estimate-generator#form.sample.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Demo exclusions text typed into the form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, demo exclusions text."
+    }
+   ]
+  },
+  "prose-2314b635eb42": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Рахунок онлайн",
+   "pages": [
+    "uk-invoice-generator#crumb"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Short UI label describing the online invoice tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page label."
+    }
+   ]
+  },
+  "prose-231cd17805b7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "InvoiceSnap export code",
+   "pages": [
+    "uk-estimate-generator#source.product-browser-exports.short",
+    "uk-freelancer-invoice#source.product-browser-exports.short",
+    "uk-invoice-generator#source.product-browser-exports.short",
+    "uk-plumbing-estimate#source.product-browser-exports.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only, states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title, states no rule."
+    }
+   ]
+  },
+  "prose-24c00521cd27": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Номер рахунку",
+   "pages": [
+    "data/law/uk-UA.json#ui.inv_no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for the invoice number field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-253374860ecb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Очистити форму",
+   "pages": [
+    "data/law/uk-UA.json#ui.buttons.clear"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label to clear the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Button label: clear the form."
+    }
+   ]
+  },
+  "prose-26041a1f0694": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "РНОКПП 3123456789",
+   "pages": [
+    "uk-plumbing-estimate#form.sample.bizId"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo tax ID number in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional tax ID."
+    }
+   ]
+  },
+  "prose-2799f0dae41f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Вигаданий набір позицій для іншого типу фріланс-проєкту.",
+   "pages": [
+    "uk-freelancer-invoice#example.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes a fictional set of sample line items."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes a fictional demo item set."
+    }
+   ]
+  },
+  "prose-27cfe3e8c085": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "просп. Берестейський, 72, кв. 19, Київ",
+   "pages": [
+    "uk-estimate-generator#form.sample.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional client address used as a form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional address."
+    }
+   ]
+  },
+  "prose-284ed0b4981e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Роботи",
+   "pages": [
+    "data/law/uk-UA.json#ui.labor_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for the labor or works category."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-2905f1e3e8f6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Встановлення та підключення розеток і вимикачів у кабінеті",
+   "pages": [
+    "uk-invoice-generator#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo line item in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional."
+    }
+   ]
+  },
+  "prose-297439e4c71b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Дата виконання робіт",
+   "pages": [
+    "data/law/uk-UA.json#ui.service_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for the work completion date field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-2a3693bce7c5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Потрібно спершу погодити вартість ремонту? Скласти кошторис на ремонт · Працюєте на фрілансі? Шаблон рахунку для фрілансера",
+   "pages": [
+    "uk-invoice-generator#body[7]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Navigation prompts linking to other template pages."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Links to other pages."
+    }
+   ]
+  },
+  "prose-2a8e5ca7562e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ваша компанія",
+   "pages": [
+    "data/law/uk-UA.json#ui.your_biz"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the user's company section or field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-2b21edde162c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Од. вим.",
+   "pages": [
+    "data/law/uk-UA.json#ui.unit"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the unit of measurement field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-2c8251387ddf": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ціна",
+   "pages": [
+    "data/law/uk-UA.json#ui.price"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the price field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-2cb123b4cd2a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Що вказати в рахунку фрілансера на дизайн або переклад",
+   "pages": [
+    "uk-freelancer-invoice#must_show.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading introducing what to include on a freelancer invoice."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading about what to include; no rule or amount."
+    }
+   ]
+  },
+  "prose-2e4666a7d6b7": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "У розрахункових операціях за Законом № 265/95-ВР факт продажу товарів чи надання послуг підтверджується розрахунковим документом із зареєстрованого РРО або програмного РРО, причому документ ПРРО прирівнюється за юридичною силою до документа класичного РРО.",
+   "pages": [
+    "uk-invoice-generator#body[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Розрахунковий документ сформований та виданий ПРРО має таку саму юридичну силу, як і розрахунковий документ класичного РРО.",
+     "note": "Source confirms RRO/PRRO settlement documents prove sales or services and PRRO equals classic RRO legally."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Розрахунковий документ сформований та виданий ПРРО має таку саму юридичну силу, як і розрахунковий документ класичного РРО.",
+     "note": "Source defines the settlement document as proof of sale/service from a registered RRO or PRRO, with equal legal force."
+    }
+   ],
+   "source_url": "https://kh.tax.gov.ua/media-ark/news-ark/771143.html",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "68cdaa2fc08603cee53f90ba19588732342eb39b8a0710e7d126393b20d3f5e3"
+  },
+  "prose-2ea2f4cbee5a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "РАХУНОК-ФАКТУРА",
+   "pages": [
+    "data/law/uk-UA.json#ui.title_invoice"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form heading label for the invoice document title."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label, document title."
+    }
+   ]
+  },
+  "prose-2f1cce8d5d68": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Облікові реквізити та межі звичайного рахунку",
+   "pages": [
+    "uk-invoice-generator#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading only; states no law or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading."
+    }
+   ]
+  },
+  "prose-31333c9d6b79": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ТОВ «Галицький Простір»",
+   "pages": [
+    "uk-invoice-generator#form.sample.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo client company name in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional."
+    }
+   ]
+  },
+  "prose-31c49764ca5b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Безготівковий переказ на рахунок IBAN UA000000000000000000000000000",
+   "pages": [
+    "uk-invoice-generator#form.sample.pay"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo IBAN payment text in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional."
+    }
+   ]
+  },
+  "prose-36fe7ce8bad0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Дані ФОП або виконавця: Вкажіть повне найменування, РНОКПП і реквізити IBAN, щоб бухгалтерія клієнта провела платіж без затримок.",
+   "pages": [
+    "uk-freelancer-invoice#must_show[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction explaining why contractor identification and IBAN fields are useful."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to fill in fields."
+    }
+   ]
+  },
+  "prose-378f10476492": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Питання щодо рахунку фрілансера",
+   "pages": [
+    "uk-freelancer-invoice#faq_heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "FAQ section heading about freelancer invoices."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "FAQ heading only."
+    }
+   ]
+  },
+  "prose-37f67b8bec1b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Орієнтовний початок",
+   "pages": [
+    "data/law/uk-UA.json#ui.start_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the estimated start date field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-3b755b706bae": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Чи можна вважати ціни з таблиці фіксованим прайсом для будь-якого міста? Ні. Діапазони відображають дані опублікованого джерела. Встановлюйте власну ціну з урахуванням регіону, терміновості, складності доступу та вартості комплектуючих.",
+   "pages": [
+    "uk-plumbing-estimate#faq[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes the page table and instructs reader to set own prices."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Tells reader to set own prices; no rule or amount stated."
+    }
+   ]
+  },
+  "prose-3bae3216a5e8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Залишок до сплати",
+   "pages": [
+    "data/law/uk-UA.json#ui.balance_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the balance due field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-3c1fd1b4de1e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Оформіть рахунок за ремонтні чи монтажні роботи у гривнях та завантажте PDF, Word або Excel.",
+   "pages": [
+    "uk-invoice-generator#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction describing how to create an invoice on the page and download PDF, Word, or Excel."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to create and download an invoice."
+    }
+   ]
+  },
+  "prose-3d210a33398c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Що зазначити в кошторисі на сантехнічні та ремонтні роботи",
+   "pages": [
+    "uk-plumbing-estimate#must_show.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading describing what to include in an estimate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading."
+    }
+   ]
+  },
+  "prose-3defd333ce60": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Дата",
+   "pages": [
+    "data/law/uk-UA.json#ui.fields.date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for date; states no legal or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field name: date."
+    }
+   ]
+  },
+  "prose-4431507a844e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Оподатковується",
+   "pages": [
+    "data/law/uk-UA.json#ui.taxed"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for the taxable item toggle or column."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-445d3549b979": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Передоплата",
+   "pages": [
+    "data/law/uk-UA.json#ui.deposit_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for prepayment; states no rate, amount, or rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field name: prepayment."
+    }
+   ]
+  },
+  "prose-455e3b05831f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Винятки та приховані дефекти: Уточніть, що розкриття короба, заміна закислих кранів або перепакування стояка оцінюються окремо.",
+   "pages": [
+    "uk-plumbing-estimate#must_show[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on clarifying exclusions and hidden defects in the estimate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to state exclusions in the estimate."
+    }
+   ]
+  },
+  "prose-456518b7e483": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Адреса замовника",
+   "pages": [
+    "data/law/uk-UA.json#ui.fields.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for customer address; states no legal or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field name: customer address."
+    }
+   ]
+  },
+  "prose-46b784bae505": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ставка ПДВ, %",
+   "pages": [
+    "data/law/uk-UA.json#ui.fields.rate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for VAT rate percentage; states no actual rate or rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-477be2e6b3de": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Разом за кошторисом",
+   "pages": [
+    "data/law/uk-UA.json#ui.estimate_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for estimate total; states no amount or rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field name: estimate total."
+    }
+   ]
+  },
+  "prose-478ba872ca0c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Заповніть поле винятків, щоб одразу позначити приховані вузли за плиткою чи перегородками. Якщо після демонтажу з’являться додаткові роботи, підготуйте окремий кошторис на цей обсяг і отримайте згоду замовника до продовження ремонту.",
+   "pages": [
+    "uk-estimate-generator#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on using the exclusions field and handling additional work if found."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on exclusions field and extra work."
+    }
+   ]
+  },
+  "prose-481394cf0edb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Кошторис онлайн",
+   "pages": [
+    "uk-estimate-generator#crumb"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Short page label naming the online estimate tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Navigation label."
+    }
+   ]
+  },
+  "prose-484b42ed04e8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Адреса",
+   "pages": [
+    "data/law/uk-UA.json#ui.fields.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for address; states no legal or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field name: address."
+    }
+   ]
+  },
+  "prose-48deffe79043": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Хто купує матеріали й прилади: Позначте в рядках матеріалів, що привозить майстер, а що надає замовник.",
+   "pages": [
+    "uk-plumbing-estimate#must_show[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on marking who supplies materials and fixtures."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to mark who supplies materials."
+    }
+   ]
+  },
+  "prose-4977a418131d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Назва підприємства або ПІБ ФОП",
+   "pages": [
+    "data/law/uk-UA.json#ui.fields.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for business or sole proprietor name; no legal claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field name: business name."
+    }
+   ]
+  },
+  "prose-49941f1a6d65": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Уже сплачено",
+   "pages": [
+    "data/law/uk-UA.json#ui.paid_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for amount already paid; states no specific amount."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field name: already paid."
+    }
+   ]
+  },
+  "prose-4a02e5c516eb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "deepcopywriting.com",
+   "pages": [
+    "uk-freelancer-invoice#source.prices-uk-UA-freelance-3.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source domain name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source domain name."
+    }
+   ]
+  },
+  "prose-4d7da10c0d18": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Заповніть рахунок на послуги дизайну, письмового перекладу, копірайтингу чи веброзробки та збережіть файл у PDF, Word або Excel без реєстрації. У формі наведено приклад замовлення на дизайн і переклад, а нижче — другий окремий приклад.",
+   "pages": [
+    "uk-freelancer-invoice#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form instructions and description of export options and examples."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes the form and its examples."
+    }
+   ]
+  },
+  "prose-4ecdd20b2c3d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Дійсний до",
+   "pages": [
+    "data/law/uk-UA.json#ui.valid_until"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the valid-until date field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-4f572181a86c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "вул. Шота Руставелі, 25, Київ",
+   "pages": [
+    "uk-freelancer-invoice#form.sample.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional address."
+    }
+   ]
+  },
+  "prose-513470169f69": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Попередній перегляд документа",
+   "pages": [
+    "data/law/uk-UA.json#ui.preview"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form UI label for the document preview section."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for preview."
+    }
+   ]
+  },
+  "prose-51e673127067": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Приклад: Санітарний силіконовий герметик і ущільнювач",
+   "pages": [
+    "uk-plumbing-estimate#line_items.items[7].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item for the form with no factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example heading."
+    }
+   ]
+  },
+  "prose-5279ab6fd5c6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ДПС України: обов’язкові реквізити первинних документів за ст. 9 Закону № 996-XIV",
+   "pages": [
+    "uk-freelancer-invoice#source.law-uk-UA-2.name",
+    "uk-invoice-generator#source.law-uk-UA-2.name",
+    "uk-plumbing-estimate#source.law-uk-UA-2.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title referencing a statute topic without stating a rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title citing a law; states no rule itself."
+    }
+   ]
+  },
+  "prose-52901b0d9a64": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Дизайн рекламного флаєра А5 на дві сторони",
+   "pages": [
+    "uk-freelancer-invoice#form.sample.items[2].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample service description for A5 flyer design."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample service line, fictional."
+    }
+   ]
+  },
+  "prose-53627441319b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Чому це важливо для незалежного виконавця",
+   "pages": [
+    "uk-freelancer-invoice#must_show.why_label"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Table column heading explaining why fields matter for freelancers."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading; no fact stated."
+    }
+   ]
+  },
+  "prose-550e40f00a86": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Складіть кошторис на сантехнічні та ремонтні роботи у гривнях: змішувач, унітаз, бойлер, сифон. Діапазони цін в Україні з джерелом, PDF, Word, Excel.",
+   "pages": [
+    "uk-plumbing-estimate#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page description summarizing template contents and export formats."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction and page description; no actual amounts stated."
+    }
+   ]
+  },
+  "prose-55693b80eac4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Погодьте ціну робіт і матеріалів до виїзду на об’єкт: встановлення змішувача, унітазу, бойлера, сифона або прочищення каналізації. У формі наведено перший навчальний приклад, а нижче — другий окремий розрахунок.",
+   "pages": [
+    "uk-plumbing-estimate#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to agree on prices and description of page examples."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to agree prices before the visit; describes the form."
+    }
+   ]
+  },
+  "prose-5627b066e092": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Роботи погоджено та виконано? Створити рахунок-фактуру",
+   "pages": [
+    "uk-estimate-generator#body[7]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Call-to-action prompt linking to the invoice creation tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Call-to-action link text."
+    }
+   ]
+  },
+  "prose-56971edb35fb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Монтаж та герметизація сифона під умивальником",
+   "pages": [
+    "uk-plumbing-estimate#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo service line item in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, demo line item."
+    }
+   ]
+  },
+  "prose-570cc19f7b31": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Оздоблювальний ремонт кухні: ґрунтування, шпаклювання стін під фарбування та монтаж плінтуса.",
+   "pages": [
+    "uk-estimate-generator#form.sample.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Demo work description typed into the form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, demo scope text."
+    }
+   ]
+  },
+  "prose-5718f5a64694": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Шаблон кошторису на сантехнічні роботи",
+   "pages": [
+    "uk-plumbing-estimate#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading naming the plumbing estimate template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title."
+    }
+   ]
+  },
+  "prose-582d81419560": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Поліщук Ірина Сергіївна",
+   "pages": [
+    "uk-plumbing-estimate#form.sample.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo client name in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional client name."
+    }
+   ]
+  },
+  "prose-58a01eaf88c1": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Чи формує ця сторінка податкову накладну в ЄРПН або чек ПРРО? Дані форми залишаються у вашому браузері й не надсилаються до сторонніх серверів. Перевірте вимоги до оформлення податкових або розрахункових документів для вашого режиму оподаткування.",
+   "pages": [
+    "uk-freelancer-invoice#faq[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Form data stays in the browser; no typed value is sent in any network request."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network",
+     "note": "The privacy fact holds: no form data on the network, so none goes to third parties. The ERPN/PRRO question is not a fact claim."
+    }
+   ],
+   "source_url": "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/038183491b24aeffa19eb5b48fd891b5c0828610/src/static/assets/tool.js",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "5f9a8828f252f92369aea6099dded5b728bdc0272e81badc92a3da5f9fd2afda"
+  },
+  "prose-5b0fbe4785ee": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Винесіть кожну операцію в окремий рядок із чіткою одиницею виміру: квадратний метр, погонний метр, штука або комплект. Відокремлення робіт від витратних матеріалів показує замовнику прозору структуру вартості та спрощує погодження закупівель.",
+   "pages": [
+    "uk-estimate-generator#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Gives formatting instructions and explains why separating labor and materials is useful."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on structuring line items."
+    }
+   ]
+  },
+  "prose-5b619f5239ab": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Встановлення змішувача на умивальник із підключенням гнучкої підводки",
+   "pages": [
+    "uk-plumbing-estimate#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo service line item in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, demo line item."
+    }
+   ]
+  },
+  "prose-5bac7f828071": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "номер",
+   "pages": [
+    "data/law/uk-UA.json#ui.required.no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for number; states no legal or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field name: number."
+    }
+   ]
+  },
+  "prose-5c6c9c25d8d3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ФОП Савченко Олег Іванович",
+   "pages": [
+    "uk-invoice-generator#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo contractor name in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional."
+    }
+   ]
+  },
+  "prose-616dd408df1d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "вул. Антоновича, 88, Київ",
+   "pages": [
+    "uk-plumbing-estimate#form.sample.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo street address in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional address."
+    }
+   ]
+  },
+  "prose-6360f16372fb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Запірні крани, зворотний клапан та анкерні кріплення для бойлера",
+   "pages": [
+    "uk-plumbing-estimate#example.items[2].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample text with no legal or factual rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented demo text."
+    }
+   ]
+  },
+  "prose-637df9f96158": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Примітки та умови",
+   "pages": [
+    "data/law/uk-UA.json#ui.fields.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for the notes and terms section."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-654e165012a9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Найменування",
+   "pages": [
+    "data/law/uk-UA.json#ui.desc"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for item name; states no legal or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field name: item name."
+    }
+   ]
+  },
+  "prose-65e168dac162": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Написання SEO-текстів для шести розділів сайту",
+   "pages": [
+    "uk-freelancer-invoice#example.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample line item for SEO copywriting."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample service line, fictional."
+    }
+   ]
+  },
+  "prose-65f7ae8342bb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Не заповнено",
+   "pages": [
+    "data/law/uk-UA.json#ui.missing"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form placeholder label indicating an unfilled field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label, field state text."
+    }
+   ]
+  },
+  "prose-6a5e6b3f9b92": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Усі значення, введені у форму, залишаються у вашому браузері та не передаються на сервер.",
+   "pages": [
+    "uk-estimate-generator#body[6]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "All entered form values stay in the browser and are never sent to a server."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network",
+     "note": "Source says no form data goes over the network; a gate fails the page if a typed value appears in a request."
+    }
+   ],
+   "source_url": "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/038183491b24aeffa19eb5b48fd891b5c0828610/src/static/assets/tool.js",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "5f9a8828f252f92369aea6099dded5b728bdc0272e81badc92a3da5f9fd2afda"
+  },
+  "prose-6f1c8840c960": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Поширені сантехнічні роботи та діапазони цін із джерела",
+   "pages": [
+    "uk-plumbing-estimate#line_items.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading describing a list of examples and sourced ranges."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading; states no specific amount."
+    }
+   ]
+  },
+  "prose-6f32d62e597a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "проєкт",
+   "pages": [
+    "data/law/uk-UA.json#ui.required.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the project field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-6ff897830959": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Як вчинити, якщо під час демонтажу виявилися приховані пошкодження труб? Зупиніть роботу на цій ділянці, покажіть замовнику виявлений дефект і складіть додатковий кошторис. Продовжуйте монтаж після погодження оновленої суми.",
+   "pages": [
+    "uk-plumbing-estimate#faq[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Practical instructions on handling hidden pipe damage during work."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Procedural instructions for hidden damage; no legal claim."
+    }
+   ]
+  },
+  "prose-717de0963a22": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Дата рахунку",
+   "pages": [
+    "data/law/uk-UA.json#ui.inv_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for the invoice date field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-7216230e398f": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Чи замінює завантажений PDF податкову накладну або фіскальний чек? Усі введені значення залишаються у вашому браузері й не передаються до податкових сервісів. Використовуйте форму для попереднього погодження кошторису та перевірте вимоги щодо звітності для вашої діяльності.",
+   "pages": [
+    "uk-plumbing-estimate#faq[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Entered values remain in the browser with no network transmission to any server or tax service."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network",
+     "note": "The form data is not sent anywhere, so it is not sent to tax services. The other sentences are a question and an instruction."
+    }
+   ],
+   "source_url": "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/038183491b24aeffa19eb5b48fd891b5c0828610/src/static/assets/tool.js",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "5f9a8828f252f92369aea6099dded5b728bdc0272e81badc92a3da5f9fd2afda"
+  },
+  "prose-72f895344713": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ПДВ",
+   "pages": [
+    "data/law/uk-UA.json#ui.taxLine"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the VAT field; states no rate or rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field (VAT)."
+    }
+   ]
+  },
+  "prose-7385cc268634": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Адреса об’єкта, якщо інша",
+   "pages": [
+    "data/law/uk-UA.json#ui.fields.siteAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for an alternate job site address field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-7481d86a92f6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Обов’язково зафіксуйте термін дії розрахунку в днях і розмір стартового завдатку, щоб обидві сторони заздалегідь узгодили період чинності пропозиції.",
+   "pages": [
+    "uk-estimate-generator#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction telling the reader to specify validity days and deposit amount so both parties agree on terms."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to record validity period and deposit."
+    }
+   ]
+  },
+  "prose-75943b0e4257": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ТОВ «Карпатська Кава»",
+   "pages": [
+    "uk-freelancer-invoice#form.sample.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample client name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional company."
+    }
+   ]
+  },
+  "prose-760269950a08": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Податкові ставки та призначення файла",
+   "pages": [
+    "uk-estimate-generator#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading without stating any tax rate or legal rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading; states no rule."
+    }
+   ]
+  },
+  "prose-7636609d9021": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ДПС України: фіскальний чек ПРРО як розрахунковий документ (Закон № 265/95-ВР)",
+   "pages": [
+    "uk-estimate-generator#source.law-uk-UA-4.name",
+    "uk-freelancer-invoice#source.law-uk-UA-4.name",
+    "uk-invoice-generator#source.law-uk-UA-4.name",
+    "uk-plumbing-estimate#source.law-uk-UA-4.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Title of a cited source referencing a law without stating a rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title; states no rule itself."
+    }
+   ]
+  },
+  "prose-768549c6736a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Пеня за прострочення оплати нараховується відповідно до умов письмового договору.",
+   "pages": [
+    "uk-freelancer-invoice#form.sample.lateFee"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample penalty clause; states no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented demo text; states no law or authority requirement."
+    }
+   ]
+  },
+  "prose-773bd6b89240": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "У формі наведено вигаданий приклад. Замініть дані на власні.",
+   "pages": [
+    "data/law/uk-UA.json#ui.sample_hint"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form notice stating sample data is fictional and instructing replacement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label saying the sample is fictional; instruction."
+    }
+   ]
+  },
+  "prose-79666456cb84": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Адреса об’єкта та приміщення: Вкажіть квартиру або будинок і конкретну зону робіт: санвузол, кухня чи технічний вузол.",
+   "pages": [
+    "uk-plumbing-estimate#must_show[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on what address and room details to enter."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on what to enter in the address field."
+    }
+   ]
+  },
+  "prose-79ef00f41116": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Разом до сплати",
+   "pages": [
+    "data/law/uk-UA.json#ui.gross"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for the total amount due."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a total field."
+    }
+   ]
+  },
+  "prose-7a6dd73432c9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Приклад: Кульовий кран 1/2 дюйма на підводку води",
+   "pages": [
+    "uk-plumbing-estimate#line_items.items[6].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item for the form with no factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example heading."
+    }
+   ]
+  },
+  "prose-7c7c70750c4d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Перелік операцій з одиницями виміру: Запишіть окремо демонтаж старого обладнання, монтаж, підключення та перевірку під тиском.",
+   "pages": [
+    "uk-plumbing-estimate#must_show[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on listing work operations separately."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on listing operations separately."
+    }
+   ]
+  },
+  "prose-7dfa8906f026": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "назва компанії або ПІБ",
+   "pages": [
+    "data/law/uk-UA.json#ui.required.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for company name or full name input."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-80067aa6fd84": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Поле рахунку",
+   "pages": [
+    "uk-freelancer-invoice#must_show.field_label"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Table column heading naming invoice fields."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field-name heading only."
+    }
+   ]
+  },
+  "prose-80e9f20cc650": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Адреса об’єкта",
+   "pages": [
+    "data/law/uk-UA.json#ui.service_at"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the site or property address field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-8175f01c1afc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Створіть рахунок або квитанцію на переклад, дизайн чи копірайтинг у гривнях. Права на результат, пеня, діапазони цін в Україні з джерелами, PDF, Word, Excel.",
+   "pages": [
+    "uk-freelancer-invoice#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction and summary of page features without factual claims."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes what the page offers; states no amount or rule."
+    }
+   ]
+  },
+  "prose-827e328653cc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Як показати вже отриману передоплату в рахунку? Введіть отриману суму в поле «Уже сплачено». Форма автоматично відніме аванс від загальної суми та надрукує залишок до сплати.",
+   "pages": [
+    "uk-freelancer-invoice#faq[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "FAQ explaining how the form subtracts prepayment automatically."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Explains how the form handles prepayment."
+    }
+   ]
+  },
+  "prose-84790199ba88": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Права на результат",
+   "pages": [
+    "data/law/uk-UA.json#ui.rights"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the rights-to-deliverables field without stating any legal rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-85ea500a49fd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Натисніть Додати , щоб вставити позицію у форму. Перевірте посилання на джерело в кожному рядку та підставте власну ставку з урахуванням складності завдання, тематики й строків.",
+   "pages": [
+    "uk-freelancer-invoice#line_items.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on adding items and setting custom rates in the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on using the table."
+    }
+   ]
+  },
+  "prose-872630d1e66b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Приклад: Верстка багатосторінкового каталогу",
+   "pages": [
+    "uk-freelancer-invoice#line_items.items[7].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Label introducing an example invoice line item for catalog layout."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line label, no claim."
+    }
+   ]
+  },
+  "prose-878ec3906405": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Для електромонтажу зручно виносити окремо монтаж точок, збирання щитка, перевірку автоматики та закупівлю кабельно-провідникової продукції. Коли замовник бачить кількість розеток, автоматів і витратний комплект окремими рядками, бухгалтерії легше звірити суму з погодженим обсягом і провести платіж без затримок.",
+   "pages": [
+    "uk-invoice-generator#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Practical tip explaining why separating line items is useful."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Suggests itemizing lines and explains why it is useful; no law or amount."
+    }
+   ]
+  },
+  "prose-88195ef62a71": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Номер кошторису",
+   "pages": [
+    "data/law/uk-UA.json#ui.est_no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for estimate number; states no legal or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field name: estimate number."
+    }
+   ]
+  },
+  "prose-88e02ec57eed": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ЗАМОВНИК",
+   "pages": [
+    "data/law/uk-UA.json#ui.prepared_for"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label identifying the client section."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-89843aefeb1c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Типові фріланс-послуги та діапазони цін із джерел",
+   "pages": [
+    "uk-freelancer-invoice#line_items.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading describing the page's table of sourced freelance rates."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading; gives no actual prices."
+    }
+   ]
+  },
+  "prose-899e20c69599": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ФОП Мельник Тарас Васильович",
+   "pages": [
+    "uk-estimate-generator#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional contractor name used as a form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional name."
+    }
+   ]
+  },
+  "prose-8a0cbaeda40c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Виконавець",
+   "pages": [
+    "data/law/uk-UA.json#ui.fieldsets.business"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label identifying the contractor or service provider."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-8c0a05473f33": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ДПС України (ст. 44 ПКУ)",
+   "pages": [
+    "uk-freelancer-invoice#source.law-uk-UA-3.short",
+    "uk-plumbing-estimate#source.law-uk-UA-3.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source name label only; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title citing an article; no rule stated."
+    }
+   ]
+  },
+  "prose-8c3e405a0e4c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Додати",
+   "pages": [
+    "data/law/uk-UA.json#ui.buttons.add_item"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label to add an item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label, button."
+    }
+   ]
+  },
+  "prose-8d085880fafc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Усі позиції",
+   "pages": [
+    "data/law/uk-UA.json#ui.fields.taxOn_all"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form option label meaning all line items."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming an option."
+    }
+   ]
+  },
+  "prose-8fb17f5668ed": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Строк оплати і пеня: Вкажіть граничну дату розрахунку та посилання лише на ту пеню, яка передбачена вашим договором.",
+   "pages": [
+    "uk-freelancer-invoice#must_show[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to enter due date and contract-based penalty reference."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction; refers only to the contract's own penalty."
+    }
+   ]
+  },
+  "prose-909992860e5b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ЄДРПОУ або РНОКПП",
+   "pages": [
+    "data/law/uk-UA.json#ui.fields.bizId"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label naming tax ID codes without stating any legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field name: tax ID."
+    }
+   ]
+  },
+  "prose-98c1eb4ee934": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Word",
+   "pages": [
+    "data/law/uk-UA.json#ui.buttons.docx"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label for Word export."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Format label."
+    }
+   ]
+  },
+  "prose-9994c6b50305": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "РНОКПП 2987654321",
+   "pages": [
+    "uk-invoice-generator#form.sample.bizId"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo tax ID number in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional."
+    }
+   ]
+  },
+  "prose-99a125124408": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Встановлення та підключення накопичувального бойлера на стіну",
+   "pages": [
+    "uk-plumbing-estimate#example.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample text with no legal or factual rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented demo text."
+    }
+   ]
+  },
+  "prose-9c1b7d422904": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "вул. Драгоманова, 14, кв. 53, ванна кімната",
+   "pages": [
+    "uk-plumbing-estimate#form.sample.siteAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo work location in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional work location."
+    }
+   ]
+  },
+  "prose-9cfd3c1fa207": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Проміжний підсумок",
+   "pages": [
+    "data/law/uk-UA.json#ui.net"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the subtotal field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-9ffc86224dcd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Скласти кошторис на ремонт онлайн",
+   "pages": [
+    "uk-estimate-generator#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading describing the online repair estimate creation page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-a008dc30716a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "КОШТОРИС",
+   "pages": [
+    "data/law/uk-UA.json#ui.title_estimate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form heading label for an estimate document."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a document title."
+    }
+   ]
+  },
+  "prose-a14b83e90eca": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Шаблон рахунку для фрілансера в Україні",
+   "pages": [
+    "uk-freelancer-invoice#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading naming the invoice template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading only."
+    }
+   ]
+  },
+  "prose-a1e0682131ce": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Розробка макета двосторонньої візитної картки та підготовка до друку",
+   "pages": [
+    "uk-freelancer-invoice#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample service description for business card design."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample service line, fictional."
+    }
+   ]
+  },
+  "prose-a240e4d2f621": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Рахунок",
+   "pages": [
+    "data/law/uk-UA.json#ui.fieldsets.document_invoice"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for an invoice document."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a document title."
+    }
+   ]
+  },
+  "prose-a28e983dbdd3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Запланована дата початку",
+   "pages": [
+    "data/law/uk-UA.json#ui.fields.start"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for the planned start date field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-a2c30b45d699": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Переказ на рахунок ФОП IBAN UA000000000000000000000000001",
+   "pages": [
+    "uk-freelancer-invoice#form.sample.pay"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample bank payment details."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional IBAN."
+    }
+   ]
+  },
+  "prose-a3751f791bc1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Приклад: Письмовий переклад (1000 знаків)",
+   "pages": [
+    "uk-freelancer-invoice#line_items.items[8].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Sample service description illustrating an invoice line item; states no law, money amount, rate, or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Sample example text for a form: a sample invoice line item, no law or amount stated."
+    }
+   ]
+  },
+  "prose-a3f87b0b05da": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Як структурувати кошторис на ремонт",
+   "pages": [
+    "uk-estimate-generator#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading introducing estimate structuring tips."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-a5018e59baf6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Спосіб оплати та реквізити IBAN",
+   "pages": [
+    "data/law/uk-UA.json#ui.fields.pay"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for payment method and IBAN details; no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field name: payment method and IBAN."
+    }
+   ]
+  },
+  "prose-a5f2633b819e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ФОП Ковальчук Марія Олександрівна",
+   "pages": [
+    "uk-freelancer-invoice#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample contractor name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional name."
+    }
+   ]
+  },
+  "prose-a6553821c299": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Телефон або ел. пошта",
+   "pages": [
+    "data/law/uk-UA.json#ui.fields.bizContact"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for contact phone or email; no external fact."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field name: phone or email."
+    }
+   ]
+  },
+  "prose-a69fd5610fb2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Чи можна додати окремі рядки для перекладу і дизайну в один рахунок? Так. Натисніть «Додати рядок» або скористайтеся кнопкою «Додати» у таблиці нижче й задайте для кожної позиції потрібну одиницю виміру: 1000 знаків, макет, проєкт або годину.",
+   "pages": [
+    "uk-freelancer-invoice#faq[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "FAQ explaining how to add multiple lines and select units."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Explains form feature and how to use it."
+    }
+   ]
+  },
+  "prose-a6e37d6a0ea4": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Усі поля, які ви заповнюєте у цій формі, залишаються у вашому браузері та не надсилаються на сервер.",
+   "pages": [
+    "uk-invoice-generator#body[6]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Filled form fields remain in the browser and no typed values are sent over the network."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network",
+     "note": "All form fields stay in the browser; no form data is sent over the network."
+    }
+   ],
+   "source_url": "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/038183491b24aeffa19eb5b48fd891b5c0828610/src/static/assets/tool.js",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "5f9a8828f252f92369aea6099dded5b728bdc0272e81badc92a3da5f9fd2afda"
+  },
+  "prose-a70be188eaa1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Основні поля заповнено.",
+   "pages": [
+    "data/law/uk-UA.json#ui.complete"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form status label indicating required fields are filled; no external fact."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form status label; states no rule."
+    }
+   ]
+  },
+  "prose-a820c9fec628": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Що вказати в рахунку за електромонтажні та ремонтні роботи",
+   "pages": [
+    "uk-invoice-generator#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading introducing invoice field instructions."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading."
+    }
+   ]
+  },
+  "prose-a942c36b7d61": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "вул. Городоцька, 108, Львів",
+   "pages": [
+    "uk-invoice-generator#form.sample.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo client address in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional."
+    }
+   ]
+  },
+  "prose-aacf3689bcbb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Бондаренко Оксана Петрівна",
+   "pages": [
+    "uk-estimate-generator#form.sample.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional client name used as a form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional client name."
+    }
+   ]
+  },
+  "prose-aaf136865afe": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Скільки коштує копірайтинг в Україні (Deep Copywriting)",
+   "pages": [
+    "uk-freelancer-invoice#source.prices-uk-UA-freelance-3.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title stating no rule or rate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title; states no rule."
+    }
+   ]
+  },
+  "prose-ab1929bc8761": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Конкретний опис результату: Назвіть формати макетів, мовну пару, кількість тисяч знаків або етап проєкту замість загального слова «послуги».",
+   "pages": [
+    "uk-freelancer-invoice#must_show[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on writing specific deliverable descriptions."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on wording the description."
+    }
+   ]
+  },
+  "prose-ab2f999fcdeb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Завантажити PDF",
+   "pages": [
+    "data/law/uk-UA.json#ui.buttons.pdf"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label for downloading PDF; states no legal or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Button label: download PDF."
+    }
+   ]
+  },
+  "prose-ac66f41471a7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Встановлення змішувача на умивальник і монтаж нового сифона з перевіркою герметичності з’єднань.",
+   "pages": [
+    "uk-plumbing-estimate#form.sample.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo scope of work in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, demo scope text."
+    }
+   ]
+  },
+  "prose-ad4b8aacc860": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ДПС України (ПДВ та ЄРПН)",
+   "pages": [
+    "uk-estimate-generator#source.law-uk-UA-1.short",
+    "uk-freelancer-invoice#source.law-uk-UA-1.short",
+    "uk-invoice-generator#source.law-uk-UA-1.short",
+    "uk-plumbing-estimate#source.law-uk-UA-1.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Short title of a cited tax authority source; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title."
+    }
+   ]
+  },
+  "prose-af0df85cfd3e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Пеня за прострочення",
+   "pages": [
+    "data/law/uk-UA.json#ui.late_fee"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for late payment penalty; states no rate or rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field name: late payment penalty."
+    }
+   ]
+  },
+  "prose-b0f5184c7276": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "InvoiceSnap browser export implementation",
+   "pages": [
+    "uk-estimate-generator#source.product-browser-exports.name",
+    "uk-freelancer-invoice#source.product-browser-exports.name",
+    "uk-invoice-generator#source.product-browser-exports.name",
+    "uk-plumbing-estimate#source.product-browser-exports.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source name referencing internal software implementation; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title, states no rule."
+    }
+   ]
+  },
+  "prose-b135d80637fd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Послуги",
+   "pages": [
+    "data/law/uk-UA.json#ui.fieldsets.lines_plain"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for the services category."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a section."
+    }
+   ]
+  },
+  "prose-b20c3d14de6e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Перелік робіт",
+   "pages": [
+    "data/law/uk-UA.json#ui.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for the list of works field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-b33003934c16": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Чітко відокремлюйте виїзд і монтаж від вартості сантехприладів та витратних матеріалів. Це правило однаково корисне для сантехніків, електриків і ремонтних бригад.",
+   "pages": [
+    "uk-plumbing-estimate#must_show.intro"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Practical instruction explaining usefulness of separating labor from materials."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to separate costs; no law or amount stated."
+    }
+   ]
+  },
+  "prose-b499831b319b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Скласти кошторис на ремонт онлайн — PDF, Word, Excel",
+   "pages": [
+    "uk-estimate-generator#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title describing the online repair estimate tool and export formats."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title describing the tool."
+    }
+   ]
+  },
+  "prose-b4cc5bc19711": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Разом",
+   "pages": [
+    "data/law/uk-UA.json#ui.total_small"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the total amount field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-b4e00f8b8af8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Чітко опишіть результат, який отримав клієнт, обсяг у знаках, макетах або годинах, уже внесену передоплату та момент передання прав на готові файли.",
+   "pages": [
+    "uk-freelancer-invoice#must_show.intro"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on what details to include on the invoice."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on what to describe."
+    }
+   ]
+  },
+  "prose-b80f7c361b2c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Комплект ущільнювачів, фум-стрічка та гнучкі шланги підводки",
+   "pages": [
+    "uk-plumbing-estimate#form.sample.items[2].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo materials line item in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, demo line item."
+    }
+   ]
+  },
+  "prose-b80faab5982b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Питання щодо складання кошторису сантехніка",
+   "pages": [
+    "uk-plumbing-estimate#faq_heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "FAQ section heading describing the page content."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "FAQ heading."
+    }
+   ]
+  },
+  "prose-b817b700998f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Не входить до кошторису",
+   "pages": [
+    "data/law/uk-UA.json#ui.fields.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for exclusions from estimate; states no external fact."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field name: not included in estimate."
+    }
+   ]
+  },
+  "prose-b97e869a7813": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Аванс і залишок до сплати: Впишіть уже отриману передоплату у відповідне поле, щоб у підсумку відображалася точна сума залишку.",
+   "pages": [
+    "uk-freelancer-invoice#must_show[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction explaining how the prepayment field calculates remaining balance."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on using the prepayment field."
+    }
+   ]
+  },
+  "prose-ba46fbc93bd0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Строк оплати",
+   "pages": [
+    "data/law/uk-UA.json#ui.due_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for payment due date; states no specific deadline or rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field name: payment term."
+    }
+   ]
+  },
+  "prose-bccefe3e0e70": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Розцінки на сантехнічні роботи в Україні (Rabotniki.UA)",
+   "pages": [
+    "uk-plumbing-estimate#source.prices-uk-UA.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title; states no rule."
+    }
+   ]
+  },
+  "prose-be75d0ad07c7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Підготуйте кошторис на ремонт у гривнях прямо у браузері та завантажте PDF, Word або Excel.",
+   "pages": [
+    "uk-estimate-generator#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction describing how to prepare an estimate in the browser and download PDF, Word, or Excel."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes what the tool does; no rule stated."
+    }
+   ]
+  },
+  "prose-c06465e05310": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Майнові права на фінальні макети та готовий переклад переходять замовнику після повної оплати; робочі вихідні файли передаються за окремою домовленістю.",
+   "pages": [
+    "uk-freelancer-invoice#form.sample.rights"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample rights clause; states no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, demo contract wording, not a stated law."
+    }
+   ]
+  },
+  "prose-c08ea2742b08": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Строк дії пропозиції та передоплата: Задайте кількість днів актуальності розрахунку та відсоток авансу, якщо потрібна закупівля комплектуючих.",
+   "pages": [
+    "uk-plumbing-estimate#must_show[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on setting validity period and advance payment percentage."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to set validity period and prepayment."
+    }
+   ]
+  },
+  "prose-c1d01c720fd0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ціни на графічний і поліграфічний дизайн (General Graphics, Україна)",
+   "pages": [
+    "uk-freelancer-invoice#source.prices-uk-UA-freelance.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title stating no rule or rate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title; states no rule."
+    }
+   ]
+  },
+  "prose-c215bf8c2fb4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ДПС України: ставки ПДВ за ст. 193 ПКУ та податкова накладна в ЄРПН за ст. 201 ПКУ",
+   "pages": [
+    "uk-estimate-generator#source.law-uk-UA-1.name",
+    "uk-freelancer-invoice#source.law-uk-UA-1.name",
+    "uk-invoice-generator#source.law-uk-UA-1.name",
+    "uk-plumbing-estimate#source.law-uk-UA-1.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Title of a cited tax authority source; names articles without stating a rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title; states no rule itself."
+    }
+   ]
+  },
+  "prose-c2c3badceb24": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Розпишіть етапи ремонту, розділіть роботи та матеріали, задайте строк дії пропозиції та збережіть кошторис у гривнях перед виходом на об’єкт.",
+   "pages": [
+    "uk-estimate-generator#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on how to fill out and save the estimate form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on using the form."
+    }
+   ]
+  },
+  "prose-c6275bd1940e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Rabotniki.UA",
+   "pages": [
+    "uk-plumbing-estimate#source.prices-uk-UA.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source name stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source name."
+    }
+   ]
+  },
+  "prose-c6fce0ea419c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Монтаж автоматичного вимикача в розподільному щитку",
+   "pages": [
+    "uk-invoice-generator#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo line item in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional."
+    }
+   ]
+  },
+  "prose-ca4b2b857c20": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Видалити рядок",
+   "pages": [
+    "data/law/uk-UA.json#ui.remove"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "UI button label to delete a line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for a button."
+    }
+   ]
+  },
+  "prose-cae993d5019a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Строк дії (днів)",
+   "pages": [
+    "data/law/uk-UA.json#ui.fields.validDays"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for the validity period in days field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-cb79b8570afc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Пункт кошторису",
+   "pages": [
+    "uk-plumbing-estimate#must_show.field_label"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Table header naming the estimate item column."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Table column heading."
+    }
+   ]
+  },
+  "prose-cba431b0e6d3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Проєкт або договір",
+   "pages": [
+    "data/law/uk-UA.json#ui.fields.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for project or contract; states no external fact."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-cce9fba2f97b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Додано",
+   "pages": [
+    "data/law/uk-UA.json#ui.added"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label indicating an item was added."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-ccf039cd6ef8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Зазначте повні назви виконавця і замовника, код ЄДРПОУ або РНОКПП, банківський IBAN для переказу, дату завершення етапу та докладний перелік робіт. Якщо клієнт уже вніс частину оплати, заповніть рядок «Уже сплачено», щоб форма одразу вирахувала решту до перерахування.",
+   "pages": [
+    "uk-invoice-generator#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on filling form fields and how the form calculates balance."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on which fields to fill in."
+    }
+   ]
+  },
+  "prose-cf0ed40eccfd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ДПС України (Закон № 996-XIV, ст. 9)",
+   "pages": [
+    "uk-freelancer-invoice#source.law-uk-UA-2.short",
+    "uk-invoice-generator#source.law-uk-UA-2.short",
+    "uk-plumbing-estimate#source.law-uk-UA-2.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source name and statute reference without stating a rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title; states no rule."
+    }
+   ]
+  },
+  "prose-cf5804923d07": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "РНОКПП 3012345678",
+   "pages": [
+    "uk-estimate-generator#form.sample.bizId"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional taxpayer ID number entered as a form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional tax ID."
+    }
+   ]
+  },
+  "prose-d00ef759f5f1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Натисніть Додати , щоб перенести рядок у форму. Відкрийте джерело в рядку, перевірте умови й підставте власний тариф з урахуванням міста, доступу до комунікацій і матеріалів.",
+   "pages": [
+    "uk-plumbing-estimate#line_items.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions for using the form button and entering custom rates."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on using the Add button and checking the source."
+    }
+   ]
+  },
+  "prose-d08b75a289ca": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "принаймні один рядок",
+   "pages": [
+    "data/law/uk-UA.json#ui.required.items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form validation prompt requiring at least one line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label, validation hint; no law stated."
+    }
+   ]
+  },
+  "prose-d23e2dc1f9b2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Строк оплати (днів)",
+   "pages": [
+    "data/law/uk-UA.json#ui.fields.dueDays"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for payment term in days; states no specific deadline."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field name: payment term in days."
+    }
+   ]
+  },
+  "prose-d2cafc7770ed": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Кабель ВВГнг-П 3×2,5 та монтажні підрозетники",
+   "pages": [
+    "uk-invoice-generator#form.sample.items[2].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo materials line item in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional."
+    }
+   ]
+  },
+  "prose-d44b8579a3ff": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Передоплата, %",
+   "pages": [
+    "data/law/uk-UA.json#ui.fields.depositPct"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for prepayment percentage; states no specific rate or rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field name: prepayment percent."
+    }
+   ]
+  },
+  "prose-d58d5885b2df": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Створити рахунок-фактуру онлайн у гривнях — PDF, Word, Excel",
+   "pages": [
+    "uk-invoice-generator#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title describing the online invoice tool and export formats."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title describing the tool."
+    }
+   ]
+  },
+  "prose-d9349688180d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Права на використання: Зафіксуйте, які файли передаються клієнту та після якої події переходять майнові права.",
+   "pages": [
+    "uk-freelancer-invoice#must_show[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to specify transferred files and rights handover trigger."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to record rights transfer terms."
+    }
+   ]
+  },
+  "prose-d9f23c96220f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Письмовий переклад каталогу продукції з української на англійську",
+   "pages": [
+    "uk-freelancer-invoice#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample service description for written catalog translation."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample service line, fictional."
+    }
+   ]
+  },
+  "prose-da81242317fb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Додати рядок",
+   "pages": [
+    "data/law/uk-UA.json#ui.buttons.add"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label to add a row."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label, button."
+    }
+   ]
+  },
+  "prose-dc66bc809abb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Податок (ПДВ)",
+   "pages": [
+    "data/law/uk-UA.json#ui.fieldsets.tax"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for the tax (VAT) field without stating any rate or rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-dd09e869667f": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Українське бухгалтерське законодавство (ст. 9 Закону № 996-XIV) дозволяє складати первинну документацію на папері або в електронному вигляді, якщо вона фіксує дату й назву документа, сторони, зміст та одиницю господарської операції, відповідальних працівників і підпис чи інший ідентифікатор.",
+   "pages": [
+    "uk-invoice-generator#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "первинні документи можуть бути складені у паперовій або в електронній формі та повинні мати такі обов’язкові реквізити:",
+     "note": "Source confirms paper/electronic form and mandatory requisites under Art. 9 of Law 996-XIV (summarizing entity name and responsible persons)."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "первинні документи можуть бути складені у паперовій або в електронній формі та повинні мати такі обов’язкові реквізити",
+     "note": "Source lists date, name, entity, content and unit, responsible persons, signature or other identification."
+    }
+   ],
+   "source_url": "https://od.tax.gov.ua/media-ark/news-ark/1009403.html",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "026a2b43d540af47dfe4e0d92e360852b179a8669ef42067c823aaf1f6978162"
+  },
+  "prose-de2bc306f1b8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Порожній PDF",
+   "pages": [
+    "data/law/uk-UA.json#ui.buttons.blank"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label for a blank PDF."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label, button."
+    }
+   ]
+  },
+  "prose-de6abc776748": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Замовник (ПІБ або компанія)",
+   "pages": [
+    "data/law/uk-UA.json#ui.fields.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for customer name or company; no external fact."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field name: customer."
+    }
+   ]
+  },
+  "prose-dedd08a09b65": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ФОП Кравченко Віталій Миколайович",
+   "pages": [
+    "uk-plumbing-estimate#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo contractor name in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional name."
+    }
+   ]
+  },
+  "prose-e0fa2bc88f1e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Вкажіть ставку ПДВ, лише якщо ви є платником ПДВ і виділяєте податок окремо. Перевірте вашу систему оподаткування перед надсиланням.",
+   "pages": [
+    "data/law/uk-UA.json#ui.tax_hint"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form instruction on when to fill the VAT field and check tax status."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on when to enter VAT rate; states no law or rate."
+    }
+   ]
+  },
+  "prose-e19c879d22ba": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Кількість",
+   "pages": [
+    "data/law/uk-UA.json#ui.qty"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the quantity field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-e24db440c54f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Другий навчальний приклад: обкладинка каталогу та SEO-тексти",
+   "pages": [
+    "uk-freelancer-invoice#example.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading introducing a second sample invoice example."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading for a teaching example."
+    }
+   ]
+  },
+  "prose-e2892900ee21": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Спосіб оплати",
+   "pages": [
+    "data/law/uk-UA.json#ui.pay_by"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the payment method field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-e4e14159a560": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "вул. Стрийська, 95, Львів",
+   "pages": [
+    "uk-freelancer-invoice#form.sample.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample client address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional address."
+    }
+   ]
+  },
+  "prose-e69f9d77db2a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Погоджено (ПІБ і підпис): ______________________ Дата: ____________",
+   "pages": [
+    "data/law/uk-UA.json#ui.accept_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for approval signature and date fields."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for signature line."
+    }
+   ]
+  },
+  "prose-e79e680efeaf": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ґрунтування і шпаклювання стін кухні під фарбування",
+   "pages": [
+    "uk-estimate-generator#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Demo labor line item entered as a form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, demo line item."
+    }
+   ]
+  },
+  "prose-e8252b426bf0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ДПС України: оновлена редакція п. 44.3 ст. 44 ПКУ щодо строків зберігання документів",
+   "pages": [
+    "uk-freelancer-invoice#source.law-uk-UA-3.name",
+    "uk-plumbing-estimate#source.law-uk-UA-3.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title referencing a Tax Code topic without stating a rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only; states no rule itself."
+    }
+   ]
+  },
+  "prose-e8b22cf27b58": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "gg.zp.ua",
+   "pages": [
+    "uk-freelancer-invoice#source.prices-uk-UA-freelance.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source domain name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source domain name."
+    }
+   ]
+  },
+  "prose-e8dc96c212f1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Вигадані суми для демонстрації розрахунку іншого типового замовлення.",
+   "pages": [
+    "uk-plumbing-estimate#example.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes demo amounts shown on the page as fictional."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "States the amounts are fictional demo values."
+    }
+   ]
+  },
+  "prose-eb2e143f9478": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Вимоги до первинних документів, зберігання та податків в Україні",
+   "pages": [
+    "uk-freelancer-invoice#rules.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading naming the topic without stating any rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading naming a topic; states no specific rule."
+    }
+   ]
+  },
+  "prose-eb420d3f1040": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "РНОКПП 3245678901",
+   "pages": [
+    "uk-freelancer-invoice#form.sample.bizId"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample tax ID."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional tax ID."
+    }
+   ]
+  },
+  "prose-ec180b5b6d21": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "вул. Саксаганського, 44, Київ",
+   "pages": [
+    "uk-estimate-generator#form.sample.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional address entered as a form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional address."
+    }
+   ]
+  },
+  "prose-ec390a43ee01": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Шаблон кошторису на сантехнічні роботи у гривнях",
+   "pages": [
+    "uk-plumbing-estimate#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title describing the plumbing estimate template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title."
+    }
+   ]
+  },
+  "prose-f0e37456039b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Приклад: Додатковий раунд правок за макетом",
+   "pages": [
+    "uk-freelancer-invoice#line_items.items[6].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Label introducing an example invoice line item for extra revisions."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line label, no claim."
+    }
+   ]
+  },
+  "prose-f3c840bcaae1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Дата кошторису",
+   "pages": [
+    "data/law/uk-UA.json#ui.est_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for estimate date; states no legal or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field name: estimate date."
+    }
+   ]
+  },
+  "prose-f69d273cf3c6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Умови",
+   "pages": [
+    "data/law/uk-UA.json#ui.fieldsets.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for the terms field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-f73d86013a32": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ПДВ, первинні документи, зберігання та РРО після виконання робіт",
+   "pages": [
+    "uk-plumbing-estimate#rules.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading naming tax and document topics without stating rules."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading naming topics; no rule stated."
+    }
+   ]
+  },
+  "prose-f7ffeb1965dd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Дизайн обкладинки друкованого каталогу з підготовкою до друку",
+   "pages": [
+    "uk-freelancer-invoice#example.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample line item for catalog cover design."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample service line, fictional."
+    }
+   ]
+  },
+  "prose-f819a7f294c0": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Ставки ПДВ за Податковим кодексом України становлять 20% (основна ставка за пп. «а» п. 193.1 ст. 193), а також 7%, 14% і нульову для окремих операцій. Податкова накладна за ст. 201 ПКУ складається в електронній формі з накладенням електронного підпису та реєструється в Єдиному реєстрі податкових накладних (ЄРПН).",
+   "pages": [
+    "uk-estimate-generator#body[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "нульова ставка та 7 і 14 відсотків, оподатковуються за ставкою, зазначеною у підпункті «а» пункту 193.1 статті 193 розділу V ПКУ, яка є основною. Податок на додану вартість становить 20 відсотків",
+     "note": "Confirms 20% main rate (193.1(a)), 7%, 14%, 0%, and art. 201 electronic signed tax invoices registered in ЄРПН."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Податок на додану вартість становить 20 відсотків, 7 і 14 відсотків бази оподаткування податком на додану вартість та додається до ціни товарів / послуг.",
+     "note": "20% main rate (пп. «а» п. 193.1), 7%, 14%, zero rate, and electronic signed invoice registered in ЄРПН all stated."
+    }
+   ],
+   "source_url": "https://lv.tax.gov.ua/media-ark/news-ark/print-818613.html",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "65f0c53933fd759118235545e4400c77dc7a30dfee11192905f385bb19347fbf"
+  },
+  "prose-f85a6002e7dc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Рахунок фрілансера",
+   "pages": [
+    "uk-freelancer-invoice#crumb"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Invoice document heading."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form heading."
+    }
+   ]
+  },
+  "prose-f9bc74e98c71": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Матеріали та витрати",
+   "pages": [
+    "data/law/uk-UA.json#ui.parts_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for the materials and expenses section."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-faba1e00af8e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Excel",
+   "pages": [
+    "data/law/uk-UA.json#ui.buttons.xlsx"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button or export label; states no legal or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Format label."
+    }
+   ]
+  },
+  "prose-fabc41f573c0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Сума",
+   "pages": [
+    "data/law/uk-UA.json#ui.amount"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the amount field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-fb58e29570ee": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Аванс 1 500 грн отримано 22.11.2026. Оплата залишку за реквізитами IBAN.",
+   "pages": [
+    "uk-freelancer-invoice#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample payment note with demo amount and date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample with fictional amount and date."
+    }
+   ]
+  },
+  "prose-fbf73e6f8690": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ПЛАТНИК",
+   "pages": [
+    "data/law/uk-UA.json#ui.bill_to"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the payer field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-fc1a0aac3602": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Другий навчальний приклад: заміна арматури бачка та встановлення бойлера",
+   "pages": [
+    "uk-plumbing-estimate#example.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading introducing a teaching example on the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading of a training example."
+    }
+   ]
+  },
+  "prose-fdadba649431": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ДПС України (РРО / ПРРО)",
+   "pages": [
+    "uk-estimate-generator#source.law-uk-UA-4.short",
+    "uk-freelancer-invoice#source.law-uk-UA-4.short",
+    "uk-invoice-generator#source.law-uk-UA-4.short",
+    "uk-plumbing-estimate#source.law-uk-UA-4.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Short title of a cited tax authority source; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title."
+    }
+   ]
+  },
+  "prose-fe4ab8822103": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Нараховувати податок на",
+   "pages": [
+    "data/law/uk-UA.json#ui.fields.taxOn"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for choosing what items tax applies to, stating no tax rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-ff07e9003bb1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "У PDF не вдалося відобразити символи: {chars}. Для цього тексту завантажте Word або Excel.",
+   "pages": [
+    "data/law/uk-UA.json#ui.pdf_lost"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "UI message explaining PDF character limitation and advising Word or Excel export."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form message about PDF rendering; instruction, no law or rate."
+    }
+   ]
+  },
+  "prose-ff4715afaa7e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "вул. Драгоманова, 14, кв. 53, Київ",
+   "pages": [
+    "uk-plumbing-estimate#form.sample.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo client address in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional address."
+    }
+   ]
+  },
+  "range-018a550bda95": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Встановлення змішувача для ванни, умивальника, біде або душу: UAH 450-UAH 1200 per шт. (column: грн за роботу · Україна · ПДВ джерелом не зазначено)",
+   "pages": [
+    "uk-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Установка змішувача для ванни, умивальника, біде, душа Всього пропозицій: 106 Діапазон цін: 450 - 1200 грн/шт.",
+     "note": "Range 450-1200 UAH per unit for faucet installation matches source."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Установка змішувача для ванни, умивальника, біде, душа\nВсього пропозицій: 106 Діапазон цін: 450 - 1200 грн/шт.",
+     "note": "Range 450-1200 грн/шт matches."
+    }
+   ],
+   "source_url": "https://www.rabotniki.ua/uk/santehnicheskie-raboty",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "8dc85c7c5bb5077762f2d70fcba0601c8fffe1041f05c44425ee59561f55edfa"
+  },
+  "range-2737e25a0d98": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Базовий пост для Instagram/Facebook (інформаційний або розважальний): UAH 150-UAH 200 per пост (column: грн за одиницю послуги · Україна · ПДВ джерелом не зазначено)",
+   "pages": [
+    "uk-freelancer-invoice#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Базовий пост для Instagram/Facebook Простий інформаційний або розважальний пост 150–200 грн за пост",
+     "note": "Table lists UAH 150-200 per post for a basic informational or entertainment Instagram/Facebook post in Ukraine."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Базовий пост для Instagram/Facebook\tПростий інформаційний або розважальний пост\t150–200 грн за пост",
+     "note": "Table gives 150–200 грн per post for a basic Instagram/Facebook post."
+    }
+   ],
+   "source_url": "https://ua.deepcopywriting.com/skilky-koshtuye-kopirajtyng-2025-cina-poslugy-napysannya-tekstiv/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "b795a8cad91bb16e33dabaa2dad80ab8bdabfa529b47ee28d97679937aa4c42c"
+  },
+  "range-29e2b15e495b": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Дизайн флаєра або листівки (1–2 сторони): UAH 700-UAH 3500 per макет (column: грн за одиницю послуги · Україна · ПДВ джерелом не зазначено)",
+   "pages": [
+    "uk-freelancer-invoice#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Флаер (листівка) 700 – 3500 ₴ Дизайн 1стор або 2 стор. макета для друку:",
+     "note": "Matches 700–3500 UAH range for 1–2 sided flyer or postcard print layout in Ukraine; VAT unspecified."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Флаер (листівка)\n700 – 3500 ₴",
+     "note": "Flyer design listed at 700–3500 ₴."
+    }
+   ],
+   "source_url": "https://gg.zp.ua/pricing/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "a92dd02627af27f39b50aaa32082a00b764e52d377f79297aa3a5591159b9534"
+  },
+  "range-2b1e69b0a79f": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Сценарій для відео або Reels: UAH 400-UAH 1500 (column: грн за одиницю послуги · Україна · ПДВ джерелом не зазначено)",
+   "pages": [
+    "uk-freelancer-invoice#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Сценарій для відео або Reels Залежить від хронометражу та складності. Короткий Reel чи промо відео 400–1500 грн",
+     "note": "Table lists UAH 400-1500 for a video or Reels script; prose notes promo scripts start from 1500 UAH."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Сценарій для відео або Reels\tЗалежить від хронометражу та складності. Короткий Reel чи промо відео\t400–1500 грн",
+     "note": "Table gives 400–1500 грн for a video or Reels script."
+    }
+   ],
+   "source_url": "https://ua.deepcopywriting.com/skilky-koshtuye-kopirajtyng-2025-cina-poslugy-napysannya-tekstiv/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "b795a8cad91bb16e33dabaa2dad80ab8bdabfa529b47ee28d97679937aa4c42c"
+  },
+  "range-3858c7abfa48": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Дизайн обкладинки видання: UAH 1500-UAH 4800 per проєкт (column: грн за одиницю послуги · Україна · ПДВ джерелом не зазначено)",
+   "pages": [
+    "uk-freelancer-invoice#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Обкладинка 1500 – 4800 ₴ Обкладинка, суперобкладинка, палітурка, футляр, паковання — дизайн і оформлення від простих рішень до індивідуальних проєктів",
+     "note": "Matches 1500–4800 UAH range for publication cover design project in Ukraine; VAT unspecified."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Обкладинка\n1500 – 4800 ₴",
+     "note": "Cover design listed at 1500–4800 ₴."
+    }
+   ],
+   "source_url": "https://gg.zp.ua/pricing/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "a92dd02627af27f39b50aaa32082a00b764e52d377f79297aa3a5591159b9534"
+  },
+  "range-4c5a7bf7f18f": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Встановлення і підключення бойлера: UAH 1400-UAH 3200 per шт. (column: грн за роботу · Україна · ПДВ джерелом не зазначено)",
+   "pages": [
+    "uk-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Установка і підключення бойлера сантехніком Всього пропозицій: 107 Діапазон цін: 1400 - 3200 грн/шт.",
+     "note": "Range 1400-3200 UAH per unit for boiler installation and connection matches source."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Установка і підключення бойлера сантехніком\nВсього пропозицій: 107 Діапазон цін: 1400 - 3200 грн/шт.",
+     "note": "Range 1400-3200 грн/шт matches."
+    }
+   ],
+   "source_url": "https://www.rabotniki.ua/uk/santehnicheskie-raboty",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "8dc85c7c5bb5077762f2d70fcba0601c8fffe1041f05c44425ee59561f55edfa"
+  },
+  "range-632bfa7ee2f4": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Заміна арматури в бачку унітазу: UAH 360-UAH 1000 per шт. (column: грн за роботу · Україна · ПДВ джерелом не зазначено)",
+   "pages": [
+    "uk-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Заміна арматури в бачку унітазу Всього пропозицій: 90 Діапазон цін: 360 - 1000 грн/шт.",
+     "note": "Range 360-1000 UAH per unit for toilet cistern fittings replacement matches source."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Заміна арматури в бачку унітазу\nВсього пропозицій: 90 Діапазон цін: 360 - 1000 грн/шт.",
+     "note": "Range 360-1000 грн/шт matches."
+    }
+   ],
+   "source_url": "https://www.rabotniki.ua/uk/santehnicheskie-raboty",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "8dc85c7c5bb5077762f2d70fcba0601c8fffe1041f05c44425ee59561f55edfa"
+  },
+  "range-7b0d9c2c45a9": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Встановлення унітазу або біде: UAH 950-UAH 2500 per шт. (column: грн за роботу · Україна · ПДВ джерелом не зазначено)",
+   "pages": [
+    "uk-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Установка унітазу або біде сантехніком Всього пропозицій: 109 Діапазон цін: 950 - 2500 грн/шт.",
+     "note": "Range 950-2500 UAH per unit for toilet or bidet installation matches source."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Установка унітазу або біде сантехніком\nВсього пропозицій: 109 Діапазон цін: 950 - 2500 грн/шт.",
+     "note": "Range 950-2500 грн/шт matches."
+    }
+   ],
+   "source_url": "https://www.rabotniki.ua/uk/santehnicheskie-raboty",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "8dc85c7c5bb5077762f2d70fcba0601c8fffe1041f05c44425ee59561f55edfa"
+  },
+  "range-a38a32f592a5": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Механічне прочищення каналізації: UAH 200-UAH 400 per м.пог. (column: грн за роботу · Україна · ПДВ джерелом не зазначено)",
+   "pages": [
+    "uk-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Механічна прочищення каналізації Всього пропозицій: 43 Діапазон цін: 200 - 400 грн/м.пог.",
+     "note": "Range 200-400 UAH per linear meter for mechanical sewer cleaning matches source."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Механічна прочищення каналізації\nВсього пропозицій: 43 Діапазон цін: 200 - 400 грн/м.пог.",
+     "note": "Range 200-400 грн/м.пог. matches."
+    }
+   ],
+   "source_url": "https://www.rabotniki.ua/uk/santehnicheskie-raboty",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "8dc85c7c5bb5077762f2d70fcba0601c8fffe1041f05c44425ee59561f55edfa"
+  },
+  "range-a9c1331a6439": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Дизайн візитної картки (1–2 сторони, підготовка до друку): UAH 400-UAH 2500 per макет (column: грн за одиницю послуги · Україна · ПДВ джерелом не зазначено)",
+   "pages": [
+    "uk-freelancer-invoice#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Візитна картка 400 – 2500 ₴ Розробка дизайну 1 стор./2 стор.",
+     "note": "Matches 400–2500 UAH range for 1–2 sided business card design with prepress in Ukraine; VAT unspecified."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Візитна картка\n400 – 2500 ₴",
+     "note": "Business card design listed at 400–2500 ₴."
+    }
+   ],
+   "source_url": "https://gg.zp.ua/pricing/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "a92dd02627af27f39b50aaa32082a00b764e52d377f79297aa3a5591159b9534"
+  },
+  "range-adc002a1108a": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Встановлення сифона: UAH 300-UAH 700 per шт. (column: грн за роботу · Україна · ПДВ джерелом не зазначено)",
+   "pages": [
+    "uk-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Установка сифона Всього пропозицій: 102 Діапазон цін: 300 - 700 грн/шт.",
+     "note": "Range 300-700 UAH per unit for siphon installation matches source."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Установка сифона\nВсього пропозицій: 102 Діапазон цін: 300 - 700 грн/шт.",
+     "note": "Range 300-700 грн/шт matches."
+    }
+   ],
+   "source_url": "https://www.rabotniki.ua/uk/santehnicheskie-raboty",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "8dc85c7c5bb5077762f2d70fcba0601c8fffe1041f05c44425ee59561f55edfa"
+  },
+  "range-c94c7fe42129": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "SEO-копірайтинг фрілансера (1000 знаків без пробілів): UAH 70-UAH 350 per 1000 знаків (column: грн за одиницю послуги · Україна · ПДВ джерелом не зазначено)",
+   "pages": [
+    "uk-freelancer-invoice#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Діапазон для більш досвідчених SEO орієнтованих фрілансерів коливається в межах від 70 до 350 грн за 1000 знаків без пробілів.",
+     "note": "Matches 70–350 UAH per 1000 chars without spaces for SEO freelancers in Ukraine; VAT is unmentioned."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Діапазон для більш досвідчених SEO орієнтованих фрілансерів коливається в межах від 70 до 350 грн за 1000 знаків без пробілів.",
+     "note": "Source gives the SEO freelancer range 70–350 грн per 1000 characters without spaces. VAT not mentioned, as the statement says."
+    }
+   ],
+   "source_url": "https://ua.deepcopywriting.com/skilky-koshtuye-kopirajtyng-2025-cina-poslugy-napysannya-tekstiv/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "b795a8cad91bb16e33dabaa2dad80ab8bdabfa529b47ee28d97679937aa4c42c"
+  },
+  "rule-1b285eb36189": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Реквізити первинного документа для бухобліку. Частина друга статті 9 Закону № 996-XIV вимагає зазначати у первинних документах назву форми, дату складання, найменування суб’єкта господарювання, зміст, обсяг та одиницю виміру операції, посади і прізвища відповідальних осіб та особистий підпис або інші дані для ідентифікації.",
+   "pages": [
+    "uk-plumbing-estimate#rules[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "назву документа (форми); дату складання; назву суб’єкта господарювання, від імені якого складено документ; зміст та обсяг господарської операції, одиницю виміру господарської операції;",
+     "note": "Source confirms Art. 9(2) of Law 996-XIV lists all stated mandatory requisites for primary accounting documents."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "особистий підпис або інші дані, що дають змогу ідентифікувати особу, яка брала участь у здійсненні господарської операції",
+     "note": "All listed requisites match the source list under part two of Article 9."
+    }
+   ],
+   "source_url": "https://od.tax.gov.ua/media-ark/news-ark/1009403.html",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "026a2b43d540af47dfe4e0d92e360852b179a8669ef42067c823aaf1f6978162"
+  },
+  "rule-3113f12be4f6": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Строк зберігання облікових документів. Пункт 44.3 статті 44 ПКУ встановлює зберігання документів не менше 1825 днів (5 років) для осіб, визначених п. 133.1, пп. 133.2.2 та п. 133.4 ст. 133 ПКУ, і юридичних осіб, які обрали спрощену систему оподаткування, не менше 1095 днів (3 років) для інших категорій документів та не менше 2555 днів (7 років) для документів за статтями 39 і 39-2 ПКУ.",
+   "pages": [
+    "uk-freelancer-invoice#rules[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "але не менше: - 2555 днів (7 років)- для документів та інформації, необхідних для здійснення податкового контролю відповідно до статей 39 і 39 2 ПКУ; - 1825 днів (5 років)",
+     "note": "Matches Art. 44.3 ПКУ minimum retention periods of 1825, 1095, and 2555 days and listed taxpayer groups."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "1825 днів (5 років) - для первинних документів, регістрів бухгалтерського обліку, фінансової звітності, інших документів, пов'язаних з обчисленням і сплатою податків і зборів",
+     "note": "5y for 133.1, 133.2.2, 133.4 persons and simplified-system entities; 3y for other; 7y for arts. 39 and 39-2. All match."
+    }
+   ],
+   "source_url": "https://vin.tax.gov.ua/media-ark/news-ark/773718.html",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "e7aca8d42629fba4c7eac0c04c6f68a7dba0d24b867b2a150f1b2f65658118c6"
+  },
+  "rule-7a560a4f7b05": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Ставка ПДВ та податкова накладна в ЄРПН. За підпунктом «а» пункту 193.1 статті 193 ПКУ основна ставка ПДВ становить 20 відсотків (також застосовуються ставки 7 і 14 відсотків та нульова ставка); за статтею 201 ПКУ платник ПДВ складає податкову накладну в електронній формі з електронним підписом і реєструє її в ЄРПН.",
+   "pages": [
+    "uk-plumbing-estimate#rules[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "нульова ставка та 7 і 14 відсотків, оподатковуються за ставкою, зазначеною у підпункті «а» пункту 193.1 статті 193 розділу V ПКУ, яка є основною. Податок на додану вартість становить 20 відсотків",
+     "note": "Confirms 20% main rate (Art. 193.1(a)), 7%/14%/0% rates, and Art. 201 electronic ЄРПН invoice with e-signature."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Податок на додану вартість становить 20 відсотків, 7 і 14 відсотків бази оподаткування податком на додану вартість",
+     "note": "Source supports 20% main rate, 7%, 14%, zero rate, and electronic invoice with signature registered in ERPN."
+    }
+   ],
+   "source_url": "https://lv.tax.gov.ua/media-ark/news-ark/print-818613.html",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "65f0c53933fd759118235545e4400c77dc7a30dfee11192905f385bb19347fbf"
+  },
+  "rule-8575fa139544": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Строки зберігання документів за ст. 44 ПКУ. Згідно з пунктом 44.3 статті 44 ПКУ первинні та облікові документи зберігаються не менше 1825 днів (5 років) для осіб, визначених п. 133.1, пп. 133.2.2 та п. 133.4 ст. 133 ПКУ, а також юридичних осіб на спрощеній системі оподаткування, не менше 1095 днів (3 років) для інших документів і не менше 2555 днів (7 років) для документів контролю за статтями 39 і 39-2 ПКУ.",
+   "pages": [
+    "uk-plumbing-estimate#rules[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "але не менше: - 2555 днів (7 років)- для документів та інформації, необхідних для здійснення податкового контролю відповідно до статей 39 і 39 2 ПКУ; - 1825 днів (5 років)",
+     "note": "Confirmed by Art. 44.3 ПКУ: 1825, 1095, and 2555 days for the specified primary, other, and Art. 39/39-2 documents."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "2555 днів (7 років)- для документів та інформації, необхідних для здійснення податкового контролю відповідно до статей 39 і 39 2 ПКУ",
+     "note": "All three periods and categories match the source."
+    }
+   ],
+   "source_url": "https://vin.tax.gov.ua/media-ark/news-ark/773718.html",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "e7aca8d42629fba4c7eac0c04c6f68a7dba0d24b867b2a150f1b2f65658118c6"
+  },
+  "rule-9736294150d0": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Фіскальний чек через РРО або ПРРО. Якщо розрахунки підпадають під вимоги Закону № 265/95-ВР, розрахунковий документ створюється зареєстрованим РРО або ПРРО у паперовій чи електронній формі, причому електронний чек ПРРО має однакову юридичну силу з чеком класичного РРО.",
+   "pages": [
+    "uk-freelancer-invoice#rules[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Розрахунковий документ сформований та виданий ПРРО має таку саму юридичну силу, як і розрахунковий документ класичного РРО.",
+     "note": "Matches Law No. 265/95-VR paper/electronic RRO/PRRO settlement document definition and equal legal force."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Розрахунковий документ сформований та виданий ПРРО має таку саму юридичну силу, як і розрахунковий документ класичного РРО.",
+     "note": "Source covers registered RRO/PRRO, paper or electronic form, and equal legal force of PRRO documents."
+    }
+   ],
+   "source_url": "https://kh.tax.gov.ua/media-ark/news-ark/771143.html",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "68cdaa2fc08603cee53f90ba19588732342eb39b8a0710e7d126393b20d3f5e3"
+  },
+  "rule-97b3b477e5ae": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Розрахунковий документ РРО / ПРРО. За статтею 2 Закону України № 265/95-ВР розрахунковий документ (касовий або товарний чек тощо), що підтверджує надання послуг чи продаж товарів, створюється зареєстрованим РРО або ПРРО у паперовій чи електронній формі; документ ПРРО має таку саму юридичну силу, як і чек класичного РРО.",
+   "pages": [
+    "uk-plumbing-estimate#rules[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "створений в паперовій та/або електронній формі (електронний розрахунковий документ) у випадках, передбачених цим Законом, зареєстрованим у встановленому порядку",
+     "note": "Source cites Art. 2 of Law No. 265/95-VR, examples, paper/electronic form, and equal PRRO legal force."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Розрахунковий документ сформований та виданий ПРРО має таку саму юридичну силу, як і розрахунковий документ класичного РРО.",
+     "note": "Art. 2 definition matches: cash/commodity receipt, paper or electronic, registered RRO or PRRO; equal legal force."
+    }
+   ],
+   "source_url": "https://kh.tax.gov.ua/media-ark/news-ark/771143.html",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "68cdaa2fc08603cee53f90ba19588732342eb39b8a0710e7d126393b20d3f5e3"
+  },
+  "rule-c8dac2b20ad0": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Оформлення первинного документа на послуги за Законом № 996-XIV. За частиною другою статті 9 Закону № 996-XIV первинний документ у паперовій чи електронній формі містить назву, дату, найменування підприємства, зміст і обсяг операції, одиницю виміру, посади, прізвища та підпис; для послуг за письмовим договором відсутність реквізитів зі сторони замовника допускається, крім операцій за рахунок публічних коштів, оренди державного або комунального майна, договорів будівельного підряду, проектно-вишукувальних робіт, пожертви, благодійної чи гуманітарної допомоги.",
+   "pages": [
+    "uk-freelancer-invoice#rules[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "відсутність передбачених абзацами шостим і сьомим частини другої ст. 9 Закону № 996 реквізитів із сторони замовника послуг (робіт) або наймача (орендаря) не є порушенням",
+     "note": "Source confirms Art. 9(2) Law 996-XIV mandatory requisites, written-contract service waiver for customer details, and every listed exception."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "договорів будівельного підряду, проектно-вишукувальних робіт; договорів про пожертву, благодійну або гуманітарну допомогу.",
+     "note": "Required details, written-contract relief for the customer side, and all listed exceptions match the source."
+    }
+   ],
+   "source_url": "https://od.tax.gov.ua/media-ark/news-ark/1009403.html",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "026a2b43d540af47dfe4e0d92e360852b179a8669ef42067c823aaf1f6978162"
+  },
+  "rule-f6fa08fa1125": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Оподаткування ПДВ і реєстрація податкових накладних. Основна ставка ПДВ становить 20 відсотків згідно з підпунктом «а» пункту 193.1 статті 193 ПКУ; якщо виконавець зареєстрований платником ПДВ, стаття 201 ПКУ зобов’язує його оформити електронну податкову накладну з електронним підписом та зареєструвати її в ЄРПН.",
+   "pages": [
+    "uk-freelancer-invoice#rules[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "оподатковуються за ставкою, зазначеною у підпункті «а» пункту 193.1 статті 193 розділу V ПКУ, яка є основною. Податок на додану вартість становить 20 відсотків",
+     "note": "Confirms 20% main rate under Art. 193.1(a) and Art. 201 electronic tax invoice with e-signature registered in ЄРПН."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "платник податку зобов’язаний скласти податкову накладну в електронній формі з використанням кваліфікованого електронного підпису",
+     "note": "Source confirms 20% under 193.1(a), electronic tax invoice with e-signature, registration in ERPN."
+    }
+   ],
+   "source_url": "https://lv.tax.gov.ua/media-ark/news-ark/print-818613.html",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "65f0c53933fd759118235545e4400c77dc7a30dfee11192905f385bb19347fbf"
+  }
+ }
+}
