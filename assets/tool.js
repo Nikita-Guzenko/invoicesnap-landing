@@ -2,20 +2,18 @@
    No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.
    Country facts come from a law record (data/law/<locale>.json) in the page config, never from this file: tax modes,
    labels, notes, currency, decimals, date order, paper size, text direction. tests/fixtures holds German, Arabic, Japanese and Korean records.
-   PDF fonts (5 Dec 2026, NIK-865; 6 Dec 2026, NIK-866): text that base Helvetica + WinAnsi (Latin-1) can show stays Helvetica,
-   and the page loads no font. Other letters use FONTS below: Noto Sans JP/KR/SC/TC/LatinExt/Arabic/Hebrew subsets built by
+   PDF fonts (5 Dec 2026, NIK-865; 6 Dec 2026, NIK-866, NIK-867): text that base Helvetica + WinAnsi (Latin-1) can show stays Helvetica,
+   and the page loads no font. Other letters use FONTS below: Noto Sans JP/KR/SC/TC/LatinExt/Arabic/Hebrew/LGC/Deva/Thai subsets built by
    fonts/build_fonts.py into /assets/fonts/ (SIL OFL, OFL.txt). A font is fetched only when the PDF text holds a letter WinAnsi
    cannot show, and only an entry whose `may` range matches it: at the download click, or after the first edit. Order: the page
-   law locale, then the script (Hangul -> KR, kana -> JP, Arabic -> Arabic, Hebrew -> Hebrew, Latin-Ext -> LatinExt), then the
-   reader's browser language for Han, then SC. Each font goes into the PDF as Type0/CIDFontType2, Identity-H, CIDToGIDMap
+   law locale, then the script, then the reader's browser language for Han, then LGC (non-CJK) / SC. Each font goes into the PDF as Type0/CIDFontType2, Identity-H, CIDToGIDMap
    Identity, with /W widths and a ToUnicode CMap (pdftotext gets the native text), cut to the glyphs used (glyf/loca rewrite).
    Arabic letters are contextually shaped into Presentation Forms-B (including Lam-Alef ligatures U+FEF5..U+FEFC mapped as
    single-codepoint ToUnicode entries so pdftotext keeps logical letter order) and RTL lines (Arabic/Hebrew, plus L.dir==='rtl' layout mirroring) are reordered into visual order per
-   line after logical wrapping. Bold in an embedded font = fill + stroke (2 Tr): one weight per script. If a fetch or a parse
-   fails, or the fetch takes over 12 s (FONT_MS), the PDF falls back to Helvetica with "?" and the pdf_lost warning names the
-   letters; the download never breaks. Add a script (Wave 4: Devanagari, Thai, Greek, Cyrillic, Vietnamese): add a set in
-   fonts/build_fonts.py and an entry here ({id, file, lang, own, may}). Devanagari/Thai mark placement needs a shaping step
-   before an entry can claim them. gate_browser.py blocks pages that lose letters. */
+   line after logical wrapping. Devanagari (hi) and Thai (th) lazy-load vendored HarfBuzz WASM (/assets/fonts/hb.wasm, MIT, LICENSE-harfbuzzjs.txt)
+   for GSUB/GPOS shaping with /Span /ActualText for exact Unicode extraction; non-shaped pages never fetch hb.wasm.
+   Bold in an embedded font = fill + stroke (2 Tr): one weight per script. If a fetch or a parse fails, or the fetch takes over
+   12 s (FONT_MS), the PDF falls back cleanly and the pdf_lost warning names the letters; the download never breaks. gate_browser.py blocks pages that lose letters. */
 (function(){
 'use strict';
 var C=JSON.parse(document.getElementById('tool-cfg').textContent),L=C.law,U=L.ui,TAX=L.tax;
@@ -44,10 +42,10 @@ function cents(n){return Math.round(+(n*UNIT).toPrecision(12))/UNIT}
    With one mark: the country's decimal mark is decimal; the other mark is thousands only in groups of 3 digits, so "1,5" stays 1.5. */
 /* Anything else ("1/2", "5-10", "1.2.3", "approx. 100") is not guessed: it counts as 0 and the form says to check it (review, 9 Nov 2026). */
 function normDigits(v){return String(v==null?'':v).replace(/[\u0660-\u0669]/g,function(c){return String(c.charCodeAt(0)-0x0660)}).replace(/\u066B/g,'.').replace(/\u066C/g,',').replace(/\u066A/g,'%')}
-var NUM_OK=/^[\p{Sc}]?\s*-?(\d{1,3}([.,]\d{3})+([.,]\d+)?|\d+([.,]\d+)?|[.,]\d+)\s*(%|\p{Sc}|\p{L}{1,8}\.?)?$/u;
+var NUM_OK=/^[\p{Sc}]?\s*-?(\d{1,3}([.,]\d{3})+([.,]\d+)?|\d{1,2}(,\d{2})+,\d{3}(\.\d+)?|\d+([.,]\d+)?|[.,]\d+)\s*(%|\p{Sc}|\p{L}{1,8}\.?)?$/u;
 function numOk(v){return NUM_OK.test(normDigits(v).trim())}
 function parseNum(v){if(!numOk(v))return 0;var s=normDigits(v).replace(/[^\d.,-]/g,'');var dot=s.lastIndexOf('.'),com=s.lastIndexOf(','),dec,lawDec=normDigits(L.fmt.decimal);
- if(dot>=0&&com>=0)dec=dot>com?'.':',';else if(dot<0&&com<0)dec='';else{var one=dot>=0?'.':',';dec=one===lawDec||!new RegExp('^-?\\d{1,3}(\\'+one+'\\d{3})+$').test(s)?one:''}
+ if(dot>=0&&com>=0)dec=dot>com?'.':',';else if(dot<0&&com<0)dec='';else{var one=dot>=0?'.':',';dec=(one===lawDec&&s.indexOf(one)===s.lastIndexOf(one))||!(new RegExp('^-?\\d{1,3}(\\'+one+'\\d{3})+$').test(s)||(one===','&&/^-?\d{1,2}(,\d{2})+,\d{3}$/.test(s)))?one:''}
  var parts=dec?[s.slice(0,s.lastIndexOf(dec)),s.slice(s.lastIndexOf(dec)+1)]:[s,''];return +(parts[0].replace(/[.,]/g,'')+'.'+parts[1])||0}
 /* A percent in a totals line uses the law's decimal mark: "14,975%" in fr-CA. tool_pages.py pct() prints the same (NIK-865, 5 Dec 2026). */
 function pct(v){return String(parseNum(v)).replace('.',L.fmt.decimal)}
@@ -120,42 +118,77 @@ var W=[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,5
 var PDFMAP={0x20AC:0x80,0x2013:0x96,0x2014:0x97,0x2022:0x95,0x201E:0x84,0x201C:0x93,0x201D:0x94,0x2018:0x91,0x2019:0x92,0x2026:0x85,0x2122:0x99,0x0160:0x8A,0x0161:0x9A,0x0152:0x8C,0x0153:0x9C,0x017D:0x8E,0x017E:0x9E,0x0178:0x9F};
 /* Font registry (header): lang = page law locale or browser language; own = letters only this script uses; may = what the file can hold,
    used before it is loaded (afterwards its real cmap decides). Order matters for lang: zh-TW must meet TC before SC. */
-var PUNCT=' -⁯₠-⃏℀-⅏←-⇿①-⓿■-◿　-〿＀-￯';
+var PUNCT=' -⁯€₩₫℀-⅏←-⇿①-⓿■-◿　-〿＀-￯';
+var LPUNCT='\u2000-\u206F\u20A0-\u20CF\u2116\u2122';
 var FONTS=[
  {id:'JP',file:'NotoSansJP-PDF.ttf',lang:/^ja/i,own:/[぀-ヿㇰ-ㇿｦ-ﾟ]/,may:new RegExp('[぀-ヿㇰ-ㇿ一-鿿'+PUNCT+']')},
  {id:'KR',file:'NotoSansKR-PDF.ttf',lang:/^ko/i,own:/[ᄀ-ᇿ㄰-㆏가-힣]/,may:new RegExp('[㄰-㆏가-힣'+PUNCT+']')},
  {id:'TC',file:'NotoSansTC-PDF.ttf',lang:/^zh-(TW|HK|MO|Hant)/i,own:null,may:new RegExp('[一-鿿'+PUNCT+']')},
  {id:'SC',file:'NotoSansSC-PDF.ttf',lang:/^zh/i,own:null,may:new RegExp('[一-鿿'+PUNCT+']')},
- {id:'LatinExt',file:'NotoSansLatinExt-PDF.ttf',lang:/^(pl|tr|cs|hu|ro|hr|sk|vi)/i,own:/[\u0100-\u024F\u1E00-\u1EFF\u20BA]/,may:new RegExp('[\u0100-\u024F\u1E00-\u1EFF\u20BA\u2212'+PUNCT+']')},
- {id:'Arabic',file:'NotoSansArabic-PDF.ttf',lang:/^ar/i,own:/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFC]/,may:new RegExp('[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFC'+PUNCT+']')},
- {id:'Hebrew',file:'NotoSansHebrew-PDF.ttf',lang:/^he/i,own:/[\u0590-\u05FF\uFB1D-\uFB4F\u20AA]/,may:new RegExp('[\u0590-\u05FF\uFB1D-\uFB4F\u20AA'+PUNCT+']')}];
+ {id:'LatinExt',file:'NotoSansLatinExt-PDF.ttf',lang:/^(pl|tr|cs|hu|ro|sv|nb|da|fi)/i,own:/[\u0100-\u024F\u1E00-\u1EFF\u20BA]/,may:new RegExp('[\\u0100-\\u024F\\u1E00-\\u1EFF\\u20BA\\u2212'+LPUNCT+']')},
+ {id:'LGC',file:'NotoSansLGC-PDF.ttf',lang:/^(vi|el|ru|uk|sk|hr|ca)/i,own:/[\u0370-\u03FF\u0400-\u052F\u1F00-\u1FFF\u20AB\u20B4\u20BD\u2116]/,may:new RegExp('[\\u0100-\\u024F\\u0370-\\u03FF\\u0400-\\u052F\\u1E00-\\u1FFF'+LPUNCT+']')},
+ {id:'Arabic',file:'NotoSansArabic-PDF.ttf',lang:/^ar/i,own:/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFC]/,may:/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFC]/},
+ {id:'Hebrew',file:'NotoSansHebrew-PDF.ttf',lang:/^he/i,own:/[\u0590-\u05FF\uFB1D-\uFB4F\u20AA]/,may:/[\u0590-\u05FF\uFB1D-\uFB4F\u20AA]/},
+ {id:'DEVA',file:'NotoSansDeva-PDF.ttf',lang:/^hi/i,own:/[\u0900-\u097F\uA8E0-\uA8FF]/,may:/[\u0900-\u097F\uA8E0-\uA8FF\u20B9]/,shape:true,script:'Deva'},
+ {id:'THAI',file:'NotoSansThai-PDF.ttf',lang:/^th/i,own:/[\u0E00-\u0E7F]/,may:/[\u0E00-\u0E7F]/,shape:true,script:'Thai'}];
 var FONT_DIR='/assets/fonts/',PF=[];/* PF: the fonts of the PDF being written, in priority order; empty = Helvetica only. */
-function clean(s){return String(s==null?'':s).replace(/[\u00A0\u202F\u2009]/g,' ').replace(/[\u200E\u200F\u061C]/g,'').normalize('NFC')}
+function clean(s){return String(s==null?'':s).replace(/[\u00A0\u202F\u2009]/g,' ').replace(/[\u200E\u200F\u061C]/g,'').replace(/\u2212/g,'-').normalize('NFC')}
 function winAnsi(cp){return cp<=255||PDFMAP[cp]!==undefined}
 function needs(txt){var o={};Array.from(clean(txt)).forEach(function(ch){if(!winAnsi(ch.codePointAt(0))&&!/\s/.test(ch))o[ch]=1});return Object.keys(o)}
 function rank(need){var out=[],langs=[L.locale].concat(navigator.languages||[navigator.language||'']);function add(f){if(f&&out.indexOf(f)<0)out.push(f)}
  function byLang(l){return FONTS.filter(function(f){return f.lang.test(l)})[0]}
- add(byLang(L.locale));FONTS.forEach(function(f){if(f.own&&need.some(function(ch){return f.own.test(ch)}))add(f)});langs.forEach(function(l){add(byLang(l))});add(FONTS.filter(function(f){return f.id==='SC'})[0]);FONTS.forEach(add);return out}
+ add(byLang(L.locale));FONTS.forEach(function(f){if(f.own&&need.some(function(ch){return f.own.test(ch)}))add(f)});langs.forEach(function(l){add(byLang(l))});
+ if(!need.some(function(ch){return /[぀-ヿㇰ-ㇿ一-鿿ᄀ-ᇿ㄰-㆏가-힣ｦ-ﾟ]/.test(ch)}))add(FONTS.filter(function(f){return f.id==='LGC'})[0]);
+ add(FONTS.filter(function(f){return f.id==='SC'})[0]);FONTS.forEach(add);return out}
+/* Minimal HarfBuzz WASM bridge (MIT harfbuzzjs hb.wasm). Lazy-loaded only when a shape:true font (DEVA, THAI) is needed. */
+var FONT_MS=12000,hbP=null,hbState='',hb=null;
+function hbInit(buf){var mem,ex;
+ function grow(sz){var b=mem.buffer.byteLength,p=Math.ceil((sz-b)/65536);if(p>0){try{mem.grow(p)}catch(e){return 0}}return 1}
+ var imp={env:{_abort_js:function(){throw new Error('hb abort')},_emscripten_runtime_keepalive_clear:function(){},_setitimer_js:function(){return 0},emscripten_resize_heap:function(sz){return grow(sz>>>0)}},
+  wasi_snapshot_preview1:{proc_exit:function(c){throw new Error('hb exit '+c)}}};
+ return WebAssembly.instantiate(buf,imp).then(function(res){ex=res.instance.exports;mem=ex.memory;if(ex.__wasm_call_ctors)ex.__wasm_call_ctors();
+  return {
+   mkFont:function(ab){var u8=new Uint8Array(ab),ptr=ex.malloc(u8.length);if(!ptr)throw new Error('hb oom');new Uint8Array(mem.buffer).set(u8,ptr);
+    var blob=ex.hb_blob_create(ptr,u8.length,1,0,0),face=ex.hb_face_create(blob,0),font=ex.hb_font_create(face);
+    return {font:font,face:face,blob:blob,ptr:ptr}},
+   shape:function(hf,text,script){if(!text)return [];var b=ex.hb_buffer_create(),u16=0,sp=0,i;
+    try{u16=ex.malloc(text.length*2);if(!u16)throw new Error('hb oom');
+     var h16=new Uint16Array(mem.buffer,u16,text.length);for(i=0;i<text.length;i++)h16[i]=text.charCodeAt(i);
+     ex.hb_buffer_add_utf16(b,u16,text.length,0,text.length);ex.free(u16);u16=0;ex.hb_buffer_set_direction(b,4);
+     if(script){sp=ex.malloc(5);if(sp){var s8=new Uint8Array(mem.buffer,sp,5);for(i=0;i<4;i++)s8[i]=script.charCodeAt(i);s8[4]=0;ex.hb_buffer_set_script(b,ex.hb_script_from_string(sp,4));ex.free(sp);sp=0}}
+     else ex.hb_buffer_guess_segment_properties(b);
+     ex.hb_shape(hf.font,b,0,0);
+     var n=ex.hb_buffer_get_length(b),ip=ex.hb_buffer_get_glyph_infos(b,0),pp=ex.hb_buffer_get_glyph_positions(b,0),
+      inf=new Uint32Array(mem.buffer,ip,n*5),pos=new Int32Array(mem.buffer,pp,n*5),out=[];
+     for(i=0;i<n;i++)out.push({g:inf[i*5],cl:inf[i*5+2],ax:pos[i*5],ay:pos[i*5+1],dx:pos[i*5+2],dy:pos[i*5+3]});
+     return out}
+    finally{if(u16)ex.free(u16);if(sp)ex.free(sp);ex.hb_buffer_destroy(b)}}}})}
+function loadHb(ms){if(hbState==='failed')return Promise.reject(new Error('hb failed'));
+ if(!hbP){hbState='loading';var ac=typeof AbortController==='function'?new AbortController():null,tm=ac?setTimeout(function(){ac.abort()},ms||FONT_MS):0;
+  hbP=fetch(FONT_DIR+'hb.wasm',ac?{signal:ac.signal}:{}).then(function(r){if(!r.ok)throw new Error('hb '+r.status);return r.arrayBuffer()})
+   .then(function(b){clearTimeout(tm);return hbInit(b)}).then(function(h){hb=h;hbState='ok';return h})
+   .catch(function(e){clearTimeout(tm);hb=null;hbState='failed';throw e})}return hbP}
 /* Review round 1 (5 Dec 2026): one .catch() after the parse, so a 200 answer that is not a font (an HTML page, a cut file) also
    marks the font failed: then lost() names the letters. A fetch that stalls is aborted after FONT_MS, so the download never hangs.
    A failed font stays failed for this page view. */
-var FONT_MS=12000;
-function load(f,ms){if(f.state==='failed')return Promise.reject(new Error('font failed'));
+function load(f,ms){if(f.state==='failed'||(f.shape&&hbState==='failed')){f.state='failed';return Promise.reject(new Error('font failed'))}
  if(!f.p){f.state='loading';var ac=typeof AbortController==='function'?new AbortController():null,tm=ac?setTimeout(function(){ac.abort()},ms||FONT_MS):0;
-  f.p=fetch(FONT_DIR+f.file,ac?{signal:ac.signal}:{}).then(function(r){if(!r.ok)throw new Error('font '+r.status);return r.arrayBuffer()})
-   .then(function(b){clearTimeout(tm);f.font=ttf(b);f.state='ok';return f.font}).catch(function(e){clearTimeout(tm);f.font=null;f.state='failed';throw e})}return f.p}
+  var got=fetch(FONT_DIR+f.file,ac?{signal:ac.signal}:{}).then(function(r){if(!r.ok)throw new Error('font '+r.status);return r.arrayBuffer()});
+  f.p=(f.shape?Promise.all([got,loadHb(ms)]):got.then(function(b){return [b,null]}))
+   .then(function(pair){clearTimeout(tm);var F=ttf(pair[0]);if(f.shape){F.hbFont=pair[1].mkFont(pair[0]);F.script=f.script}f.font=F;f.state='ok';return F})
+   .catch(function(e){clearTimeout(tm);f.font=null;f.state='failed';throw e})}return f.p}
 /* Loads, in rank order, each font that can hold a letter that the fonts loaded so far lack. A failed font is skipped, never fatal.
    One deadline (FONT_MS) covers all fonts of one call: a stalled network must not cost 12 s for each of JP, KR, TC and SC (review round 1). */
 function fontsFor(need){var end=Date.now()+FONT_MS;return rank(need).reduce(function(p,f){return p.then(function(got){var left=need.filter(function(ch){var cp=ch.codePointAt(0);return !got.some(function(F){return F.map.has(cp)})});
   if(!left.some(function(ch){return f.may.test(ch)}))return got;
   if(Date.now()>=end-200){if(!f.state)f.state='skipped';return got}/* out of time: its letters count as lost now; an edit tries it again */
-  return load(f,end-Date.now()).then(function(F){return got.concat([F])},function(){return got})})},Promise.resolve([]))}
+  return load(f,end-Date.now()).then(function(F){return left.some(function(ch){return F.map.has(ch.codePointAt(0))})?got.concat([F]):got},function(){return got})})},Promise.resolve([]))}
 function covered(ch){var cp=ch.codePointAt(0);return FONTS.some(function(f){return f.font?f.font.map.has(cp):f.state!=='failed'&&f.state!=='skipped'&&f.may.test(ch)})}
 function untried(need){return need.some(function(ch){var cp=ch.codePointAt(0);return !FONTS.some(function(f){return f.font&&f.font.map.has(cp)})&&FONTS.some(function(f){return (!f.state||f.state==='skipped')&&f.may.test(ch)})})}
 /* The TrueType tables that the PDF needs; cmap 4 and 12 give code point -> glyph. */
 function ttf(buf){var v=new DataView(buf),n=v.getUint16(4),T={},i,s,cp;for(i=0;i<n;i++){var o=12+i*16;T[String.fromCharCode(v.getUint8(o),v.getUint8(o+1),v.getUint8(o+2),v.getUint8(o+3))]={o:v.getUint32(o+8),l:v.getUint32(o+12)}}
  ['head','hhea','hmtx','loca','glyf','maxp','cmap'].forEach(function(t){if(!T[t])throw new Error('font lacks '+t)});
- var h=T.head.o,upm=v.getUint16(h+18),longLoca=v.getInt16(h+50),ng=v.getUint16(T.maxp.o+4),nh=v.getUint16(T.hhea.o+34),adv=new Uint16Array(ng),loca=new Uint32Array(ng+1),map=new Map();
+ var h=T.head.o,upm=v.getUint16(h+18),longLoca=v.getInt16(h+50),ng=v.getUint16(T.maxp.o+4),nh=v.getUint16(T.hhea.o+34),adv=new Uint16Array(ng),loca=new Uint32Array(ng+1),map=new Map(),rev=new Map();
  for(i=0;i<ng;i++)adv[i]=v.getUint16(T.hmtx.o+4*Math.min(i,nh-1));
  for(i=0;i<=ng;i++)loca[i]=longLoca?v.getUint32(T.loca.o+4*i):v.getUint16(T.loca.o+2*i)*2;
  var c=T.cmap.o,best=0,fmt=0;for(i=0;i<v.getUint16(c+2);i++){var pid=v.getUint16(c+4+i*8),eid=v.getUint16(c+6+i*8),at=c+v.getUint32(c+8+i*8),f=v.getUint16(at);
@@ -163,10 +196,10 @@ function ttf(buf){var v=new DataView(buf),n=v.getUint16(4),T={},i,s,cp;for(i=0;i
  if(!fmt)throw new Error('font has no Unicode cmap');
  if(fmt===4){var seg=v.getUint16(best+6)/2,ends=best+14,starts=ends+seg*2+2,deltas=starts+seg*2,ros=deltas+seg*2;
   for(s=0;s<seg;s++){var e=v.getUint16(ends+2*s),st=v.getUint16(starts+2*s),dl=v.getInt16(deltas+2*s),ro=v.getUint16(ros+2*s);if(st===0xFFFF)continue;
-   for(cp=st;cp<=e;cp++){var g=ro?v.getUint16(ros+2*s+ro+2*(cp-st)):cp;if(g)g=(g+dl)&0xFFFF;if(g&&!map.has(cp))map.set(cp,g)}}}
- else for(s=0;s<v.getUint32(best+12);s++){var q=best+16+s*12,sc=v.getUint32(q),ec=v.getUint32(q+4),sg=v.getUint32(q+8);for(cp=sc;cp<=ec;cp++)map.set(cp,sg+cp-sc)}
+   for(cp=st;cp<=e;cp++){var g=ro?v.getUint16(ros+2*s+ro+2*(cp-st)):cp;if(g)g=(g+dl)&0xFFFF;if(g&&!map.has(cp)){map.set(cp,g);if(!rev.has(g))rev.set(g,cp)}}}}
+ else for(s=0;s<v.getUint32(best+12);s++){var q=best+16+s*12,sc=v.getUint32(q),ec=v.getUint32(q+4),sg=v.getUint32(q+8);for(cp=sc;cp<=ec;cp++){var g=sg+cp-sc;map.set(cp,g);if(!rev.has(g))rev.set(g,cp)}}
  var os=T['OS/2']?T['OS/2'].o:0,asc=v.getInt16(T.hhea.o+4),cap=os&&v.getUint16(os)>=2?v.getInt16(os+88):Math.round(asc*0.7);
- return {buf:buf,v:v,T:T,upm:upm,ng:ng,adv:adv,loca:loca,map:map,bbox:[v.getInt16(h+36),v.getInt16(h+38),v.getInt16(h+40),v.getInt16(h+42)],asc:asc,desc:v.getInt16(T.hhea.o+6),cap:cap}}
+ return {buf:buf,v:v,T:T,upm:upm,ng:ng,adv:adv,loca:loca,map:map,rev:rev,bbox:[v.getInt16(h+36),v.getInt16(h+38),v.getInt16(h+40),v.getInt16(h+42)],asc:asc,desc:v.getInt16(T.hhea.o+6),cap:cap}}
 /* Arabic contextual shaping + UAX #9 bidi visual reordering for PDF lines (NIK-866, 2026-12-06). */
 var AR={
  0x0621:[0xFE80],0x0622:[0xFE81,0xFE82],0x0623:[0xFE83,0xFE84],0x0624:[0xFE85,0xFE86],0x0625:[0xFE87,0xFE88],
@@ -221,16 +254,35 @@ function bidi(items,baseRtl){if(!baseRtl&&!items.some(function(it){return rtlCha
 /* Face of one code point: the first loaded font that has it, else Helvetica for WinAnsi, else "?" in the first font. */
 function faceOf(cp){for(var i=0;i<PF.length;i++)if(PF[i].map.has(cp))return i+1;return winAnsi(cp)||!PF.length?0:1}
 function gidOf(F,cp){return F.map.get(cp)||F.map.get(63)||0}
-function tw(s,sz,b){var w=0;shape(s).forEach(function(it){var cp=it.cp,f=faceOf(cp);if(f){var F=PF[f-1],c=F.map.has(cp)?cp:it.src.codePointAt(0);w+=F.adv[gidOf(F,c)]*1000/F.upm*(b?1.02:1)}
+function hex4(n){return ('000'+n.toString(16)).slice(-4)}
+function u16hex(s){var o='FEFF',i;for(i=0;i<s.length;i++)o+=hex4(s.charCodeAt(i));return o}
+function hasHb(){return PF.some(function(F){return !!F.hbFont})}
+function splitRuns(items){var out=[];items.forEach(function(it){var cp=it.cp,r=out[out.length-1],f;
+  if((cp===0x200C||cp===0x200D)&&r&&r.f&&PF[r.f-1].hbFont&&PF[r.f-1].map.has(cp))f=r.f;else f=faceOf(cp);
+  if(r&&r.f===f){r.t+=it.src;r.it.push(it)}else out.push({f:f,t:it.src,it:[it]})});return out}
+function safeText(F,t){var o='';Array.from(t).forEach(function(ch){o+=F.map.has(ch.codePointAt(0))?ch:'?'});return o}
+function shapeRun(F,t){if(!F.sc)F.sc=new Map();var g=F.sc.get(t);if(!g){g=hb.shape(F.hbFont,t,F.script);F.sc.set(t,g)}return g}
+function runW(r,sz,b){var w=0;if(!r.f){r.it.forEach(function(it){var c=it.src.normalize('NFD').charCodeAt(0);w+=((c>=32&&c<=126)?W[c-32]:556)*(b?1.06:1)});return w*sz/1000}
+ var F=PF[r.f-1];if(F.hbFont){shapeRun(F,safeText(F,r.t)).forEach(function(gl){w+=gl.ax*1000/F.upm*(b?1.02:1)});return w*sz/1000}
+ r.it.forEach(function(it){var c=F.map.has(it.cp)?it.cp:it.src.codePointAt(0);w+=F.adv[gidOf(F,c)]*1000/F.upm*(b?1.02:1)});return w*sz/1000}
+function tw(s,sz,b){var w=0;if(hasHb()){splitRuns(shape(s)).forEach(function(r){w+=runW(r,sz,b)});return w}
+ shape(s).forEach(function(it){var cp=it.cp,f=faceOf(cp);if(f){var F=PF[f-1],c=F.map.has(cp)?cp:it.src.codePointAt(0);w+=F.adv[gidOf(F,c)]*1000/F.upm*(b?1.02:1)}
   else{var c2=it.src.normalize('NFD').charCodeAt(0);w+=((c2>=32&&c2<=126)?W[c2-32]:556)*(b?1.06:1)}});return w*sz/1000}
 function pe(s){var o='';Array.from(s).forEach(function(ch){var c=ch.codePointAt(0);if(PDFMAP[c]!==undefined)c=PDFMAP[c];else if(c>255)c=0x3F;ch=String.fromCharCode(c);if(ch==='('||ch===')'||ch==='\\')o+='\\'+ch;else o+=ch});return o}
 /* Runs of one face. An embedded font is written as 4-hex-digit glyph ids, and each glyph remembers its base Unicode string for ToUnicode. */
 function runs(s){var out=[];bidi(shape(s),L.dir==='rtl').forEach(function(it){var cp=it.cp,f=faceOf(cp),r=out[out.length-1],piece=it.src;
-  if(f){var F=PF[f-1],c=F.map.has(cp)?cp:it.src.codePointAt(0),g=gidOf(F,c);F.used[g]=F.used[g]||(F.map.has(c)?it.src:'?');piece=('000'+g.toString(16)).slice(-4)}
+  if(f){var F=PF[f-1],c=F.map.has(cp)?cp:it.src.codePointAt(0),g=gidOf(F,c);F.used[g]=F.used[g]||(F.map.has(c)?it.src:'?');piece=hex4(g)}
   if(r&&r.f===f)r.s+=piece;else out.push({f:f,s:piece})});return out}
-/* Char-split wrap: CJK text has no spaces, so a long run is cut where it fits (whole code points, never half a pair). */
-function wrap(s,sz,max){var out=[],line='';clean(s).split(/\s+/).forEach(function(w){while(tw(w,sz)>max&&Array.from(w).length>1){var cs=Array.from(w),n=Math.max(1,Math.floor(cs.length*max/tw(w,sz)));
-  while(n>1&&tw(cs.slice(0,n).join(''),sz)>max)n--;while(n<cs.length-1&&tw(cs.slice(0,n+1).join(''),sz)<=max)n++;if(line){out.push(line);line=''}out.push(cs.slice(0,n).join(''));w=cs.slice(n).join('')}
+/* Word- and grapheme-aware wrap: keeps Devanagari/Thai combining marks attached to their base clusters and breaks Thai/CJK cleanly. */
+var SEG_W=null,SEG_G=null;try{if(typeof Intl!=='undefined'&&Intl.Segmenter){SEG_W=new Intl.Segmenter(L.locale,{granularity:'word'});SEG_G=new Intl.Segmenter(L.locale,{granularity:'grapheme'})}}catch(e){}
+function segs(s,seg){if(seg)return Array.from(seg.segment(s),function(x){return x.segment});
+ var o=[];Array.from(s).forEach(function(ch){if(/\p{M}/u.test(ch)&&o.length)o[o.length-1]+=ch;else o.push(ch)});return o}
+function breakLong(w,sz,max){var units=segs(w,SEG_W),out=[],cur='';if(units.length<=1)units=segs(w,SEG_G);
+ units.forEach(function(u){if(tw(u,sz)>max&&segs(u,SEG_G).length>1){if(cur){out.push(cur);cur=''}
+   segs(u,SEG_G).forEach(function(g){if(cur&&tw(cur+g,sz)>max){out.push(cur);cur=g}else cur+=g});return}
+  if(cur&&tw(cur+u,sz)>max){out.push(cur);cur=u}else cur+=u});if(cur)out.push(cur);return out}
+function wrap(s,sz,max){var out=[],line='';clean(s).split(/\s+/).forEach(function(w){if(!w)return;
+  if(tw(w,sz)>max&&segs(w,SEG_G).length>1){var parts=breakLong(w,sz,max);if(line){out.push(line);line=''}parts.slice(0,-1).forEach(function(p){out.push(p)});w=parts[parts.length-1]}
   var t=line?line+' '+w:w;if(tw(t,sz)>max&&line){out.push(line);line=w}else line=t});if(line)out.push(line);return out.length?out:['']}
 /* Every string that the PDF writes: the fonts it needs and the pdf_lost warning both read this. */
 function docText(d){return [d.title,d.toLabel,d.accept,U.desc,U.qty,U.unit,U.price,U.amount].concat(d.from,d.to,d.notes).concat(d.meta.map(function(m){return m[0]+' '+m[1]})).concat(d.tot.map(function(x){return x[0]+' '+x[1]}))
@@ -260,10 +312,25 @@ function widths(F){var e=Object.keys(F.used).map(Number).sort(function(a,b){retu
  e.forEach(function(g){var w=Math.round(F.adv[g]*1000/F.upm);if(run&&g===run.last+1){run.w.push(w);run.last=g}else{if(run)out+=run.first+' ['+run.w.join(' ')+'] ';run={first:g,last:g,w:[w]}}});
  return '['+out+(run?run.first+' ['+run.w.join(' ')+']':'')+']'}
 /* fonts = loaded registry fonts (fontsFor). With none, the file is the old Helvetica PDF and is returned at once (no await: the click stays a user gesture). */
-function pdf(d,fonts){PF=(fonts||[]).map(function(F){F.used={};return F});var PW=L.page[0],PH=L.page[1],M=50,pages=[],c='',y=PH-M,fill='0 0 0',rtl=L.dir==='rtl';
+function pdf(d,fonts){PF=(fonts||[]).map(function(F){F.used={};F.sc=new Map();return F});var PW=L.page[0],PH=L.page[1],M=50,pages=[],c='',y=PH-M,fill='0 0 0',rtl=L.dir==='rtl';
  function color(r,g,b){fill=r+' '+g+' '+b;c+=fill+' rg\n'}
- function T(s,x,yy,sz,b,right){if(rtl){x=PW-x;right=!right}if(right)x-=tw(s,sz,b);var o='BT '+x.toFixed(2)+' '+yy.toFixed(2)+' Td ';
-  runs(s).forEach(function(r){if(!r.f)o+='/'+(b?'F2':'F1')+' '+sz+' Tf '+(PF.length?'0 Tr ':'')+'('+pe(r.s)+') Tj ';else o+='/U'+r.f+' '+sz+' Tf '+(b?fill+' RG '+(sz*0.035).toFixed(2)+' w 2 Tr ':'0 Tr ')+'<'+r.s+'> Tj '});c+=o+'ET\n'}
+ function T(s,x,yy,sz,b,right){if(rtl){x=PW-x;right=!right}if(right)x-=tw(s,sz,b);
+  if(!hasHb()){var o='BT '+x.toFixed(2)+' '+yy.toFixed(2)+' Td ';
+   runs(s).forEach(function(r){if(!r.f)o+='/'+(b?'F2':'F1')+' '+sz+' Tf '+(PF.length?'0 Tr ':'')+'('+pe(r.s)+') Tj ';else o+='/U'+r.f+' '+sz+' Tf '+(b?fill+' RG '+(sz*0.035).toFixed(2)+' w 2 Tr ':'0 Tr ')+'<'+r.s+'> Tj '});c+=o+'ET\n';return}
+  var rs=splitRuns(bidi(shape(s),rtl)),curX=x,o='BT ';
+  rs.forEach(function(r){var F=r.f?PF[r.f-1]:null;
+   if(!r.f){o+='1 0 0 1 '+curX.toFixed(2)+' '+yy.toFixed(2)+' Tm /'+(b?'F2':'F1')+' '+sz+' Tf 0 Tr ('+pe(r.t)+') Tj '}
+   else if(F.hbFont){var st=safeText(F,r.t),gs=shapeRun(F,st),cx=0,cy=0,px=null,py=null,batch='';
+    function fl(){if(batch){o+='<'+batch+'> Tj ';batch=''}}
+    o+='/Span << /ActualText <'+u16hex(st)+'> >> BDC /U'+r.f+' '+sz+' Tf '+(b?fill+' RG '+(sz*0.035).toFixed(2)+' w 2 Tr ':'0 Tr ');
+    gs.forEach(function(gl){var g=gl.g;if(!F.used[g])F.used[g]=String.fromCodePoint(F.rev.get(g)||st.codePointAt(gl.cl)||0xFFFD);
+     var gx=curX+(cx+gl.dx)*sz/F.upm,gy=yy+(cy+gl.dy)*sz/F.upm,wp=Math.round(F.adv[g]*1000/F.upm)*sz/1000;
+     if(px===null||Math.abs(gx-px)>0.01||Math.abs(gy-py)>0.01){fl();o+='1 0 0 1 '+gx.toFixed(2)+' '+gy.toFixed(2)+' Tm ';px=gx;py=gy}
+     batch+=hex4(g);px+=wp;cx+=gl.ax;cy+=gl.ay});
+    fl();o+='EMC '}
+   else{var hex='';r.it.forEach(function(it){var c=F.map.has(it.cp)?it.cp:it.src.codePointAt(0),g=gidOf(F,c);F.used[g]=F.used[g]||(F.map.has(c)?it.src:'?');hex+=hex4(g)});
+    o+='1 0 0 1 '+curX.toFixed(2)+' '+yy.toFixed(2)+' Tm /U'+r.f+' '+sz+' Tf '+(b?fill+' RG '+(sz*0.035).toFixed(2)+' w 2 Tr ':'0 Tr ')+'<'+hex+'> Tj '}
+   curX+=runW(r,sz,b)});c+=o+'ET\n'}
  function LN(x1,yy,x2,g){c+=(g||0.82)+' G 0.6 w '+x1+' '+yy.toFixed(2)+' m '+x2+' '+yy.toFixed(2)+' l S\n'}
  function next(){pages.push(c);c='';y=PH-M}
  function need(h){if(y-h<M+10)next()}
@@ -286,7 +353,7 @@ function pdf(d,fonts){PF=(fonts||[]).map(function(F){F.used={};return F});var PW
  objs[3]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';objs[4]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
  var streams=[];/* [object number, dict without Length, bytes, compress] for the embedded fonts */
  PF.forEach(function(F,i){var k=5+n*2+i*5,tag=Object.keys(F.used).reduce(function(h,g){return (h*31+(+g))%308915776},F.ng),name='',j;
-  for(j=0;j<6;j++){name+=String.fromCharCode(65+tag%26);tag=Math.floor(tag/26)}name+='+NotoSans'+FONTS.filter(function(f){return f.font===F})[0].id+'-PDF';
+  for(j=0;j<6;j++){name+=String.fromCharCode(65+tag%26);tag=Math.floor(tag/26)}name+='+'+FONTS.filter(function(f){return f.font===F})[0].file.replace(/\.ttf$/,'');
   fontRes+=' /U'+(i+1)+' '+k+' 0 R';
   objs[k]='<< /Type /Font /Subtype /Type0 /BaseFont /'+name+' /Encoding /Identity-H /DescendantFonts ['+(k+1)+' 0 R] /ToUnicode '+(k+4)+' 0 R >>';
   objs[k+1]='<< /Type /Font /Subtype /CIDFontType2 /BaseFont /'+name+' /CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> /FontDescriptor '+(k+2)+' 0 R /DW 1000 /W '+widths(F)+' /CIDToGIDMap /Identity >>';
