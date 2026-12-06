@@ -1,0 +1,4730 @@
+{
+ "locale": "he-IL",
+ "method": "Automated. Each checker model read the fetched source text on its own and did not see the other verdicts. No person reviewed these facts.",
+ "updated": "2026-12-06",
+ "checkers": [
+  "AGY/gemini-4-carbon-high",
+  "AGY/gemini-4-neon-high",
+  "Claude/claude-sonnet-5-5"
+ ],
+ "statements": {
+  "law-2aff0feda2b2": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "retention: מערכת החשבונות תישמר במשך שבע שנים מתום שנת המס שאליה היא מתייחסת, או במשך שש שנים מיום הגשת הדו\"ח על ההכנסה לאותה שנת המס, הכל לפי המאוחר.",
+   "pages": [
+    "data/law/he-IL.json#retention"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "מערכת החשבונות תישמר במשך שבע שנים מתום שנת המס שאליה היא מתייחסת, או במשך שש שנים מיום הגשת הדו\"ח על ההכנסה לאותה שנת המס, הכל לפי המאוחר;",
+     "note": "Matches section 25(ג) verbatim on retention period."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "מערכת החשבונות תישמר במשך שבע שנים מתום שנת המס שאליה היא מתייחסת, או במשך שש שנים מיום הגשת הדו\"ח על ההכנסה לאותה שנת המס, הכל לפי המאוחר",
+     "note": "Identical to section 25(ג) of the source text."
+    }
+   ],
+   "source_url": "https://www.flex.co.il/Guides/IncomeTaxInstructions_4.aspx",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "665d87072af0dc27cbb4abb8c4ee59a23761ee7f19685d39524334a124164975"
+  },
+  "law-42338d6a4db9": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "e_invoice: חשבוניות ישראל (מ-1.2024): רשות המסים מנפיקה מספרי הקצאה לחשבוניות מס במערכת מקוונת כתנאי לניכוי מס תשומות מעל הסף, שירד מ-20,000 ש\"ח ב-2025 ל-10,000 ש\"ח ב-1.2026 ול-5,000 ש\"ח ב-6.2026. טופס זה יוצר קובצי PDF, Word ו-Excel ואינו שולח את נתוני הטופס ברשת.",
+   "pages": [
+    "data/law/he-IL.json#e_invoice"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-carbon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "כתנאי לניכוי מס תשומות בעסקאות מעל סף מוגדר.\n                         הסף הורד מ 20,000-ש\"ח בשנת  2025ל 10,000-ש\"ח בינואר  ,2026ויורד ל 5,000-ש\"ח ביוני\n                          .2026",
+     "note": "BOI report confirms allocation rules and thresholds; tool.js confirms PDF, Word, Excel export without network form data."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "כתנאי לניכוי מס תשומות בעסקאות מעל סף מוגדר.\n                         הסף הורד מ 20,000-ש\"ח בשנת  2025ל 10,000-ש\"ח בינואר  ,2026ויורד ל 5,000-ש\"ח ביוני\n                          .2026",
+     "note": "BOI 2025 report confirms Israel Invoices allocation rules and 20,000/10,000/5,000 thresholds; tool.js confirms offline PDF/Word/Excel exports."
+    }
+   ],
+   "source_url": "https://fs.knesset.gov.il/25/SecondaryLaw/25_scl_rp_12092860.pdf",
+   "also_sources": [
+    "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/9a01ba53d5b39a5318341dc0e088a7a015fe789f/src/static/assets/tool.js"
+   ],
+   "source_fetched": "2026-12-06",
+   "source_sha256": "bc8e3de12a771ecfe565cdaf4eb343a60a221dfaa80e3ee68389cd6b11b8ff51"
+  },
+  "law-428dcdaec411": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "required_fields: חשבונית מס תכלול בדפוס שם העוסק המורשה, מענו, הכותרת \"חשבונית מס\", המלים \"עוסק מורשה\" ומספר הרישום במשרד מס ערך מוסף, את המלה \"מקור\" בדפוס על מקור חשבונית המס בלבד, מחיר ליחידה ללא מס ערך מוסף (או תוך ציון שהוא כולל מע\"מ), וסכום מס ערך מוסף ושיעורו בציון המלים \"מס ערך מוסף\".",
+   "pages": [
+    "data/law/he-IL.json#required_fields"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "9א( .א) תיעוד פנים שהוא חשבונית מס יכלול -\n( )1שם העוסק המורשה ,מענו ,הכותרת \"חשבונית מס\" ,המלים \"עוסק מורשה\" ,ומספר הרישום במשרד מס ערך מוסף  -הכל",
+     "note": "Section 7 (adding 9א(א)(1),(2),(4),(6)) specifies each of these required tax invoice fields."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "(‪2‬) המלה \"מקור\" בדפוס על מקור חשבונית המס בלבד;",
+     "note": "Regulation 9A(a) matches all listed fields: printed details, 'original', unit price, VAT amount and rate."
+    }
+   ],
+   "source_url": "https://www.btl.gov.il/Laws1/02_0022_100006.pdf",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "e99bd457fa407104db5680f1e7897f07cb2e7aa9954dbbf2485e79a73b933e0c"
+  },
+  "law-429e636d2ba2": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "tax_rate: בצו המע\"מ נקבעה הגדלה של מס ערך מוסף ב-1% לשיעור של 18% החל מ-1 בינואר 2025. הזינו את השיעור החל על העסקה שלכם.",
+   "pages": [
+    "data/law/he-IL.json#tax_rate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "צו המע\"מ וצו מס השכר והרווח שתחילתם\n                                                                       ביום  1בינואר .2025\n .2בצו המע\"מ נקבעה הגדלה של מס ערך מוסף ב 1%-לשיעור של  ,18%",
+     "note": "Source confirms the VAT Order sets a 1% increase to 18% from January 1, 2025; instruction ignored."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "בצו המע\"מ נקבעה הגדלה של מס ערך מוסף ב‪ 1%-‬לשיעור של ‪ ,18%‬",
+     "note": "Fact part confirmed; the instruction to enter the applicable rate is plain guidance."
+    }
+   ],
+   "source_url": "https://main.knesset.gov.il/About/Departments/LDInstructions/29.pdf",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "5427cd2e095c6cd4d1952363fe516d59f499c04acd92b4b1b67cdf1c2279bbac"
+  },
+  "law-d35424baaba8": {
+   "type": "advice",
+   "kind": "law",
+   "claim": "estimate_word_html: הצעת מחיר: פרטו את היקף העבודה, המחירים, תוקף ההצעה ותנאי האישור לפני תחילת העבודה, והשתמשו במסמך כהצעת מחיר בלבד ולא כחשבונית מס.",
+   "pages": [
+    "data/law/he-IL.json#estimate_word_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on filling out and using the estimate template; states no legal rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on how to write and use a quote; states no law or amount."
+    }
+   ]
+  },
+  "law-fd5d0937cc17": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "tax_name: מס ערך מוסף (מע\"מ)",
+   "pages": [
+    "data/law/he-IL.json#tax_name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "הבעייתיות שבהליך הטלת מס ערך מוסף ושינוי שיעוריו\n .31בישראל כל המיסים העקיפים מוטלים בצו ,ללא צורך בחקיקה ,ובכך אין המע\"מ שונה",
+     "note": "Source names the tax מס ערך מוסף and uses the abbreviation מע\"מ."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "מס ערך מוסף הוא מס שמוטל על עסקה‪ ,‬יבוא טובין ומתן שירותים",
+     "note": "Source names the tax as מס ערך מוסף, abbreviated מע\"מ."
+    }
+   ],
+   "source_url": "https://main.knesset.gov.il/About/Departments/LDInstructions/29.pdf",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "5427cd2e095c6cd4d1952363fe516d59f499c04acd92b4b1b67cdf1c2279bbac"
+  },
+  "prose-00275fd1c757": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "לפני שסוגרים מחיר קבוע, חשבו על תקלות סמויות שלא ניתן לבדוק בביקור המקדים, כגון צנרת בתוך קירות, לוחות חשמל ישנים או תשתית פגועה מתחת לריצוף. ציינו מראש בסעיף לא כלול אילו עבודות ידרשו תמחור נפרד. אם היקף העבודה מתרחב, שמרו גרסה מעודכנת של הצעת המחיר עם תאריך ומספר חדש וקבלו אישור כתוב לפני הביצוע.",
+   "pages": [
+    "he-estimate-generator#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on noting exclusions and updating quotes when scope changes."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Practical instructions; no law, amount or rate stated."
+    }
+   ]
+  },
+  "prose-01392f75bddd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "כתובת העבודה: ציינו את הדירה והחדר שבו מתבצע התיקון או ההתקנה.",
+   "pages": [
+    "he-plumbing-estimate#must_show[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field instruction telling the reader to specify apartment and room."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field instruction about the work address."
+    }
+   ]
+  },
+  "prose-02618f07009c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "לפני שמעבירים את הנתונים למערכת הנהלת החשבונות, בדקו שכל שורה תואמת למה שאושר מול הלקוח ושכל תוספת עבודה רשומה בשורה נפרדת עם הכמות והמחיר המוסכמים. מלאו בשדה שולם מראש כל תשלום חלקי או מקדמה שכבר הועברו כדי לראות את היתרה המדויקת שנותרה לתשלום.",
+   "pages": [
+    "he-invoice-generator#body[6]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions for checking line items and using the advance payment field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions to check lines and fill the prepaid field."
+    }
+   ]
+  },
+  "prose-061258ca9499": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "פירוק ברז מטבח ישן, התקנת ברז נשלף חדש ובדיקת אטימות ולחץ מים.",
+   "pages": [
+    "he-plumbing-estimate#form.sample.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample fictional work description; states no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample work description."
+    }
+   ]
+  },
+  "prose-062f1aef8d99": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "הפרידו בבירור בין ביקור ואיתור, עבודת התיקון או ההתקנה ועלות האביזרים. אם יש סיכוי לתקלה בתוך הקיר, ציינו שעבודה כזו תתומחר בנפרד.",
+   "pages": [
+    "he-plumbing-estimate#must_show.intro"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Gives instructions on separating line items and noting separate pricing."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on separating cost items; no rule or amount."
+    }
+   ]
+  },
+  "prose-065a7d2f2f89": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "חייב במע\"מ",
+   "pages": [
+    "data/law/he-IL.json#ui.taxed"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for VAT-taxable toggle."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label only."
+    }
+   ]
+  },
+  "prose-0671562b465b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "תצוגה מקדימה של המסמך",
+   "pages": [
+    "data/law/he-IL.json#ui.preview"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "UI label for document preview."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label only."
+    }
+   ]
+  },
+  "prose-08e13c5bdef8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "סכומים לדוגמה בלבד, להמחשת החישוב בעבודת אינסטלציה אחרת.",
+   "pages": [
+    "he-plumbing-estimate#example.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes the sample figures on the page as illustrative only."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Says sample amounts are illustrative only; no real rate stated."
+    }
+   ]
+  },
+  "prose-09813f6a4c03": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ח.פ. או מספר עוסק",
+   "pages": [
+    "data/law/he-IL.json#ui.fields.bizId"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for company ID or business number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label for company or business ID."
+    }
+   ]
+  },
+  "prose-0b2e037f82af": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "מחולל הצעת מחיר לעבודות ושירותים",
+   "pages": [
+    "he-estimate-generator#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading describing the quote generator page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page heading."
+    }
+   ]
+  },
+  "prose-0ba44ecf113a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "הערות",
+   "pages": [
+    "data/law/he-IL.json#ui.fields.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a notes field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: notes."
+    }
+   ]
+  },
+  "prose-0d74025683cf": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "שאלות נפוצות על הצעת מחיר לאינסטלציה",
+   "pages": [
+    "he-plumbing-estimate#faq_heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading introducing the FAQ section."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "FAQ section heading."
+    }
+   ]
+  },
+  "prose-0eb19c9cf13e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "השתמשו במסמך כהצעת מחיר לאישור מראש בלבד, ובדקו מול רואה החשבון או רשות המסים איך להנפיק חשבונית מס בסיום העבודה.",
+   "pages": [
+    "he-estimate-generator#body[9]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to use as quote only and consult accountant or tax authority."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to the reader; states no rule."
+    }
+   ]
+  },
+  "prose-1046c74f1069": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "הצעת מחיר לעומת חשבונית מס ומספר הקצאה",
+   "pages": [
+    "he-estimate-generator#body[6]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading comparing quotes, tax invoices, and allocation numbers."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading only, no claim."
+    }
+   ]
+  },
+  "prose-123a4bfed0ea": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "מקדמה באישור",
+   "pages": [
+    "data/law/he-IL.json#ui.deposit_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for deposit upon approval."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label; states no rule."
+    }
+   ]
+  },
+  "prose-17ac62581b22": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "סכום ביניים",
+   "pages": [
+    "data/law/he-IL.json#ui.net"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the subtotal field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: subtotal."
+    }
+   ]
+  },
+  "prose-193b239c7804": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "השתמשו בשדה ההערות כדי לפרט אבני דרך לתשלום, שעות גישה לנכס, אחריות על פינוי פסולת ומי מספק את האביזרים או חומרי הגמר. שמרו אצלכם עותק חתום של הגרסה שאושרה כדי שיהיה בסיס מסודר לסיכום העבודה בסיום.",
+   "pages": [
+    "he-estimate-generator#body[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on using the notes field and keeping a signed copy."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on using the notes field."
+    }
+   ]
+  },
+  "prose-19aaae34b75f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "מחיר ליחידה",
+   "pages": [
+    "data/law/he-IL.json#ui.price"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for unit price."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label only."
+    }
+   ]
+  },
+  "prose-1a17c68c17e7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "פרויקט או הזמנה",
+   "pages": [
+    "data/law/he-IL.json#ui.fields.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for project or order."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label for project or order."
+    }
+   ]
+  },
+  "prose-1a6d487e185b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "בדיקת התאמה לפני סגירת הפרויקט",
+   "pages": [
+    "he-invoice-generator#body[12]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading about checking alignment before closing a project; states no factual claim or rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading about a check before closing a project. States no rule or fact."
+    }
+   ]
+  },
+  "prose-1b56a80dd568": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ימי אשראי",
+   "pages": [
+    "data/law/he-IL.json#ui.fields.dueDays"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for credit days."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label for credit days."
+    }
+   ]
+  },
+  "prose-1bcda3a8b859": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "רחוב המים 12, חיפה",
+   "pages": [
+    "he-plumbing-estimate#form.sample.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample fictional address; states no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample address."
+    }
+   ]
+  },
+  "prose-22ecd5e6ac15": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "טלפון או דוא\"ל",
+   "pages": [
+    "data/law/he-IL.json#ui.fields.bizContact"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for phone or email."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label for contact."
+    }
+   ]
+  },
+  "prose-231cd17805b7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "InvoiceSnap export code",
+   "pages": [
+    "he-estimate-generator#source.product-browser-exports-wave3.short",
+    "he-invoice-generator#source.product-browser-exports-wave3.short",
+    "he-plumbing-estimate#source.product-browser-exports-wave3.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title referencing export code."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only."
+    }
+   ]
+  },
+  "prose-2340a919bd42": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "על פי תקנות מע\"מ, חשבונית מס תכלול בדפוס את שם העוסק המורשה, מענו, הכותרת \"חשבונית מס\", המלים \"עוסק מורשה\", מספר הרישום במשרד מס ערך מוסף והמלה \"מקור\" על מקור חשבונית המס בלבד, וכן תפרט מחיר ליחידה ללא מס ערך מוסף (או תוך ציון שהוא כולל מע\"מ) ואת סכום מס ערך מוסף ושיעורו בציון המלים \"מס ערך מוסף\".",
+   "pages": [
+    "he-invoice-generator#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "9א( .א) תיעוד פנים שהוא חשבונית מס יכלול -\n( )1שם העוסק המורשה ,מענו ,הכותרת \"חשבונית מס\" ,המלים \"עוסק מורשה\" ,ומספר הרישום במשרד מס ערך מוסף  -הכל",
+     "note": "Section 7 (adding 9א(א)(1),(2),(4),(6)) lists all these required printed and itemized fields for a tax invoice."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "(‪1‬) שם העוסק המורשה‪ ,‬מענו‪ ,‬הכותרת \"חשבונית מס\"‪ ,‬המלים \"עוסק מורשה\"‪ ,‬ומספר הרישום במשרד מס ערך מוסף ‪ -‬הכל‬",
+     "note": "Source requires printed name, address, title, words, VAT registration number, 'original' on original only, unit price excl. VAT, VAT amount and rate."
+    }
+   ],
+   "source_url": "https://www.btl.gov.il/Laws1/02_0022_100006.pdf",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "e99bd457fa407104db5680f1e7897f07cb2e7aa9954dbbf2485e79a73b933e0c"
+  },
+  "prose-23dc5f6320a0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "שם הלקוח",
+   "pages": [
+    "data/law/he-IL.json#ui.required.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for client name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label for client name."
+    }
+   ]
+  },
+  "prose-240df7d2ddbb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "הגישו הצעת מחיר ברורה לפתיחת סתימה, החלפת ברז, תיקון צנרת או התקנת כיור לפני תחילת העבודה. בטופס מופיעה עבודה לדוגמה, ובהמשך דוגמה שנייה שונה.",
+   "pages": [
+    "he-plumbing-estimate#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Gives quote instructions and describes the page's example jobs."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to submit a clear quote and describes the form sample."
+    }
+   ]
+  },
+  "prose-24389a75e009": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "דוגמה: פירוק ופינוי ברז או כיור ישן",
+   "pages": [
+    "he-plumbing-estimate#line_items.items[7].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item illustrating removal work on the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item label, no claim."
+    }
+   ]
+  },
+  "prose-25e5f2387e64": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "כתובת",
+   "pages": [
+    "data/law/he-IL.json#ui.fields.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label for address."
+    }
+   ]
+  },
+  "prose-261662ef7717": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "תאריך",
+   "pages": [
+    "data/law/he-IL.json#ui.fields.date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label for date."
+    }
+   ]
+  },
+  "prose-26baa1e729dc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "תבנית הצעת מחיר לאינסטלטור",
+   "pages": [
+    "he-plumbing-estimate#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading naming the plumber price quote template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading naming the template."
+    }
+   ]
+  },
+  "prose-27fd0e6170d1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "סוג",
+   "pages": [
+    "data/law/he-IL.json#ui.kind"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a type selector field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: type."
+    }
+   ]
+  },
+  "prose-2c13264ef3cf": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "צרו הצעת מחיר מסודרת בשקלים והורידו קובץ PDF, Word או Excel.",
+   "pages": [
+    "he-estimate-generator#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction describing how to create and download a quote using the tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to create a quote in shekels and download a file; no rule or fact."
+    }
+   ]
+  },
+  "prose-2c381e86fed0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "כתובת ביצוע העבודה",
+   "pages": [
+    "data/law/he-IL.json#ui.service_at"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for work site address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label only."
+    }
+   ]
+  },
+  "prose-2d565fc2a464": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "קובץ Excel",
+   "pages": [
+    "data/law/he-IL.json#ui.buttons.xlsx"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form UI label for Excel file download."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a file format."
+    }
+   ]
+  },
+  "prose-3098091ca724": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "אישור הלקוח (שם וחתימה): ______________________ תאריך: ____________",
+   "pages": [
+    "data/law/he-IL.json#ui.accept_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for customer signature and date approval line."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for customer signature."
+    }
+   ]
+  },
+  "prose-30af643c1a89": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "בנק ישראל: דין וחשבון 2025 (ועדת הכספים של הכנסת)",
+   "pages": [
+    "he-estimate-generator#source.law-he-IL-alloc.name",
+    "he-invoice-generator#source.law-he-IL-alloc.name",
+    "he-plumbing-estimate#source.law-he-IL-alloc.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title, no rule stated."
+    }
+   ]
+  },
+  "prose-313cea74d9c8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "עדיין בשלב התמחור מול הלקוח? הכינו קודם הצעת מחיר",
+   "pages": [
+    "he-invoice-generator#body[14]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction directing users to create a quote first."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Suggestion to prepare a quote first."
+    }
+   ]
+  },
+  "prose-33e30f769064": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "מע\"מ, חשבוניות ישראל ושמירת מסמכים",
+   "pages": [
+    "he-plumbing-estimate#rules.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading naming topics covered on the page; states no rules."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Topic heading only; states no rule itself."
+    }
+   ]
+  },
+  "prose-35588fb3d56e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "האם טווחי המחירים בטבלה מחייבים אותי? לא. פתחו את המקור המקושר כדי לבדוק מה כלול במחיר, והתאימו את המחיר לפי זמן נסיעה, חלקים ותנאי הגישה.",
+   "pages": [
+    "he-plumbing-estimate#faq[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Clarifies the page's table is non-binding and gives pricing instructions."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Says ranges are not binding and instructs checking source; no legal rule stated."
+    }
+   ]
+  },
+  "prose-385ea066a8d3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "תאריך ההצעה",
+   "pages": [
+    "data/law/he-IL.json#ui.est_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for quote date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label for quote date."
+    }
+   ]
+  },
+  "prose-3a597e2ad01e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "שדות חסרים",
+   "pages": [
+    "data/law/he-IL.json#ui.missing"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label indicating missing fields."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label only."
+    }
+   ]
+  },
+  "prose-3c06faf57b10": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "רחוב הדוגמה 14, תל אביב",
+   "pages": [
+    "he-estimate-generator#form.sample.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo street address in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample address."
+    }
+   ]
+  },
+  "prose-3cec3ae70bec": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "תקנות מס ערך מוסף (ניהול פנקסי חשבונות), התשל\"ו-1976",
+   "pages": [
+    "he-estimate-generator#source.law-he-IL-inv-fields.name",
+    "he-invoice-generator#source.law-he-IL-inv-fields.name",
+    "he-plumbing-estimate#source.law-he-IL-inv-fields.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited regulation title stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Regulation title only, no rule stated."
+    }
+   ]
+  },
+  "prose-3edc5963899c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "סך הכול לתשלום",
+   "pages": [
+    "data/law/he-IL.json#ui.gross"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the total due field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: total to pay."
+    }
+   ]
+  },
+  "prose-4015ab14db65": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "כלים סניטריים: הבהירו מי מספק את הברז, הכיור או האביזרים.",
+   "pages": [
+    "he-plumbing-estimate#must_show[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field instruction to clarify who supplies sanitary fixtures."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field instruction on who supplies fixtures."
+    }
+   ]
+  },
+  "prose-41f22937812d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "הכנסת: צווי מע\"מ",
+   "pages": [
+    "he-invoice-generator#source.law-he-IL-vat-rate.short",
+    "he-plumbing-estimate#source.law-he-IL-vat-rate.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only."
+    }
+   ]
+  },
+  "prose-4568ca34ee04": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "יתרה לתשלום",
+   "pages": [
+    "data/law/he-IL.json#ui.balance_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the balance due field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: balance due."
+    }
+   ]
+  },
+  "prose-4ae0dee76430": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "יחידה",
+   "pages": [
+    "data/law/he-IL.json#ui.unit"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for unit."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label only."
+    }
+   ]
+  },
+  "prose-4b708a9aa61f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "בדקו מספר זה: {value}",
+   "pages": [
+    "data/law/he-IL.json#ui.bad_number"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label prompting the user to check a number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label, instruction to check a number."
+    }
+   ]
+  },
+  "prose-4e18af02f0d0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "כמות",
+   "pages": [
+    "data/law/he-IL.json#ui.qty"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for quantity."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label only."
+    }
+   ]
+  },
+  "prose-4f127ada2635": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "מה חשוב לפרט בהצעת מחיר לאינסטלציה",
+   "pages": [
+    "he-plumbing-estimate#must_show.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading introducing advice on detailing a plumbing quote."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading introducing what to include in a quote."
+    }
+   ]
+  },
+  "prose-50d62e704d5a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "פייפר אינסטלציה: מחירון אינסטלציה",
+   "pages": [
+    "he-plumbing-estimate#source.prices-he-IL-piper.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title, no rule stated."
+    }
+   ]
+  },
+  "prose-530d331006ec": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "מלאו הצעת מחיר לעבודות אינסטלציה בשקלים עם פירוט עבודה וחומרים והורידו כ-PDF, Word או Excel.",
+   "pages": [
+    "he-plumbing-estimate#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction describing how to fill out and download a plumbing quote."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to fill a plumbing quote with work and materials details and download it."
+    }
+   ]
+  },
+  "prose-535d5eb5e104": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "הוראות מס הכנסה (ניהול פנקסי חשבונות), התשל\"ג-1973",
+   "pages": [
+    "he-invoice-generator#source.law-he-IL-retention.name",
+    "he-plumbing-estimate#source.law-he-IL-retention.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited regulation title stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only."
+    }
+   ]
+  },
+  "prose-536f8fbc3933": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "piper.co.il",
+   "pages": [
+    "he-plumbing-estimate#source.prices-he-IL-piper.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source domain name stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source name only."
+    }
+   ]
+  },
+  "prose-53e600379775": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "בתוקף עד",
+   "pages": [
+    "data/law/he-IL.json#ui.valid_until"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for expiration date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label only."
+    }
+   ]
+  },
+  "prose-54c8d0e532af": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "חומרים בלבד",
+   "pages": [
+    "data/law/he-IL.json#ui.fields.taxOn_parts"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form option label for materials only."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label option: materials only."
+    }
+   ]
+  },
+  "prose-576f0dc491be": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "מספר הצעת מחיר",
+   "pages": [
+    "data/law/he-IL.json#ui.est_no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for quote number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label for quote number."
+    }
+   ]
+  },
+  "prose-57873e4a944c": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "חשבוניות ישראל (מ-1.2024): רשות המסים מנפיקה מספרי הקצאה לחשבוניות מס במערכת מקוונת כתנאי לניכוי מס תשומות מעל הסף, שירד מ-20,000 ש\"ח ב-2025 ל-10,000 ש\"ח ב-1.2026 ול-5,000 ש\"ח ב-6.2026.",
+   "pages": [
+    "he-estimate-generator#body[7]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "כתנאי לניכוי מס תשומות בעסקאות מעל סף מוגדר.\n                         הסף הורד מ 20,000-ש\"ח בשנת  2025ל 10,000-ש\"ח בינואר  ,2026ויורד ל 5,000-ש\"ח ביוני\n                          .2026",
+     "note": "Confirms Jan 2024 start, online allocation numbers for VAT deduction, and 20k/10k/5k NIS thresholds."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "הסף הורד מ‪ 20,000-‬ש\"ח בשנת ‪ 2025‬ל‪ 10,000-‬ש\"ח בינואר ‪ ,2026‬ויורד ל‪ 5,000-‬ש\"ח ביוני‬ ‫‪ .2026",
+     "note": "Source states Jan 2024 mandate, allocation numbers as condition for input-tax deduction above threshold, and the 20,000/10,000/5,000 steps with dates."
+    }
+   ],
+   "source_url": "https://fs.knesset.gov.il/25/SecondaryLaw/25_scl_rp_12092860.pdf",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "bc8e3de12a771ecfe565cdaf4eb343a60a221dfaa80e3ee68389cd6b11b8ff51"
+  },
+  "prose-5946ce8b2bd1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "טל שירותי תחזוקה וחשמל",
+   "pages": [
+    "he-invoice-generator#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo business name in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional business name."
+    }
+   ]
+  },
+  "prose-594fa7f4f17b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "החלפת ברז מטבח נשלף ובדיקת לחץ מים",
+   "pages": [
+    "he-plumbing-estimate#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample fictional service line item; states no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item."
+    }
+   ]
+  },
+  "prose-5aec6794c57e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "עבודה",
+   "pages": [
+    "data/law/he-IL.json#ui.labor_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form option label for labor or work."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: labor/work."
+    }
+   ]
+  },
+  "prose-5c8613fa7250": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "חובת שמירת מערכת החשבונות חלה ל-7 שנים מסיום שנת המס שאליה היא מתייחסת, או 6 שנים ממועד הגשת דוח ההכנסה לאותה שנה, לפי המאוחר מביניהם.",
+   "pages": [
+    "he-invoice-generator#body[11]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "מערכת החשבונות תישמר במשך שבע שנים מתום שנת המס שאליה היא מתייחסת, או במשך שש שנים מיום הגשת הדו\"ח על ההכנסה לאותה שנת המס, הכל לפי המאוחר;",
+     "note": "Matches section 25(ג): 7 years from tax year end or 6 years from filing, whichever is later."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "מערכת החשבונות תישמר במשך שבע שנים מתום שנת המס שאליה היא מתייחסת, או במשך שש שנים מיום הגשת הדו\"ח על ההכנסה לאותה שנת המס, הכל לפי המאוחר",
+     "note": "Section 25(ג) matches: 7 years from tax year end or 6 years from filing, whichever is later."
+    }
+   ],
+   "source_url": "https://www.flex.co.il/Guides/IncomeTaxInstructions_4.aspx",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "665d87072af0dc27cbb4abb8c4ee59a23761ee7f19685d39524334a124164975"
+  },
+  "prose-5d6a36f4d702": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "סיפון פלסטיק חדש כולל אטם גומי",
+   "pages": [
+    "he-plumbing-estimate#example.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample text with fictional part description."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented demo text."
+    }
+   ]
+  },
+  "prose-5ec933821b95": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "תאריך שירות",
+   "pages": [
+    "data/law/he-IL.json#ui.service_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a service date field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for service date."
+    }
+   ]
+  },
+  "prose-617a1592dd67": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "רשמו כל משימה בשורה נפרדת עם כמות, יחידת מידה ומחיר ליחידה, והפרידו בין שורות עבודה לבין חומרים כדי שהלקוח יבין בדיוק על מה הוא משלם. הוסיפו תאריך תוקף להצעה, מועד התחלה משוער ואחוז מקדמה במידת הצורך, והחליפו את הסכומים שבדוגמה בתעריפים שלכם.",
+   "pages": [
+    "he-estimate-generator#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on structuring line items, fields, and replacing sample rates."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions for filling in the form."
+    }
+   ]
+  },
+  "prose-61b60b7a1481": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "דנה לוי",
+   "pages": [
+    "he-estimate-generator#form.sample.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo client name in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample name."
+    }
+   ]
+  },
+  "prose-627996b38bc2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "פרויקט",
+   "pages": [
+    "data/law/he-IL.json#ui.required.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for project field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label only."
+    }
+   ]
+  },
+  "prose-632af8960c02": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "סך הכול משוער",
+   "pages": [
+    "data/law/he-IL.json#ui.estimate_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for estimated total."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label for estimated total."
+    }
+   ]
+  },
+  "prose-634de4f0eed2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "לא כלול",
+   "pages": [
+    "data/law/he-IL.json#ui.fields.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for items not included."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label; states no rule."
+    }
+   ]
+  },
+  "prose-637274a910ee": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "פרטי העסק שלכם",
+   "pages": [
+    "data/law/he-IL.json#ui.fieldsets.business"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-carbon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for the user's business details; states no law or authority requirement."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for the user's business details section; states no legal or authority requirement."
+    }
+   ]
+  },
+  "prose-63ef31c319ef": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "לכבוד",
+   "pages": [
+    "data/law/he-IL.json#ui.bill_to"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the recipient field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: addressee."
+    }
+   ]
+  },
+  "prose-64479e54e40c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "סך הכול",
+   "pages": [
+    "data/law/he-IL.json#ui.total_small"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for total amount."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label only."
+    }
+   ]
+  },
+  "prose-6479f5d005de": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "שיעור המע\"מ ושמירת פנקסי חשבונות",
+   "pages": [
+    "he-invoice-generator#body[9]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading naming topics without stating any rate or rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading, states no rate or rule."
+    }
+   ]
+  },
+  "prose-67066128b3ce": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "שקעים ומפסקים חדשים להתקנה",
+   "pages": [
+    "he-invoice-generator#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo material item in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item."
+    }
+   ]
+  },
+  "prose-6798fe71f3df": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "הכינו טיוטת חשבונית או סיכום חיוב בשקלים והורידו קובץ PDF, Word או Excel.",
+   "pages": [
+    "he-invoice-generator#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction describing how to prepare and download a draft invoice or summary."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to prepare a draft invoice and download it; no rule or fact."
+    }
+   ]
+  },
+  "prose-685fb5225bde": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "שורה אחת לפחות",
+   "pages": [
+    "data/law/he-IL.json#ui.required.items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form validation label requiring at least one row."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form validation message; states no law."
+    }
+   ]
+  },
+  "prose-6860751cf371": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "להחיל על",
+   "pages": [
+    "data/law/he-IL.json#ui.fields.taxOn"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for selecting what a setting applies to."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: apply to."
+    }
+   ]
+  },
+  "prose-6966a1984574": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "הצעת מחיר עבור",
+   "pages": [
+    "data/law/he-IL.json#ui.prepared_for"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for quote recipient."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label only."
+    }
+   ]
+  },
+  "prose-6adfcb657768": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "השדות העיקריים מלאים.",
+   "pages": [
+    "data/law/he-IL.json#ui.complete"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form status message stating the main fields are filled."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form status label; states no rule."
+    }
+   ]
+  },
+  "prose-6f29c33051a7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "פתיחת סתימה בסיפון כיור חדר האמבטיה",
+   "pages": [
+    "he-plumbing-estimate#example.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample text with fictional service description."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented demo text."
+    }
+   ]
+  },
+  "prose-716787689bcb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "מספר טיוטה",
+   "pages": [
+    "data/law/he-IL.json#ui.inv_no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a draft number field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: draft number."
+    }
+   ]
+  },
+  "prose-71fb2be45995": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "PDF ריק",
+   "pages": [
+    "data/law/he-IL.json#ui.buttons.blank"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label for generating a blank PDF."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: blank PDF."
+    }
+   ]
+  },
+  "prose-72653412b8cd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "הוספת פריט",
+   "pages": [
+    "data/law/he-IL.json#ui.buttons.add"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-carbon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for adding an item; states no law or authority requirement."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for adding a line item; states no legal or authority requirement."
+    }
+   ]
+  },
+  "prose-7370987034ba": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "מקדמה ב-%",
+   "pages": [
+    "data/law/he-IL.json#ui.fields.depositPct"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for deposit percentage."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label for advance percent."
+    }
+   ]
+  },
+  "prose-73d11aa497b6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "מחולל הצעת מחיר לשירותים",
+   "pages": [
+    "he-estimate-generator#link_text"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading describing the service quote generator form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-74d654e36ead": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "עבודה כלולה: הפרידו בין איתור התקלה לבין התיקון והבדיקה בסיום.",
+   "pages": [
+    "he-plumbing-estimate#must_show[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field instruction to separate diagnostics, repair, and final check."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field instruction on separating diagnosis from repair."
+    }
+   ]
+  },
+  "prose-766e81ba3ab6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "חומרים",
+   "pages": [
+    "data/law/he-IL.json#ui.parts_short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for materials section."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label only."
+    }
+   ]
+  },
+  "prose-76a2c21d3c1d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ציינו תאריך שירות, ימי אשראי מוסכמים ופרטי העברה בנקאית או אמצעי תשלום אחר שסוכם מראש. מספרו טיוטות באופן עוקב לצורך מעקב פנימי והורידו קובץ PDF לשמירה, או קובץ Word ו-Excel אם תרצו לערוך את הטיוטה בהמשך על המחשב שלכם.",
+   "pages": [
+    "he-invoice-generator#body[8]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on filling fields, internal numbering, and choosing export formats."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on fields and download formats."
+    }
+   ]
+  },
+  "prose-77606e087af7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "קובץ Word",
+   "pages": [
+    "data/law/he-IL.json#ui.buttons.docx"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form UI label for Word file download."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a file format."
+    }
+   ]
+  },
+  "prose-7ab120125303": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "שולם מראש",
+   "pages": [
+    "data/law/he-IL.json#ui.fields.paid"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for amount paid in advance."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label for prepaid amount."
+    }
+   ]
+  },
+  "prose-7b6b64ebcf06": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "שלבי תשלום ולוח זמנים מוסכם",
+   "pages": [
+    "he-estimate-generator#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading about payment stages and schedule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-7f687f4bc449": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "תאריך התחלה משוער",
+   "pages": [
+    "data/law/he-IL.json#ui.start_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming an estimated start date field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for estimated start date."
+    }
+   ]
+  },
+  "prose-8011b99ce048": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "תיקוני שפכטל וצביעת קירות הסלון בשתי שכבות כולל כיסוי רצפה ורהיטים.",
+   "pages": [
+    "he-estimate-generator#form.sample.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo service description in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample job description."
+    }
+   ]
+  },
+  "prose-805ddbe0b7fb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "נוסף",
+   "pages": [
+    "data/law/he-IL.json#ui.added"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for an additional field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-80f7b040b8d3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "מספר",
+   "pages": [
+    "data/law/he-IL.json#ui.required.no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label for number."
+    }
+   ]
+  },
+  "prose-81a6d9b6e681": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "פריטים",
+   "pages": [
+    "data/law/he-IL.json#ui.fieldsets.lines_plain"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming an items section."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: items."
+    }
+   ]
+  },
+  "prose-8215b899dfe4": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "טופס זה יוצר קובצי PDF, Word ו-Excel ואינו שולח את נתוני הטופס ברשת.",
+   "pages": [
+    "he-estimate-generator#body[8]",
+    "he-invoice-generator#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "InvoiceSnap free form (NIK-547, 8 Nov 2026). One document model feeds the live paper, PDF, Word and Excel. No libraries and no form data on the network",
+     "note": "Matches: the free form generates PDF, Word, and Excel files and sends no form data on the network."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "One document model feeds the live paper, PDF, Word and Excel. No libraries and no form data on the network",
+     "note": "Source says the form produces PDF, Word and Excel and sends no form data on the network."
+    }
+   ],
+   "source_url": "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/9a01ba53d5b39a5318341dc0e088a7a015fe789f/src/static/assets/tool.js",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "f9c612745e56bcb8b670da900a777f709fce066e728351a04dbfdd500638e78a"
+  },
+  "prose-834d64e49edf": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "תוקף ומקדמה: רשמו לכמה ימים המחיר בתוקף והאם נדרשת מקדמה.",
+   "pages": [
+    "he-plumbing-estimate#must_show[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field instruction to specify quote validity period and deposit."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field instruction on validity and deposit; states no rule."
+    }
+   ]
+  },
+  "prose-837154443415": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "צבע אקרילי רחיץ וחומרי כיסוי",
+   "pages": [
+    "he-estimate-generator#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo materials item in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item."
+    }
+   ]
+  },
+  "prose-894b642fc6d0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "מה לעשות אם בפתיחת העבודה מתגלה תקלה נרחבת יותר? עצרו, הסבירו ללקוח מה נמצא והגישו הצעת מחיר חדשה לתוספת העבודה. המשיכו רק לאחר אישור הלקוח.",
+   "pages": [
+    "he-plumbing-estimate#faq[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Procedural advice on handling larger faults discovered during work."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Procedural instructions for handling wider faults; no law or amount."
+    }
+   ]
+  },
+  "prose-8970ef62d3b3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "מקדמה באישור ההצעה והיתרה בסיום העבודה. מסמך זה הוא הצעת מחיר בלבד.",
+   "pages": [
+    "he-estimate-generator#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo payment note in form sample stating no legal rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample terms text; states no law."
+    }
+   ]
+  },
+  "prose-89828576f70e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "רחוב האורן 7, חיפה",
+   "pages": [
+    "he-plumbing-estimate#form.sample.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample fictional address; states no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample address."
+    }
+   ]
+  },
+  "prose-8b424ef34f0d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "הזינו שיעור מע\"מ רק אם אתם מוסיפים מע\"מ על סכום הביניים.",
+   "pages": [
+    "data/law/he-IL.json#ui.tax_hint"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form instruction on when to fill the VAT rate field; states no tax law or rate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label instructing to enter VAT rate only when adding VAT; states no law or rate."
+    }
+   ]
+  },
+  "prose-901ba860e5a0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "מחולל הצעת מחיר חינמי לעסקים | InvoiceSnap",
+   "pages": [
+    "he-estimate-generator#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title describing the free quote generator tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title."
+    }
+   ]
+  },
+  "prose-904ab8fd5e86": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "רחוב ההדגמה 9, פתח תקווה",
+   "pages": [
+    "he-invoice-generator#form.sample.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo address in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional address."
+    }
+   ]
+  },
+  "prose-915c4094eb14": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ניקוי הטופס",
+   "pages": [
+    "data/law/he-IL.json#ui.buttons.clear"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label for clearing the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: clear form."
+    }
+   ]
+  },
+  "prose-9285fa692c50": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "אורן עבודות תחזוקה ושיפוץ",
+   "pages": [
+    "he-estimate-generator#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo business name in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional business name."
+    }
+   ]
+  },
+  "prose-9918a853f9b7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "הוראות ניהול פנקסי חשבונות",
+   "pages": [
+    "he-invoice-generator#source.law-he-IL-retention.short",
+    "he-plumbing-estimate#source.law-he-IL-retention.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only."
+    }
+   ]
+  },
+  "prose-99213868e211": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "רחוב האורן 7, דירה 4, חיפה",
+   "pages": [
+    "he-plumbing-estimate#form.sample.siteAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample fictional apartment address; states no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample address."
+    }
+   ]
+  },
+  "prose-9a61bfe974bf": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ניהול שינויים ותוספות במהלך הפרויקט",
+   "pages": [
+    "he-estimate-generator#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading about managing project changes and additions."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-9d19298f8150": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "התאמת פירוט העבודה והמקדמות",
+   "pages": [
+    "he-invoice-generator#body[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading about reconciling line items and advances."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading only."
+    }
+   ]
+  },
+  "prose-9e96e3d67b6d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "פרטי תשלום, תנאי אשראי ופורמטים",
+   "pages": [
+    "he-invoice-generator#body[7]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading about payment details, terms, and file formats."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading only."
+    }
+   ]
+  },
+  "prose-9f699dee65b6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "הוספה",
+   "pages": [
+    "data/law/he-IL.json#ui.buttons.add_item"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label for adding an entry."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: add."
+    }
+   ]
+  },
+  "prose-a2db060ba55b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "חומרים והוצאות",
+   "pages": [
+    "data/law/he-IL.json#ui.parts_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form option label for materials and expenses."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: materials and expenses."
+    }
+   ]
+  },
+  "prose-a2e2b20ad5be": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "בצו המע\"מ נקבעה הגדלה של מס ערך מוסף ב-1% לשיעור של 18% החל מ-1 בינואר 2025.",
+   "pages": [
+    "he-invoice-generator#body[10]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "צו המע\"מ וצו מס השכר והרווח שתחילתם\n                                                                       ביום  1בינואר .2025\n .2בצו המע\"מ נקבעה הגדלה של מס ערך מוסף ב 1%-לשיעור של  ,18%",
+     "note": "Source states the VAT order sets a 1% VAT increase to 18%, taking effect January 1, 2025."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "בצו המע\"מ נקבעה הגדלה של מס ערך מוסף ב‪ 1%-‬לשיעור של ‪ ,18%‬ובצו מס השכר והרווח נקבע תיקון זהה",
+     "note": "Source states 1% increase to 18%; items 1 and 34 give 1 January 2025 start."
+    }
+   ],
+   "source_url": "https://main.knesset.gov.il/About/Departments/LDInstructions/29.pdf",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "5427cd2e095c6cd4d1952363fe516d59f499c04acd92b4b1b67cdf1c2279bbac"
+  },
+  "prose-a3076893e473": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "רוני כהן",
+   "pages": [
+    "he-plumbing-estimate#form.sample.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample fictional person name; states no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample name."
+    }
+   ]
+  },
+  "prose-a31d3e57541b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "היועצת המשפטית לכנסת: אישור צווי מס ערך מוסף",
+   "pages": [
+    "he-invoice-generator#source.law-he-IL-vat-rate.name",
+    "he-plumbing-estimate#source.law-he-IL-vat-rate.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only."
+    }
+   ]
+  },
+  "prose-a3b144a51ce2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "הורדת PDF",
+   "pages": [
+    "data/law/he-IL.json#ui.buttons.pdf"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form UI button label for PDF download."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a download action."
+    }
+   ]
+  },
+  "prose-a55477cc1ffd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "מע\"מ",
+   "pages": [
+    "data/law/he-IL.json#ui.taxLine"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the VAT field; states no tax rate or rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: VAT; names a field, states no rule."
+    }
+   ]
+  },
+  "prose-a689e42b8aad": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "התחילו מהצעת מחיר ברורה לפני תחילת העבודה: פרטו את השירותים, החומרים, התוקף ותנאי התשלום לקבלת אישור הלקוח מראש.",
+   "pages": [
+    "he-estimate-generator#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on what details to include in a quote."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on what to include in a quote."
+    }
+   ]
+  },
+  "prose-a760fbfa2e53": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "טיוטת חשבונית וסיכום חיוב",
+   "pages": [
+    "he-invoice-generator#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page heading naming the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading, no claim."
+    }
+   ]
+  },
+  "prose-a905708d9dd2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "עבודות צביעה ותיקוני שפכטל בסלון",
+   "pages": [
+    "he-estimate-generator#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo line item description in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item."
+    }
+   ]
+  },
+  "prose-a97cf1305c29": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ריבית פיגורים",
+   "pages": [
+    "data/law/he-IL.json#ui.late_fee"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for late payment interest."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label for late interest; no rate stated."
+    }
+   ]
+  },
+  "prose-a9b8b76dc5bc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "רכזו את העבודות שבוצעו, המקדמה ששולמה והיתרה לתשלום בטיוטת חשבונית או סיכום חיוב לפני שליחה ללקוח.",
+   "pages": [
+    "he-invoice-generator#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to summarize work, deposit, and balance before sending to a client."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to collect work, deposit and balance in a draft before sending; no legal claim."
+    }
+   ]
+  },
+  "prose-aca43e96c26c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "תבנית הצעת מחיר לאינסטלטור למילוי בדפדפן",
+   "pages": [
+    "he-plumbing-estimate#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title describing the browser-fillable plumbing quote template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title describing a browser-fillable template; no rule or amount."
+    }
+   ]
+  },
+  "prose-ad3a50f39d9a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "דוגמה: סרט טפלון ואטמים לחיבורים",
+   "pages": [
+    "he-plumbing-estimate#line_items.items[6].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item illustrating materials to list on the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item label, no claim."
+    }
+   ]
+  },
+  "prose-ae1f98807f9d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "קובץ ה-PDF אינו יכול להציג תווים אלה: {chars}. השתמשו בקובץ Word או Excel לטקסט זה.",
+   "pages": [
+    "data/law/he-IL.json#ui.pdf_lost"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form message explaining PDF character limitation and advising Word/Excel export."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Tool limitation message; states no law or rule."
+    }
+   ]
+  },
+  "prose-af5543396ced": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "תוקף (ימים)",
+   "pages": [
+    "data/law/he-IL.json#ui.fields.validDays"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a validity in days field; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: validity in days."
+    }
+   ]
+  },
+  "prose-af8c03a1d707": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "שיעור ב-%",
+   "pages": [
+    "data/law/he-IL.json#ui.fields.rate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for a percentage rate field; states no rate or rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a percentage field; states no rule."
+    }
+   ]
+  },
+  "prose-afaa45c2ebd8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "הצעת מחיר אינסטלציה",
+   "pages": [
+    "he-plumbing-estimate#crumb"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Document title label for a plumbing price quote."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form title."
+    }
+   ]
+  },
+  "prose-b0f5184c7276": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "InvoiceSnap browser export implementation",
+   "pages": [
+    "he-estimate-generator#source.product-browser-exports-wave3.name",
+    "he-invoice-generator#source.product-browser-exports-wave3.name",
+    "he-plumbing-estimate#source.product-browser-exports-wave3.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title describing tool implementation."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only."
+    }
+   ]
+  },
+  "prose-b1078645dc5b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "שדרות המופת 28, רמת גן",
+   "pages": [
+    "he-estimate-generator#form.sample.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo address in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample address."
+    }
+   ]
+  },
+  "prose-b2c6aed18622": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "איך לבנות הצעת מחיר ברורה ללקוח",
+   "pages": [
+    "he-estimate-generator#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading introducing quote-writing instructions."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-b318831f9665": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "עבודות אינסטלציה וטווחי מחירים מהמקור",
+   "pages": [
+    "he-plumbing-estimate#line_items.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading describing page content; states no prices or rules."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading; gives no actual amount or rule."
+    }
+   ]
+  },
+  "prose-b3ed2588f7e4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "תשלום בסיום העבודה לאחר בדיקת נזילות. מסמך זה הוא הצעת מחיר ואינו חשבונית מס.",
+   "pages": [
+    "he-plumbing-estimate#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample payment note and quote disclaimer; states no legal rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample payment terms; invented demo text, no stated requirement."
+    }
+   ]
+  },
+  "prose-b860d7c7a16b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "הצעת מחיר",
+   "pages": [
+    "data/law/he-IL.json#ui.title_estimate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label identifying a price quote document."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: quote."
+    }
+   ]
+  },
+  "prose-bab943169de5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "רחוב האלון 19, גבעתיים",
+   "pages": [
+    "he-invoice-generator#form.sample.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo client address in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional address."
+    }
+   ]
+  },
+  "prose-bd29fee84072": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "טיוטת סיכום חיוב לעבודה שבוצעה. מסמך זה אינו חשבונית מס.",
+   "pages": [
+    "he-invoice-generator#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample note stating no legal or authority requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample demo text, no law stated as requirement."
+    }
+   ]
+  },
+  "prose-be341f5fd96e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "שולם",
+   "pages": [
+    "data/law/he-IL.json#ui.paid_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for paid amount or status."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label only."
+    }
+   ]
+  },
+  "prose-be634166ebe2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "לקוח",
+   "pages": [
+    "data/law/he-IL.json#ui.fieldsets.customer"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a client field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: customer."
+    }
+   ]
+  },
+  "prose-bf0e2a2e0fe2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "דוגמה: צינור גמיש לחיבור ברז",
+   "pages": [
+    "he-plumbing-estimate#line_items.items[5].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item illustrating what to enter on the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item label, no claim."
+    }
+   ]
+  },
+  "prose-bf858b352400": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "בנק ישראל: דוח 2025",
+   "pages": [
+    "he-estimate-generator#source.law-he-IL-alloc.short",
+    "he-invoice-generator#source.law-he-IL-alloc.short",
+    "he-plumbing-estimate#source.law-he-IL-alloc.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title, no rule stated."
+    }
+   ]
+  },
+  "prose-bf87a8eaac9b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "השתמשו בקובץ כסיכום חיוב או טיוטת עבודה לבדיקת סכומים לפני הפקת מסמך המס הרשמי.",
+   "pages": [
+    "he-invoice-generator#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on using the exported file as a working draft."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Usage instruction for the file."
+    }
+   ]
+  },
+  "prose-bf8a7b3c4409": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "סיימתם את העבודה ורוצים להכין פירוט חיוב? טיוטת חשבונית וסיכום חיוב · תבנית הצעת מחיר לאינסטלטור",
+   "pages": [
+    "he-estimate-generator#body[10]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Navigation prompt linking to other pages and templates."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Navigation prompt and link labels."
+    }
+   ]
+  },
+  "prose-c11aae0cb774": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "סכום",
+   "pages": [
+    "data/law/he-IL.json#ui.amount"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the amount field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: amount."
+    }
+   ]
+  },
+  "prose-c18daa820c5d": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "במסגרת מודל חשבוניות ישראל, נדרש מספר הקצאה מרשות המסים לעסקאות מעל 20,000 ש\"ח בשנת 2025, מעל 10,000 ש\"ח מינואר 2026 ומעל 5,000 ש\"ח מיוני 2026.",
+   "pages": [
+    "he-invoice-generator#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-carbon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "נדרשים כתנאי לניכוי מס תשומות בעסקאות מעל סף מוגדר.\n                         הסף הורד מ 20,000-ש\"ח בשנת  2025ל 10,000-ש\"ח בינואר  ,2026ויורד ל 5,000-ש\"ח ביוני\n                          .2026",
+     "note": "Confirmed; allocation numbers are required for input tax deduction in transactions above each stated threshold."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "נדרשים כתנאי לניכוי מס תשומות בעסקאות מעל סף מוגדר.\n                         הסף הורד מ 20,000-ש\"ח בשנת  2025ל 10,000-ש\"ח בינואר  ,2026ויורד ל 5,000-ש\"ח ביוני\n                          .2026",
+     "note": "Confirms allocation number thresholds under Israel Invoices: 20,000 NIS (2025), 10,000 (Jan 2026), 5,000 (June 2026)."
+    }
+   ],
+   "source_url": "https://fs.knesset.gov.il/25/SecondaryLaw/25_scl_rp_12092860.pdf",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "bc8e3de12a771ecfe565cdaf4eb343a60a221dfaa80e3ee68389cd6b11b8ff51"
+  },
+  "prose-c225efb00bf2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "הסרת שורה זו",
+   "pages": [
+    "data/law/he-IL.json#ui.remove"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "UI button label to remove a row."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label only."
+    }
+   ]
+  },
+  "prose-c646e2a5c04a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "תאריך הנפקה",
+   "pages": [
+    "data/law/he-IL.json#ui.inv_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming an issue date field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: issue date."
+    }
+   ]
+  },
+  "prose-c737b33fd15b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "טיוטת חשבונית וסיכום חיוב בדפדפן | InvoiceSnap",
+   "pages": [
+    "he-invoice-generator#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title describing the browser draft tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title, no claim."
+    }
+   ]
+  },
+  "prose-cc2ff62b022f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "תנאים והערות",
+   "pages": [
+    "data/law/he-IL.json#ui.fieldsets.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a terms and notes field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: terms and notes."
+    }
+   ]
+  },
+  "prose-ce8ada772782": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "פתחו את הקישור למקור בכל שורה כדי לבדוק מה כלול. הביאו בחשבון מע\"מ, חלקים, נסיעה ונגישות לפני קביעת המחיר שלכם.",
+   "pages": [
+    "he-plumbing-estimate#line_items.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to check linked sources and consider pricing factors including VAT."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions to open source link and consider VAT, parts, travel; no rule stated."
+    }
+   ]
+  },
+  "prose-d10cd4c2c995": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "יואב מזרחי",
+   "pages": [
+    "he-invoice-generator#form.sample.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo client name in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional name."
+    }
+   ]
+  },
+  "prose-d60ac425eeb6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "תקנות מע\"מ (ניהול פנקסים)",
+   "pages": [
+    "he-estimate-generator#source.law-he-IL-inv-fields.short",
+    "he-invoice-generator#source.law-he-IL-inv-fields.short",
+    "he-plumbing-estimate#source.law-he-IL-inv-fields.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only, states no rule."
+    }
+   ]
+  },
+  "prose-d654808db7f2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "דוגמה בדיונית שנייה: סתימה בכיור האמבטיה",
+   "pages": [
+    "he-plumbing-estimate#example.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading introducing a fictional example on the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading for a fictional example."
+    }
+   ]
+  },
+  "prose-d731b4ecd709": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "טיוטת סיכום חיוב לעומת חשבונית מס רשמית",
+   "pages": [
+    "he-invoice-generator#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading comparing drafts and tax invoices without stating rules."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading, states no rule or amount."
+    }
+   ]
+  },
+  "prose-d7dc61011593": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "אינו כולל את עלות הברז החדש, שבירת אריחים או החלפת צנרת קיר.",
+   "pages": [
+    "he-plumbing-estimate#form.sample.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample fictional exclusions text; states no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample exclusions text."
+    }
+   ]
+  },
+  "prose-da1ea35d43ae": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "למניעת אי הבנות",
+   "pages": [
+    "he-plumbing-estimate#must_show.why_label"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Short heading explaining purpose; states no law, rule, or world claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Short heading-like phrase; states no rule or amount."
+    }
+   ]
+  },
+  "prose-da30130cc4c7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "מי גליל שירותי אינסטלציה",
+   "pages": [
+    "he-plumbing-estimate#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample fictional business name; states no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample business name."
+    }
+   ]
+  },
+  "prose-db09c89108be": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "הטופס מכיל נתונים לדוגמה. החליפו אותם בפרטי העבודה שלכם.",
+   "pages": [
+    "data/law/he-IL.json#ui.sample_hint"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form notice describing sample data and instructing user to replace it."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to replace sample data."
+    }
+   ]
+  },
+  "prose-dd760765908a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "חומרים ועבודה",
+   "pages": [
+    "data/law/he-IL.json#ui.fieldsets.lines"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form option label for materials and labor."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: materials and labor."
+    }
+   ]
+  },
+  "prose-e1286da4e105": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "כתובת לחיוב",
+   "pages": [
+    "data/law/he-IL.json#ui.fields.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for billing address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label for billing address."
+    }
+   ]
+  },
+  "prose-e1be00ebd83e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "צינוריות הזנה גמישות ואטמי סיליקון",
+   "pages": [
+    "he-plumbing-estimate#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample fictional parts line item; states no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item."
+    }
+   ]
+  },
+  "prose-e2d660b93f4a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "תאריך פירעון",
+   "pages": [
+    "data/law/he-IL.json#ui.due_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for due date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label for due date."
+    }
+   ]
+  },
+  "prose-e420e44c3015": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "כתובת העבודה, אם שונה",
+   "pages": [
+    "data/law/he-IL.json#ui.fields.siteAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for an optional work address field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for job address field."
+    }
+   ]
+  },
+  "prose-e588ddeb3d2e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "העסק שלכם",
+   "pages": [
+    "data/law/he-IL.json#ui.your_biz"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-carbon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for the user's business; states no law or authority requirement."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for the user's business field; states no legal or authority requirement."
+    }
+   ]
+  },
+  "prose-e7e77b399e3c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "דוגמה: בדיקת נזילות וניקוי אזור העבודה",
+   "pages": [
+    "he-plumbing-estimate#line_items.items[8].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item illustrating cleanup and leak check on the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item label, no claim."
+    }
+   ]
+  },
+  "prose-e9e3d064877b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "אינו כולל טיפול ברטיבות סמויה, עבודות גבס או תיקוני חשמל.",
+   "pages": [
+    "he-estimate-generator#form.sample.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo exclusions text in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample exclusions text."
+    }
+   ]
+  },
+  "prose-ee70adc5b161": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "שם העסק",
+   "pages": [
+    "data/law/he-IL.json#ui.required.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for business name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label for business name."
+    }
+   ]
+  },
+  "prose-ee79ec74e431": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "זכויות שימוש",
+   "pages": [
+    "data/law/he-IL.json#ui.rights"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a usage rights field; states no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for usage rights field."
+    }
+   ]
+  },
+  "prose-ef382c50f33f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "טיוטת חשבונית",
+   "pages": [
+    "data/law/he-IL.json#ui.title_invoice"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label identifying an invoice draft."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: draft invoice."
+    }
+   ]
+  },
+  "prose-efdfdf59176a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "עברו שורה אחר שורה על תיאורי השירות, תאריכי הביצוע, מספר ההזמנה ושם איש הקשר אצל הלקוח, וודאו שכל תוספת, הנחה או מקדמה מסוכמות בבירור. שמרו עותק של הטיוטה בתיקיית הפרויקט כדי שתוכלו להשוות בקלות מול ההעברה הבנקאית כשהתשלום מתקבל, וציינו בהערות אם נותרו אבני דרך פתוחות לשלב הבא.",
+   "pages": [
+    "he-invoice-generator#body[13]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Purely instructions for reviewing invoice details, saving a draft copy, and noting open milestones."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Only instructions: review invoice details, keep a draft copy, note open milestones. No law, amount or authority claim."
+    }
+   ]
+  },
+  "prose-effecc732bf9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "היקף העבודה",
+   "pages": [
+    "data/law/he-IL.json#ui.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a scope of work field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for scope of work field."
+    }
+   ]
+  },
+  "prose-f2b934e9536e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "בדיקה והחלפת מפסקים בלוח חשמל ביתי",
+   "pages": [
+    "he-invoice-generator#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo service description in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item."
+    }
+   ]
+  },
+  "prose-f4c4754e1da1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "אמצעי תשלום",
+   "pages": [
+    "data/law/he-IL.json#ui.pay_by"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for payment method."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label for payment method."
+    }
+   ]
+  },
+  "prose-f6b6bd4733c8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "הכול",
+   "pages": [
+    "data/law/he-IL.json#ui.fields.taxOn_all"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form option label meaning all items."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label option: all."
+    }
+   ]
+  },
+  "prose-ffeb93d29538": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "תיאור",
+   "pages": [
+    "data/law/he-IL.json#ui.desc"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for description."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label."
+    }
+   ]
+  },
+  "range-396d3402275e": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "התקנת כיור לחדר אמבטיה או שירותים: ILS 400-ILS 700 per יחידה (column: ש\"ח (ישראל) · ללא מע\"מ · לפי מחירון פייפר אינסטלציה)",
+   "pages": [
+    "he-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "התקנת כיור לחדר אמבטיה שירותים ללא עלות הכיור, התקנה סטנדרטית על גבי קיר ארון 400 - 700 ₪",
+     "note": "Matches 400-700 ILS excluding VAT for installing a bathroom or toilet sink."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "התקנת כיור לחדר אמבטיה שירותים ללא עלות הכיור, התקנה סטנדרטית על גבי קיר ארון 400 - 700 ₪",
+     "note": "Sink installation 400-700 ₪, excluding the sink itself; prices exclude VAT."
+    }
+   ],
+   "source_url": "https://www.piper.co.il/%D7%9E%D7%97%D7%99%D7%A8%D7%95%D7%9F-%D7%90%D7%99%D7%A0%D7%A1%D7%98%D7%9C%D7%A6%D7%99%D7%94",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "cca16b1f266f3954555730fd491ceada0e3372938dbddc8891495325e2f415f4"
+  },
+  "range-40082b237872": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "פתיחת סתימה בשירותים: ILS 200-ILS 350 per עבודה (column: ש\"ח (ישראל) · ללא מע\"מ · לפי מחירון פייפר אינסטלציה)",
+   "pages": [
+    "he-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "מחיר פתיחת סתימה בשירותים פתיחת סתימה בשירותים עם פומפה. 200 - 350 ₪",
+     "note": "Matches 200-350 ILS excluding VAT for unclogging a toilet."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "פתיחת סתימה בשירותים עם פומפה. 200 - 350 ₪",
+     "note": "Toilet clog 200-350 ₪; the source specifies a plunger method, not contradicting the statement."
+    }
+   ],
+   "source_url": "https://www.piper.co.il/%D7%9E%D7%97%D7%99%D7%A8%D7%95%D7%9F-%D7%90%D7%99%D7%A0%D7%A1%D7%98%D7%9C%D7%A6%D7%99%D7%94",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "cca16b1f266f3954555730fd491ceada0e3372938dbddc8891495325e2f415f4"
+  },
+  "range-499db2e64f2e": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "פתיחת סתימה בכיור (מטבח או אמבטיה): ILS 250-ILS 400 per עבודה (column: ש\"ח (ישראל) · ללא מע\"מ · לפי מחירון פייפר אינסטלציה)",
+   "pages": [
+    "he-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "פתיחת סתימה בכיור (מטבח או אמבטיה) כולל ניקוי הסיפון 250 - 400 ₪",
+     "note": "Matches 250-400 ILS excluding VAT for unclogging a kitchen or bathroom sink."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "פתיחת סתימה בכיור (מטבח או אמבטיה) כולל ניקוי הסיפון 250 - 400 ₪",
+     "note": "Kitchen/bathroom sink clog 250-400 ₪; prices exclude VAT per page."
+    }
+   ],
+   "source_url": "https://www.piper.co.il/%D7%9E%D7%97%D7%99%D7%A8%D7%95%D7%9F-%D7%90%D7%99%D7%A0%D7%A1%D7%98%D7%9C%D7%A6%D7%99%D7%94",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "cca16b1f266f3954555730fd491ceada0e3372938dbddc8891495325e2f415f4"
+  },
+  "range-9917355ba6d1": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "תיקון צנרת חשופה חיצונית: ILS 450-ILS 650 per עבודה (column: ש\"ח (ישראל) · ללא מע\"מ · לפי מחירון פייפר אינסטלציה)",
+   "pages": [
+    "he-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "עלות תיקון צנרת חשופה חיצונית טיפול בצנרת חיצונית (גם פלסטיק) והחלפת מחבר מקטע. 450 - 650 ₪",
+     "note": "Matches 450-650 ILS excluding VAT for repairing exposed external piping."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "עלות תיקון צנרת חשופה חיצונית טיפול בצנרת חיצונית (גם פלסטיק) והחלפת מחבר מקטע. 450 - 650 ₪",
+     "note": "Exposed external pipe repair 450-650 ₪; prices exclude VAT."
+    }
+   ],
+   "source_url": "https://www.piper.co.il/%D7%9E%D7%97%D7%99%D7%A8%D7%95%D7%9F-%D7%90%D7%99%D7%A0%D7%A1%D7%98%D7%9C%D7%A6%D7%99%D7%94",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "cca16b1f266f3954555730fd491ceada0e3372938dbddc8891495325e2f415f4"
+  },
+  "range-c4fce8643513": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "החלפת ברז (עבודה בלבד): ILS 250-ILS 300 per יחידה (column: ש\"ח (ישראל) · ללא מע\"מ · לפי מחירון פייפר אינסטלציה)",
+   "pages": [
+    "he-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "מחיר החלפת ברז כולל פירוק הישן לא כולל את הברז החדש. 250 - 300 ש\"ח",
+     "note": "Matches 250-300 ILS excluding VAT for faucet replacement labor without the new faucet."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "מחיר החלפת ברז כולל פירוק הישן לא כולל את הברז החדש. 250 - 300 ש\"ח",
+     "note": "Faucet replacement labor only (excludes new faucet) 250-300; prices exclude VAT."
+    }
+   ],
+   "source_url": "https://www.piper.co.il/%D7%9E%D7%97%D7%99%D7%A8%D7%95%D7%9F-%D7%90%D7%99%D7%A0%D7%A1%D7%98%D7%9C%D7%A6%D7%99%D7%94",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "cca16b1f266f3954555730fd491ceada0e3372938dbddc8891495325e2f415f4"
+  },
+  "rule-212cd064bf8b": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "שמירת מערכת החשבונות. מערכת החשבונות תישמר במשך שבע שנים מתום שנת המס שאליה היא מתייחסת, או במשך שש שנים מיום הגשת הדו\"ח על ההכנסה לאותה שנת המס, הכל לפי המאוחר.",
+   "pages": [
+    "he-plumbing-estimate#rules[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "מערכת החשבונות תישמר במשך שבע שנים מתום שנת המס שאליה היא מתייחסת, או במשך שש שנים מיום הגשת הדו\"ח על ההכנסה לאותה שנת המס, הכל לפי המאוחר;",
+     "note": "Matches section 25(ג) verbatim on retention period."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "מערכת החשבונות תישמר במשך שבע שנים מתום שנת המס שאליה היא מתייחסת, או במשך שש שנים מיום הגשת הדו\"ח על ההכנסה לאותה שנת המס, הכל לפי המאוחר",
+     "note": "Exact text of section 25(ג); the heading label is not in the source but the rule text matches word for word."
+    }
+   ],
+   "source_url": "https://www.flex.co.il/Guides/IncomeTaxInstructions_4.aspx",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "665d87072af0dc27cbb4abb8c4ee59a23761ee7f19685d39524334a124164975"
+  },
+  "rule-34a34140f302": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "מספרי הקצאה בחשבוניות ישראל. חשבוניות ישראל (מ-1.2024): רשות המסים מנפיקה מספרי הקצאה לחשבוניות מס במערכת מקוונת כתנאי לניכוי מס תשומות מעל הסף, שירד מ-20,000 ש\"ח ב-2025 ל-10,000 ש\"ח ב-1.2026 ול-5,000 ש\"ח ב-6.2026. טופס זה יוצר קובצי PDF, Word ו-Excel ואינו שולח את נתוני הטופס ברשת.",
+   "pages": [
+    "he-plumbing-estimate#rules[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-carbon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "כתנאי לניכוי מס תשומות בעסקאות מעל סף מוגדר.\n                         הסף הורד מ 20,000-ש\"ח בשנת  2025ל 10,000-ש\"ח בינואר  ,2026ויורד ל 5,000-ש\"ח ביוני\n                          .2026",
+     "note": "BOI report confirms allocation rules and thresholds; tool.js confirms PDF, Word, Excel export without network form data."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "כתנאי לניכוי מס תשומות בעסקאות מעל סף מוגדר.\n                         הסף הורד מ 20,000-ש\"ח בשנת  2025ל 10,000-ש\"ח בינואר  ,2026ויורד ל 5,000-ש\"ח ביוני\n                          .2026",
+     "note": "BOI 2025 report confirms Israel Invoices allocation rules and 20,000/10,000/5,000 thresholds; tool.js confirms offline PDF/Word/Excel exports."
+    }
+   ],
+   "source_url": "https://fs.knesset.gov.il/25/SecondaryLaw/25_scl_rp_12092860.pdf",
+   "also_sources": [
+    "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/9a01ba53d5b39a5318341dc0e088a7a015fe789f/src/static/assets/tool.js"
+   ],
+   "source_fetched": "2026-12-06",
+   "source_sha256": "bc8e3de12a771ecfe565cdaf4eb343a60a221dfaa80e3ee68389cd6b11b8ff51"
+  },
+  "rule-738fe228ab4b": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "שיעור המע\"מ. בצו המע\"מ נקבעה הגדלה של מס ערך מוסף ב-1% לשיעור של 18% החל מ-1 בינואר 2025.",
+   "pages": [
+    "he-plumbing-estimate#rules[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "צו המע\"מ וצו מס השכר והרווח שתחילתם\n                                                                       ביום  1בינואר .2025\n .2בצו המע\"מ נקבעה הגדלה של מס ערך מוסף ב 1%-לשיעור של  ,18%",
+     "note": "Source states the VAT Order sets a 1% VAT increase to 18% starting January 1, 2025."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "בצו המע\"מ נקבעה הגדלה של מס ערך מוסף ב‪ 1%-‬לשיעור של ‪ ,18%‬",
+     "note": "Same fact; effective 1 January 2025 per section 1. Order was laid, pending Knesset approval."
+    }
+   ],
+   "source_url": "https://main.knesset.gov.il/About/Departments/LDInstructions/29.pdf",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "5427cd2e095c6cd4d1952363fe516d59f499c04acd92b4b1b67cdf1c2279bbac"
+  },
+  "rule-b24daad441ca": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "חשבונית מס לעומת קובץ דפדפן. חשבונית מס תכלול בדפוס שם העוסק המורשה, מענו, הכותרת \"חשבונית מס\", המלים \"עוסק מורשה\", מספר הרישום במשרד מס ערך מוסף והמלה \"מקור\" על מקור חשבונית המס בלבד. טופס זה יוצר קובצי PDF, Word ו-Excel ואינו שולח את נתוני הטופס ברשת.",
+   "pages": [
+    "he-plumbing-estimate#rules[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "One document model feeds the live paper, PDF, Word and Excel. No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Reg. 9A(a)(1)-(2) confirms required printed fields and original-only \"מקור\"; tool.js confirms local PDF, Word, Excel exports."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network",
+     "note": "Regulation 9א(א)(1)-(2) lists the required tax invoice fields and \"מקור\" on the original only. tool.js builds PDF, Word and Excel with no form data on the network."
+    }
+   ],
+   "source_url": "https://www.btl.gov.il/Laws1/02_0022_100006.pdf",
+   "also_sources": [
+    "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/9a01ba53d5b39a5318341dc0e088a7a015fe789f/src/static/assets/tool.js"
+   ],
+   "source_fetched": "2026-12-06",
+   "source_sha256": "e99bd457fa407104db5680f1e7897f07cb2e7aa9954dbbf2485e79a73b933e0c"
+  }
+ }
+}

@@ -1,0 +1,279 @@
+{
+  "id": "fi-contractor-estimate",
+  "checked": "2026-12-06",
+  "locale": "fi",
+  "law": "fi-FI",
+  "type": "trade_estimate",
+  "slug": "estimate-template/contractor",
+  "title": "Urakkatarjouspohja remontti- ja asennustöihin",
+  "description": "Täytä urakkatarjous putki-, sähkö- ja kylpyhuonetöihin. Mukana kotimaisia hintahaarukoita lähteineen sekä PDF-, Word- ja Excel-lataus.",
+  "h1": "Urakkatarjouspohja remontti- ja asennustöihin",
+  "crumb": "Urakkatarjous",
+  "link_text": "Urakkatarjouspohja (putki, sähkö, remontti)",
+  "lede_html": "Käytä samaa urakkatarjouspohjaa putkitöihin, sähköasennuksiin ja huoneistoremontteihin. Lomakkeessa on yksi keksitty kylpyhuoneurakka, ja alempana toinen erillinen esimerkki.",
+  "demand": [
+    "fi-FI:rakennusurakka tarjous"
+  ],
+  "parent": null,
+  "related": [
+    "fi-estimate-generator",
+    "fi-invoice-generator",
+    "fi-freelancer-invoice"
+  ],
+  "form": {
+    "kind": "estimate",
+    "sample": {
+      "bizName": "Esimerkki Urakointi Oy",
+      "bizAddr": "Rakentajantie 18, 02100 Espoo",
+      "bizId": "",
+      "bizContact": "urakka@example.com",
+      "custName": "Tilaaja Esimerkki",
+      "custAddr": "Koivukuja 7, 02200 Espoo",
+      "siteAddr": "Koivukuja 7 B 12, 02200 Espoo",
+      "no": "UR-2001",
+      "date": "2026-12-06",
+      "validDays": "21",
+      "start": "2027-01-11",
+      "depositPct": "20",
+      "rate": "25.5",
+      "taxOn": "all",
+      "scope": "Kylpyhuoneen purku, vedeneristys, laatoitus sekä lattialämmityskaapelin asennus ja mittaus.",
+      "exclusions": "Pintalaatat, kylpyhuonekalusteet, taloyhtiön valvontamaksut ja rakenteista löytyvät kosteusvauriot.",
+      "terms": "Maksuerät sovitaan työvaiheiden mukaan. Lisä- ja muutostyöt vaativat kirjallisen hyväksynnän.",
+      "items": [
+        {
+          "d": "Kylpyhuoneen purkutyö, vedeneristys ja laatoitus",
+          "q": 1,
+          "u": "urakka",
+          "r": 4200,
+          "k": "L"
+        },
+        {
+          "d": "Lattialämmityskaapelin kytkentä ja mittauspöytäkirja",
+          "q": 1,
+          "u": "urakka",
+          "r": 950,
+          "k": "L"
+        },
+        {
+          "d": "Vedeneristysaineet, laastit ja kaakelitarvikkeet",
+          "q": 1,
+          "u": "erä",
+          "r": 1450,
+          "k": "M"
+        }
+      ]
+    }
+  },
+  "must_show": {
+    "heading": "Mitä selkeä urakkatarjous sisältää",
+    "intro_html": "Erittele työvaiheet, materiaalit, rajaukset ja aikataulu selvästi tarjouksessa ennen työn aloittamista, jotta asiakas näkee kokonaisuuden yhdellä silmäyksellä.",
+    "why_label": "Miksi tieto kannattaa kirjata",
+    "rows": [
+      [
+        "Työkohteen osoite ja tila",
+        "Nimeä kiinteistö ja remontoitava huone, jotta laajuus on yksiselitteinen."
+      ],
+      [
+        "Työvaiheet alakohtaisesti",
+        "Erota purku-, putki-, sähkö- ja pintatyöt omille riveilleen."
+      ],
+      [
+        "Materiaalit ja hankintavastuu",
+        "Kerro mitkä tarvikkeet sisältyvät urakkaan ja mitkä tilaaja hankkii itse."
+      ],
+      [
+        "Rajaukset ja piilevät viat",
+        "Mainitse erikseen, että purun aikana paljastuvat vauriot hinnoitellaan erillisellä lisätyötarjouksella."
+      ],
+      [
+        "Aikataulu ja maksuerät",
+        "Kirjaa arvioitu aloituspäivä, tarjouksen voimassaolo sekä mahdollinen ennakkomaksu."
+      ]
+    ]
+  },
+  "example": {
+    "heading": "Toinen keksitty kohde: saunan sähkökiuas ja vesikalusteet",
+    "intro_html": "Täysin keksityt summat toisen työkohteen laskennan näyttämiseen. Käytä aina omaa hinnoitteluasi.",
+    "items": [
+      {
+        "d": "WC-istuimen ja pesuallashanan vaihto sekä tiiveystarkastus",
+        "q": 1,
+        "u": "työ",
+        "r": 320,
+        "k": "L"
+      },
+      {
+        "d": "Sähkökiukaan asennus saunaan ja syöttökaapelin kytkentä",
+        "q": 1,
+        "u": "työ",
+        "r": 200,
+        "k": "L"
+      },
+      {
+        "d": "Sulkuhana, joustoletkut ja kiinnityssarja",
+        "q": 1,
+        "u": "erä",
+        "r": 110,
+        "k": "M"
+      }
+    ],
+    "total_label": "Välisumma"
+  },
+  "line_items": {
+    "heading": "Yleisiä putki-, sähkö- ja kylpyhuonerivejä tarjoukseen",
+    "intro_html": "Paina <b>Lisää</b> siirtääksesi rivin lomakkeelle. Avaa saman rivin lähde ja tarkista aina erikseen, sisältyvätkö arvonlisävero, tarvikkeet ja matkakulut omaan tarjoukseesi.",
+    "range_label": "EUR per työ/urakka · Suomi · ALV-kanta ei eritelty lähteessä",
+    "items": [
+      {
+        "name": "Pienet putkityöt",
+        "unit": "työ",
+        "range_unit": "työ",
+        "kind": "L",
+        "low": 80,
+        "high": 300,
+        "sample": 190,
+        "src": "prices-fi-FI-contractor-plumbing",
+        "plus": false
+      },
+      {
+        "name": "Keskikokoiset putkityöt (esim. wc-istuimen vaihto)",
+        "unit": "työ",
+        "range_unit": "työ",
+        "kind": "L",
+        "low": 150,
+        "high": 500,
+        "sample": 325,
+        "src": "prices-fi-FI-contractor-plumbing",
+        "plus": false
+      },
+      {
+        "name": "Laajemmat putkiremontit tai usean vesipisteen muutokset",
+        "unit": "urakka",
+        "range_unit": "urakka",
+        "kind": "L",
+        "low": 500,
+        "high": 2000,
+        "sample": 1250,
+        "src": "prices-fi-FI-contractor-plumbing",
+        "plus": false
+      },
+      {
+        "name": "Pistorasian asennus (urakkahinta)",
+        "unit": "työ",
+        "range_unit": "työ",
+        "kind": "L",
+        "low": 50,
+        "high": 150,
+        "sample": 100,
+        "src": "prices-fi-FI-contractor-electrical",
+        "plus": false
+      },
+      {
+        "name": "Sähkökiukaan asennus saunaan (urakkahinta)",
+        "unit": "työ",
+        "range_unit": "työ",
+        "kind": "L",
+        "low": 100,
+        "high": 300,
+        "sample": 200,
+        "src": "prices-fi-FI-contractor-electrical",
+        "plus": false
+      },
+      {
+        "name": "Sähkölattialämmityksen asennus (urakkahinta)",
+        "unit": "urakka",
+        "range_unit": "urakka",
+        "kind": "L",
+        "low": 600,
+        "high": 1500,
+        "sample": 1050,
+        "src": "prices-fi-FI-contractor-electrical",
+        "plus": false
+      },
+      {
+        "name": "Kylpyhuoneen pintaremontti",
+        "unit": "urakka",
+        "range_unit": "urakka",
+        "kind": "L",
+        "low": 500,
+        "high": 5000,
+        "sample": 2750,
+        "src": "prices-fi-FI-contractor-renovation",
+        "plus": false
+      },
+      {
+        "name": "Kylpyhuoneen perusremontti",
+        "unit": "urakka",
+        "range_unit": "urakka",
+        "kind": "L",
+        "low": 8000,
+        "high": 15000,
+        "sample": 11500,
+        "src": "prices-fi-FI-contractor-renovation",
+        "plus": false
+      },
+      {
+        "name": "Esimerkki: Kiinnikkeet, tiivisteet ja asennustarvikkeet",
+        "unit": "erä",
+        "kind": "M"
+      },
+      {
+        "name": "Esimerkki: Purkujätteen lajittelu ja poisvienti",
+        "unit": "urakka",
+        "kind": "L"
+      },
+      {
+        "name": "Esimerkki: Työmaasuojaus ja loppusiivous",
+        "unit": "työ",
+        "kind": "L"
+      }
+    ]
+  },
+  "rules": {
+    "heading": "Tarkistuslista ennen laskun lähettämistä",
+    "items": [
+      {
+        "title": "Rakentamispalvelujen yleinen arvonlisävero",
+        "html": "Yleinen arvonlisäverokanta on 25,5 %, ja se koskee Verohallinnon ohjeen mukaan muun muassa rakentamispalveluja ja rakennustarvikkeita.",
+        "src": "law-fi-FI-1"
+      },
+      {
+        "title": "Laskujen kuuden vuoden säilytysaika",
+        "html": "Arvonlisäverotuksen laskut on säilytettävä vähintään kuusi vuotta laskettuna sitä kalenterivuotta seuraavan vuoden alusta, johon kuuluvaa kalenterikuukautta laskut koskevat.",
+        "src": "law-fi-FI-2"
+      },
+      {
+        "title": "Oikeus saada sähköinen lasku",
+        "html": "Lain 241/2019 mukaan hankintayksiköllä ja elinkeinonharjoittajalla, jonka toiminnan tilikauden liikevaihto on enemmän kuin 10 000 euroa, on oikeus saada pyynnöstä lasku toiselta hankintayksiköltä tai elinkeinonharjoittajalta sähköisenä laskuna.",
+        "src": "law-fi-FI-3"
+      }
+    ]
+  },
+  "faq_heading": "Kysymyksiä urakkatarjouksesta",
+  "faq": [
+    {
+      "q": "Miten toimin, jos purkuvaiheessa löytyy odottamaton vaurio?",
+      "a": "Keskeytä vaurioalueen työ, dokumentoi havainto kuvilla ja anna tilaajalle erillinen kirjallinen lisätyötarjous. Jatka lisätyötä vasta hyväksynnän jälkeen."
+    },
+    {
+      "q": "Ovatko taulukon hintahaarukat suositushintoja?",
+      "a": "Eivät. Käytä rivejä apuna tarjouksen erittelyssä ja laske oma hintasi aina työmäärän, kohteen, tarvikkeiden ja matkojen mukaan."
+    },
+    {
+      "q": "Miten merkitsen materiaalit, jotka tilaaja valitsee myöhemmin?",
+      "a": "Kirjaa tarjoukseen erillinen arviovaraus tai rajaa pintamateriaalit pois hinnasta ja kirjoita ehtoihin, miten hinnanero käsitellään valinnan varmistuttua."
+    }
+  ],
+  "body_html": "",
+  "source_ids": [
+    "prices-fi-FI-contractor-plumbing",
+    "prices-fi-FI-contractor-electrical",
+    "prices-fi-FI-contractor-renovation",
+    "law-fi-FI-1",
+    "law-fi-FI-2",
+    "law-fi-FI-3",
+    "product-browser-exports-wave3"
+  ],
+  "translation_group": "contractor-estimate"
+}

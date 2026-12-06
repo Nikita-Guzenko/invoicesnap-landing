@@ -1,0 +1,4483 @@
+{
+ "locale": "pl-PL",
+ "method": "Automated. Each checker model read the fetched source text on its own and did not see the other verdicts. No person reviewed these facts.",
+ "updated": "2026-12-06",
+ "checkers": [
+  "AGY/gemini-4-neon-high",
+  "Claude/claude-sonnet-5-5"
+ ],
+ "statements": {
+  "law-1000a2fdfcc8": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "required_fields: Prawidłowo wystawiona faktura powinna zawierać m.in. datę wystawienia, kolejny numer nadany w ramach serii jednoznacznie ją identyfikujący, imiona i nazwiska lub nazwę podatnika i nabywcy oraz ich adresy, numer identyfikacji podatkowej, nazwę (rodzaj) towaru lub usługi, miarę i ilość albo zakres usług, cenę jednostkową netto, wartość sprzedaży netto, stawkę podatku, sumę sprzedaży netto i kwotę podatku według stawek oraz kwotę należności ogółem.",
+   "pages": [
+    "data/law/pl-PL.json#required_fields"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Prawidłowo wystawiona faktura powinna zawierać: datę wystawienia kolejny numer nadany w ramach jednej lub więcej serii, który w sposób jednoznaczny ją identyfikuje",
+     "note": "All listed mandatory invoice elements match the source's basic invoice requirements list."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Prawidłowo wystawiona faktura powinna zawierać: datę wystawienia kolejny numer nadany w ramach jednej lub więcej serii, który w sposób jednoznaczny ją identyfikuje",
+     "note": "All listed fields appear in the source list; 'm.in.' fits the longer list."
+    }
+   ],
+   "source_url": "https://www.biznes.gov.pl/pl/portal/00239",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "7e77f229139b924407f5b8b7bd9a84a4489b95e6c1e0ab9593f3c2f1a050f2de"
+  },
+  "law-1ed050803073": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "retention: Faktury należy przechowywać przez 5 lat, licząc od końca roku kalendarzowego, w którym upłynął termin płatności podatku.",
+   "pages": [
+    "data/law/pl-PL.json#retention"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Faktury należy przechowywać przez 5 lat, licząc od końca roku kalendarzowego, w którym upłynął termin płatności podatku.",
+     "note": "Verbatim match on 5-year invoice retention from the end of the tax payment calendar year."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Faktury należy przechowywać przez 5 lat, licząc od końca roku kalendarzowego, w którym upłynął termin płatności podatku.",
+     "note": "Exact match."
+    }
+   ],
+   "source_url": "https://www.biznes.gov.pl/pl/portal/00239",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "7e77f229139b924407f5b8b7bd9a84a4489b95e6c1e0ab9593f3c2f1a050f2de"
+  },
+  "law-20079de500d4": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "tax_rate: Podstawowa stawka podatku od towarów i usług (VAT) wynosi 23%; stawki obniżone wynoszą 8% i 5%, a stawka preferencyjna 0% dla wybranych towarów i usług. Sprawdź stawkę właściwą dla Twojej transakcji.",
+   "pages": [
+    "data/law/pl-PL.json#tax_rate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Podatek VAT płacisz według stawek: 23% – tyle wynosi podstawowa stawka podatku od towarów i usług 8% – stawka obniżona",
+     "note": "Matches 23% standard, 8% and 5% reduced, and 0% preferential VAT rates; trailing verification prompt ignored."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "23% – tyle wynosi podstawowa stawka podatku od towarów i usług",
+     "note": "Rates 23%, 8%, 5%, 0% match; the check-your-rate advice is an instruction, not a fact."
+    }
+   ],
+   "source_url": "https://www.biznes.gov.pl/pl/portal/00232",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "037e77e356af040aabc9a6a9e2c5086ab626707b52a99601985a1a9c7df20661"
+  },
+  "law-2666b415fbbe": {
+   "type": "advice",
+   "kind": "law",
+   "claim": "estimate_word_html: Kosztorys: przed rozpoczęciem prac zapisz zakres robót, stawki, materiały, termin ważności wyceny oraz ewentualną zaliczkę.",
+   "pages": [
+    "data/law/pl-PL.json#estimate_word_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction telling the reader what details to include in an estimate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to write scope, rates, validity and deposit; states no law or amount."
+    }
+   ]
+  },
+  "law-560f6b1a48f9": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "e_invoice: Faktura ustrukturyzowana (e-faktura) to dokument wystawiony drogą elektroniczną w Krajowym Systemie e-Faktur (KSeF) w formacie XML zgodnym ze strukturą FA(3). W 2026 roku zwolnieni z obowiązku są najmniejsi podatnicy przy miesięcznej sprzedaży (z podatkiem) nieprzekraczającej 10 000 zł — dla nich obowiązek zacznie się 1 stycznia 2027 roku. Ten formularz generuje PDF, Word i Excel i nie wysyła wpisanych danych formularza przez sieć; do wystawienia e-faktury użyj KSeF.",
+   "pages": [
+    "data/law/pl-PL.json#e_invoice"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "wartość sprzedaży (wraz z kwotą podatku) w danym miesiącu jest mniejsza lub równa 10 tys. zł. Ci przedsiębiorcy będą musieli wystawiać e-faktury od 1 stycznia 2027 roku.",
+     "note": "Matches Biznes.gov.pl on KSeF FA(3) XML, 2026 10,000 zł exemption, 2027 start, and tool.js browser exports."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Ten obowiązek nie dotyczy w 2026 roku najmniejszych firm, u których wartość sprzedaży (wraz z kwotą podatku) w danym miesiącu jest mniejsza lub równa 10 tys. zł.",
+     "note": "The XML FA(3) format, the 1 Jan 2027 start date and the form's local PDF/Word/Excel output with no form data sent all match the source."
+    }
+   ],
+   "source_url": "https://www.biznes.gov.pl/pl/portal/00239",
+   "also_sources": [
+    "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/9a01ba53d5b39a5318341dc0e088a7a015fe789f/src/static/assets/tool.js"
+   ],
+   "source_fetched": "2026-12-06",
+   "source_sha256": "7e77f229139b924407f5b8b7bd9a84a4489b95e6c1e0ab9593f3c2f1a050f2de"
+  },
+  "law-701895c2320c": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "tax_name: VAT",
+   "pages": [
+    "data/law/pl-PL.json#tax_name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Podatek VAT płacisz według stawek:",
+     "note": "Source refers to the tax throughout as podatek VAT / VAT."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "23% – tyle wynosi podstawowa stawka podatku od towarów i usług",
+     "note": "Source uses VAT as the name of the tax (podatek od towarów i usług, VAT)."
+    }
+   ],
+   "source_url": "https://www.biznes.gov.pl/pl/portal/00232",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "037e77e356af040aabc9a6a9e2c5086ab626707b52a99601985a1a9c7df20661"
+  },
+  "prose-01adcb2e4e2f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Po zakończeniu zlecenia zbierz w jednym zestawieniu wykonane prace, kwoty, zaliczkę i termin płatności.",
+   "pages": [
+    "pl-invoice-generator#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on what details to include in a post-job summary."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to gather work, amounts, deposit and payment date; states no law or rate."
+    }
+   ]
+  },
+  "prose-01f4c51d7642": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Mechaniczne udrożnienie odpływu zlewozmywaka w kuchni",
+   "pages": [
+    "pl-plumbing-estimate#example.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample naming a fictional drain-unclogging service."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional."
+    }
+   ]
+  },
+  "prose-07cb6850b55c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Co wpisać w kosztorysie prac hydraulicznych",
+   "pages": [
+    "pl-plumbing-estimate#must_show.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading about what to enter in the estimate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading."
+    }
+   ]
+  },
+  "prose-08e8f5a7bb4b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Sprawdź tę liczbę: {value}",
+   "pages": [
+    "data/law/pl-PL.json#ui.bad_number"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form validation prompt asking the user to check a number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label prompting a check."
+    }
+   ]
+  },
+  "prose-09c053c141f5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Projekt faktury i zestawienie robocze | InvoiceSnap",
+   "pages": [
+    "pl-invoice-generator#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title describing the draft invoice tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title only."
+    }
+   ]
+  },
+  "prose-0a2c22eeaae7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Przykładowe usługi hydrauliczne i widełki ze źródła",
+   "pages": [
+    "pl-plumbing-estimate#line_items.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading describing sample services and source ranges."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading."
+    }
+   ]
+  },
+  "prose-0ba89b9f95c6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Rozdziel koszt dojazdu, diagnostyki, robocizny oraz armatury. Jeśli usterka może znajdować się w zabudowie lub pod płytkami, zapisz, że prace odkrywkowe wymagają osobnej wyceny.",
+   "pages": [
+    "pl-plumbing-estimate#must_show.intro"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on how to itemize costs and note exploratory work on an estimate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on itemizing the estimate."
+    }
+   ]
+  },
+  "prose-0e3a0fee89a0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Projekt faktury (zestawienie robocze)",
+   "pages": [
+    "pl-invoice-generator#link_text"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Label describing the document as a draft invoice summary."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form heading."
+    }
+   ]
+  },
+  "prose-132c94a7af92": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Wymiana baterii umywalkowej oraz kontrola szczelności połączeń w łazience.",
+   "pages": [
+    "pl-plumbing-estimate#form.sample.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample describing fictional plumbing work."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional."
+    }
+   ]
+  },
+  "prose-194ca782eb7b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Wzór kosztorysu hydraulika",
+   "pages": [
+    "pl-plumbing-estimate#link_text"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page heading naming the plumber estimate template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title."
+    }
+   ]
+  },
+  "prose-1c5b53405d84": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Wycena nr",
+   "pages": [
+    "data/law/pl-PL.json#ui.est_no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the quote number field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-1cadf4a629c9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Zlecenie zaakceptowane i ukończone? Przygotuj roboczy projekt faktury",
+   "pages": [
+    "pl-estimate-generator#body[8]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Prompt instructing the user to prepare a draft invoice."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading/prompt; no rule stated."
+    }
+   ]
+  },
+  "prose-1d0a6ce92b87": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Całość",
+   "pages": [
+    "data/law/pl-PL.json#ui.fields.taxOn_all"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form option label with no legal or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-1d95623184bb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Materiały i koszty",
+   "pages": [
+    "data/law/pl-PL.json#ui.parts_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for materials and costs."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-1fcbaf0a574b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ustal cenę przed rozpoczęciem naprawy: wymiana baterii, udrożnienie odpływu, montaż WC lub przeróbka punktu wod-kan. Formularz zawiera przykładowe zlecenie, a poniżej znajdziesz drugi osobny przykład.",
+   "pages": [
+    "pl-plumbing-estimate#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on using the estimate form and description of included examples."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction and form description."
+    }
+   ]
+  },
+  "prose-1fefec7dd64c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Wypisz etapy prac, materiały i własne stawki, a następnie przekaż klientowi przejrzystą wycenę przed rozpoczęciem zlecenia.",
+   "pages": [
+    "pl-estimate-generator#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to the user on creating and sharing an estimate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on using the generator; no rule or amount."
+    }
+   ]
+  },
+  "prose-20b78f3e58db": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Kucie płytek, przeróbka pionów kanalizacyjnych oraz zakup samej baterii.",
+   "pages": [
+    "pl-plumbing-estimate#form.sample.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample listing fictional exclusions."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional."
+    }
+   ]
+  },
+  "prose-230cd8058491": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "idg-online.pl",
+   "pages": [
+    "pl-plumbing-estimate#source.prices-pl-PL.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source domain name stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source domain name only."
+    }
+   ]
+  },
+  "prose-231cd17805b7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "InvoiceSnap export code",
+   "pages": [
+    "pl-estimate-generator#source.product-browser-exports-wave3.short",
+    "pl-invoice-generator#source.product-browser-exports-wave3.short",
+    "pl-plumbing-estimate#source.product-browser-exports-wave3.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source name stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title, no rule stated."
+    }
+   ]
+  },
+  "prose-2537808ec850": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Usuń tę pozycję",
+   "pages": [
+    "data/law/pl-PL.json#ui.remove"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form action label to remove a line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for a delete-item button; no rule stated."
+    }
+   ]
+  },
+  "prose-25b0912c720f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Termin płatności (dni)",
+   "pages": [
+    "data/law/pl-PL.json#ui.fields.dueDays"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the payment term in days field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-28b1c2ac84fc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "materiały",
+   "pages": [
+    "data/law/pl-PL.json#ui.parts_short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for materials."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-2dd7f03f65fe": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Cena jednostkowa",
+   "pages": [
+    "data/law/pl-PL.json#ui.price"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form column label for unit price."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-2e3de1c7b100": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Utwórz kosztorys usług hydraulicznych z materiałami, wyłączeniami i zaliczką, a następnie pobierz plik PDF, Word lub Excel.",
+   "pages": [
+    "pl-plumbing-estimate#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to create and download a plumbing estimate using the tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to create a plumbing estimate and download a file; no rule or amount."
+    }
+   ]
+  },
+  "prose-2f9c82e65fae": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Podgląd dokumentu",
+   "pages": [
+    "data/law/pl-PL.json#ui.preview"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form UI label for document preview."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a preview section."
+    }
+   ]
+  },
+  "prose-3003f5c4e52f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Opisz prace ujęte w tej wycenie i sposób ich odbioru.",
+   "pages": [
+    "pl-estimate-generator#form.sample.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample placeholder instruction for work description."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample placeholder instruction."
+    }
+   ]
+  },
+  "prose-3288b93dfbea": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Dodaj pozycję",
+   "pages": [
+    "data/law/pl-PL.json#ui.buttons.add"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label to add a line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label, button."
+    }
+   ]
+  },
+  "prose-33e467437334": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "KOSZTORYS DLA",
+   "pages": [
+    "data/law/pl-PL.json#ui.prepared_for"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form heading label for estimate recipient."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a document heading."
+    }
+   ]
+  },
+  "prose-33eed2fa4f9d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Miejsce wykonania prac",
+   "pages": [
+    "data/law/pl-PL.json#ui.service_at"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the work location field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the place-of-work field."
+    }
+   ]
+  },
+  "prose-33fd4fecdb43": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "jedna pozycja",
+   "pages": [
+    "data/law/pl-PL.json#ui.required.items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form UI label indicating a single item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label or sample text for a single line item."
+    }
+   ]
+  },
+  "prose-351047783c6a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ul. Przykładowa 12, 00-001 Warszawa",
+   "pages": [
+    "pl-estimate-generator#form.sample.bizAddr",
+    "pl-invoice-generator#form.sample.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample with invented demo address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample demo address."
+    }
+   ]
+  },
+  "prose-38beea2acdc2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ministerstwo Finansów (KSeF): Podstawy prawne oraz kluczowe terminy",
+   "pages": [
+    "pl-invoice-generator#source.law-pl-PL-1.name",
+    "pl-plumbing-estimate#source.law-pl-PL-1.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Title of a cited source stating no specific rule or deadline."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title, states no rule itself."
+    }
+   ]
+  },
+  "prose-3b1e5ee74753": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Grunty, taśmy malarskie i folie ochronne do pokoju",
+   "pages": [
+    "pl-estimate-generator#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample demo line item for painting materials."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample demo line item."
+    }
+   ]
+  },
+  "prose-3c04cb31c15b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Zanim zatwierdzisz cenę remontu, w polu wyłączeń zapisz elementy niemożliwe do oceny przed demontażem, takie jak stan instalacji pod tynkiem czy podłoża pod posadzką. Jeśli w trakcie robót pojawi się dodatkowe zlecenie, sporządź osobną wycenę prac dodatkowych i uzyskaj akceptację klienta przed ich wykonaniem.",
+   "pages": [
+    "pl-estimate-generator#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on using the exclusions field and handling extra work."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions for exclusions and extra work; no legal claim."
+    }
+   ]
+  },
+  "prose-3e5b99584326": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Co warto ująć w kosztorysie dla klienta",
+   "pages": [
+    "pl-estimate-generator#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading introducing estimate preparation tips."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading only."
+    }
+   ]
+  },
+  "prose-3f1ea31b5154": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Obowiązkowy KSeF wprowadza wystawianie faktur ustrukturyzowanych od 1 lutego 2026 r. dla przedsiębiorców, których wartość sprzedaży (wraz z podatkiem) przekroczyła w 2024 r. 200 mln zł, oraz od 1 kwietnia 2026 r. dla pozostałych przedsiębiorców; firmy mają obowiązek odbierania faktur w systemie od 1 lutego 2026 r.",
+   "pages": [
+    "pl-invoice-generator#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "od 1 lutego 2026 r. dla przedsiębiorców, których wartość sprzedaży (wraz z kwotą podatku) przekroczyła w 2024 r. 200 mln zł, od 1 kwietnia 2026 r. dla pozostałych przedsiębiorców.",
+     "note": "Source 1 confirms both issuing dates and threshold; Source 2 confirms receiving obligation from 1 February 2026."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "od 1 lutego 2026 r. dla przedsiębiorców, których wartość sprzedaży (wraz z kwotą podatku) przekroczyła w 2024 r. 200 mln zł, od 1 kwietnia 2026 r. dla pozostałych przedsiębiorców.",
+     "note": "Both phases and the 200 mln zł threshold match; receiving invoices from 1 Feb 2026 is also stated."
+    }
+   ],
+   "source_url": "https://ksef.podatki.gov.pl/informacje-ogolne-ksef-20/podstawy-prawne-oraz-kluczowe-terminy/",
+   "also_sources": [
+    "https://ksef.podatki.gov.pl/wyjasnienia/1-kwietnia-rusza-ii-etap-wdrozenia-krajowego-systemu-e-faktur/"
+   ],
+   "source_fetched": "2026-12-06",
+   "source_sha256": "89d98f0efd84dcbc35c224bc134df7ec9b8bc2935c016e37a1eb524ca6347196"
+  },
+  "prose-40a96e032999": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Każdą czynność wpisz w osobnym wierszu z ilością i jednostką, na przykład godz., m² lub szt. Rozdziel robociznę od materiałów, aby obie strony widziały, za co odpowiada wykonawca, a co dostarcza zamawiający. Podaj termin ważności wyceny oraz wysokość ewentualnej zaliczki na rezerwację terminu.",
+   "pages": [
+    "pl-estimate-generator#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on filling out estimate fields and why separating labor helps."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on filling the estimate; no law or amount stated."
+    }
+   ]
+  },
+  "prose-428e4bae15dd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ilość",
+   "pages": [
+    "data/law/pl-PL.json#ui.qty"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the quantity field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a quantity field; states no rule."
+    }
+   ]
+  },
+  "prose-450c316027a1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Suma częściowa",
+   "pages": [
+    "data/law/pl-PL.json#ui.net"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the subtotal field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-459d37c7bbca": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "nazwa firmy",
+   "pages": [
+    "data/law/pl-PL.json#ui.required.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the company name field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-4939da8616e9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Przykładowy Zamawiający",
+   "pages": [
+    "pl-plumbing-estimate#form.sample.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample with fictional client name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional."
+    }
+   ]
+  },
+  "prose-4a5316f92002": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Kwota",
+   "pages": [
+    "data/law/pl-PL.json#ui.amount"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for amount."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-4c8895eb7b0c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Materiały / koszty",
+   "pages": [
+    "data/law/pl-PL.json#ui.material"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for materials and costs."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-4cd47dcfd73d": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Ten formularz generuje PDF, Word i Excel i nie wysyła wpisanych danych formularza przez sieć.",
+   "pages": [
+    "pl-estimate-generator#body[6]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "One document model feeds the live paper, PDF, Word and Excel. No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Form generates PDF, Word, and Excel locally and sends no form data or typed values over the network."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Source says PDF, Word and Excel are generated from one model with no form data sent over the network."
+    }
+   ],
+   "source_url": "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/9a01ba53d5b39a5318341dc0e088a7a015fe789f/src/static/assets/tool.js",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "f9c612745e56bcb8b670da900a777f709fce066e728351a04dbfdd500638e78a"
+  },
+  "prose-4d0335e0d33f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Listwy przypodłogowe i podkład akustyczny do salonu",
+   "pages": [
+    "pl-invoice-generator#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample line item for flooring materials."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item."
+    }
+   ]
+  },
+  "prose-4fa62fc47709": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Podstawowe pola są wypełnione.",
+   "pages": [
+    "data/law/pl-PL.json#ui.complete"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form status message indicating basic fields are filled."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form status label, no rule."
+    }
+   ]
+  },
+  "prose-51d72dad7f6e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Odsetki za opóźnienie",
+   "pages": [
+    "data/law/pl-PL.json#ui.late_fee"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the late interest field without stating a rate or rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-53f1b590b2f4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Traktuj pobrany kosztorys jako ofertę cenową przed rozpoczęciem prac.",
+   "pages": [
+    "pl-estimate-generator#body[7]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Imperative instruction telling the reader how to use the downloaded estimate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to the reader on how to treat the estimate; states no law, amount or authority rule."
+    }
+   ]
+  },
+  "prose-5404fd9e56f9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ważność wyceny (dni)",
+   "pages": [
+    "data/law/pl-PL.json#ui.fields.validDays"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for estimate validity days."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-54904ae74023": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Jednostka",
+   "pages": [
+    "data/law/pl-PL.json#ui.unit"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the unit field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the unit field."
+    }
+   ]
+  },
+  "prose-55e06ee2893e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Przykładowa Firma Usługowa",
+   "pages": [
+    "pl-invoice-generator#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample company name stating no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented name."
+    }
+   ]
+  },
+  "prose-569b966c9741": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tylko materiały",
+   "pages": [
+    "data/law/pl-PL.json#ui.fields.taxOn_parts"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form option label with no legal or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-5a5538c7c55f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Typ",
+   "pages": [
+    "data/law/pl-PL.json#ui.kind"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for item or document type."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-5bedbafcdb61": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Brakuje",
+   "pages": [
+    "data/law/pl-PL.json#ui.missing"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form validation label indicating missing input."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a missing field."
+    }
+   ]
+  },
+  "prose-5f693a43014c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Przykład: Wężyk przyłączeniowy w oplocie",
+   "pages": [
+    "pl-plumbing-estimate#line_items.items[5].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example material item for filling out the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example item name; no claim."
+    }
+   ]
+  },
+  "prose-62aeacf3e945": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Kosztorys a e-faktura",
+   "pages": [
+    "pl-estimate-generator#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading naming the topic without stating a rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading only."
+    }
+   ]
+  },
+  "prose-64ea40b0687f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Przed wystawieniem oficjalnej faktury sprawdź zasady KSeF właściwe dla Twojej firmy i transakcji.",
+   "pages": [
+    "pl-invoice-generator#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction telling the reader to check applicable KSeF rules; states no rule itself."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to check rules; states no specific rule."
+    }
+   ]
+  },
+  "prose-64f39a333cb3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Generator kosztorysu online",
+   "pages": [
+    "pl-estimate-generator#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page heading describing the online estimate generator."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading only."
+    }
+   ]
+  },
+  "prose-65d6da5ae0b1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Użyj tego formularza do przygotowania roboczego rozliczenia prac: nazwy stron, daty wykonania usługi, pozycji z zaakceptowanego kosztorysu i kwoty pozostałej do zapłaty.",
+   "pages": [
+    "pl-invoice-generator#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction describing how to use the form for a working settlement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes the form's purpose and fields."
+    }
+   ]
+  },
+  "prose-67373cb2e9fc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Przelew bankowy na rachunek firmy",
+   "pages": [
+    "pl-invoice-generator#form.sample.pay"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample payment method text stating no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample text."
+    }
+   ]
+  },
+  "prose-68a5e2e18794": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Robocizna i dojazd: Oddziel opłatę za dojazd od właściwej usługi instalacyjnej.",
+   "pages": [
+    "pl-plumbing-estimate#must_show[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field guidance instructing the reader to separate travel and labor fees."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field instruction."
+    }
+   ]
+  },
+  "prose-694b6781ca5c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Otwórz źródło przypisane do pozycji. Przed podaniem własnej ceny uwzględnij dojazd, materiały, stawkę VAT i stopień utrudnienia dostępu.",
+   "pages": [
+    "pl-plumbing-estimate#line_items.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to check the source and consider pricing factors."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to the reader; names VAT but states no rate or rule."
+    }
+   ]
+  },
+  "prose-6a53d6e4091d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Miejsce wykonania prac, jeśli inne",
+   "pages": [
+    "data/law/pl-PL.json#ui.fields.siteAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the alternate work location field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-6cb34e7a7f59": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Zlecenie lub numer zamówienia",
+   "pages": [
+    "data/law/pl-PL.json#ui.fields.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the job or order number field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-6d2f2abf0820": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Od 2026 roku przedsiębiorcy mają obowiązek wystawiać faktury wyłącznie w formie ustrukturyzowanej przy użyciu Krajowego Systemu e-Faktur (KSeF) w formacie XML według struktury logicznej FA(3), przy czym w 2026 roku obowiązek ten nie dotyczy najmniejszych firm ze sprzedażą (wraz z podatkiem) mniejszą lub równą 10 tys. zł w danym miesiącu (dla nich wchodzi od 1 stycznia 2027 roku).",
+   "pages": [
+    "pl-estimate-generator#body[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Ten obowiązek nie dotyczy w 2026 roku najmniejszych firm, u których wartość sprzedaży (wraz z kwotą podatku) w danym miesiącu jest mniejsza lub równa 10 tys. zł.",
+     "note": "Confirms 2026 KSeF FA(3) XML mandate and the 10 tys. zł monthly exemption until 1 January 2027."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Od 2026 roku przedsiębiorcy mają obowiązek wystawiać faktury wyłącznie w formie ustrukturyzowanej. Ten obowiązek nie dotyczy w 2026 roku najmniejszych firm, u których wartość sprzedaży (wraz z kwotą podatku) w danym miesiącu jest mniejsza l",
+     "note": "Source also gives KSeF, XML, FA(3), and 1 Jan 2027 start for small firms."
+    }
+   ],
+   "source_url": "https://www.biznes.gov.pl/pl/portal/00239",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "7e77f229139b924407f5b8b7bd9a84a4489b95e6c1e0ab9593f3c2f1a050f2de"
+  },
+  "prose-6ee0435252b7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Zakres prac",
+   "pages": [
+    "data/law/pl-PL.json#ui.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the scope of work field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-6ef211fffa36": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Usługi",
+   "pages": [
+    "data/law/pl-PL.json#ui.fieldsets.lines_plain"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field or section label for services."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-6fa0fbdb058a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Wpisz stawkę VAT tylko wtedy, gdy doliczasz podatek do sumy częściowej. Sprawdź stawkę właściwą dla Twojej usługi i formy rozliczenia.",
+   "pages": [
+    "data/law/pl-PL.json#ui.tax_hint"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form instruction on when to enter VAT and to verify the applicable rate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to enter VAT only if adding tax and check the right rate; states no specific rate or rule."
+    }
+   ]
+  },
+  "prose-724228f0f4f0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Biznes.gov.pl: Jak wystawić fakturę VAT",
+   "pages": [
+    "pl-estimate-generator#source.law-pl-PL-3.name",
+    "pl-invoice-generator#source.law-pl-PL-3.name",
+    "pl-plumbing-estimate#source.law-pl-PL-3.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title, no rule stated."
+    }
+   ]
+  },
+  "prose-727be85746e0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Biznes.gov.pl",
+   "pages": [
+    "pl-estimate-generator#source.law-pl-PL-3.short",
+    "pl-invoice-generator#source.law-pl-PL-3.short",
+    "pl-plumbing-estimate#source.law-pl-PL-3.short",
+    "pl-plumbing-estimate#source.law-pl-PL-4.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source name stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source name only."
+    }
+   ]
+  },
+  "prose-728dab84e6d7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "nazwa klienta",
+   "pages": [
+    "data/law/pl-PL.json#ui.required.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the client name field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the client name field."
+    }
+   ]
+  },
+  "prose-742698b02a80": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Akceptacja kosztorysu (imię, nazwisko i podpis): ______________________ Data: ____________",
+   "pages": [
+    "data/law/pl-PL.json#ui.accept_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for estimate approval signature and date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for signature line."
+    }
+   ]
+  },
+  "prose-7429fce73a35": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ul. Ogrodowa 19, 30-002 Kraków",
+   "pages": [
+    "pl-plumbing-estimate#form.sample.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample with fictional address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional."
+    }
+   ]
+  },
+  "prose-7519d251141c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Do zapłaty",
+   "pages": [
+    "data/law/pl-PL.json#ui.balance_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for amount due."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-76700b3875c4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Zestawienie robocze i eksport plików",
+   "pages": [
+    "pl-invoice-generator#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading describing the working summary and file export."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page heading, no claim."
+    }
+   ]
+  },
+  "prose-76a23d201aea": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Wyczyść formularz",
+   "pages": [
+    "data/law/pl-PL.json#ui.buttons.clear"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label to clear the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label, button."
+    }
+   ]
+  },
+  "prose-778439cab2d0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Kosztorys hydraulika — wzór do wypełnienia",
+   "pages": [
+    "pl-plumbing-estimate#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading describing the fillable plumbing estimate template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page heading."
+    }
+   ]
+  },
+  "prose-77fa2952a978": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Demontaż starej baterii umywalkowej i montaż nowej",
+   "pages": [
+    "pl-plumbing-estimate#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample naming a fictional labor line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional."
+    }
+   ]
+  },
+  "prose-7a63b5919157": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Adres i pomieszczenie: Wskaż lokal oraz konkretne miejsce montażu lub naprawy.",
+   "pages": [
+    "pl-plumbing-estimate#must_show[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field guidance instructing the reader to specify location and repair spot."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field instruction."
+    }
+   ]
+  },
+  "prose-7b0fe9df0c8b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Generator kosztorysu online (PDF, Word, Excel) | InvoiceSnap",
+   "pages": [
+    "pl-estimate-generator#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title describing the online estimate generator."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title only; states no rule or amount."
+    }
+   ]
+  },
+  "prose-7b1b5f516e91": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Przykładowe kwoty służą wyłącznie do pokazania sposobu wyliczenia innego zlecenia.",
+   "pages": [
+    "pl-plumbing-estimate#example.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes the purpose of sample amounts on the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes the sample amounts on the page; no real figure or rule."
+    }
+   ]
+  },
+  "prose-7c512b48ba8a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "VAT",
+   "pages": [
+    "data/law/pl-PL.json#ui.taxLine"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the VAT field without stating a rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the VAT field."
+    }
+   ]
+  },
+  "prose-7ecb914e39da": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Nr dokumentu",
+   "pages": [
+    "data/law/pl-PL.json#ui.inv_no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for document number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-809eab0766e7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Pytania o kosztorys usług hydraulicznych",
+   "pages": [
+    "pl-plumbing-estimate#faq_heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading introducing FAQ about plumbing estimates."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "FAQ heading, states no rule."
+    }
+   ]
+  },
+  "prose-81508f1a208a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Armatura i materiały: Zapisz, kto kupuje baterię, stelaż, zawory oraz uszczelki.",
+   "pages": [
+    "pl-plumbing-estimate#must_show[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field guidance instructing the reader to note who supplies parts."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field instruction."
+    }
+   ]
+  },
+  "prose-81cb1a5424d9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Nazwa lub imię i nazwisko",
+   "pages": [
+    "data/law/pl-PL.json#ui.fields.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the company or full name field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-8437ccae4fef": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Gdy zakres prac zmienia się w trakcie realizacji",
+   "pages": [
+    "pl-estimate-generator#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading framing instructions for scope changes."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading only."
+    }
+   ]
+  },
+  "prose-870ef7b378cc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "KOSZTORYS",
+   "pages": [
+    "data/law/pl-PL.json#ui.title_estimate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form heading label for an estimate document."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a document title."
+    }
+   ]
+  },
+  "prose-8750dd17dd1a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Przygotuj roboczy projekt faktury i pobierz plik PDF, Word lub Excel w przeglądarce.",
+   "pages": [
+    "pl-invoice-generator#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to prepare a draft invoice and download it in the browser."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to prepare a draft invoice and download a file; no rule or amount."
+    }
+   ]
+  },
+  "prose-88a5bde20444": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Przykładowa Firma Remontowa",
+   "pages": [
+    "pl-estimate-generator#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample with invented company name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample demo name."
+    }
+   ]
+  },
+  "prose-891f0852abb6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Dopiero wyceniasz zlecenie? Otwórz generator kosztorysu",
+   "pages": [
+    "pl-invoice-generator#body[9]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Navigation prompt linking to the estimate generator tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Link prompt to another tool."
+    }
+   ]
+  },
+  "prose-8beed9e444e3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Prace wykończeniowe — przygotowanie ścian do malowania",
+   "pages": [
+    "pl-estimate-generator#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample demo line item for renovation work."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample demo line item."
+    }
+   ]
+  },
+  "prose-93c517e5cccd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Pobierz PDF",
+   "pages": [
+    "data/law/pl-PL.json#ui.buttons.pdf"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label to download PDF."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label, button."
+    }
+   ]
+  },
+  "prose-962d9a06fae8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Przykładowy Zakład Hydrauliczny",
+   "pages": [
+    "pl-plumbing-estimate#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample with fictional company name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional."
+    }
+   ]
+  },
+  "prose-969c91c46284": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Planowany start",
+   "pages": [
+    "data/law/pl-PL.json#ui.start_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the planned start date field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-977083ac8b38": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Szacowana suma",
+   "pages": [
+    "data/law/pl-PL.json#ui.estimate_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the estimated total field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-985f6c06fec4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Płatność przelewem po zakończeniu prac.",
+   "pages": [
+    "pl-plumbing-estimate#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample with fictional payment terms."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional."
+    }
+   ]
+  },
+  "prose-989b10b9a307": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Pobierz plik PDF, Word lub Excel — formularz generuje te pliki w przeglądarce i nie wysyła wpisanych danych formularza do sieci.",
+   "pages": [
+    "pl-invoice-generator#body[8]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "One document model feeds the live paper, PDF, Word and Excel. No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Form generates PDF, Word, and Excel in the browser and sends no typed form data over the network."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Files built in browser (PDF, Word, Excel); no form data sent over the network."
+    }
+   ],
+   "source_url": "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/9a01ba53d5b39a5318341dc0e088a7a015fe789f/src/static/assets/tool.js",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "f9c612745e56bcb8b670da900a777f709fce066e728351a04dbfdd500638e78a"
+  },
+  "prose-98c1eb4ee934": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Word",
+   "pages": [
+    "data/law/pl-PL.json#ui.buttons.docx"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form export format label."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label, button."
+    }
+   ]
+  },
+  "prose-9a5eca21afc3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Dlaczego warto to zapisać",
+   "pages": [
+    "pl-plumbing-estimate#must_show.why_label"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading introducing why fields are useful to include."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading."
+    }
+   ]
+  },
+  "prose-9d7d7b8da1f2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Wymień pozycje poza wyceną, np. materiały kupowane przez inwestora.",
+   "pages": [
+    "pl-estimate-generator#form.sample.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample placeholder instruction for exclusions."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample placeholder instruction."
+    }
+   ]
+  },
+  "prose-9f50ee00d8b0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Zachowaj kolejność numeracji, przepisz dokładne nazwy pozycji z zaakceptowanego kosztorysu i wpisz wpłaconą wcześniej zaliczkę w polu „Już opłacono”, aby saldo do zapłaty zgadzało się co do grosza.",
+   "pages": [
+    "pl-invoice-generator#body[6]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on filling out fields so the remaining balance matches accurately."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on filling the form."
+    }
+   ]
+  },
+  "prose-a00bea543a70": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Adres",
+   "pages": [
+    "data/law/pl-PL.json#ui.fields.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the address field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-a0857483d006": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Przygotuj kosztorys prac i pobierz plik PDF, Word lub Excel w przeglądarce.",
+   "pages": [
+    "pl-estimate-generator#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to prepare a work estimate and download it in the browser."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to prepare an estimate and download a file; no rule or amount."
+    }
+   ]
+  },
+  "prose-a0859fc33815": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Formularz zawiera przykładowe dane. Zastąp je własnymi informacjami.",
+   "pages": [
+    "data/law/pl-PL.json#ui.sample_hint"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes sample data in the form and instructs the user to replace it."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Tells the reader the form has sample data to replace; no rule."
+    }
+   ]
+  },
+  "prose-a32200ad8504": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Telefon lub e-mail",
+   "pages": [
+    "data/law/pl-PL.json#ui.fields.bizContact"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the phone or email field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-a63ebfc1f2d7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Przykład: Próba szczelności i uprzątnięcie stanowiska",
+   "pages": [
+    "pl-plumbing-estimate#line_items.items[8].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item text for a plumbing estimate form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Sample line item text, no rule or amount."
+    }
+   ]
+  },
+  "prose-ab2d60969952": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Zaliczka w %",
+   "pages": [
+    "data/law/pl-PL.json#ui.fields.depositPct"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the percentage deposit field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-ab81681a753f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Zaliczka na start",
+   "pages": [
+    "data/law/pl-PL.json#ui.deposit_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for upfront deposit."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-b0f5184c7276": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "InvoiceSnap browser export implementation",
+   "pages": [
+    "pl-estimate-generator#source.product-browser-exports-wave3.name",
+    "pl-invoice-generator#source.product-browser-exports-wave3.name",
+    "pl-plumbing-estimate#source.product-browser-exports-wave3.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source name stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title, no rule stated."
+    }
+   ]
+  },
+  "prose-b2df56b9df56": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Forma płatności",
+   "pages": [
+    "data/law/pl-PL.json#ui.pay_by"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the payment method field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-b5ae095deb8a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Kontrola pozycji przed rozliczeniem",
+   "pages": [
+    "pl-invoice-generator#body[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading about reviewing line items before settlement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading."
+    }
+   ]
+  },
+  "prose-b68de784d2ad": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ODBIORCA",
+   "pages": [
+    "data/law/pl-PL.json#ui.bill_to"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for recipient."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-b75b0866b799": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Dodano",
+   "pages": [
+    "data/law/pl-PL.json#ui.added"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form UI status label."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-b8901753b60a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ważny do",
+   "pages": [
+    "data/law/pl-PL.json#ui.valid_until"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the valid-until date field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label meaning 'Valid until'."
+    }
+   ]
+  },
+  "prose-b9b85ee4975f": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Ten formularz tworzy pliki PDF, Word i Excel w przeglądarce i nie wysyła wpisanych danych formularza przez sieć; faktury ustrukturyzowane wystawia się w systemie KSeF.",
+   "pages": [
+    "pl-invoice-generator#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "One document model feeds the live paper, PDF, Word and Excel. No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Tool exports PDF, Word, Excel in browser without sending form values; structured invoices use KSeF."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Code header says no form data on network; PDF/Word/Excel built in-browser; Biznes.gov.pl says e-invoices issue in KSeF."
+    }
+   ],
+   "source_url": "https://www.biznes.gov.pl/pl/portal/00239",
+   "also_sources": [
+    "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/9a01ba53d5b39a5318341dc0e088a7a015fe789f/src/static/assets/tool.js"
+   ],
+   "source_fetched": "2026-12-06",
+   "source_sha256": "7e77f229139b924407f5b8b7bd9a84a4489b95e6c1e0ab9593f3c2f1a050f2de"
+  },
+  "prose-bc2b90665015": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "PDF nie może wyświetlić tych znaków: {chars}. Użyj formatu Word lub Excel dla tego tekstu.",
+   "pages": [
+    "data/law/pl-PL.json#ui.pdf_lost"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form UI message describing PDF export limits and instructing Word/Excel use."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: tool limitation message, suggests another format; no law or rule."
+    }
+   ]
+  },
+  "prose-bc6955218fef": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "numer",
+   "pages": [
+    "data/law/pl-PL.json#ui.required.no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a number field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-bdda844713fa": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ważność i zaliczka: Podaj liczbę dni ważności ceny oraz kwotę zaliczki przed startem.",
+   "pages": [
+    "pl-plumbing-estimate#must_show[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on what validity and deposit fields to fill in."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on what to enter in the form."
+    }
+   ]
+  },
+  "prose-be16755b0d1d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Stawka w %",
+   "pages": [
+    "data/law/pl-PL.json#ui.fields.rate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the percentage rate field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-c1ad8869d6ca": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Już opłacono",
+   "pages": [
+    "data/law/pl-PL.json#ui.paid_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the amount already paid field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-c1d54fdaa83a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Materiały i robocizna",
+   "pages": [
+    "data/law/pl-PL.json#ui.fieldsets.lines"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form option label for materials and labor."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-c2499695de7c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ul. Ogrodowa 19 m. 4, 30-002 Kraków",
+   "pages": [
+    "pl-plumbing-estimate#form.sample.siteAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample with fictional service address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional."
+    }
+   ]
+  },
+  "prose-c323bf2d6880": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ul. Wodna 8, 30-001 Kraków",
+   "pages": [
+    "pl-plumbing-estimate#form.sample.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample with fictional address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional."
+    }
+   ]
+  },
+  "prose-c4b6cbc473ba": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Data wyceny",
+   "pages": [
+    "data/law/pl-PL.json#ui.est_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the quote date field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-c5caa686888d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Kosztorys hydraulika — wzór do wypełnienia online",
+   "pages": [
+    "pl-plumbing-estimate#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page heading describing the online plumbing estimate template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title."
+    }
+   ]
+  },
+  "prose-c79b585f7cd8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Podatek VAT",
+   "pages": [
+    "data/law/pl-PL.json#ui.fieldsets.tax"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for VAT; states no tax rule or rate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-ca5941f91508": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "NIP",
+   "pages": [
+    "data/law/pl-PL.json#ui.fields.bizId"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the NIP tax ID field without stating any legal rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-cbfda0b7ba2c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Klient",
+   "pages": [
+    "data/law/pl-PL.json#ui.fieldsets.customer"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form section label for client details."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-cc0559c40287": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Notatki",
+   "pages": [
+    "data/law/pl-PL.json#ui.fields.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for notes."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-cc57d6d89619": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Eksport na dysk",
+   "pages": [
+    "pl-invoice-generator#body[7]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "UI heading describing the export-to-disk feature."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading."
+    }
+   ]
+  },
+  "prose-cf4b2157a4aa": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Drugi fikcyjny przykład: udrożnienie odpływu kuchennego",
+   "pages": [
+    "pl-plumbing-estimate#example.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading introducing a second fictional example on the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading for a fictional example."
+    }
+   ]
+  },
+  "prose-d0763fb4a395": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Opis",
+   "pages": [
+    "data/law/pl-PL.json#ui.desc"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for description."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-d376b7f67ab9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Pusty PDF",
+   "pages": [
+    "data/law/pl-PL.json#ui.buttons.blank"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form action label for blank PDF."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label, button."
+    }
+   ]
+  },
+  "prose-d38f14cb1cd6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Adres odbiorcy",
+   "pages": [
+    "data/law/pl-PL.json#ui.fields.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the recipient address field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-d5c8fea46427": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ministerstwo Finansów (KSeF): II etap wdrożenia Krajowego Systemu e-Faktur",
+   "pages": [
+    "pl-invoice-generator#source.law-pl-PL-2.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Title of a cited source stating no specific rule or deadline."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title."
+    }
+   ]
+  },
+  "prose-d60789748fb4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Przykładowy Odbiorca",
+   "pages": [
+    "pl-invoice-generator#form.sample.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample recipient name stating no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented name."
+    }
+   ]
+  },
+  "prose-d6f71f6d9aff": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Twoja firma",
+   "pages": [
+    "data/law/pl-PL.json#ui.your_biz"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form section label for user company details."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-dac59c6dd570": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Projekt faktury i zestawienie robocze",
+   "pages": [
+    "pl-invoice-generator#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading describing the draft invoice page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading only."
+    }
+   ]
+  },
+  "prose-dbbf2467a15a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Przykład: Taśma teflonowa, pakuły i uszczelki",
+   "pages": [
+    "pl-plumbing-estimate#line_items.items[6].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example consumables item for filling out the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example item name; no claim."
+    }
+   ]
+  },
+  "prose-dcb31eab2f69": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Warunki rozliczenia ustalone z klientem przed startem.",
+   "pages": [
+    "pl-estimate-generator#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample placeholder text for settlement terms."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample placeholder text."
+    }
+   ]
+  },
+  "prose-dd666fa86f36": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Przykład: Demontaż i wyniesienie starej ceramiki",
+   "pages": [
+    "pl-plumbing-estimate#line_items.items[7].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item text for a plumbing estimate form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Sample line item text, no rule or amount."
+    }
+   ]
+  },
+  "prose-dd79c3f7f891": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Data wykonania usługi",
+   "pages": [
+    "data/law/pl-PL.json#ui.service_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the service completion date field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-de0913b89b70": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Prawa do wykorzystania",
+   "pages": [
+    "data/law/pl-PL.json#ui.rights"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the usage rights field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-df42234f0b94": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Czy widełki z tabeli oznaczają gotową cenę mojego zlecenia? Nie. Otwórz podlinkowane źródło i dostosuj wycenę do dojazdu, potrzebnych części, warunków technicznych oraz należnego podatku.",
+   "pages": [
+    "pl-plumbing-estimate#faq[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Explains the table on the page and instructs how to adjust pricing."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Tells the reader to check the source and adjust; states no rule."
+    }
+   ]
+  },
+  "prose-e041cd1fc817": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Termin płatności",
+   "pages": [
+    "data/law/pl-PL.json#ui.due_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for payment due date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-e0a0287b8641": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Nie obejmuje",
+   "pages": [
+    "data/law/pl-PL.json#ui.fields.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the exclusions field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-e2f6e58083a2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Robocizna",
+   "pages": [
+    "data/law/pl-PL.json#ui.labor_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for labor."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-e3a127d5fa2c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Zestawienie robocze do uzgodnienia przed wystawieniem e-faktury w KSeF.",
+   "pages": [
+    "pl-invoice-generator#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample note about agreeing a draft; states no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample text, no rule stated."
+    }
+   ]
+  },
+  "prose-e3fba62008e1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Układanie paneli podłogowych w salonie (robocizna)",
+   "pages": [
+    "pl-invoice-generator#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample line item for flooring labor."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item."
+    }
+   ]
+  },
+  "prose-e414756d9360": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ministerstwo Finansów (KSeF)",
+   "pages": [
+    "pl-invoice-generator#source.law-pl-PL-1.short",
+    "pl-invoice-generator#source.law-pl-PL-2.short",
+    "pl-plumbing-estimate#source.law-pl-PL-1.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Name of a cited source stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title."
+    }
+   ]
+  },
+  "prose-e84ae3add27e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "zlecenie",
+   "pages": [
+    "data/law/pl-PL.json#ui.required.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for order or job."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-e8be1fd07786": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Wskazówki przed wystawieniem faktury",
+   "pages": [
+    "pl-plumbing-estimate#rules.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading introducing tips before issuing an invoice."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading about tips before issuing an invoice; states no rule."
+    }
+   ]
+  },
+  "prose-e99cf64ef8fe": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Biznes.gov.pl: Stawki podatku VAT",
+   "pages": [
+    "pl-plumbing-estimate#source.law-pl-PL-4.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title, no rule stated."
+    }
+   ]
+  },
+  "prose-e9a5f9231294": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Co zrobić, gdy po rozkuciu ściany zakres usterki okaże się większy? Zatrzymaj prace, pokaż klientowi wykryty problem i przygotuj osobny kosztorys na roboty dodatkowe. Kontynuuj dopiero po uzyskaniu akceptacji.",
+   "pages": [
+    "pl-plumbing-estimate#faq[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Step-by-step instruction on handling extra work and getting client approval."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Practical instruction on what to do; no law or amount stated."
+    }
+   ]
+  },
+  "prose-eb820446fec6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Zawór kątowy grzybkowy 1/2 x 3/8 cala z rozetą",
+   "pages": [
+    "pl-plumbing-estimate#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample naming a fictional material line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional."
+    }
+   ]
+  },
+  "prose-efe6e8342b2c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ul. Wzorcowa 45, 00-002 Warszawa",
+   "pages": [
+    "pl-estimate-generator#form.sample.custAddr",
+    "pl-invoice-generator#form.sample.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample with invented client address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample demo address."
+    }
+   ]
+  },
+  "prose-f16d883dfdd7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Syfon rurowy zlewozmywakowy z przyłączem do zmywarki",
+   "pages": [
+    "pl-plumbing-estimate#example.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample naming a fictional plumbing part."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional."
+    }
+   ]
+  },
+  "prose-f2d9b0911be9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "PROJEKT FAKTURY",
+   "pages": [
+    "data/law/pl-PL.json#ui.title_invoice"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form heading label for a draft invoice."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a document title."
+    }
+   ]
+  },
+  "prose-f748eb16424c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Warunki",
+   "pages": [
+    "data/law/pl-PL.json#ui.fieldsets.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for terms."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-f80b2f956fc0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Opodatkowane",
+   "pages": [
+    "data/law/pl-PL.json#ui.taxed"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label indicating whether an item is taxable."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label meaning 'Taxable'; names a field only."
+    }
+   ]
+  },
+  "prose-f82ac6abd5f6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "IDG Online: Cennik usług hydraulicznych 2026",
+   "pages": [
+    "pl-plumbing-estimate#source.prices-pl-PL.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title, no rule stated."
+    }
+   ]
+  },
+  "prose-f9b8b62d33b3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Naliczaj od",
+   "pages": [
+    "data/law/pl-PL.json#ui.fields.taxOn"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the charge start field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-fa55432c4d55": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Razem do zapłaty",
+   "pages": [
+    "data/law/pl-PL.json#ui.gross"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for total amount due."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-fa595282d765": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Dodaj",
+   "pages": [
+    "data/law/pl-PL.json#ui.buttons.add_item"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label to add."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label, button."
+    }
+   ]
+  },
+  "prose-faba1e00af8e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Excel",
+   "pages": [
+    "data/law/pl-PL.json#ui.buttons.xlsx"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form export format label."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label, button."
+    }
+   ]
+  },
+  "prose-fcbd7d3a2934": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Przykładowy Klient",
+   "pages": [
+    "pl-estimate-generator#form.sample.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample with invented client name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample demo name."
+    }
+   ]
+  },
+  "prose-fdaee1a32352": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Razem",
+   "pages": [
+    "data/law/pl-PL.json#ui.total_small"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the total amount field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label meaning 'Total'."
+    }
+   ]
+  },
+  "prose-ffb553e5f2e5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Data wystawienia",
+   "pages": [
+    "data/law/pl-PL.json#ui.inv_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the issue date field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "range-0b95e6b1dbd9": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Udrożnienie odpływu: PLN 150-PLN 400 per usługa (column: PLN za jednostkę (robocizna bez materiałów) · Polska · źródło nie określa netto/brutto)",
+   "pages": [
+    "pl-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Udrożnienie odpływu kosztuje od 150 do 400 zł.",
+     "note": "Matches 150-400 PLN labor-only range for drain unclogging; net/gross unspecified."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Udrożnienie odpływu kosztuje od 150 do 400 zł.",
+     "note": "Range matches the source."
+    }
+   ],
+   "source_url": "https://idg-online.pl/hydraulik/cennik",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "d8639e8ecb1a73da69224bd1fc402d99f7fe9db3d9b0c7b5d12f5b6c2da4def6"
+  },
+  "range-340117786a21": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Punkt hydrauliczny (robocizna): PLN 200-PLN 450 per punkt (column: PLN za jednostkę (robocizna bez materiałów) · Polska · źródło nie określa netto/brutto)",
+   "pages": [
+    "pl-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Sama robocizna za punkt hydrauliczny, bez materiałów, to 200–450 zł.",
+     "note": "Matches 200-450 PLN per point for labor without materials; net/gross unspecified."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Robocizna za jeden punkt hydrauliczny kosztuje w 2026 roku od 200 do 450 zł.",
+     "note": "Labour per point 200–450 zł matches."
+    }
+   ],
+   "source_url": "https://idg-online.pl/hydraulik/cennik",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "d8639e8ecb1a73da69224bd1fc402d99f7fe9db3d9b0c7b5d12f5b6c2da4def6"
+  },
+  "range-4086ebfa1383": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Roboczogodzina hydraulika: PLN 100-PLN 200 per godz. (column: PLN za jednostkę (robocizna bez materiałów) · Polska · źródło nie określa netto/brutto)",
+   "pages": [
+    "pl-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Roboczogodzina hydraulika w 2026 roku kosztuje od 100 do 200 zł.",
+     "note": "Matches 100-200 PLN/h standard labor rate without materials; net/gross unspecified."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Roboczogodzina hydraulika kosztuje średnio od 100 do 200 zł, a w dużych miastach i w firmach instalacyjnych nawet 250 zł.",
+     "note": "100–200 zł per hour; labour only per source; Poland scope fits."
+    }
+   ],
+   "source_url": "https://idg-online.pl/hydraulik/cennik",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "d8639e8ecb1a73da69224bd1fc402d99f7fe9db3d9b0c7b5d12f5b6c2da4def6"
+  },
+  "range-ae85cc466a4a": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Montaż WC kompaktowego: PLN 200-PLN 500 per usługa (column: PLN za jednostkę (robocizna bez materiałów) · Polska · źródło nie określa netto/brutto)",
+   "pages": [
+    "pl-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Montaż nowej toalety kompaktowej kosztuje 200–500 zł",
+     "note": "Matches 200-500 PLN labor-only range for compact WC installation; net/gross unspecified."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Montaż nowej toalety kompaktowej kosztuje 200–500 zł",
+     "note": "Range matches; table also lists 200–500 zł for WC compact installation."
+    }
+   ],
+   "source_url": "https://idg-online.pl/hydraulik/cennik",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "d8639e8ecb1a73da69224bd1fc402d99f7fe9db3d9b0c7b5d12f5b6c2da4def6"
+  },
+  "range-cb083a135a4d": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Wymiana baterii: PLN 120-PLN 300 per usługa (column: PLN za jednostkę (robocizna bez materiałów) · Polska · źródło nie określa netto/brutto)",
+   "pages": [
+    "pl-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Wymiana baterii kosztuje od 120 do 300 zł.",
+     "note": "Matches 120-300 PLN labor-only range for faucet replacement; net/gross unspecified."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Wymiana baterii kosztuje od 120 do 300 zł.",
+     "note": "Range matches; table says prices cover labour without materials."
+    }
+   ],
+   "source_url": "https://idg-online.pl/hydraulik/cennik",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "d8639e8ecb1a73da69224bd1fc402d99f7fe9db3d9b0c7b5d12f5b6c2da4def6"
+  },
+  "rule-8e16455b170b": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Okres przechowywania faktur. Faktury należy przechowywać przez 5 lat, licząc od końca roku kalendarzowego, w którym upłynął termin płatności podatku.",
+   "pages": [
+    "pl-plumbing-estimate#rules[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Faktury należy przechowywać przez 5 lat, licząc od końca roku kalendarzowego, w którym upłynął termin płatności podatku.",
+     "note": "Verbatim match on 5-year invoice retention from the end of the tax payment calendar year."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Faktury należy przechowywać przez 5 lat, licząc od końca roku kalendarzowego, w którym upłynął termin płatności podatku.",
+     "note": "Exact match."
+    }
+   ],
+   "source_url": "https://www.biznes.gov.pl/pl/portal/00239",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "7e77f229139b924407f5b8b7bd9a84a4489b95e6c1e0ab9593f3c2f1a050f2de"
+  },
+  "rule-99d3dd611c6c": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Stawki podatku VAT. Podstawowa stawka podatku od towarów i usług (VAT) wynosi 23%; dla określonych towarów i usług przewidziano stawki obniżone 8% i 5% oraz stawkę preferencyjną 0%.",
+   "pages": [
+    "pl-plumbing-estimate#rules[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Podatek VAT płacisz według stawek: 23% – tyle wynosi podstawowa stawka podatku od towarów i usług 8% – stawka obniżona",
+     "note": "Source lists 23% standard VAT rate, 8% and 5% reduced rates for specific goods/services, and 0% preferential rate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "23% – tyle wynosi podstawowa stawka podatku od towarów i usług",
+     "note": "Source lists 23% basic, 8% and 5% reduced, 0% preferential; statement matches."
+    }
+   ],
+   "source_url": "https://www.biznes.gov.pl/pl/portal/00232",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "037e77e356af040aabc9a6a9e2c5086ab626707b52a99601985a1a9c7df20661"
+  },
+  "rule-eaaad2be946c": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Obowiązkowy KSeF i format XML FA(3). Faktura ustrukturyzowana (e-faktura) to dokument wystawiony drogą elektroniczną w Krajowym Systemie e-Faktur (KSeF) w formacie XML zgodnym ze strukturą FA(3). W 2026 roku zwolnieni z obowiązku są najmniejsi podatnicy przy miesięcznej sprzedaży (z podatkiem) nieprzekraczającej 10 000 zł — dla nich obowiązek zacznie się 1 stycznia 2027 roku. Ten formularz generuje PDF, Word i Excel i nie wysyła wpisanych danych formularza przez sieć; do wystawienia e-faktury użyj KSeF.",
+   "pages": [
+    "pl-plumbing-estimate#rules[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "wartość sprzedaży (wraz z kwotą podatku) w danym miesiącu jest mniejsza lub równa 10 tys. zł. Ci przedsiębiorcy będą musieli wystawiać e-faktury od 1 stycznia 2027 roku.",
+     "note": "Sources confirm KSeF XML FA(3), 2026 10,000 zł exemption until 1 Jan 2027, and local PDF/Word/Excel export."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Ten obowiązek nie dotyczy w 2026 roku najmniejszych firm, u których wartość sprzedaży (wraz z kwotą podatku) w danym miesiącu jest mniejsza lub równa 10 tys. zł.",
+     "note": "KSeF, FA(3), 10 tys. zł limit and 1 Jan 2027 start match. The form's no-network claim is in tool.js."
+    }
+   ],
+   "source_url": "https://www.biznes.gov.pl/pl/portal/00239",
+   "also_sources": [
+    "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/9a01ba53d5b39a5318341dc0e088a7a015fe789f/src/static/assets/tool.js"
+   ],
+   "source_fetched": "2026-12-06",
+   "source_sha256": "7e77f229139b924407f5b8b7bd9a84a4489b95e6c1e0ab9593f3c2f1a050f2de"
+  }
+ }
+}

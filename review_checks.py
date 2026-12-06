@@ -114,8 +114,10 @@ def fetch(only: set[str], law_id: str = "en-US") -> int:
                     if r is None or r.status != 200:
                         why = f"HTTP {r.status if r else 'none'}"
                     # textContent too: Kirkland keeps the permit types in closed accordion steps, which innerText leaves out (9 Nov 2026).
+                    # Separate td/th cells with spaces so adjacent numeric table columns (e.g. "45–75" and "50–150") never fuse into "45–7550–150".
                     text = page.evaluate("(() => { const c = document.body.cloneNode(true); c.querySelectorAll('script,style,noscript').forEach(n => n.remove()); "
-                                         "return document.body.innerText + ' ' + [...document.querySelectorAll('table')].map(t=>t.textContent).join(' ') + ' ' + c.textContent.replace(/\\s+/g, ' '); })()")
+                                         "c.querySelectorAll('td,th').forEach(n => n.after(' ')); "
+                                         "return document.body.innerText + ' ' + [...document.querySelectorAll('table')].map(t=>t.innerText).join(' ') + ' ' + c.textContent.replace(/\\s+/g, ' '); })()")
             except Exception as e:  # A failed look stays a failed look: no text file, so no statement can pass on this source.
                 why = str(e).split("\n")[0][:120]
             if why or len(text) < 200:
@@ -130,7 +132,8 @@ def fetch(only: set[str], law_id: str = "en-US") -> int:
     return 1 if bad else 0
 
 
-ARAB_HEB_MARKS = re.compile(r"[\u0591-\u05C7\u0640\u064B-\u065F\u0670]")
+# 2026-12-06 NIK-866: strip optional Arabic/Hebrew vowel marks (excluding Hebrew Maqaf U+05BE), tatweel, and Poppler/Unicode bidi controls.
+ARAB_HEB_MARKS = re.compile(r"[\u0591-\u05BD\u05BF-\u05C7\u0640\u064B-\u065F\u0670\u200E\u200F\u061C\u202A-\u202E\u2066-\u2069]")
 
 
 def norm_q(s: str) -> str:
@@ -138,6 +141,8 @@ def norm_q(s: str) -> str:
     # "Retenção" into "reten o", so a real CJK quote could never match its source and every confirmed verdict became not_found.
     # 2026-12-06 NIK-866: strip optional Arabic/Hebrew vowel marks & tatweel before splitting so vocalized words stay whole.
     cleaned = ARAB_HEB_MARKS.sub("", unicodedata.normalize("NFKC", s)).casefold()
+    # Poppler RTL PDFs drop the space after list numbers like "( )2\u202cהמלה"; separate ASCII digits [0-9] from Arabic/Hebrew letters (not Arabic-Indic digits U+0660..U+066D).
+    cleaned = re.sub(r"(?<=[0-9])(?=[\u0590-\u05FF\u0600-\u065F\u066E-\u06FF])|(?<=[\u0590-\u05FF\u0600-\u065F\u066E-\u06FF])(?=[0-9])", " ", cleaned)
     out = " ".join(re.sub(r"[^\w$%]+", " ", cleaned).replace("_", " ").split())
     # Sources break lines inside CJK sentences ("應於\n會計年度", zh-TW law text, 5 Dec 2026) and CJK has no word spaces,
     # so a gap between two CJK characters carries no meaning: drop it on both sides of the comparison.
@@ -147,21 +152,37 @@ def norm_q(s: str) -> str:
 CJK = "぀-ヿ㐀-鿿가-힯豈-﫿"
 
 
-def trim_source(text: str, claims: list[str]) -> str:
-    if len(text) <= MAX_SOURCE:
+def trim_source(text: str, claims: list[str], limit: int = MAX_SOURCE) -> str:
+    if len(text) <= limit:
         return text
-    # Only long PDFs (EY tracker, statutes) reach this. Windows around numbers and rare words of the claims.
-    # 2026-12-06 NIK-866: match Unicode words too (Arabic, Hebrew, Polish, Turkish, Czech, Hungarian, Romanian, Nordic).
-    words = {w for c in claims for w in re.findall(r"[^\W_][\w,.$-]{3,}", c)}
+    # Only long PDFs (EY tracker, statutes) reach this. Windows around section refs, numbers and rare words of the claims.
+    # 2026-12-06 NIK-866: match Unicode words + statutory section refs (§ 29, 78. §) and rank by rarity in `text`
+    # so common words early in a 1 MB statute never crowd out § 26 / § 29 / § 35 / 78. § later in the file.
+    words = {w for c in claims for w in re.findall(r"§\s*\d+|\b\d+\.\s*§|[^\W_][\w,.$-]{3,}", c)}
     # CJK text has no spaces, so a "word" would be a whole clause: use 4-character pieces of each CJK run instead (NIK-865, 5 Dec 2026).
     for c in claims:
         for run in re.findall(r"[぀-ヿ㐀-鿿가-힯]{4,}", c):
             words |= {run[i:i + 4] for i in range(0, len(run) - 3, 2)}
-    keep: list[tuple[int, int]] = []
     low = text.casefold()
+    ranked: list[tuple[int, int, list[tuple[int, int]]]] = []
     for w in words:
-        for m in list(re.finditer(re.escape(w.casefold()), low))[:8]:
-            keep.append((max(0, m.start() - 500), m.end() + 500))
+        pat = (r"(?<!\d)" if w[0].isdigit() else "") + re.escape(w.casefold())
+        matches = list(re.finditer(pat, low))
+        if matches:
+            ranked.append((0 if "§" in w else 1, len(matches), [(max(0, m.start() - 900), min(len(text), m.end() + 900)) for m in matches[:8]]))
+    ranked.sort(key=lambda item: (item[0], item[1]))
+    if not ranked:
+        return text[:limit]
+    keep: list[tuple[int, int]] = [(0, min(2500, len(text)))]
+    budget = keep[0][1] - keep[0][0]
+    for _, _, spans in ranked:
+        for a, b in spans:
+            if budget >= limit:
+                break
+            keep.append((a, b))
+            budget += b - a
+        if budget >= limit:
+            break
     keep.sort()
     merged: list[list[int]] = []
     for a, b in keep:
@@ -169,10 +190,9 @@ def trim_source(text: str, claims: list[str]) -> str:
             merged[-1][1] = max(b, merged[-1][1])
         else:
             merged.append([a, b])
-    out = "\n[...]\n".join(text[a:b] for a, b in merged)[:MAX_SOURCE]
-    # No claim word in the source (Chinese claims vs the English tool.js, 86,852 chars): the windows were empty and both
-    # checkers got "Source text is empty" (NIK-865, 5 Dec 2026). Keep the start of the source instead of nothing.
-    return out if len(out) >= 2000 else (out + "\n[...]\n" + text[:MAX_SOURCE - len(out) - 7])[:MAX_SOURCE] if out else text[:MAX_SOURCE]
+    out = "\n[...]\n".join(text[a:b] for a, b in merged)[:limit]
+    # No claim word in the source (foreign-language claims vs English tool.js): keep the start of the source instead of nothing.
+    return out if len(out) >= 2000 else (out + "\n[...]\n" + text[:max(0, limit - len(out) - 7)])[:limit] if out else text[:limit]
 
 
 PROMPT = """You check facts for a website. Work only from the SOURCE TEXT below. Do not use memory. Do not open any other file or page.
@@ -180,7 +200,7 @@ Today is {today}. For each STATEMENT decide:
 - "confirmed": the source text states this, and every number, state and condition in the statement matches. A statement may have plain instructions ("Check your state") beside the fact: judge the fact only.
 - "refuted": the source text says something different. Say what it says.
 - "not_found": the source text does not cover this, or covers only part of it.
-"quote" must be a short exact copy (under 200 characters) from the SOURCE TEXT that decides the verdict. For a range, the quote holds both numbers. Empty quote when not_found.
+"quote" must be one single contiguous verbatim copy (no "..." ellipsis, do not skip words or lines in the middle, keep spaces between table columns, under 200 characters) from the SOURCE TEXT that decides the verdict. For a range, the quote holds both numbers. Empty quote when not_found. A "tax_name: X" statement is confirmed when the source uses X as the name of the tax.
 Be strict: an extra condition in the statement that the source does not hold is "not_found".
 
 Answer with only a JSON array, no other text: [{{"id": "...", "verdict": "confirmed", "quote": "...", "note": "max 20 words"}}]
@@ -260,7 +280,8 @@ def packets(retry: str = "", law_id: str = "en-US") -> int:
         if missing:
             print(f"NO SOURCE TEXT {missing}: {len(sts)} statements cannot pass")
             continue
-        text = "\n\n=== NEXT SOURCE ===\n\n".join(trim_source((CACHE / "src" / f"{k}.txt").read_text("utf-8"), [s["claim"] for s in sts]) for k in parts)
+        part_limit = MAX_SOURCE // max(1, len(parts))
+        text = "\n\n=== NEXT SOURCE ===\n\n".join(trim_source((CACHE / "src" / f"{k}.txt").read_text("utf-8"), [s["claim"] for s in sts], part_limit) for k in parts).replace("\t", " ")
         (out / f"{key}{suffix}.txt").write_text(PROMPT.format(today=today, name=" and ".join(sources[k]["name"] for k in parts), url=" ".join(sources[k]["url"] for k in parts), statements=lines, text=text), "utf-8")
         n += 1
     print(f"{n} packets, {len(seen)} statements, {len(orphans)} with no source")
@@ -271,9 +292,17 @@ def quote_numbers(quote: str) -> set[float]:
     """Parse numbers in a quote across US (1,500.50), European dot/space (1.500,50 / 1 500,50) and Arabic-Indic spellings."""
     q = quote.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩٫٬", "0123456789.,")).replace("\u00a0", " ").replace("\u202f", " ").replace("\u2009", " ")
     out: set[float] = set()
-    # Space/dot/comma grouped integers and decimals (e.g. "1 500", "1.500", "1 234,50", "1,500.50", "85.5")
-    for raw in re.findall(r"\d{1,3}(?:[ .,]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)?", q):
-        # Plain dot/comma parsing
+    # Match each grouping convention cleanly so ','/'.' never fuses with an adjacent space-separated table column
+    # and a dash-bounded table cell pair like "45–75 100–300" never fuses "75 100" into 75100.
+    pat = re.compile(
+        r"\d{1,3}(?:,\d{3})+(?:\.\d+)?"
+        r"|\d{1,3}(?:\.\d{3})+(?:,\d+)?"
+        r"|(?<![–—-])\d{1,3}(?: \d{3})+(?:,\d+)?"
+        r"|\d{1,3}(?: \d{3})+(?:,\d+)?(?![–—-])"
+        r"|\d+(?:[.,]\d+)?"
+    )
+    for m in pat.finditer(q):
+        raw = m.group(0)
         s = raw.replace(" ", "")
         if "." in s and "," in s:
             s = s.replace(".", "").replace(",", ".") if s.rfind(",") > s.rfind(".") else s.replace(",", "")
@@ -316,6 +345,15 @@ def parse_json(text: str) -> list[dict] | None:
     try:
         return json.loads(match.group(0))
     except json.JSONDecodeError:
+        # If a model emitted a draft array followed by a corrected final array, take the last valid list of dicts.
+        dec = json.JSONDecoder()
+        for m in reversed(list(re.finditer(r"\[\s*\{", text))):
+            try:
+                val, _ = dec.raw_decode(text, m.start())
+                if isinstance(val, list) and val and all(isinstance(x, dict) for x in val):
+                    return val
+            except json.JSONDecodeError:
+                continue
         return None
 
 

@@ -167,9 +167,9 @@ class ReportingTests(unittest.TestCase):
         self.assertEqual(report.locale_for_path('https://invoicesnap.work/pt-br/estimate-generator/'), 'pt-BR')
         self.assertEqual(report.locale_for_path('/zh-hant/estimate-template/plumbing/'), 'zh-Hant')
         self.assertEqual(report.locale_for_path('/ja/'), 'ja')
-        self.assertEqual(report.locale_for_path('/ar/estimate-generator/'), 'ar')
-        self.assertEqual(report.locale_for_path('/he/estimate-template/plumbing/'), 'he')
-        self.assertEqual(report.locale_for_path('/pl/'), 'pl')
+        for loc in ('pl', 'tr', 'ar', 'he', 'sv', 'nb', 'da', 'fi', 'cs', 'hu', 'ro'):
+            self.assertEqual(report.locale_for_path(f'/{loc}/'), loc)
+            self.assertEqual(report.locale_for_path(f'/{loc}/estimate-generator/'), loc)
         self.assertEqual(report.locale_for_path('/de/'), 'de')
         self.assertEqual(report.locale_for_path('/invoice-generator/'), 'en')
         for path in ('/fr-CA/outils/', '/en-GB/quote/', '/ru/', 'https://app.invoicesnap.work/de/', '/zz/'):

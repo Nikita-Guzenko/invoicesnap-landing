@@ -9,8 +9,8 @@
    law locale, then the script (Hangul -> KR, kana -> JP, Arabic -> Arabic, Hebrew -> Hebrew, Latin-Ext -> LatinExt), then the
    reader's browser language for Han, then SC. Each font goes into the PDF as Type0/CIDFontType2, Identity-H, CIDToGIDMap
    Identity, with /W widths and a ToUnicode CMap (pdftotext gets the native text), cut to the glyphs used (glyf/loca rewrite).
-   Arabic letters are contextually shaped into Presentation Forms-B (including Lam-Alef ligatures, with ToUnicode mapping back
-   to base code points) and RTL lines (Arabic/Hebrew, plus L.dir==='rtl' layout mirroring) are reordered into visual order per
+   Arabic letters are contextually shaped into Presentation Forms-B (including Lam-Alef ligatures U+FEF5..U+FEFC mapped as
+   single-codepoint ToUnicode entries so pdftotext keeps logical letter order) and RTL lines (Arabic/Hebrew, plus L.dir==='rtl' layout mirroring) are reordered into visual order per
    line after logical wrapping. Bold in an embedded font = fill + stroke (2 Tr): one weight per script. If a fetch or a parse
    fails, or the fetch takes over 12 s (FONT_MS), the PDF falls back to Helvetica with "?" and the pdf_lost warning names the
    letters; the download never breaks. Add a script (Wave 4: Devanagari, Thai, Greek, Cyrillic, Vietnamese): add a set in
@@ -43,11 +43,11 @@ function cents(n){return Math.round(+(n*UNIT).toPrecision(12))/UNIT}
 /* People type "1,250.50", "$100", "8.25%", "2 hrs" or, in another country, "1.250,50". With both marks the last one is the decimal.
    With one mark: the country's decimal mark is decimal; the other mark is thousands only in groups of 3 digits, so "1,5" stays 1.5. */
 /* Anything else ("1/2", "5-10", "1.2.3", "approx. 100") is not guessed: it counts as 0 and the form says to check it (review, 9 Nov 2026). */
-function normDigits(v){return String(v==null?'':v).replace(/[\u0660-\u0669]/g,function(c){return String(c.charCodeAt(0)-0x0660)}).replace(/\u066B/g,'.').replace(/\u066C/g,',')}
+function normDigits(v){return String(v==null?'':v).replace(/[\u0660-\u0669]/g,function(c){return String(c.charCodeAt(0)-0x0660)}).replace(/\u066B/g,'.').replace(/\u066C/g,',').replace(/\u066A/g,'%')}
 var NUM_OK=/^[\p{Sc}]?\s*-?(\d{1,3}([.,]\d{3})+([.,]\d+)?|\d+([.,]\d+)?|[.,]\d+)\s*(%|\p{Sc}|\p{L}{1,8}\.?)?$/u;
 function numOk(v){return NUM_OK.test(normDigits(v).trim())}
-function parseNum(v){if(!numOk(v))return 0;var s=normDigits(v).replace(/[^\d.,-]/g,'');var dot=s.lastIndexOf('.'),com=s.lastIndexOf(','),dec;
- if(dot>=0&&com>=0)dec=dot>com?'.':',';else if(dot<0&&com<0)dec='';else{var one=dot>=0?'.':',';dec=one===L.fmt.decimal||!new RegExp('^-?\\d{1,3}(\\'+one+'\\d{3})+$').test(s)?one:''}
+function parseNum(v){if(!numOk(v))return 0;var s=normDigits(v).replace(/[^\d.,-]/g,'');var dot=s.lastIndexOf('.'),com=s.lastIndexOf(','),dec,lawDec=normDigits(L.fmt.decimal);
+ if(dot>=0&&com>=0)dec=dot>com?'.':',';else if(dot<0&&com<0)dec='';else{var one=dot>=0?'.':',';dec=one===lawDec||!new RegExp('^-?\\d{1,3}(\\'+one+'\\d{3})+$').test(s)?one:''}
  var parts=dec?[s.slice(0,s.lastIndexOf(dec)),s.slice(s.lastIndexOf(dec)+1)]:[s,''];return +(parts[0].replace(/[.,]/g,'')+'.'+parts[1])||0}
 /* A percent in a totals line uses the law's decimal mark: "14,975%" in fr-CA. tool_pages.py pct() prints the same (NIK-865, 5 Dec 2026). */
 function pct(v){return String(parseNum(v)).replace('.',L.fmt.decimal)}
@@ -127,7 +127,7 @@ var FONTS=[
  {id:'TC',file:'NotoSansTC-PDF.ttf',lang:/^zh-(TW|HK|MO|Hant)/i,own:null,may:new RegExp('[一-鿿'+PUNCT+']')},
  {id:'SC',file:'NotoSansSC-PDF.ttf',lang:/^zh/i,own:null,may:new RegExp('[一-鿿'+PUNCT+']')},
  {id:'LatinExt',file:'NotoSansLatinExt-PDF.ttf',lang:/^(pl|tr|cs|hu|ro|hr|sk|vi)/i,own:/[\u0100-\u024F\u1E00-\u1EFF\u20BA]/,may:new RegExp('[\u0100-\u024F\u1E00-\u1EFF\u20BA\u2212'+PUNCT+']')},
- {id:'Arabic',file:'NotoSansArabic-PDF.ttf',lang:/^ar/i,own:/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/,may:new RegExp('[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF'+PUNCT+']')},
+ {id:'Arabic',file:'NotoSansArabic-PDF.ttf',lang:/^ar/i,own:/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFC]/,may:new RegExp('[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFC'+PUNCT+']')},
  {id:'Hebrew',file:'NotoSansHebrew-PDF.ttf',lang:/^he/i,own:/[\u0590-\u05FF\uFB1D-\uFB4F\u20AA]/,may:new RegExp('[\u0590-\u05FF\uFB1D-\uFB4F\u20AA'+PUNCT+']')}];
 var FONT_DIR='/assets/fonts/',PF=[];/* PF: the fonts of the PDF being written, in priority order; empty = Helvetica only. */
 function clean(s){return String(s==null?'':s).replace(/[\u00A0\u202F\u2009]/g,' ').replace(/[\u200E\u200F\u061C]/g,'').normalize('NFC')}
@@ -198,7 +198,7 @@ function bidi(items,baseRtl){if(!baseRtl&&!items.some(function(it){return rtlCha
   if(rtlChar(c))cls[i]='R';else if(c>=0x30&&c<=0x39)cls[i]='EN';else if(c>=0x0660&&c<=0x0669)cls[i]='AN';
   else if(c===0x2B||c===0x2D)cls[i]='ES';else if(c===0x25||c===0x24||c===0x20AC||c===0xA3||c===0x20AA||c===0x20BA||c===0x066A)cls[i]='ET';
   else if(c===0x2C||c===0x2E||c===0x3A||c===0x2F||c===0x066B||c===0x066C)cls[i]='CS';
-  else if(c<=0x2F||(c>=0x3B&&c<=0x40)||(c>=0x5B&&c<=0x60)||(c>=0x7B&&c<=0x7E)||(c>=0x2000&&c<=0x206F)||c===0x060C||c===0x061B||c===0x061F)cls[i]='N';
+  else if(c<=0x2F||(c>=0x3B&&c<=0x40)||(c>=0x5B&&c<=0x60)||(c>=0x7B&&c<=0x7E)||(c>=0x2000&&c<=0x206F))cls[i]='N';
   else cls[i]='L'}
  /* W4/W5/W7: attach separators and terminators to numbers, and keep digits after Latin letters in the same LTR run (GT-77313). */
  for(i=1;i<n-1;i++){if((cls[i]==='ES'||cls[i]==='CS')&&cls[i-1]==='EN'&&cls[i+1]==='EN')cls[i]='EN';
@@ -318,11 +318,11 @@ function x(s){return esc(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFF
 /* Excel number formats follow the minor unit: #,##0.00 for cents, #,##0 for yen and won (unit price of yen: whole yen shown, full value kept). */
 var XF=DEC?'#,##0.'+'0'.repeat(DEC):'#,##0';
 var XH='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',RELS='http://schemas.openxmlformats.org/package/2006/relationships';
-function docx(d){var rtl=L.dir==='rtl';function P(t,b,sz,al){return '<w:p><w:pPr>'+(rtl?'<w:bidi/>':'')+(al?'<w:jc w:val="'+al+'"/>':'')+'</w:pPr><w:r><w:rPr>'+(b?'<w:b/>':'')+(sz?'<w:sz w:val="'+sz+'"/>':'')+(rtl?'<w:rtl/>':'')+'</w:rPr><w:t xml:space="preserve">'+x(t)+'</w:t></w:r></w:p>'}
+function docx(d){var rtl=L.dir==='rtl',endAl=rtl?'left':'right';function P(t,b,sz,al){return '<w:p><w:pPr>'+(rtl?'<w:bidi/>':'')+(al?'<w:jc w:val="'+al+'"/>':'')+'</w:pPr><w:r><w:rPr>'+(b?'<w:b/>'+(rtl?'<w:bCs/>':''):'')+(sz?'<w:sz w:val="'+sz+'"/>'+(rtl?'<w:szCs w:val="'+sz+'"/>':''):'')+(rtl?'<w:rtl/>':'')+'</w:rPr><w:t xml:space="preserve">'+x(t)+'</w:t></w:r></w:p>'}
  function Cell(t,w,b,al){return '<w:tc><w:tcPr><w:tcW w:w="'+w+'" w:type="dxa"/></w:tcPr>'+P(t,b,18,al)+'</w:tc>'}
  var ws=[4300,800,900,1500,1500],bd='<w:tblBorders>'+['top','left','bottom','right','insideH','insideV'].map(function(s){return '<w:'+s+' w:val="single" w:sz="4" w:space="0" w:color="BFC9D9"/>'}).join('')+'</w:tblBorders>';
- var tb='<w:tbl><w:tblPr>'+(rtl?'<w:bidiVisual/>':'')+'<w:tblW w:w="9000" w:type="dxa"/>'+bd+'</w:tblPr><w:tblGrid>'+ws.map(function(w){return '<w:gridCol w:w="'+w+'"/>'}).join('')+'</w:tblGrid><w:tr>'+[U.desc,U.qty,U.unit,U.price,U.amount].map(function(t,i){return Cell(t,ws[i],1)}).join('')+'</w:tr>'+d.rows.map(function(r){return '<w:tr>'+Cell(r.d,ws[0])+Cell(r.q,ws[1],0,'right')+Cell(r.u,ws[2])+Cell(r.r,ws[3],0,'right')+Cell(r.a,ws[4],0,'right')+'</w:tr>'}).join('')+'</w:tbl>';
- var body=P(d.title,1,36)+d.from.map(function(l,i){return P(l,!i)}).join('')+P('')+P(d.toLabel,1)+d.to.map(function(l){return P(l)}).join('')+P('')+d.meta.map(function(m){return P(m[0]+': '+m[1])}).join('')+P('')+tb+P('')+d.tot.map(function(t){return P(t[0]+': '+t[1],t[2],0,'right')}).join('')+P('')+d.sections.map(function(s){return P(s[0],1,17)+P(s[1],0,17)}).join('')+d.notes.map(function(n){return P(n,0,17)}).join('')+(d.accept?P('')+P(d.accept):'');
+ var tb='<w:tbl><w:tblPr>'+(rtl?'<w:bidiVisual/>':'')+'<w:tblW w:w="9000" w:type="dxa"/>'+bd+'</w:tblPr><w:tblGrid>'+ws.map(function(w){return '<w:gridCol w:w="'+w+'"/>'}).join('')+'</w:tblGrid><w:tr>'+[U.desc,U.qty,U.unit,U.price,U.amount].map(function(t,i){return Cell(t,ws[i],1)}).join('')+'</w:tr>'+d.rows.map(function(r){return '<w:tr>'+Cell(r.d,ws[0])+Cell(r.q,ws[1],0,endAl)+Cell(r.u,ws[2])+Cell(r.r,ws[3],0,endAl)+Cell(r.a,ws[4],0,endAl)+'</w:tr>'}).join('')+'</w:tbl>';
+ var body=P(d.title,1,36)+d.from.map(function(l,i){return P(l,!i)}).join('')+P('')+P(d.toLabel,1)+d.to.map(function(l){return P(l)}).join('')+P('')+d.meta.map(function(m){return P(m[0]+': '+m[1])}).join('')+P('')+tb+P('')+d.tot.map(function(t){return P(t[0]+': '+t[1],t[2],0,endAl)}).join('')+P('')+d.sections.map(function(s){return P(s[0],1,17)+P(s[1],0,17)}).join('')+d.notes.map(function(n){return P(n,0,17)}).join('')+(d.accept?P('')+P(d.accept):'');
  return zip({'[Content_Types].xml':XH+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>',
  '_rels/.rels':XH+'<Relationships xmlns="'+RELS+'"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>',
  'word/document.xml':XH+'<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+body+'<w:sectPr><w:pgSz w:w="'+L.page[0]*20+'" w:h="'+L.page[1]*20+'"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>'})}

@@ -1,0 +1,4724 @@
+{
+ "locale": "ar-SA",
+ "method": "Automated. Each checker model read the fetched source text on its own and did not see the other verdicts. No person reviewed these facts.",
+ "updated": "2026-12-06",
+ "checkers": [
+  "AGY/gemini-4-neon-high",
+  "Claude/claude-sonnet-5-5"
+ ],
+ "statements": {
+  "law-4a67fa9c9723": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "required_fields: ضمن متطلبات اللغة العربية في الفاتورة الضريبية يجب تعبئة جميع خانات الفاتورة الضريبية باللغة العربية وتعد المعلومات باللغة العربية هي المعتمدة، كما يجب أن تتضمن الفاتورة الضريبية رقما تسلسليا يميزها عن غيرها من الفواتير الأخرى. وتتضمن الفاتورة الضريبية المبسطة تاريخ الإصدار وبيان السلع أو الخدمات التي تم توريدها والمقابل الواجب سداده والضريبة الواجبة السداد أو بيان بأن المقابل يشمل الضريبة.",
+   "pages": [
+    "data/law/ar-SA.json#required_fields"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": ")5الضريبة الواجبة السداد أو بيان بأن المقابل يشمل الضريبة فيما يتعلق بتوريد السلع أو الخدمات.",
+     "note": "Sections 4.2.1, 4.2.3, and 4.3.2 confirm Arabic language, sequential numbering, and all listed simplified invoice fields."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "يجب تعبئة جميع خانات الفاتورة الضريبية باللغة العربية‪ .‬كما تعتبر المعلومات المدرجة باللغة العربية هي المعتمدة والقطعية",
+     "note": "Arabic fields, serial number and simplified-invoice contents are all stated; serial number applies to tax invoices."
+    }
+   ],
+   "source_url": "https://zatca.gov.sa/ar/HelpCenter/guidelines/Documents/Guideline-for-Tax-Invoicing-and-Records-under-VAT-Provisions.pdf",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "f9ddc082725dcc9032a5c26f429f661760b5f53e8efb1feb5317ceead7a4fc40"
+  },
+  "law-5caa4c832c23": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "tax_rate: تم تطبيق قرار رفع نسبة ضريبة القيمة المضافة إلى 15% خلال الأول من يوليو 2020م على جميع السلع والخدمات الخاضعة لها. تحقق من خضوع خدمتك للضريبة قبل إدخال النسبة.",
+   "pages": [
+    "data/law/ar-SA.json#tax_rate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "وخلال الأول من يوليو 2020م، تم تطبيق قرار رفع نسبة ضريبة القيمة المضافة إلى 15% على جميع السلع والخدمات الخاضعة لها",
+     "note": "Matches the 15% VAT rate effective 1 July 2020 on taxable goods and services; trailing sentence is a plain instruction."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "وخلال الأول من يوليو 2020م، تم تطبيق قرار رفع نسبة ضريبة القيمة المضافة إلى 15% على جميع السلع والخدمات الخاضعة لها",
+     "note": "Fact matches; the instruction to check taxability is a plain instruction, not judged."
+    }
+   ],
+   "source_url": "https://zatca.gov.sa/ar/RulesRegulations/VAT/Pages/About-Vat.aspx",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "2bb72c5c449f3da12051462691a1ffd95340352b144f9e119811382f47bc7784"
+  },
+  "law-7b84bb0ad963": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "e_invoice: بدأت المرحلة الأولى من الفوترة الإلكترونية اعتبارا من 4 ديسمبر 2021 وتتطلب إصدار وحفظ الفواتير إلكترونيا عبر نظام فوترة إلكتروني متوافق مع متطلبات هيئة الزكاة والضريبة والجمارك، وبدأت المرحلة الثانية (الربط والتكامل) اعتبارا من 1 يناير 2023 بشكل مرحلي مع إشعار المكلفين قبل 6 أشهر على الأقل. ينشئ هذا النموذج ملفات PDF وWord وExcel في متصفحك ولا يرسل بيانات النموذج عبر الشبكة؛ استخدم نظام فوترة إلكتروني متوافق مع هيئة الزكاة والضريبة والجمارك عند إصدار الفواتير الضريبية.",
+   "pages": [
+    "data/law/ar-SA.json#e_invoice"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "المرحلة الأولى (اعتباراً من 4 ديسمبر 2021): تتطلب المرحلة الأولى من المكلفين إصدار وحفظ الفواتير إلكترونيًا عبر نظام فوترة إلكتروني متوافق مع متطلبات هيئة الزكاة والضريبة والجمارك",
+     "note": "Matches ZATCA Phase 1/2 requirements, dates, 6-month notice, and tool.js browser PDF/Word/Excel export without sending form data."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "تتطلب المرحلة الأولى من المكلفين إصدار وحفظ الفواتير إلكترونيًا عبر نظام فوترة إلكتروني متوافق مع متطلبات هيئة الزكاة والضريبة والجمارك",
+     "note": "Phase 1 requirement, 1 Jan 2023 phased phase 2, and 6-month notice all match; tool.js supports the browser claim."
+    }
+   ],
+   "source_url": "https://zatca.gov.sa/ar/E-Invoicing/Introduction/Pages/Roll-out-phases.aspx",
+   "also_sources": [
+    "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/9a01ba53d5b39a5318341dc0e088a7a015fe789f/src/static/assets/tool.js"
+   ],
+   "source_fetched": "2026-12-06",
+   "source_sha256": "bf02c5c01ea832f7b291af9cd7353961c200610d276c2eb9c60025239cde8a33"
+  },
+  "law-7c8123b421d6": {
+   "type": "advice",
+   "kind": "law",
+   "claim": "estimate_word_html: عرض السعر: وضح بنود العمل والأسعار ومدة الصلاحية والدفعة المقدمة قبل البدء وطلب موافقة العميل.",
+   "pages": [
+    "data/law/ar-SA.json#estimate_word_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction telling the reader what details to include in a quote."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on what to put in a quote; no law, amount or rate claimed."
+    }
+   ]
+  },
+  "law-8e923e658079": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "retention: يجب الاحتفاظ بجميع السجلات لمدة أساسية 6 سنوات كحد أدنى من نهاية الفترة الضريبية المرتبطة بها، كما يجب الاحتفاظ بالفواتير الضريبية والدفاتر والسجلات المحاسبية والمستندات المتعلقة بالعقارات لمدة لا تقل عن 15 سنة في جميع الحالات.",
+   "pages": [
+    "data/law/ar-SA.json#retention"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "يجب االحتفاظ بجميع السجالت لمدة أساسية ( )6سنوات ،كحد أدنى من نهاية الفترة الضريبية المرتبطة بها .56",
+     "note": "Section 8.3.3 confirms 6 years minimum basic retention and 15 years minimum for real estate invoices, books, and documents."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "يجـب االحتفـاظ بالفواتيـر الضريبيـة والدفاتـر والسـجالت المحاسـبية والمسـتندات المتعلقـة بالعقـارات لمـدة ال تقـل عـن (‪ )15‬سـنة فـي جميـع الحـاالت",
+     "note": "6-year basic minimum and 15-year real-estate rule both stated in section 8.3.3."
+    }
+   ],
+   "source_url": "https://zatca.gov.sa/ar/HelpCenter/guidelines/Documents/Guideline-for-Tax-Invoicing-and-Records-under-VAT-Provisions.pdf",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "f9ddc082725dcc9032a5c26f429f661760b5f53e8efb1feb5317ceead7a4fc40"
+  },
+  "law-9600738c0567": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "tax_name: ضريبة القيمة المضافة",
+   "pages": [
+    "data/law/ar-SA.json#tax_name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "ضريبة القيمة المضافة هي ضريبة غير مباشرة تُفرض على جميع السلع والخدمات",
+     "note": "Source identifies the tax name as ضريبة القيمة المضافة."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "ضريبة القيمة المضافة هي ضريبة غير مباشرة تُفرض على جميع السلع والخدمات",
+     "note": "The tax name is value added tax (ضريبة القيمة المضافة), as the source uses."
+    }
+   ],
+   "source_url": "https://zatca.gov.sa/ar/RulesRegulations/VAT/Pages/About-Vat.aspx",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "2bb72c5c449f3da12051462691a1ffd95340352b144f9e119811382f47bc7784"
+  },
+  "prose-01b67715fb45": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "نسبة الدفعة المقدمة %",
+   "pages": [
+    "data/law/ar-SA.json#ui.fields.depositPct"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for deposit percentage."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-02b5b91f41f9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "المواد والعمالة",
+   "pages": [
+    "data/law/ar-SA.json#ui.fieldsets.lines"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for materials and labor section or option."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field (materials and labor)."
+    }
+   ]
+  },
+  "prose-0397e6759ecd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "هيئة الزكاة والضريبة والجمارك: الدليل التعريفي لفاتورة",
+   "pages": [
+    "ar-invoice-generator#source.law-ar-SA-einv-guide.short",
+    "ar-plumbing-estimate#source.law-ar-SA-einv-guide.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Title of a cited source stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title, states no rule."
+    }
+   ]
+  },
+  "prose-039938221bb2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "مسودة ملخص مطالبة للمراجعة الداخلية. لا تستخدم هذا الملف كفاتورة ضريبية إلكترونية.",
+   "pages": [
+    "ar-invoice-generator#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample disclaimer instructing not to use as an e-invoice."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample note text; states no legal rule."
+    }
+   ]
+  },
+  "prose-03fadfac0556": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "هيئة الزكاة والضريبة والجمارك: ضريبة القيمة المضافة",
+   "pages": [
+    "ar-invoice-generator#source.law-ar-SA-vat.short",
+    "ar-plumbing-estimate#source.law-ar-SA-vat.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title only; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only."
+    }
+   ]
+  },
+  "prose-0482d86f888a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "رتب بنود عرض السعر قبل البدء",
+   "pages": [
+    "ar-estimate-generator#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading advising how to organize quote items."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading with an instruction."
+    }
+   ]
+  },
+  "prose-04d785ca144d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "شارع العروبة، حي الورود، الرياض",
+   "pages": [
+    "ar-plumbing-estimate#form.sample.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional street address in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional address."
+    }
+   ]
+  },
+  "prose-05a26c3a66bc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "مثال: تنظيف موقع العمل بعد الانتهاء",
+   "pages": [
+    "ar-plumbing-estimate#line_items.items[8].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Illustrative example of a cleanup line item with no factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item name; no rule or amount."
+    }
+   ]
+  },
+  "prose-09a25fdc5194": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "الشروط والملاحظات",
+   "pages": [
+    "data/law/ar-SA.json#ui.fieldsets.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form section label for terms and notes."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field (terms and notes)."
+    }
+   ]
+  },
+  "prose-0b1ab5f1a657": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "البنود",
+   "pages": [
+    "data/law/ar-SA.json#ui.fieldsets.lines_plain"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form section label for line items."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field (line items)."
+    }
+   ]
+  },
+  "prose-0c5431aa0309": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "اضغط على المصدر لمراجعة تفاصيل كل نطاق سعري، وراجع أجور التنقل وقطع الغيار وظروف الموقع قبل تحديد سعرك النهائي.",
+   "pages": [
+    "ar-plumbing-estimate#line_items.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructs checking the source and factors before setting prices."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to check the source and costs."
+    }
+   ]
+  },
+  "prose-0cc2de960308": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "أسئلة شائعة حول عرض سعر السباكة",
+   "pages": [
+    "ar-plumbing-estimate#faq_heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading introducing frequently asked questions on the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Generic FAQ heading; states nothing."
+    }
+   ]
+  },
+  "prose-0ee03dd1f056": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "شارع التحلية، حي العليا، الرياض",
+   "pages": [
+    "ar-invoice-generator#form.sample.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample with fictional address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented address."
+    }
+   ]
+  },
+  "prose-0fcde2ca3652": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "عرض السعر ونظام الفوترة الإلكترونية (فاتورة)",
+   "pages": [
+    "ar-estimate-generator#body[6]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading naming the topic without stating any rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading naming a topic; states no rule."
+    }
+   ]
+  },
+  "prose-128951ea828c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "نموذج عرض سعر أعمال سباكة جاهز للتعبئة",
+   "pages": [
+    "ar-plumbing-estimate#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes the plumbing quote template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title describing the template."
+    }
+   ]
+  },
+  "prose-1343dcb67ba6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "المواد فقط",
+   "pages": [
+    "data/law/ar-SA.json#ui.fields.taxOn_parts"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form option label meaning materials only; states no tax rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming an option (materials only)."
+    }
+   ]
+  },
+  "prose-17ab93fe25d0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "توريد دهان أساس ومواد تغطية",
+   "pages": [
+    "ar-estimate-generator#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional materials line item in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample; fictional line item."
+    }
+   ]
+  },
+  "prose-1832b02c3e21": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "النسبة %",
+   "pages": [
+    "data/law/ar-SA.json#ui.fields.rate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for a percentage rate; states no rule or amount."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field (percentage)."
+    }
+   ]
+  },
+  "prose-1ae896a3032d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "مسودة فاتورة",
+   "pages": [
+    "data/law/ar-SA.json#ui.title_invoice"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for a draft invoice."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-1cd480f91b24": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "المبلغ",
+   "pages": [
+    "data/law/ar-SA.json#ui.amount"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Standard form field label for amount."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for amount field."
+    }
+   ]
+  },
+  "prose-1d41ab7efce0": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "ينشئ هذا النموذج ملفات PDF وWord وExcel في متصفحك ولا يرسل بيانات النموذج عبر الشبكة؛ استخدم نظام فوترة إلكتروني متوافق مع متطلبات هيئة الزكاة والضريبة والجمارك (فاتورة) عند إصدار الفواتير الضريبية.",
+   "pages": [
+    "ar-estimate-generator#body[8]",
+    "ar-invoice-generator#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "One document model feeds the live paper, PDF, Word and Excel.\n   No libraries and no form data on the network",
+     "note": "tool.js confirms browser PDF/Word/Excel export with no form data sent; ZATCA requires a Fatoora-compliant e-invoicing system."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Source says one model feeds PDF, Word and Excel with no form data on the network. ZATCA phase 1 requires a compatible e-invoicing system."
+    }
+   ],
+   "source_url": "https://zatca.gov.sa/ar/E-Invoicing/Introduction/Pages/Roll-out-phases.aspx",
+   "also_sources": [
+    "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/9a01ba53d5b39a5318341dc0e088a7a015fe789f/src/static/assets/tool.js"
+   ],
+   "source_fetched": "2026-12-06",
+   "source_sha256": "bf02c5c01ea832f7b291af9cd7353961c200610d276c2eb9c60025239cde8a33"
+  },
+  "prose-1e23280db2a3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "موافقة العميل (الاسم والتوقيع): ______________________ التاريخ: ____________",
+   "pages": [
+    "data/law/ar-SA.json#ui.accept_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form signature and date label with no authority requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for client signature and date."
+    }
+   ]
+  },
+  "prose-1f73b9f42fdc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "لا يشمل تكسير البلاط أو تمديد خط كهرباء جديد أو قيمة السخان نفسه.",
+   "pages": [
+    "ar-plumbing-estimate#form.sample.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Demo exclusion notes in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, demo exclusions."
+    }
+   ]
+  },
+  "prose-206afce1e45e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "تاريخ الاستحقاق",
+   "pages": [
+    "data/law/ar-SA.json#ui.due_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for due date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-20c27294449f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "استخدم هذه الصفحة لتجهيز ملخص مطالبة أو مراجعة البنود قبل إصدار الفاتورة الضريبية، وتحقق من متطلبات هيئة الزكاة والضريبة والجمارك السارية على نشاطك.",
+   "pages": [
+    "ar-invoice-generator#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to use the page and check ZATCA requirements yourself."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to use the page and verify requirements; states none."
+    }
+   ]
+  },
+  "prose-21a27dc0ca81": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "لتفادي الخلاف بعد العمل",
+   "pages": [
+    "ar-plumbing-estimate#must_show.why_label"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading explaining the practical benefit of clear documentation, with no factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Short purpose phrase for a form step; no rule or figure."
+    }
+   ]
+  },
+  "prose-231cd17805b7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "InvoiceSnap export code",
+   "pages": [
+    "ar-estimate-generator#source.product-browser-exports-wave3.short",
+    "ar-invoice-generator#source.product-browser-exports-wave3.short",
+    "ar-plumbing-estimate#source.product-browser-exports-wave3.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source name only; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only."
+    }
+   ]
+  },
+  "prose-236859e2671b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "صمام أمان ووصلات نحاسية للسخان",
+   "pages": [
+    "ar-plumbing-estimate#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Demo parts line item in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item."
+    }
+   ]
+  },
+  "prose-247e564e696f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "نطاق العمل",
+   "pages": [
+    "data/law/ar-SA.json#ui.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for scope of work; states no factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field (scope of work)."
+    }
+   ]
+  },
+  "prose-25788559ca43": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "أعمال دهان وتجهيز جدران الصالة",
+   "pages": [
+    "ar-estimate-generator#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional painting line item in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample; fictional line item."
+    }
+   ]
+  },
+  "prose-27fe81a447e6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "تنزيل ملف PDF",
+   "pages": [
+    "data/law/ar-SA.json#ui.buttons.pdf"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label to download PDF file."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for a download button."
+    }
+   ]
+  },
+  "prose-29863ffcacfb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "الإجمالي التقديري",
+   "pages": [
+    "data/law/ar-SA.json#ui.estimate_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for estimated total."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-29ec0d5aca46": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "شارع الأمير محمد بن عبدالعزيز، فيلا 14، الرياض",
+   "pages": [
+    "ar-plumbing-estimate#form.sample.siteAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional job site address in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional address."
+    }
+   ]
+  },
+  "prose-2af2b1a910e8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "مثال افتراضي ثان: تسرب أسفل حوض المطبخ",
+   "pages": [
+    "ar-plumbing-estimate#example.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Label introducing a hypothetical example scenario on the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading introducing a hypothetical example."
+    }
+   ]
+  },
+  "prose-2b0df27b3b5c": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "بدأت المرحلة الأولى من الفوترة الإلكترونية اعتبارا من 4 ديسمبر 2021 وتتطلب إصدار وحفظ الفواتير إلكترونيا عبر نظام فوترة إلكتروني متوافق مع متطلبات هيئة الزكاة والضريبة والجمارك، وبدأت المرحلة الثانية (الربط والتكامل) اعتبارا من 1 يناير 2023 بشكل مرحلي مع إشعار المكلفين قبل 6 أشهر على الأقل.",
+   "pages": [
+    "ar-estimate-generator#body[7]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "المرحلة الأولى (اعتباراً من 4 ديسمبر 2021): تتطلب المرحلة الأولى من المكلفين إصدار وحفظ الفواتير إلكترونيًا عبر نظام فوترة إلكتروني متوافق مع متطلبات هيئة الزكاة والضريبة والجمارك",
+     "note": "Both phases, dates (4 Dec 2021; 1 Jan 2023), compliant system, phased integration, and 6-month minimum notice match."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "وستقوم هيئة الزكاة والضريبة والجمارك بإشعار المكلفين بالمرحلة الثانية قبل 6 أشهر على الأقل",
+     "note": "Phase 1 from 4 Dec 2021, Phase 2 from 1 Jan 2023 in stages, 6 months notice: all stated."
+    }
+   ],
+   "source_url": "https://zatca.gov.sa/ar/E-Invoicing/Introduction/Pages/Roll-out-phases.aspx",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "bf02c5c01ea832f7b291af9cd7353961c200610d276c2eb9c60025239cde8a33"
+  },
+  "prose-2b7d1be2f8cf": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "هيئة الزكاة والضريبة والجمارك: مراحل تطبيق الفوترة الإلكترونية (فاتورة)",
+   "pages": [
+    "ar-estimate-generator#source.law-ar-SA-einv-phases.name",
+    "ar-invoice-generator#source.law-ar-SA-einv-phases.name",
+    "ar-plumbing-estimate#source.law-ar-SA-einv-phases.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title; states no rule."
+    }
+   ]
+  },
+  "prose-2c67ee61cbc4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "تمت الإضافة",
+   "pages": [
+    "data/law/ar-SA.json#ui.added"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form UI status label indicating an item was added."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label, status text."
+    }
+   ]
+  },
+  "prose-2d110e56d5f5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "العنوان",
+   "pages": [
+    "data/law/ar-SA.json#ui.fields.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-3400fb2416c1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "awazly.com",
+   "pages": [
+    "ar-plumbing-estimate#source.prices-ar-SA-awazly.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Domain name of a cited source stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source name only."
+    }
+   ]
+  },
+  "prose-3532c9a8e38a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "بنود مقترحة لأعمال السباكة",
+   "pages": [
+    "ar-plumbing-estimate#line_items.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page heading introducing suggested plumbing line items."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading for suggested plumbing line items; describes content, states no rule."
+    }
+   ]
+  },
+  "prose-38691abc53da": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "موقع العمل: حدد العنوان والغرفة أو دورة المياه المطلوب العمل فيها.",
+   "pages": [
+    "ar-plumbing-estimate#must_show[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructs the user on filling the work location field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field instruction."
+    }
+   ]
+  },
+  "prose-393d0a9b7b5f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "بند واحد على الأقل",
+   "pages": [
+    "data/law/ar-SA.json#ui.required.items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form validation message requiring at least one item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form validation label; no legal claim."
+    }
+   ]
+  },
+  "prose-39d1379462a2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "المشروع أو أمر العمل",
+   "pages": [
+    "data/law/ar-SA.json#ui.fields.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for project or work order."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-3b2f1bd2c7f8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "يسدد الباقي بعد التشغيل والتجربة. هذا المستند عرض سعر وليس فاتورة ضريبية.",
+   "pages": [
+    "ar-plumbing-estimate#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Demo payment note and quote label in form sample, no authority rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample text; states no authority requirement."
+    }
+   ]
+  },
+  "prose-3b5b9b0a5e72": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "حقول ناقصة",
+   "pages": [
+    "data/law/ar-SA.json#ui.missing"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form UI label indicating missing fields."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-3c38a29f7848": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "أضف تسلسلا رقميا واضحا لمسوداتك الداخلية ليسهل الرجوع إليها عند إعداد الفاتورة النهائية في برنامج المحاسبة. اكتب تاريخ تنفيذ الخدمة وتاريخ الاستحقاق واسم المستفيد ورقم الآيبان في خانة طريقة الدفع، ثم صدر نسخة PDF للعرض أو ملف Word وExcel للاحتفاظ بنسخة قابلة للتعديل على جهازك.",
+   "pages": [
+    "ar-invoice-generator#body[7]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on numbering, payment fields, and page export formats."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on filling form fields and exporting files."
+    }
+   ]
+  },
+  "prose-4221ae596ca2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "عرض سعر إلى",
+   "pages": [
+    "data/law/ar-SA.json#ui.prepared_for"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for quote recipient."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-434c90ef3949": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "تطبق على",
+   "pages": [
+    "data/law/ar-SA.json#ui.fields.taxOn"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label indicating what an option applies to."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field (applies to)."
+    }
+   ]
+  },
+  "prose-445527d3633e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "العمالة",
+   "pages": [
+    "data/law/ar-SA.json#ui.labor"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for labor."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field (labor)."
+    }
+   ]
+  },
+  "prose-456decb98a9c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "النموذج مملوء ببيانات تجريبية. استبدلها ببيانات عملك.",
+   "pages": [
+    "data/law/ar-SA.json#ui.sample_hint"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes demo data in the form and instructs replacing it."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to replace demo data."
+    }
+   ]
+  },
+  "prose-468a662b8928": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "فاتورة إلى",
+   "pages": [
+    "data/law/ar-SA.json#ui.bill_to"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Standard form field label for billing recipient."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for bill-to field."
+    }
+   ]
+  },
+  "prose-46d4215cdc1f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "هيئة الزكاة والضريبة والجمارك: الدليل الإرشادي للفواتير الضريبية وحفظ السجلات",
+   "pages": [
+    "ar-invoice-generator#source.law-ar-SA-records-fields.name",
+    "ar-plumbing-estimate#source.law-ar-SA-records-fields.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title only; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only."
+    }
+   ]
+  },
+  "prose-4793cceb7aa3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "المجموع الفرعي",
+   "pages": [
+    "data/law/ar-SA.json#ui.net"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Standard form field label for subtotal."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a subtotal field."
+    }
+   ]
+  },
+  "prose-485554b03dd0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "الفرق بين هذه المسودة والفاتورة الإلكترونية (فاتورة)",
+   "pages": [
+    "ar-invoice-generator#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading only; states no rule or claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading only."
+    }
+   ]
+  },
+  "prose-4c0b95833b7e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "هيئة الزكاة والضريبة والجمارك: الدليل التعريفي للفوترة الإلكترونية (فاتورة)",
+   "pages": [
+    "ar-invoice-generator#source.law-ar-SA-einv-guide.name",
+    "ar-plumbing-estimate#source.law-ar-SA-einv-guide.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title only; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only."
+    }
+   ]
+  },
+  "prose-4e5892a34a06": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "تاريخ الإصدار",
+   "pages": [
+    "data/law/ar-SA.json#ui.inv_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for issue date; states no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field (issue date)."
+    }
+   ]
+  },
+  "prose-50a6130441e2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "أرقام افتراضية لتوضيح طريقة حساب عمل سباكة مختلف.",
+   "pages": [
+    "ar-plumbing-estimate#example.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes a hypothetical example shown on the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Says the numbers are demo figures."
+    }
+   ]
+  },
+  "prose-50d24898cd09": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "قبل تثبيت السعر الإجمالي لأي مشروع صيانة أو تشطيب، راجع العناصر غير الظاهرة في المعاينة الأولية مثل التمديدات الخلفية أو الأسطح المتضررة تحت الدهان. سجل هذه البنود في خانة غير مشمول حتى تكون الصورة واضحة للطرفين. وإذا طلب العميل إضافة بنود جديدة أثناء التنفيذ، احفظ نسخة محدثة برقم جديد ووضح الفرق في السعر واطلب توقيعه عليها قبل المتابعة.",
+   "pages": [
+    "ar-estimate-generator#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on listing exclusions and saving updated quote versions."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on reviewing items and getting client sign-off."
+    }
+   ]
+  },
+  "prose-50d4415d4834": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "الدفعة المقدمة عند الاعتماد والباقي عند التسليم. هذا المستند عرض سعر فقط.",
+   "pages": [
+    "ar-estimate-generator#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional payment terms and quote note in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample; fictional payment terms."
+    }
+   ]
+  },
+  "prose-5385ccd1ff51": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "تحويل بنكي",
+   "pages": [
+    "ar-invoice-generator#form.sample.pay"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample showing a demo payment method."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, payment method."
+    }
+   ]
+  },
+  "prose-56e1ca7cd758": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "فهد الدوسري",
+   "pages": [
+    "ar-plumbing-estimate#form.sample.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional client name in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional name."
+    }
+   ]
+  },
+  "prose-59a3dd0a91d2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "بيانات منشأتك",
+   "pages": [
+    "data/law/ar-SA.json#ui.fieldsets.business"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form section label for the user's business details."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field (your business details)."
+    }
+   ]
+  },
+  "prose-5a84521f0a34": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "اسم المنشأة",
+   "pages": [
+    "data/law/ar-SA.json#ui.required.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for business name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-5da0f31f4a65": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "المواد",
+   "pages": [
+    "data/law/ar-SA.json#ui.parts_short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for materials."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-5e3999cc76cc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "موقع تنفيذ الخدمة",
+   "pages": [
+    "data/law/ar-SA.json#ui.service_at"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for service location."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-5f47f7f28c37": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "نقاط للتحقق قبل إصدار الفاتورة",
+   "pages": [
+    "ar-plumbing-estimate#rules.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page heading introducing a pre-invoicing checklist."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading for a pre-issue checklist; states no law, amount or rate."
+    }
+   ]
+  },
+  "prose-610a9f417445": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "مؤسسة النور لأعمال الصيانة",
+   "pages": [
+    "ar-estimate-generator#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional business name used as form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample; fictional."
+    }
+   ]
+  },
+  "prose-637083a7c367": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "هيئة الزكاة والضريبة والجمارك: دليل الفواتير والسجلات",
+   "pages": [
+    "ar-invoice-generator#source.law-ar-SA-records-fields.short",
+    "ar-plumbing-estimate#source.law-ar-SA-records-fields.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title only; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only."
+    }
+   ]
+  },
+  "prose-64c82df95cfe": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ملف Word",
+   "pages": [
+    "data/law/ar-SA.json#ui.buttons.docx"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label for Word file export."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a file format."
+    }
+   ]
+  },
+  "prose-65f276da33cf": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "الكل",
+   "pages": [
+    "data/law/ar-SA.json#ui.fields.taxOn_all"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form option label meaning all items; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming an option (all)."
+    }
+   ]
+  },
+  "prose-679403c38f0b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "عرض سعر",
+   "pages": [
+    "data/law/ar-SA.json#ui.title_estimate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for a price quote."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-6a6e4b09f52a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "عنوان الفوترة",
+   "pages": [
+    "data/law/ar-SA.json#ui.fields.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for billing address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-6b583a3d6100": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "شارع التخصصي، حي الرحمانية، الرياض",
+   "pages": [
+    "ar-estimate-generator#form.sample.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional client address used as form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample; fictional address."
+    }
+   ]
+  },
+  "prose-6ba2fb5ea8ce": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "سارة العتيبي",
+   "pages": [
+    "ar-invoice-generator#form.sample.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample with fictional client name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented name."
+    }
+   ]
+  },
+  "prose-6e7929017d49": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "إنشاء عرض سعر للخدمات",
+   "pages": [
+    "ar-estimate-generator#link_text"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form heading describing the service quote creator."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form heading."
+    }
+   ]
+  },
+  "prose-7045a7f4092e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "مثال: شريط تفلون وحلقات إحكام",
+   "pages": [
+    "ar-plumbing-estimate#line_items.items[6].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Illustrative example of consumable supplies with no factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item name; no rule or amount."
+    }
+   ]
+  },
+  "prose-70771eb8320f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "اسم العميل",
+   "pages": [
+    "data/law/ar-SA.json#ui.required.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for client name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-7353d7db993d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "المواد والمصروفات",
+   "pages": [
+    "data/law/ar-SA.json#ui.parts_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form section label for materials and expenses."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-74e28ea6c951": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "ضريبة القيمة المضافة في السعودية ضريبة غير مباشرة تفرض على السلع والخدمات، وقد رفعت نسبتها إلى 15% خلال الأول من يوليو 2020م.",
+   "pages": [
+    "ar-invoice-generator#body[9]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "وخلال الأول من يوليو 2020م، تم تطبيق قرار رفع نسبة ضريبة القيمة المضافة إلى 15% على جميع السلع والخدمات الخاضعة لها",
+     "note": "Source confirms VAT in Saudi Arabia is an indirect tax on goods and services raised to 15% on 1 July 2020."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "ضريبة القيمة المضافة هي ضريبة غير مباشرة تُفرض على جميع السلع والخدمات التي يتم شراؤها وبيعها من قبل المنشآت، مع بعض الاستثناءات.",
+     "note": "Indirect tax on goods and services; 15% from 1 July 2020 stated in the source."
+    }
+   ],
+   "source_url": "https://zatca.gov.sa/ar/RulesRegulations/VAT/Pages/About-Vat.aspx",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "2bb72c5c449f3da12051462691a1ffd95340352b144f9e119811382f47bc7784"
+  },
+  "prose-75106668804f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "فك السخان القديم وتركيب سخان مياه كهربائي جديد مع فحص التوصيلات وضغط الماء.",
+   "pages": [
+    "ar-plumbing-estimate#form.sample.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Demo work description in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, demo scope text."
+    }
+   ]
+  },
+  "prose-77457558f82d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ماذا أفعل إذا تبين وجود عطل أكبر بعد فتح الجدار أو فك القطعة؟ توقف واشرح للعميل ما وجدته، ثم قدم عرض سعر جديدا للأعمال الإضافية ولا تتابع التنفيذ قبل موافقته.",
+   "pages": [
+    "ar-plumbing-estimate#faq[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Practical instruction on handling newly discovered extra work."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Practical instruction, no legal or money claim."
+    }
+   ]
+  },
+  "prose-797f0c75ae0f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "افصل بين تكلفة الفحص والتركيب وبين قيمة القطع والأدوات الصحية. وإذا كان العطل محتملا خلف الجدار، اذكر أن فتح الجدار يخضع لتسعيرة منفصلة.",
+   "pages": [
+    "ar-plumbing-estimate#must_show.intro"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructs how to itemize costs and note wall-opening charges."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on how to itemize."
+    }
+   ]
+  },
+  "prose-7c8940a1c2b3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "طريق أنس بن مالك، حي الملقا، الرياض",
+   "pages": [
+    "ar-invoice-generator#form.sample.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample with fictional address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented address."
+    }
+   ]
+  },
+  "prose-7d72a3758e8a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "حقوق الاستخدام",
+   "pages": [
+    "data/law/ar-SA.json#ui.rights"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for usage rights; states no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field (usage rights)."
+    }
+   ]
+  },
+  "prose-7eb84d94b7ef": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "المشروع",
+   "pages": [
+    "data/law/ar-SA.json#ui.required.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for project."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-81110aaa8181": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "نموذج عرض سعر أعمال سباكة",
+   "pages": [
+    "ar-plumbing-estimate#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading naming the plumbing quote template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title."
+    }
+   ]
+  },
+  "prose-817b190b2a5c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "صالح حتى",
+   "pages": [
+    "data/law/ar-SA.json#ui.valid_until"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for expiration date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-8530c78863eb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "هل نطاقات الأسعار في الجدول ملزمة لي؟ لا. افتح المصدر المذكور لمراجعة التفاصيل، واحسب تكلفة التنقل والمواد وصعوبة الوصول قبل اعتماد سعرك.",
+   "pages": [
+    "ar-plumbing-estimate#faq[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Clarifies the page table is non-binding and gives pricing instructions."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Tells the reader to check the source and compute costs."
+    }
+   ]
+  },
+  "prose-87db637f02e0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ترتيب بيانات التحويل والمتابعة",
+   "pages": [
+    "ar-invoice-generator#body[6]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading introducing transfer detail instructions."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading."
+    }
+   ]
+  },
+  "prose-88aef9ad5275": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "إضافة عنصر",
+   "pages": [
+    "data/law/ar-SA.json#ui.buttons.add"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label to add a line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for add item button."
+    }
+   ]
+  },
+  "prose-88c21356bb2e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "إنشاء عرض سعر مجاني للخدمات والأعمال | InvoiceSnap",
+   "pages": [
+    "ar-estimate-generator#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title describing the free quote tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title; states no rule."
+    }
+   ]
+  },
+  "prose-88ceb5350eca": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "تاريخ عرض السعر",
+   "pages": [
+    "data/law/ar-SA.json#ui.est_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for quote date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-89716162dca2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "تركيب سخان مياه كهربائي مع اختبار الضغط",
+   "pages": [
+    "ar-plumbing-estimate#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Demo service line item in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item."
+    }
+   ]
+  },
+  "prose-89a3d9717624": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "كشف تسرب مياه أسفل حوض المطبخ وإصلاح الوصلة",
+   "pages": [
+    "ar-plumbing-estimate#example.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Invented form sample line item with no legal or authority requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample demo text; fiction, no law claim."
+    }
+   ]
+  },
+  "prose-8bd6bcb9c5b9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "موقع الخدمة إن كان مختلفا",
+   "pages": [
+    "data/law/ar-SA.json#ui.fields.siteAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for alternate service location; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field (service location if different)."
+    }
+   ]
+  },
+  "prose-8cd9d7c5711e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "إدارة التعديلات والأعمال الإضافية",
+   "pages": [
+    "ar-estimate-generator#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading about managing changes and extra work."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading."
+    }
+   ]
+  },
+  "prose-8d1c87e5718b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "خاضع للضريبة",
+   "pages": [
+    "data/law/ar-SA.json#ui.taxed"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label indicating taxable item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-8d4077f6fec6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "الهاتف أو البريد الإلكتروني",
+   "pages": [
+    "data/law/ar-SA.json#ui.fields.bizContact"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for phone or email."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-8ef268e217a9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "مؤسسة الينابيع لأعمال السباكة",
+   "pages": [
+    "ar-plumbing-estimate#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional company name in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional name."
+    }
+   ]
+  },
+  "prose-935e21853946": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "الكمية",
+   "pages": [
+    "data/law/ar-SA.json#ui.qty"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for quantity."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-93b0310bfdbc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "مسودة الفاتورة",
+   "pages": [
+    "data/law/ar-SA.json#ui.fieldsets.document_invoice"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming an invoice draft."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field (draft invoice)."
+    }
+   ]
+  },
+  "prose-95023fc76e1b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "الوصف",
+   "pages": [
+    "data/law/ar-SA.json#ui.desc"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for item description."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-96da9d254109": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "صيانة وتنظيف وحدات التكييف المنفصلة",
+   "pages": [
+    "ar-invoice-generator#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample with fictional service line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented service line."
+    }
+   ]
+  },
+  "prose-97f8fe955ef4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "الدفعة المقدمة",
+   "pages": [
+    "data/law/ar-SA.json#ui.deposit_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for advance payment or deposit."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-98dcf296111b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ضريبة القيمة المضافة",
+   "pages": [
+    "data/law/ar-SA.json#ui.taxLine"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for VAT; states no rate or legal rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field (VAT); states no rule."
+    }
+   ]
+  },
+  "prose-99fa75176452": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "لا يستطيع ملف PDF عرض هذه الأحرف: {chars}. استخدم ملف Word أو Excel لهذا النص.",
+   "pages": [
+    "data/law/ar-SA.json#ui.pdf_lost"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes the tool's PDF character limitation and instructs using Word or Excel."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Tool limitation message with instruction; no law or rate."
+    }
+   ]
+  },
+  "prose-9a08d7d4bf73": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "الوحدة",
+   "pages": [
+    "data/law/ar-SA.json#ui.unit"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for unit of measure."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-9b2754af35d6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "الحقول الأساسية مكتملة.",
+   "pages": [
+    "data/law/ar-SA.json#ui.complete"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "UI status text stating basic form fields are complete."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label saying required fields are complete; no rule stated."
+    }
+   ]
+  },
+  "prose-9c863890ed13": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "مهلة السداد (أيام)",
+   "pages": [
+    "data/law/ar-SA.json#ui.fields.dueDays"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for payment term in days."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-9d86f3bd56ff": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "الإجمالي المستحق",
+   "pages": [
+    "data/law/ar-SA.json#ui.gross"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for total amount due; states no amount."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field (total due)."
+    }
+   ]
+  },
+  "prose-a042411e90be": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "العميل",
+   "pages": [
+    "data/law/ar-SA.json#ui.fieldsets.customer"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for the client section or field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field (customer)."
+    }
+   ]
+  },
+  "prose-a0f01c29074a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "إجمالي العمالة",
+   "pages": [
+    "data/law/ar-SA.json#ui.labor_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for total labor cost; states no amount."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field (total labor)."
+    }
+   ]
+  },
+  "prose-a266776bee76": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "هيئة الزكاة والضريبة والجمارك: ما هي ضريبة القيمة المضافة؟",
+   "pages": [
+    "ar-invoice-generator#source.law-ar-SA-vat.name",
+    "ar-plumbing-estimate#source.law-ar-SA-vat.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title only; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only."
+    }
+   ]
+  },
+  "prose-a3ae47a49b63": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "لم تتفق مع العميل على السعر بعد؟ ابدأ بإنشاء عرض سعر",
+   "pages": [
+    "ar-invoice-generator#body[11]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Navigation prompt directing users to create a quote."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Prompt suggesting to create a quote first."
+    }
+   ]
+  },
+  "prose-a3b152ef8381": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "مراجعة الأرقام والدفعات قبل الإصدار",
+   "pages": [
+    "ar-invoice-generator#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading introducing review instructions."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading."
+    }
+   ]
+  },
+  "prose-a557cc262c63": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "تجهيز ودهان جدران الصالة بطبقتين مع حماية الأرضيات والأثاث.",
+   "pages": [
+    "ar-estimate-generator#form.sample.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional scope of work text in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample; fictional description."
+    }
+   ]
+  },
+  "prose-a5d74ea3acc9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "أتممت العمل وتريد تجهيز ملخص للمطالبة؟ إعداد مسودة فاتورة وملخص مطالبة · نموذج عرض سعر أعمال سباكة",
+   "pages": [
+    "ar-estimate-generator#body[10]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page prompt linking to other invoice and quote templates."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Navigation prompt and link text."
+    }
+   ]
+  },
+  "prose-ab6d4ce0694c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "رسوم التأخير",
+   "pages": [
+    "data/law/ar-SA.json#ui.late_fee"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for late fee."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-ad3104d7dd94": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "أدخل نسبة الضريبة فقط إذا كنت ستضيفها على المجموع الفرعي، وتحقق من القواعد الضريبية المطبقة على نشاطك.",
+   "pages": [
+    "data/law/ar-SA.json#ui.tax_hint"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form instruction to enter tax only if applicable and verify local rules."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: enter tax rate only if adding to subtotal, check rules; no specific rule stated."
+    }
+   ]
+  },
+  "prose-adbd4047e1ed": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "الصلاحية والدفعة: اذكر مدة سريان العرض ونسبة الدفعة المقدمة إن وجدت.",
+   "pages": [
+    "ar-plumbing-estimate#must_show[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructs specifying quote validity and any down payment."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field instruction."
+    }
+   ]
+  },
+  "prose-adc1c4229b0f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ضريبة القيمة المضافة وحفظ السجلات",
+   "pages": [
+    "ar-invoice-generator#body[8]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading only; states no tax rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading, no rule stated."
+    }
+   ]
+  },
+  "prose-ae1d727c6c14": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "معاينة المستند",
+   "pages": [
+    "data/law/ar-SA.json#ui.preview"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "UI label for document preview."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a section."
+    }
+   ]
+  },
+  "prose-ae2d60052976": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "طريقة الدفع",
+   "pages": [
+    "data/law/ar-SA.json#ui.pay_by"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for payment method."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-af134eef3431": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "إنشاء مسودة فاتورة وملخص مطالبة",
+   "pages": [
+    "ar-invoice-generator#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading describing the page action."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading describing the page tool."
+    }
+   ]
+  },
+  "prose-afceeb7552ab": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "القطع والمواد: وضح هل تورد أنت السخان أو الخلاط أم يشتريها العميل.",
+   "pages": [
+    "ar-plumbing-estimate#must_show[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructs clarifying who supplies parts and materials."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field instruction."
+    }
+   ]
+  },
+  "prose-b028424933d9": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "يلتزم المكلف بحفظ السجلات والدفاتر لفترة أساسية لا تقل عن 6 سنوات من نهاية الفترة الضريبية المرتبطة بها.",
+   "pages": [
+    "ar-invoice-generator#body[10]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "يجب االحتفاظ بجميع السجالت لمدة أساسية ( )6سنوات ،كحد أدنى من نهاية الفترة الضريبية المرتبطة بها .56",
+     "note": "Section 8.3.3 confirms the 6-year minimum basic retention period from the end of the related tax period."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "يجب االحتفاظ بجميع السجالت لمدة أساسية (‪ )6‬سنوات‪ ،‬كحد أدنى من نهاية الفترة الضريبية المرتبطة بها",
+     "note": "Source states a basic 6-year minimum from the end of the related tax period."
+    }
+   ],
+   "source_url": "https://zatca.gov.sa/ar/HelpCenter/guidelines/Documents/Guideline-for-Tax-Invoicing-and-Records-under-VAT-Provisions.pdf",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "f9ddc082725dcc9032a5c26f429f661760b5f53e8efb1feb5317ceead7a4fc40"
+  },
+  "prose-b0ec3abea299": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ابدأ بعرض السعر قبل التنفيذ: اكتب بنود العمل والكميات والأسعار ومدة الصلاحية لتحصل على موافقة العميل بوضوح قبل بدء المشروع.",
+   "pages": [
+    "ar-estimate-generator#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to write quote fields before starting work."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on what to write in a quote."
+    }
+   ]
+  },
+  "prose-b0f5184c7276": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "InvoiceSnap browser export implementation",
+   "pages": [
+    "ar-estimate-generator#source.product-browser-exports-wave3.name",
+    "ar-invoice-generator#source.product-browser-exports-wave3.name",
+    "ar-plumbing-estimate#source.product-browser-exports-wave3.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title; states no rule."
+    }
+   ]
+  },
+  "prose-b5719e4f47a7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "قبل تنزيل ملخص المطالبة، قارن كل بند بالكميات المنفذة فعليا على أرض الواقع وما وافق عليه العميل في العرض المبدئي. إذا كانت هناك أعمال إضافية معتمدة، أضفها في سطور مستقلة بأسعارها المتفق عليها حتى تسهل مطابقة الحساب. أدخل أي مبلغ مستلم مسبقا في حقل المدفوع مسبقا لحساب الرصيد الصافي بدقة.",
+   "pages": [
+    "ar-invoice-generator#body[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions for checking items and using the advance payment field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions for checking items and entering prepaid amounts."
+    }
+   ]
+  },
+  "prose-b6bd9a08a37a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "تحقق من هذا الرقم: {value}",
+   "pages": [
+    "data/law/ar-SA.json#ui.bad_number"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form UI validation label prompting the user to check a number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label prompting to verify a number."
+    }
+   ]
+  },
+  "prose-b8b9dfdb1705": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "تغيير مكثف وفلاتر هواء لوحدة التكييف",
+   "pages": [
+    "ar-invoice-generator#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample with fictional service line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented item line."
+    }
+   ]
+  },
+  "prose-baed6e999960": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "الإجمالي",
+   "pages": [
+    "data/law/ar-SA.json#ui.total_small"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for total amount."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-bc44c0c3b4c7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "خالد المنصور",
+   "pages": [
+    "ar-estimate-generator#form.sample.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional client name used as form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample; fictional name."
+    }
+   ]
+  },
+  "prose-bcb4722a70fd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "استخدم هذا المستند كعرض سعر مبدئي للاتفاق مع العميل، ولا تستخدمه كفاتورة ضريبية إلكترونية.",
+   "pages": [
+    "ar-estimate-generator#body[9]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Usage instruction on treating the document as a preliminary quote."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on how to use the document."
+    }
+   ]
+  },
+  "prose-bcfc50ef7c18": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "المدفوع",
+   "pages": [
+    "data/law/ar-SA.json#ui.paid_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for amount paid."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-be28b3b0cbce": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "قدم تسعيرة واضحة لأعمال تسليك المجاري وكشف التسرب وتركيب السخانات والأحواض قبل البدء. يحتوي النموذج على مثال افتراضي، ويليه مثال ثان مختلف أدناه.",
+   "pages": [
+    "ar-plumbing-estimate#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Gives quoting instructions and describes the page examples."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction and description of the form."
+    }
+   ]
+  },
+  "prose-c1fe0e397954": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "مسودة فاتورة وملخص مطالبة بالمجان | InvoiceSnap",
+   "pages": [
+    "ar-invoice-generator#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title describing the free draft tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title, no rule stated."
+    }
+   ]
+  },
+  "prose-c274e3ec351e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "سعر الوحدة",
+   "pages": [
+    "data/law/ar-SA.json#ui.price"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for unit price."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-c32e69e233f0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "لا يشمل أعمال اللياسة أو معالجة الرطوبة الخفية داخل الجدار.",
+   "pages": [
+    "ar-estimate-generator#form.sample.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional exclusions text in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample; fictional exclusion note."
+    }
+   ]
+  },
+  "prose-c465ac11cce9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "منشأتك",
+   "pages": [
+    "data/law/ar-SA.json#ui.your_biz"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for user's business."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-c50ced1951df": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "أعد عرض سعر واضحا لبنود العمل والمواد وحمله بصيغة PDF أو Word أو Excel.",
+   "pages": [
+    "ar-estimate-generator#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction describing how to create and download a quote."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to prepare a clear quote and download it; no rule or amount stated."
+    }
+   ]
+  },
+  "prose-caa3f2bb4a36": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "النوع",
+   "pages": [
+    "data/law/ar-SA.json#ui.kind"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for item or document type."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field (type)."
+    }
+   ]
+  },
+  "prose-cb0c0934f20f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "الرقم الضريبي أو السجل التجاري",
+   "pages": [
+    "data/law/ar-SA.json#ui.fields.bizId"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for tax ID or commercial registration."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field; no requirement stated."
+    }
+   ]
+  },
+  "prose-cb27370e3dbc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "تفاصيل يجب توضيحها في عرض سعر السباكة",
+   "pages": [
+    "ar-plumbing-estimate#must_show.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading introducing quoting tips."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading."
+    }
+   ]
+  },
+  "prose-cb68a967f8b2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "مدة الصلاحية (أيام)",
+   "pages": [
+    "data/law/ar-SA.json#ui.fields.validDays"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for validity period in days; states no specific rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field (validity period in days)."
+    }
+   ]
+  },
+  "prose-cdb8d754a86b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "الفحص والتنفيذ: افصل بند كشف التسرب عن بند الإصلاح أو التركيب الفعلي.",
+   "pages": [
+    "ar-plumbing-estimate#must_show[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructs separating leak detection from repair or installation."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field instruction."
+    }
+   ]
+  },
+  "prose-d3456ddaa157": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "أعد مسودة فاتورة أو ملخص مطالبة لبنود العمل وحملها بصيغة PDF أو Word أو Excel.",
+   "pages": [
+    "ar-invoice-generator#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction describing how to create and download a draft invoice."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to prepare a draft invoice and download it; no rule or amount stated."
+    }
+   ]
+  },
+  "prose-d446d2dc6b81": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ملاحظات",
+   "pages": [
+    "data/law/ar-SA.json#ui.fields.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for notes; states no factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field (notes)."
+    }
+   ]
+  },
+  "prose-d51b92801e51": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "مثال: لي مرن لتوصيل خلاط المياه",
+   "pages": [
+    "ar-plumbing-estimate#line_items.items[5].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Illustrative example of a plumbing line item with no factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item name; no rule or amount."
+    }
+   ]
+  },
+  "prose-d52453ac627d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "إضافة",
+   "pages": [
+    "data/law/ar-SA.json#ui.buttons.add_item"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label for adding an entry."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for add button."
+    }
+   ]
+  },
+  "prose-d77587f2f236": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "جهز عرض سعر سباكة بالريال السعودي مع بنود العمل ونطاقات أسعار مرجعية في الرياض بمصدرها، وحمله بصيغة PDF أو Word أو Excel.",
+   "pages": [
+    "ar-plumbing-estimate#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes the page tool and export options."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes what the page offers; no specific figure or rule."
+    }
+   ]
+  },
+  "prose-d827c65d7cba": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "المدفوع مسبقا",
+   "pages": [
+    "data/law/ar-SA.json#ui.fields.paid"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for prepaid amount."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-d90c384199ac": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "التاريخ",
+   "pages": [
+    "data/law/ar-SA.json#ui.fields.date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-d910241bf657": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "تنظيم المواعيد والدفعات المرحلية",
+   "pages": [
+    "ar-estimate-generator#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading about organizing schedules and milestone payments."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading."
+    }
+   ]
+  },
+  "prose-da644bb1f483": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "مؤسسة الرائد للخدمات الفنية",
+   "pages": [
+    "ar-invoice-generator#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample with fictional business name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented business name."
+    }
+   ]
+  },
+  "prose-db4e5aaf1ef4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "لخص الأعمال المنفذة والمدفوعات السابقة والرصيد المتبقي كمسودة فاتورة أو ملخص مطالبة قبل إصدار الفاتورة الإلكترونية عبر نظام متوافق.",
+   "pages": [
+    "ar-invoice-generator#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction describing how to use the page as a draft."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on how to use the draft tool; states no rule."
+    }
+   ]
+  },
+  "prose-dd095507d091": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "مثال: فك وإزالة القطعة التالفة",
+   "pages": [
+    "ar-plumbing-estimate#line_items.items[7].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Illustrative example of a service line item with no factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item name; no rule or amount."
+    }
+   ]
+  },
+  "prose-dd1a600543ea": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "غير مشمول",
+   "pages": [
+    "data/law/ar-SA.json#ui.fields.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form option or label meaning not included."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field or option."
+    }
+   ]
+  },
+  "prose-dd566ce9b3a2": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "الفاتورة الإلكترونية تصدر وتحفظ وتعدل بصيغة إلكترونية منظمة عبر نظام إلكتروني وتحتوي على جميع متطلبات الفاتورة الضريبية، ولا تعتبر الفاتورة المكتوبة بخط اليد أو المصورة بماسح ضوئي فاتورة إلكترونية.",
+   "pages": [
+    "ar-invoice-generator#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "فاتورة يتم إصدارها وحفظها وتعديلها بصيغة إلكترونية منظمة عبر\nنظام إلكتروني وتحتوي على جميع متطلبات الفاتورة الضريبية .وال تعتبر\n    الفاتورة المكتوبة بخط اليد أو المصورة بماسح ضوئي فاتورة إلكترونية.",
+     "note": "Matches the guide's definition of an e-invoice, its tax invoice requirements, and exclusion of handwritten or scanned invoices."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "هي فاتورة يتم إصدارها وحفظها وتعديلها بصيغة إلكترونية منظمة عبر نظام إلكتروني وتحتوي على جميع متطلبات الفاتورة الضريبية. وال تعتبر الفاتورة المكتوبة بخط اليد أو المصورة بماسح ضوئي فاتورة إلكترونية.",
+     "note": "Definition and handwritten/scanned exclusion both match the source."
+    }
+   ],
+   "source_url": "https://zatca.gov.sa/ar/HelpCenter/guidelines/Documents/E-invoicing_Giude_AR.pdf",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "36ed5138f4617320d94de6805c0da2a8a3d39497c3db8dea89ffe95f64ad9a11"
+  },
+  "prose-dda8c950d829": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ملف Excel",
+   "pages": [
+    "data/law/ar-SA.json#ui.buttons.xlsx"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label for Excel file export."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a file format."
+    }
+   ]
+  },
+  "prose-df9268612361": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "حذف هذا السطر",
+   "pages": [
+    "data/law/ar-SA.json#ui.remove"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form action label to delete a line."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for a button."
+    }
+   ]
+  },
+  "prose-dfcb071bfe14": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "طقم هراب وسيفون جديد لحوض المطبخ",
+   "pages": [
+    "ar-plumbing-estimate#example.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Invented form sample material item with no legal or authority requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample demo text; fiction, no law claim."
+    }
+   ]
+  },
+  "prose-e1a39f47976e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "مسح النموذج",
+   "pages": [
+    "data/law/ar-SA.json#ui.buttons.clear"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label to clear the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for clear form button."
+    }
+   ]
+  },
+  "prose-e1dc62b0f82d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "رقم المسودة",
+   "pages": [
+    "data/law/ar-SA.json#ui.inv_no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for draft number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field (draft number)."
+    }
+   ]
+  },
+  "prose-e24b67491657": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "الرقم",
+   "pages": [
+    "data/law/ar-SA.json#ui.required.no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-e3cb026d39b8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "عوازلي: دليل أسعار السباكة في الرياض",
+   "pages": [
+    "ar-plumbing-estimate#source.prices-ar-SA-awazly.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Title of a cited source stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title; states no rule itself."
+    }
+   ]
+  },
+  "prose-e49896b10fda": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "اكتب في خانة الشروط والملاحظات جدول الدفعات المتفق عليه مثل دفعة التعاقد ودفعة توريد المواد ودفعة التسليم النهائي، وحدد ساعات الدخول للموقع ومتطلبات التجهيز المسبق. احتفظ بتاريخ إرسال كل نسخة من عرض السعر لتتمكن من متابعة الرد قبل انتهاء مدة الصلاحية.",
+   "pages": [
+    "ar-estimate-generator#body[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on recording payment schedules, site access, and send dates."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on what to write in terms and notes."
+    }
+   ]
+  },
+  "prose-e7aeb8fc8afd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "عرض السعر",
+   "pages": [
+    "data/law/ar-SA.json#ui.fieldsets.document_estimate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a price quote document."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field (quote)."
+    }
+   ]
+  },
+  "prose-e9828c8dd908": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "رقم عرض السعر",
+   "pages": [
+    "data/law/ar-SA.json#ui.est_no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for quote number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-e9da325a5746": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ضع كل مهمة في سطر مستقل مع الكمية ووحدة القياس وسعر الوحدة، وافصل أجور العمالة عن المواد حتى يفهم العميل تفاصيل التكلفة. حدد مدة صلاحية السعر وتاريخ البدء المتوقع ونسبة الدفعة المقدمة إن وجدت، واستبدل الأرقام التجريبية بأسعارك الفعلية.",
+   "pages": [
+    "ar-estimate-generator#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on formatting quote lines and replacing sample numbers."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on filling in line items and terms."
+    }
+   ]
+  },
+  "prose-eb1cb7532227": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "هيئة الزكاة والضريبة والجمارك: مراحل فاتورة",
+   "pages": [
+    "ar-estimate-generator#source.law-ar-SA-einv-phases.short",
+    "ar-invoice-generator#source.law-ar-SA-einv-phases.short",
+    "ar-plumbing-estimate#source.law-ar-SA-einv-phases.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title; states no rule."
+    }
+   ]
+  },
+  "prose-ef1f341b4e4e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "طريق الملك فهد، حي العليا، الرياض",
+   "pages": [
+    "ar-estimate-generator#form.sample.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional street address used as form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample; fictional address."
+    }
+   ]
+  },
+  "prose-f1e57781830a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "تاريخ الخدمة",
+   "pages": [
+    "data/law/ar-SA.json#ui.service_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for service date; states no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field (service date)."
+    }
+   ]
+  },
+  "prose-f534611ddcaa": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ملف PDF فارغ",
+   "pages": [
+    "data/law/ar-SA.json#ui.buttons.blank"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form control label for generating a blank PDF."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for empty PDF message."
+    }
+   ]
+  },
+  "prose-f6b460b56a67": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "شارع الأمير محمد بن عبدالعزيز، حي السليمانية، الرياض",
+   "pages": [
+    "ar-plumbing-estimate#form.sample.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional client address in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional address."
+    }
+   ]
+  },
+  "prose-f9ab76d50915": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "تاريخ البدء المتوقع",
+   "pages": [
+    "data/law/ar-SA.json#ui.start_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for expected start date; states no deadline rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field (expected start date)."
+    }
+   ]
+  },
+  "prose-fada69965d9d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "الرصيد المستحق",
+   "pages": [
+    "data/law/ar-SA.json#ui.balance_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Standard form field label for balance due."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for balance due."
+    }
+   ]
+  },
+  "prose-fb5643391de0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "إنشاء عرض سعر مجاني للخدمات والأعمال",
+   "pages": [
+    "ar-estimate-generator#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading describing the free service quote page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page heading; states no rule."
+    }
+   ]
+  },
+  "range-090a702af57d": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "تركيب حوض حمام عادي: SAR 150-SAR 250 per قطعة (column: ر.س. (الرياض) · ضريبة القيمة المضافة وقطع الغيار غير موضحة في المصدر)",
+   "pages": [
+    "ar-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "تركيب حوض حمام عادي: 150-250 ريال",
+     "note": "Matches Riyadh installation price list for a standard bathroom sink; VAT and spare parts unspecified."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "تركيب حوض حمام عادي: 150-250 ريال",
+     "note": "Source lists the same 150-250 SAR range for ordinary bathroom sink installation."
+    }
+   ],
+   "source_url": "https://awazly.com/sbak_balryadh",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "4bc7a9bc5f85425e1130e1e2c5779ccda3b9477c6a20d2aa51176c5fc3293e46"
+  },
+  "range-47187f2e0f87": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "كشف تسرب المياه: SAR 80-SAR 150 per نقطة (column: ر.س. (الرياض) · ضريبة القيمة المضافة وقطع الغيار غير موضحة في المصدر)",
+   "pages": [
+    "ar-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "كشف تسرب المياه: 80-150 ريال/نقطة",
+     "note": "Matches Riyadh maintenance price list and FAQ for water leak detection per point; VAT and parts unspecified."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "كشف تسرب المياه: 80-150 ريال/نقطة",
+     "note": "Source gives 80-150 SAR per leak point."
+    }
+   ],
+   "source_url": "https://awazly.com/sbak_balryadh",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "4bc7a9bc5f85425e1130e1e2c5779ccda3b9477c6a20d2aa51176c5fc3293e46"
+  },
+  "range-6898b5520971": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "تركيب مرحاض عادي: SAR 120-SAR 200 per قطعة (column: ر.س. (الرياض) · ضريبة القيمة المضافة وقطع الغيار غير موضحة في المصدر)",
+   "pages": [
+    "ar-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "تركيب مرحاض عادي: 120-200 ريال",
+     "note": "Matches Riyadh installation price list for a standard toilet; VAT and spare parts are not specified."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "تركيب مرحاض عادي: 120-200 ريال",
+     "note": "Source lists the same 120-200 SAR range for ordinary toilet installation."
+    }
+   ],
+   "source_url": "https://awazly.com/sbak_balryadh",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "4bc7a9bc5f85425e1130e1e2c5779ccda3b9477c6a20d2aa51176c5fc3293e46"
+  },
+  "range-aca6eaf6c5e4": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "تركيب سخان جديد: SAR 200-SAR 350 per سخان (column: ر.س. (الرياض) · ضريبة القيمة المضافة وقطع الغيار غير موضحة في المصدر)",
+   "pages": [
+    "ar-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "تركيب سخان جديد: 200-350 ريال",
+     "note": "Matches Riyadh water heater price list for installing a new heater; VAT and spare parts unspecified."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "تركيب سخان جديد: 200-350 ريال",
+     "note": "Source lists the same 200-350 SAR range for new water heater installation."
+    }
+   ],
+   "source_url": "https://awazly.com/sbak_balryadh",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "4bc7a9bc5f85425e1130e1e2c5779ccda3b9477c6a20d2aa51176c5fc3293e46"
+  },
+  "range-cecfe78752d2": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "تسليك مجاري عادي: SAR 100-SAR 200 per عملية (column: ر.س. (الرياض) · ضريبة القيمة المضافة وقطع الغيار غير موضحة في المصدر)",
+   "pages": [
+    "ar-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "تسليك مجاري عادي: 100-200 ريال",
+     "note": "Matches Riyadh plumbing price list for standard drain unclogging; VAT and spare parts are not specified."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "تسليك مجاري عادي: 100-200 ريال",
+     "note": "Source lists the same 100-200 SAR range for ordinary drain unclogging."
+    }
+   ],
+   "source_url": "https://awazly.com/sbak_balryadh",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "4bc7a9bc5f85425e1130e1e2c5779ccda3b9477c6a20d2aa51176c5fc3293e46"
+  },
+  "rule-1ce1c4ba31ce": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "مدة حفظ السجلات. يجب الاحتفاظ بجميع السجلات لمدة أساسية 6 سنوات كحد أدنى من نهاية الفترة الضريبية المرتبطة بها، وللمستندات المتعلقة بالعقارات لمدة لا تقل عن 15 سنة في جميع الحالات.",
+   "pages": [
+    "ar-plumbing-estimate#rules[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "يجب االحتفاظ بجميع السجالت لمدة أساسية ( )6سنوات ،كحد أدنى من نهاية الفترة الضريبية المرتبطة بها .56",
+     "note": "Section 8.3.3 confirms 6 years minimum basic retention and 15 years minimum in all cases for real estate documents."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "يجب االحتفاظ بجميع السجالت لمدة أساسية (‪ )6‬سنوات‪ ،‬كحد أدنى من نهاية الفترة الضريبية المرتبطة بها",
+     "note": "Source also says real-estate documents must be kept at least 15 years in all cases."
+    }
+   ],
+   "source_url": "https://zatca.gov.sa/ar/HelpCenter/guidelines/Documents/Guideline-for-Tax-Invoicing-and-Records-under-VAT-Provisions.pdf",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "f9ddc082725dcc9032a5c26f429f661760b5f53e8efb1feb5317ceead7a4fc40"
+  },
+  "rule-9cb151b6ab4f": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "ضريبة القيمة المضافة. تم تطبيق قرار رفع نسبة ضريبة القيمة المضافة إلى 15% خلال الأول من يوليو 2020م على جميع السلع والخدمات الخاضعة لها.",
+   "pages": [
+    "ar-plumbing-estimate#rules[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "وخلال الأول من يوليو 2020م، تم تطبيق قرار رفع نسبة ضريبة القيمة المضافة إلى 15% على جميع السلع والخدمات الخاضعة لها",
+     "note": "Source states the 15% VAT rate increase took effect on 1 July 2020 for all taxable goods and services."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "وخلال الأول من يوليو 2020م، تم تطبيق قرار رفع نسبة ضريبة القيمة المضافة إلى 15% على جميع السلع والخدمات الخاضعة لها",
+     "note": "Matches exactly: 15% applied 1 July 2020 to all taxable goods and services."
+    }
+   ],
+   "source_url": "https://zatca.gov.sa/ar/RulesRegulations/VAT/Pages/About-Vat.aspx",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "2bb72c5c449f3da12051462691a1ffd95340352b144f9e119811382f47bc7784"
+  },
+  "rule-bb77271790a0": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "صيغة الفاتورة الإلكترونية. الفاتورة الإلكترونية تصدر وتحفظ وتعدل بصيغة إلكترونية منظمة عبر نظام إلكتروني، ولا تعتبر الفاتورة المكتوبة بخط اليد أو المصورة بماسح ضوئي فاتورة إلكترونية.",
+   "pages": [
+    "ar-plumbing-estimate#rules[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "فاتورة يتم إصدارها وحفظها وتعديلها بصيغة إلكترونية منظمة عبر\nنظام إلكتروني وتحتوي على جميع متطلبات الفاتورة الضريبية .وال تعتبر\n    الفاتورة المكتوبة بخط اليد أو المصورة بماسح ضوئي فاتورة إلكترونية.",
+     "note": "Matches the guide's definition of e-invoice structured electronic format and exclusion of handwritten or scanned invoices."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "هي فاتورة يتم إصدارها وحفظها وتعديلها بصيغة إلكترونية منظمة عبر نظام إلكتروني وتحتوي على جميع متطلبات الفاتورة الضريبية. وال تعتبر الفاتورة المكتوبة بخط اليد أو المصورة بماسح ضوئي فاتورة إلكترونية.",
+     "note": "Statement omits the tax-invoice-requirements clause but all stated conditions match the source."
+    }
+   ],
+   "source_url": "https://zatca.gov.sa/ar/HelpCenter/guidelines/Documents/E-invoicing_Giude_AR.pdf",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "36ed5138f4617320d94de6805c0da2a8a3d39497c3db8dea89ffe95f64ad9a11"
+  },
+  "rule-f4e37611a562": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "الفوترة الإلكترونية (فاتورة). بدأت المرحلة الأولى من الفوترة الإلكترونية اعتبارا من 4 ديسمبر 2021 عبر نظام متوافق مع متطلبات هيئة الزكاة والضريبة والجمارك، وبدأت المرحلة الثانية (الربط والتكامل) اعتبارا من 1 يناير 2023 بشكل مرحلي مع إشعار قبل 6 أشهر على الأقل. ينشئ هذا النموذج ملفات PDF وWord وExcel في متصفحك ولا يرسل بيانات النموذج عبر الشبكة؛ استخدم نظاما متوافقا مع فاتورة عند إصدار الفواتير الضريبية.",
+   "pages": [
+    "ar-plumbing-estimate#rules[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "المرحلة الأولى (اعتباراً من 4 ديسمبر 2021): تتطلب المرحلة الأولى من المكلفين إصدار وحفظ الفواتير إلكترونيًا عبر نظام فوترة إلكتروني متوافق مع متطلبات هيئة الزكاة والضريبة والجمارك",
+     "note": "Matches ZATCA Phase 1/2 dates, 6-month notice, and tool.js browser PDF/Word/Excel export with no form data sent."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "المرحلة الأولى بدأت اعتبارًا من 4 ديسمبر 2021 لجميع الأشخاص الخاضعين للائحة الفوترة الإلكترونية",
+     "note": "Phase 1 date, phase 2 date and 6-month notice match; the tool.js header supports the no-network browser claim."
+    }
+   ],
+   "source_url": "https://zatca.gov.sa/ar/E-Invoicing/Introduction/Pages/Roll-out-phases.aspx",
+   "also_sources": [
+    "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/9a01ba53d5b39a5318341dc0e088a7a015fe789f/src/static/assets/tool.js"
+   ],
+   "source_fetched": "2026-12-06",
+   "source_sha256": "bf02c5c01ea832f7b291af9cd7353961c200610d276c2eb9c60025239cde8a33"
+  }
+ }
+}

@@ -1,0 +1,4464 @@
+{
+ "locale": "hu-HU",
+ "method": "Automated. Each checker model read the fetched source text on its own and did not see the other verdicts. No person reviewed these facts.",
+ "updated": "2026-12-06",
+ "checkers": [
+  "AGY/gemini-4-carbon-high",
+  "AGY/gemini-4-neon-high",
+  "Claude/claude-sonnet-5-5"
+ ],
+ "statements": {
+  "law-1f466aa9a551": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "tax_name: Általános forgalmi adó",
+   "pages": [
+    "data/law/hu-HU.json#tax_name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "1. § Az e törvény alapján megfizetett általános forgalmi adó (a továbbiakban: adó) az államháztartás központi kormányzata költségvetésének bevétele.",
+     "note": "Law title and 1. § confirm the tax name is általános forgalmi adó."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "az általános forgalmi adóról",
+     "note": "The law's title uses this name; §1 defines \"általános forgalmi adó (a továbbiakban: adó)\"."
+    }
+   ],
+   "source_url": "https://net.jogtar.hu/jogszabaly?docid=a0700127.tv",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "815125da158df32733026d6e93547b00c55ac0b1039c767868f322c62de8d4db"
+  },
+  "law-2fcd4dfd90a3": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "tax_rate: Áfa tv. 82. §: az adó mértéke az adó alapjának 27 százaléka; a 3., 3/A. és 3/B. mellékletnél 5, 18 és 0 százalék.",
+   "pages": [
+    "data/law/hu-HU.json#tax_rate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-carbon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "82. § (1) *  Az adó mértéke az adó alapjának 27 százaléka. * \n\n(2) *  A 3. számú mellékletben felsorolt termékek, szolgáltatások esetében az adó mértéke az adó alapjának 5 százaléka.",
+     "note": "82. § (1)-(4): 27% standard rate; 5%, 18%, 0% for Annexes 3, 3/A, 3/B."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "82. § (1) *  Az adó mértéke az adó alapjának 27 százaléka. * \n\n(2) *  A 3. számú mellékletben felsorolt termékek, szolgáltatások esetében az adó mértéke az adó alapjának 5 százaléka.",
+     "note": "Áfa tv. 82. § (1)–(4) confirms 27% standard rate and 5%, 18%, 0% for Annexes 3, 3/A, 3/B."
+    }
+   ],
+   "source_url": "https://net.jogtar.hu/jogszabaly?docid=a0700127.tv",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "815125da158df32733026d6e93547b00c55ac0b1039c767868f322c62de8d4db"
+  },
+  "law-a1a705e8f225": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "e_invoice: 2021. január 4-étől kötelező adatot küldeni a NAV-hoz az Online Számla rendszerben. Ez az űrlap a PDF-, Word- és Excel-fájlokat a böngészőben készíti el és nem küld beírt űrlapadatokat a hálózaton; a végleges számlát NAV Online Számla adatszolgáltatásra alkalmas számlázóprogramban állítsd ki.",
+   "pages": [
+    "data/law/hu-HU.json#e_invoice"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "2021. január 4-étől kötelező adatot küldeni a NAV-hoz minden olyan számláról, módosító, érvénytelenítő számláról, amire az áfatörvény számlázási szabályai vonatkoznak.",
+     "note": "NAV confirms mandatory Online Számla reporting from 2021-01-04; tool.js confirms browser PDF/Word/Excel generation without sending form data."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "2021. január 4-étől kötelező adatot küldeni a NAV-hoz minden olyan számláról, módosító, érvénytelenítő számláról, amire az áfatörvény számlázási szabályai vonatkoznak.",
+     "note": "Same fact as the first statement: NAV states the date. tool.js confirms no typed form data on the network."
+    }
+   ],
+   "source_url": "https://onlineszamla.nav.gov.hu/",
+   "also_sources": [
+    "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/9a01ba53d5b39a5318341dc0e088a7a015fe789f/src/static/assets/tool.js"
+   ],
+   "source_fetched": "2026-12-06",
+   "source_sha256": "2f314177d6f983122995adca478007c804a7aa44cf5d4055b73c11094faf0a01"
+  },
+  "law-a696abda5f48": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "required_fields: Áfa tv. 169. §: kibocsátás kelte, kétséget kizáróan azonosító sorszám, adószám (belföldi vevőnél első nyolc számjegy), név, cím, megnevezés, mennyiség, adóalap, adómérték, áthárított adó.",
+   "pages": [
+    "data/law/hu-HU.json#required_fields"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "A számla kötelező adattartalma a következő:\n\na) a számla kibocsátásának kelte;\n\nb) a számla sorszáma, amely a számlát kétséget kizáróan azonosítja;",
+     "note": "169. § a)-f) and i)-k) confirm all listed mandatory invoice fields, including first eight digits in dc)."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "a) a számla kibocsátásának kelte; b) a számla sorszáma, amely a számlát kétséget kizáróan azonosítja; c) a termék értékesítőjének, szolgáltatás nyújtójának adószáma",
+     "note": "Source 169. § lists date, unique serial, tax number, names/addresses, product name, quantity; the middle items in the quote are shown only in part."
+    }
+   ],
+   "source_url": "https://net.jogtar.hu/jogszabaly?docid=a0700127.tv",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "815125da158df32733026d6e93547b00c55ac0b1039c767868f322c62de8d4db"
+  },
+  "law-a8ff1e63b517": {
+   "type": "advice",
+   "kind": "law",
+   "claim": "estimate_word_html: Árajánlat: munkakezdés előtt írd le pontosan a feladatot, az anyagokat, a munkadíjat, az érvényességi időt és az esetleges előleget.",
+   "pages": [
+    "data/law/hu-HU.json#estimate_word_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to the reader on what details to include in an estimate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on what to write in a quote; states no law, amount or rate."
+    }
+   ]
+  },
+  "law-f734a86c975f": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "retention: Számviteli tv. 169. § (2): számviteli bizonylatot legalább 8 évig olvasható és visszakereshető módon kell megőrizni.",
+   "pages": [
+    "data/law/hu-HU.json#retention"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "legalább 8 évig kell olvasható formában, a könyvelési feljegyzések hivatkozása alapján visszakereshető módon megőrizni.",
+     "note": "169. § (2) requires retaining accounting vouchers for at least 8 years in a readable, retrievable form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "legalább 8 évig kell olvasható formában, a könyvelési feljegyzések hivatkozása alapján visszakereshető módon megőrizni.",
+     "note": "169. § (2): 8 years, readable, retrievable. Matches."
+    }
+   ],
+   "source_url": "https://net.jogtar.hu/jogszabaly?docid=a0000100.tv",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "2bb111acd347be65d514e5eeb53b84eb08daa3be6404a647f10d2cea9c097b37"
+  },
+  "prose-005508b3af7f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Menthető formátumok",
+   "pages": [
+    "hu-invoice-generator#body[7]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading describing available export formats."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-00d3f2423d79": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Minden tétel",
+   "pages": [
+    "data/law/hu-HU.json#ui.fields.taxOn_all"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the all items field with no legal or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-00f6620439ef": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Villanyszerelő árajánlat minta (kitölthető)",
+   "pages": [
+    "hu-electrical-estimate#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title describing the fillable electrician quote template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title."
+    }
+   ]
+  },
+  "prose-0312d4a8ae94": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Vedd át pontosan az elfogadott árajánlat tételeit, és írd be a korábban átvett előleget a „Már kifizetve” mezőbe, hogy a fizetendő egyenleg pontos legyen. Rögzítsd a fizetési módot és a határidőt is.",
+   "pages": [
+    "hu-invoice-generator#body[6]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on entering quote items, deposits, payment method, and due date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on filling fields."
+    }
+   ]
+  },
+  "prose-066b2a9246d0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Név",
+   "pages": [
+    "data/law/hu-HU.json#ui.fields.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the name field with no legal or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-0695f0223827": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "2021. január 4-étől kötelező adatot küldeni a NAV-hoz az Online Számla rendszerben minden számláról, módosító és érvénytelenítő számláról, amire az áfatörvény számlázási szabályai vonatkoznak.",
+   "pages": [
+    "hu-estimate-generator#body[5]",
+    "hu-invoice-generator#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "2021. január 4-étől kötelező adatot küldeni a NAV-hoz minden olyan számláról, módosító, érvénytelenítő számláról, amire az áfatörvény számlázási szabályai vonatkoznak.",
+     "note": "Confirmed; the following sentence also specifies reporting via the Online Számla system."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "2021. január 4-étől kötelező adatot küldeni a NAV-hoz minden olyan számláról, módosító, érvénytelenítő számláról, amire az áfatörvény számlázási szabályai vonatkoznak.",
+     "note": "Source states same date and scope: all invoices, modifying and voiding invoices under VAT law invoicing rules."
+    }
+   ],
+   "source_url": "https://onlineszamla.nav.gov.hu/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "2f314177d6f983122995adca478007c804a7aa44cf5d4055b73c11094faf0a01"
+  },
+  "prose-08802c0f5b91": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Villanyszerelő árajánlat minta",
+   "pages": [
+    "hu-electrical-estimate#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading naming the quote template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-0cd48ebc08c8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "NAV Online Számla, áfakulcsok és megőrzési szabályok",
+   "pages": [
+    "hu-electrical-estimate#rules.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading naming topics covered; states no rule or rate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading naming topics only; states no rule itself."
+    }
+   ]
+  },
+  "prose-0df6a1fed27c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Feltételek",
+   "pages": [
+    "data/law/hu-HU.json#ui.fieldsets.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for terms; states no legal or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-0e7156648d45": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Töltsd le PDF-ként áttekintéshez, vagy Word és Excel fájlként további szerkesztéshez. A beírt adatok nem hagyják el a böngésződet.",
+   "pages": [
+    "hu-invoice-generator#body[8]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "One document model feeds the live paper, PDF, Word and Excel. No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Tool downloads PDF, Word, and Excel from the browser and never sends entered form data on the network."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Typed data is never sent out; PDF, Word and Excel downloads exist."
+    }
+   ],
+   "source_url": "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/9a01ba53d5b39a5318341dc0e088a7a015fe789f/src/static/assets/tool.js",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "f9c612745e56bcb8b670da900a777f709fce066e728351a04dbfdd500638e78a"
+  },
+  "prose-0e9771845d60": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Minta Kivitelező Bt.",
+   "pages": [
+    "hu-estimate-generator#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample with fictional company name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional name."
+    }
+   ]
+  },
+  "prose-10163150f382": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "2007. évi CXXVII. törvény az általános forgalmi adóról (Áfa tv.)",
+   "pages": [
+    "hu-electrical-estimate#source.law-hu-HU-2.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited statute title; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title, no rule stated."
+    }
+   ]
+  },
+  "prose-13768a1f6553": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Falvésés, festés-helyreállítás, új hálózat kiépítése és mérőhely-szabványosítás.",
+   "pages": [
+    "hu-electrical-estimate#form.sample.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional exclusions list in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample."
+    }
+   ]
+  },
+  "prose-13c36e1a6acb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Hozzáadás",
+   "pages": [
+    "data/law/hu-HU.json#ui.buttons.add_item"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-1701bcd072da": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Fizetési határidő (nap)",
+   "pages": [
+    "data/law/hu-HU.json#ui.fields.dueDays"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the payment term days field without stating any deadline."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-182f2ee7175f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Konyhai fali konnektorok cseréje és bekötése (munkadíj)",
+   "pages": [
+    "hu-electrical-estimate#example.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample describing fictional labor item; states no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample demo text, no legal claim."
+    }
+   ]
+  },
+  "prose-1cf4a24d9509": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Miért fontos előre rögzíteni",
+   "pages": [
+    "hu-electrical-estimate#must_show.why_label"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading introducing explanation of why fields help."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-1d11ae2cfb4c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tervezett kezdés",
+   "pages": [
+    "data/law/hu-HU.json#ui.start_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the planned start date field with no factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-1db58efad647": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "sorszám",
+   "pages": [
+    "data/law/hu-HU.json#ui.required.no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the serial number field with no legal or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-1e09062a4332": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "projekt",
+   "pages": [
+    "data/law/hu-HU.json#ui.required.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for project; states no rule or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-20ec67eef2fb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Mi a teendő, ha szerelés közben rejtett hibás vezeték kerül elő? Állj meg, mutasd meg az ügyfélnek a talált állapotot, és készíts külön írásos árajánlatot a többletmunkára. Csak az elfogadás után folytasd.",
+   "pages": [
+    "hu-electrical-estimate#faq[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Practical instructions on handling hidden faulty wiring with a client."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Procedural instructions; no legal claim."
+    }
+   ]
+  },
+  "prose-21c69987fc6b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Adóköteles",
+   "pages": [
+    "data/law/hu-HU.json#ui.taxed"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for taxable status."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a Taxable field."
+    }
+   ]
+  },
+  "prose-2204825a644a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Kiszállás és munkadíj: Válaszd külön a kiszállási díjat a tételes szerelési munkadíjtól.",
+   "pages": [
+    "hu-electrical-estimate#must_show[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field instruction to separate call-out fee from labor."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field instruction."
+    }
+   ]
+  },
+  "prose-231cd17805b7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "InvoiceSnap export code",
+   "pages": [
+    "hu-electrical-estimate#source.product-browser-exports-wave3.short",
+    "hu-estimate-generator#source.product-browser-exports-wave3.short",
+    "hu-invoice-generator#source.product-browser-exports-wave3.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source short name; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title, no rule stated."
+    }
+   ]
+  },
+  "prose-2403c727e716": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Nemzeti Adó- és Vámhivatal (NAV): Online Számla rendszer",
+   "pages": [
+    "hu-electrical-estimate#source.law-hu-HU-1.name",
+    "hu-estimate-generator#source.law-hu-HU-1.name",
+    "hu-invoice-generator#source.law-hu-HU-1.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title for NAV system; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title, no rule stated."
+    }
+   ]
+  },
+  "prose-2546766b257f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Részösszeg",
+   "pages": [
+    "data/law/hu-HU.json#ui.net"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for subtotal; states no amount or legal rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-268f53697aa3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Egység",
+   "pages": [
+    "data/law/hu-HU.json#ui.unit"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for unit of measure."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the Unit field."
+    }
+   ]
+  },
+  "prose-281c877b9e56": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "1135 Budapest, Fény köz 14.",
+   "pages": [
+    "hu-electrical-estimate#form.sample.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional client address in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample."
+    }
+   ]
+  },
+  "prose-29838245ee76": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Hiányzó adat",
+   "pages": [
+    "data/law/hu-HU.json#ui.missing"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form validation label indicating missing data; states no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-2a0227872b0f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Banki átutalás",
+   "pages": [
+    "hu-invoice-generator#form.sample.pay"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Demo payment method sample text."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample: payment method demo text."
+    }
+   ]
+  },
+  "prose-2a4611acfda0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Munkavégzés helyszíne: Add meg a lakást vagy házat és az érintett helyiségeket.",
+   "pages": [
+    "hu-electrical-estimate#must_show[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field instruction on specifying the work location."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field instruction."
+    }
+   ]
+  },
+  "prose-2b7e7eb5772d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "1112 Budapest, Példa út 22.",
+   "pages": [
+    "hu-estimate-generator#form.sample.custAddr",
+    "hu-invoice-generator#form.sample.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample with fictional Budapest address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional address."
+    }
+   ]
+  },
+  "prose-2d704da59262": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ügyfél neve",
+   "pages": [
+    "data/law/hu-HU.json#ui.required.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for client name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the customer name field."
+    }
+   ]
+  },
+  "prose-30ce37b16a28": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Ez az eszköz a PDF-, Word- és Excel-fájlokat a böngésződben készíti el, és nem küldi el a beírt űrlapadatokat a hálózaton; a végleges számlát NAV Online Számla adatszolgáltatásra alkalmas számlázóprogramban állítsd ki.",
+   "pages": [
+    "hu-invoice-generator#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "One document model feeds the live paper, PDF, Word and Excel.\n   No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "tool.js confirms browser PDF/Word/Excel export with no networked form data; NAV requires Online Számla reporting for invoices."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "The tool code says no form data goes on the network. The NAV clause is advice, not judged."
+    }
+   ],
+   "source_url": "https://onlineszamla.nav.gov.hu/",
+   "also_sources": [
+    "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/9a01ba53d5b39a5318341dc0e088a7a015fe789f/src/static/assets/tool.js"
+   ],
+   "source_fetched": "2026-12-06",
+   "source_sha256": "2f314177d6f983122995adca478007c804a7aa44cf5d4055b73c11094faf0a01"
+  },
+  "prose-34572c492f87": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Minta Villany Kft.",
+   "pages": [
+    "hu-electrical-estimate#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional company name in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample."
+    }
+   ]
+  },
+  "prose-36a5e9409d3d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Szolgáltatások",
+   "pages": [
+    "data/law/hu-HU.json#ui.fieldsets.lines_plain"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for services; states no legal or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-372165991cda": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Munka után foglald össze egy helyen az elvégzett tételeket, a már befizetett előleget és a fennmaradó egyenleget. Ne használd ezt a tervezetet NAV Online Számla helyett.",
+   "pages": [
+    "hu-invoice-generator#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on summarizing work and not using the draft as NAV Online Számla."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on using the draft."
+    }
+   ]
+  },
+  "prose-382c4c35510b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Nem tartalmazza",
+   "pages": [
+    "data/law/hu-HU.json#ui.fields.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the exclusions field with no legal or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-3b5eed2744d2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Sorold fel a munkafázisokat, az anyagokat és a saját áraidat, majd küldj átlátható írásos árajánlatot az ügyfélnek a munkakezdés előtt.",
+   "pages": [
+    "hu-estimate-generator#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Imperative instruction telling the reader how to prepare a quote."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to the reader; no legal or money claim."
+    }
+   ]
+  },
+  "prose-3c6f83a367cf": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ÁRAJÁNLAT CÍMZETTJE",
+   "pages": [
+    "data/law/hu-HU.json#ui.prepared_for"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for quote recipient; states no legal or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-3d06a0580442": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "joszaki.hu",
+   "pages": [
+    "hu-electrical-estimate#source.prices-hu-HU.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source domain name; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source name only."
+    }
+   ]
+  },
+  "prose-3d2e9182cacc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "VEVŐ",
+   "pages": [
+    "data/law/hu-HU.json#ui.bill_to"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form section label for buyer."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-40dd8ec44f02": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Art. (2017. évi CL. tv.)",
+   "pages": [
+    "hu-electrical-estimate#source.law-hu-HU-4.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited statute short title; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title, no rule stated."
+    }
+   ]
+  },
+  "prose-4198db748ed8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Anyag / költség",
+   "pages": [
+    "data/law/hu-HU.json#ui.material"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for material or expense; states no rule or fact."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-424a23b34cf9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ÁFA",
+   "pages": [
+    "data/law/hu-HU.json#ui.taxLine"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for VAT; states no tax rate or legal rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming VAT field; states no rule or rate."
+    }
+   ]
+  },
+  "prose-45091f446b53": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Árajánlat minta; az árak a kivitelezés megkezdése előtti egyeztetéshez szolgálnak.",
+   "pages": [
+    "hu-electrical-estimate#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample demo text stating prices are for pre-work discussion, with no legal or authority requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample demo text, no stated legal requirement."
+    }
+   ]
+  },
+  "prose-45959c4c9231": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Anyagok és munkadíj",
+   "pages": [
+    "data/law/hu-HU.json#ui.fieldsets.lines"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form option label for materials and labor; states no rule or fact."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-4a1654beb946": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ÁRAJÁNLAT",
+   "pages": [
+    "data/law/hu-HU.json#ui.title_estimate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form document title label for a quote; states no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a document heading."
+    }
+   ]
+  },
+  "prose-4a8058400f04": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Kiállítás dátuma",
+   "pages": [
+    "data/law/hu-HU.json#ui.inv_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the issue date field with no legal or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-4cc93ba7c9a5": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Az ezen az oldalon készült PDF-, Word- és Excel-fájlok kizárólag a böngésződben jönnek létre, és a beírt adatok nem kerülnek szerverre.",
+   "pages": [
+    "hu-estimate-generator#body[6]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "One document model feeds the live paper, PDF, Word and Excel. No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "PDF, Word, and Excel files are generated client-side in tool.js and no form values go over the network."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Source says no form data is sent in any request; PDF, Word and Excel are made client-side."
+    }
+   ],
+   "source_url": "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/9a01ba53d5b39a5318341dc0e088a7a015fe789f/src/static/assets/tool.js",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "f9c612745e56bcb8b670da900a777f709fce066e728351a04dbfdd500638e78a"
+  },
+  "prose-4ec81f738cca": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Kezdő előleg",
+   "pages": [
+    "data/law/hu-HU.json#ui.deposit_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for initial deposit."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-56423fce4aba": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Szobafestés előkészítés, glettelés és kétszeri festés",
+   "pages": [
+    "hu-estimate-generator#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample demo labor line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item."
+    }
+   ]
+  },
+  "prose-56c6f255e767": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Adószám",
+   "pages": [
+    "data/law/hu-HU.json#ui.fields.bizId"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the tax number field without stating any legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-56dbacd7f469": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Minta Megrendelő",
+   "pages": [
+    "hu-electrical-estimate#form.sample.custName",
+    "hu-estimate-generator#form.sample.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional client name in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample."
+    }
+   ]
+  },
+  "prose-58cbd78190e0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "A fő mezők ki vannak töltve.",
+   "pages": [
+    "data/law/hu-HU.json#ui.complete"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form status message describing field completion."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label describing field status."
+    }
+   ]
+  },
+  "prose-5981b69efbea": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Telefon vagy e-mail",
+   "pages": [
+    "data/law/hu-HU.json#ui.fields.bizContact"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the phone or email field with no legal or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-59ecab0d73ed": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "A PDF nem tudja megjeleníteni ezeket a karaktereket: {chars}. Ehhez a szöveghez használj Wordöt vagy Excelt.",
+   "pages": [
+    "data/law/hu-HU.json#ui.pdf_lost"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form UI message explaining PDF character support and advising Word or Excel."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label with a tool-limitation message; states no law or amount."
+    }
+   ]
+  },
+  "prose-5adbc24f08b0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Példa: Áramkörök ellenőrzése és munkaterület rendbetétele",
+   "pages": [
+    "hu-electrical-estimate#line_items.items[9].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line-item label; states no factual claim or rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example item label, no rule or amount."
+    }
+   ]
+  },
+  "prose-5c5bf6233af4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Villanyszerelési tételek és forrás szerinti ársávok",
+   "pages": [
+    "hu-electrical-estimate#line_items.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading describing page content; states no prices or rules."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading; states no specific rule or amount."
+    }
+   ]
+  },
+  "prose-5dc16f24617b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Számlatervezet és számlázási tudnivalók",
+   "pages": [
+    "hu-invoice-generator#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page or section heading describing the invoice draft and invoicing guidance."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading only, states no rule or amount."
+    }
+   ]
+  },
+  "prose-5e1765b3ce7d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Megjegyzések",
+   "pages": [
+    "data/law/hu-HU.json#ui.fields.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for notes; states no legal or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-5e2b9464b7ec": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "30 mA-es áram-védőkapcsoló (FI-relé) alkatrész",
+   "pages": [
+    "hu-electrical-estimate#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional part line item in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample."
+    }
+   ]
+  },
+  "prose-5f98f26e95c1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Késedelmi díj",
+   "pages": [
+    "data/law/hu-HU.json#ui.late_fee"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the late fee field without stating any amount or rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-63bb1e1290f0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Cím",
+   "pages": [
+    "data/law/hu-HU.json#ui.fields.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the address field with no legal or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-651808a93502": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Add meg az áfakulcsot, ha a részösszegre külön adót számolsz fel.",
+   "pages": [
+    "data/law/hu-HU.json#ui.tax_hint"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label instructing the user to enter a VAT rate if charging tax, stating no law."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label instruction to enter the VAT rate; states no rate or rule."
+    }
+   ]
+  },
+  "prose-664ba27eed99": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Végösszeg",
+   "pages": [
+    "data/law/hu-HU.json#ui.total_small"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for grand total."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the Total field."
+    }
+   ]
+  },
+  "prose-66f5765bdd1b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "A fizetési ütemezés a megrendelővel egyeztetett feltételek szerint történik.",
+   "pages": [
+    "hu-estimate-generator#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample demo text with no legal or authority requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample demo text."
+    }
+   ]
+  },
+  "prose-672a3ca92911": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Összeg",
+   "pages": [
+    "data/law/hu-HU.json#ui.amount"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for amount."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-6d703035bcb8": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Készíts belső számlatervezetet vagy fizetési összesítőt PDF, Word vagy Excel formátumban. A beírt adatok helyben maradnak a böngésződben.",
+   "pages": [
+    "hu-invoice-generator#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "One document model feeds the live paper, PDF, Word and Excel. No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Browser tool exports PDF, Word, and Excel locally and sends no entered form values on the network."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Entered data stays local; output formats PDF, Word, Excel match the source."
+    }
+   ],
+   "source_url": "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/9a01ba53d5b39a5318341dc0e088a7a015fe789f/src/static/assets/tool.js",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "f9c612745e56bcb8b670da900a777f709fce066e728351a04dbfdd500638e78a"
+  },
+  "prose-71501d3e61ff": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "2000. évi C. törvény a számvitelről (Számviteli tv.)",
+   "pages": [
+    "hu-electrical-estimate#source.law-hu-HU-3.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited statute title; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title, no rule stated."
+    }
+   ]
+  },
+  "prose-71efc78316e7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Minta elszámolási tervezet; a tételek és határidők a saját munkád szerint szerkeszthetők.",
+   "pages": [
+    "hu-invoice-generator#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample demo text noting the draft items and deadlines are editable, stating no legal rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample demo text; says items are editable, states no law."
+    }
+   ]
+  },
+  "prose-77fceb2ed99b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "vállalkozás neve",
+   "pages": [
+    "data/law/hu-HU.json#ui.required.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the business name field with no legal or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-78e3a68a7c48": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "anyagok",
+   "pages": [
+    "data/law/hu-HU.json#ui.parts_short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for materials; states no rule or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-7e5e50c7b1f6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Előleg (%)",
+   "pages": [
+    "data/law/hu-HU.json#ui.fields.depositPct"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the deposit percentage field without stating any specific rate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-7ed655fa06f0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Példa: Régi szerelvények leszerelése",
+   "pages": [
+    "hu-electrical-estimate#line_items.items[8].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line-item label; states no factual claim or rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example item label, no rule or amount."
+    }
+   ]
+  },
+  "prose-836ee6ee8a34": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Számlatervezet és összesítő | InvoiceSnap",
+   "pages": [
+    "hu-invoice-generator#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title describing the draft invoice tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title."
+    }
+   ]
+  },
+  "prose-85ca93fd388f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Vállalkozásod",
+   "pages": [
+    "data/law/hu-HU.json#ui.your_biz"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form section label for the user's business; states no rule or fact."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-8734179ecde0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Árajánlat készítő online",
+   "pages": [
+    "hu-estimate-generator#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page heading describing the online quote tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title; no rule or amount."
+    }
+   ]
+  },
+  "prose-882fba8ddc3d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Felhasználási jogok",
+   "pages": [
+    "data/law/hu-HU.json#ui.rights"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the usage rights field with no legal or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-8a150648963b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Földelt fali dugalj kerettel együtt (szerelvény)",
+   "pages": [
+    "hu-electrical-estimate#example.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample describing fictional fixture item; states no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample demo text, no legal claim."
+    }
+   ]
+  },
+  "prose-8b828523c66d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Használd ezt a dokumentumot árjavaslatként, ne pedig adóügyi számlaként vagy NAV Online Számla adatszolgáltatás helyett.",
+   "pages": [
+    "hu-estimate-generator#body[7]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction defining the form's intended use without stating a tax rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on how to use the document."
+    }
+   ]
+  },
+  "prose-8bb3f7f8bec2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Minta Szerviz Kft.",
+   "pages": [
+    "hu-invoice-generator#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo company name in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample: invented company name."
+    }
+   ]
+  },
+  "prose-8be06b106afa": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "A táblázat ársávjai kötelező irányárak? Nem. Használd a táblázatot kiindulópontnak, és a saját áradat mindig a kivitelezés helyszíne, az anyagárak és a munkaidő alapján számold ki.",
+   "pages": [
+    "hu-electrical-estimate#faq[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Clarifies the page table is non-binding and instructs the reader how to calculate their own price."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Says the table is a starting point and tells the reader to calculate their own price. No law or rate is stated."
+    }
+   ]
+  },
+  "prose-8cb5c0fa1fb2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Fizetendő egyenleg",
+   "pages": [
+    "data/law/hu-HU.json#ui.balance_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for balance due."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-8dade0dd0b52": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Anyagok és költségek",
+   "pages": [
+    "data/law/hu-HU.json#ui.parts_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form section label for materials and expenses; states no rule or fact."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-8dc38a9b7e1f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ezzel az űrlappal munka után áttekintheted az elvégzett tételeket, az egységárakat, a teljesítés dátumát és a még fizetendő összeget.",
+   "pages": [
+    "hu-invoice-generator#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes what fields the user can review with the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes what the form does."
+    }
+   ]
+  },
+  "prose-8e060c840537": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Külön sorban tüntesd fel a kiszállást, a munkadíjat és a szerelvények árát. Ha a falban régi alumíniumvezeték vagy rejtett kötés derülhet ki, írd le, hogy annak javítása külön ajánlat tárgya.",
+   "pages": [
+    "hu-electrical-estimate#must_show.intro"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on how to structure quote lines and exclusions."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on itemizing the quote."
+    }
+   ]
+  },
+  "prose-90194ed3f663": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ügyfél címe",
+   "pages": [
+    "data/law/hu-HU.json#ui.fields.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the client address field with no legal or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-913bd514edb8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Bizonylat száma",
+   "pages": [
+    "data/law/hu-HU.json#ui.inv_no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for document number; states no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-93e252fac4e2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Nyisd meg a táblázatban hivatkozott forrást. Saját árad megadása előtt számolj a kiszállással, szerelvényekkel, áfával és a falazat típusával.",
+   "pages": [
+    "hu-electrical-estimate#line_items.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions to check the source and factor costs into pricing."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to check the source and consider costs."
+    }
+   ]
+  },
+  "prose-9414b5357dc6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Laminált padló lerakása nappaliban és szegélyezés",
+   "pages": [
+    "hu-invoice-generator#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo service line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample: invented job description."
+    }
+   ]
+  },
+  "prose-95933134558c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Második fiktív példa: konyhai konnektorok és lámpa cseréje",
+   "pages": [
+    "hu-electrical-estimate#example.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading introducing a fictional example on the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading naming a fictional example; no rule or amount."
+    }
+   ]
+  },
+  "prose-9638b3fae209": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Minta Ügyfél",
+   "pages": [
+    "hu-invoice-generator#form.sample.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo client name in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample: invented customer name."
+    }
+   ]
+  },
+  "prose-96badfce204b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Árajánlat száma",
+   "pages": [
+    "data/law/hu-HU.json#ui.est_no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the quote number field with no legal or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-98c1eb4ee934": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Word",
+   "pages": [
+    "data/law/hu-HU.json#ui.buttons.docx"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form export format label."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-9c6690f8956d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Padlóalátét habfólia és sarokelem készlet",
+   "pages": [
+    "hu-invoice-generator#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo material line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample: invented line item."
+    }
+   ]
+  },
+  "prose-9ca883f04339": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Már kifizetve",
+   "pages": [
+    "data/law/hu-HU.json#ui.paid_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the already paid field with no legal or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-9e6221e19915": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Munkadíj",
+   "pages": [
+    "data/law/hu-HU.json#ui.labor_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for labor; states no rule or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-9e998a9d3fa1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Áfa tv. (2007. évi CXXVII. tv.)",
+   "pages": [
+    "hu-electrical-estimate#source.law-hu-HU-2.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited statute short title; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title, no rule stated."
+    }
+   ]
+  },
+  "prose-a2e3f0377ad6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "FI-relé beépítése meglévő lakáselosztóba és működési próba elvégzése.",
+   "pages": [
+    "hu-electrical-estimate#form.sample.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional scope of work in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample."
+    }
+   ]
+  },
+  "prose-a44456d27a06": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "NAV Online Számla",
+   "pages": [
+    "hu-electrical-estimate#source.law-hu-HU-1.short",
+    "hu-estimate-generator#source.law-hu-HU-1.short",
+    "hu-invoice-generator#source.law-hu-HU-1.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source short name; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title, no rule stated."
+    }
+   ]
+  },
+  "prose-a4a99af9c0de": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Űrlap törlése",
+   "pages": [
+    "data/law/hu-HU.json#ui.buttons.clear"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label to clear form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-a5036b1ee37c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Áfakulcs (%)",
+   "pages": [
+    "data/law/hu-HU.json#ui.fields.rate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the VAT rate percentage field without stating any actual rate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-a50d89e7ca89": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Add meg előre az árat konnektorcseréhez, lámpaszereléshez, FI-relé beépítéshez vagy biztosítéktábla cseréhez. Az űrlap egy kitalált munkát tartalmaz, lejjebb pedig egy második külön példát is látsz.",
+   "pages": [
+    "hu-electrical-estimate#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to user and description of fictional examples on page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction and description of the form."
+    }
+   ]
+  },
+  "prose-a51d3f468c64": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Munkavégzés helyszíne",
+   "pages": [
+    "data/law/hu-HU.json#ui.service_at"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for place of work."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the place-of-work field."
+    }
+   ]
+  },
+  "prose-a53842763c58": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Csak anyagok",
+   "pages": [
+    "data/law/hu-HU.json#ui.fields.taxOn_parts"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form option label naming materials-only mode; states no legal or tax rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-a67cc9469421": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tétel törlése",
+   "pages": [
+    "data/law/hu-HU.json#ui.remove"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label to delete an item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for a delete-item button; no rule stated."
+    }
+   ]
+  },
+  "prose-a73ced941563": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Árajánlat készítő online (PDF, Word, Excel) | InvoiceSnap",
+   "pages": [
+    "hu-estimate-generator#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title describing the online quote generator."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title; no rule or amount."
+    }
+   ]
+  },
+  "prose-a7b2a932846d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Teljesítés dátuma",
+   "pages": [
+    "data/law/hu-HU.json#ui.service_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the completion date field with no legal or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-a97073fb1022": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Becsült végösszeg",
+   "pages": [
+    "data/law/hu-HU.json#ui.estimate_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the estimated total field with no legal or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-ac3831131da6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Számviteli tv. (2000. évi C. tv.)",
+   "pages": [
+    "hu-electrical-estimate#source.law-hu-HU-3.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited statute short title; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title, no rule stated."
+    }
+   ]
+  },
+  "prose-aca423178dbb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Projekt vagy rendelésszám",
+   "pages": [
+    "data/law/hu-HU.json#ui.fields.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the project or order number field with no factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-ad86356aabd4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Érvényes eddig",
+   "pages": [
+    "data/law/hu-HU.json#ui.valid_until"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for expiration date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the Valid until field."
+    }
+   ]
+  },
+  "prose-b0f5184c7276": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "InvoiceSnap browser export implementation",
+   "pages": [
+    "hu-electrical-estimate#source.product-browser-exports-wave3.name",
+    "hu-estimate-generator#source.product-browser-exports-wave3.name",
+    "hu-invoice-generator#source.product-browser-exports-wave3.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title, no rule stated."
+    }
+   ]
+  },
+  "prose-b0f61929551c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Szerelvények és anyag: Tisztázd, ki veszi meg a konnektorokat, lámpatestet vagy elosztót.",
+   "pages": [
+    "hu-electrical-estimate#must_show[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field instruction to clarify who supplies materials."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field instruction."
+    }
+   ]
+  },
+  "prose-b5ae84527381": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "1111 Budapest, Minta utca 10.",
+   "pages": [
+    "hu-estimate-generator#form.sample.bizAddr",
+    "hu-invoice-generator#form.sample.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample with fictional Budapest address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional address."
+    }
+   ]
+  },
+  "prose-b5c0a829308f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Használd a tervezetet belső egyeztetéshez, ne pedig NAV Online Számla helyett; a hivatalos számla kiállítása előtt ellenőrizd a vállalkozásodra vonatkozó NAV-szabályokat.",
+   "pages": [
+    "hu-invoice-generator#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on using the draft and checking applicable NAV rules."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction; states no specific rule."
+    }
+   ]
+  },
+  "prose-b613b740126f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "A számok kitalált példák, csak egy másik munka számítását mutatják be.",
+   "pages": [
+    "hu-electrical-estimate#example.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes that the example numbers on the page are fictional."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Says the numbers are invented examples."
+    }
+   ]
+  },
+  "prose-b6be44f7b4d7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Elfogadta az ügyfél, és elkészült a munka? Készíts számlatervezetet és összesítőt",
+   "pages": [
+    "hu-estimate-generator#body[8]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Navigation prompt instructing the reader to create a draft invoice."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading/call to action."
+    }
+   ]
+  },
+  "prose-b6e5d603e225": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Adó alapja",
+   "pages": [
+    "data/law/hu-HU.json#ui.fields.taxOn"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the tax base field without stating any tax rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-b732c0da6523": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "1135 Budapest, Fény köz 14. 2. em. 5.",
+   "pages": [
+    "hu-electrical-estimate#form.sample.siteAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional work site address in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample."
+    }
+   ]
+  },
+  "prose-b8164235a96c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Egységár",
+   "pages": [
+    "data/law/hu-HU.json#ui.price"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form column label for unit price; states no amount or rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-b94e5f19893e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Leírás",
+   "pages": [
+    "data/law/hu-HU.json#ui.desc"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for description."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-bcd1c1c0e99d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Fizetendő végösszeg",
+   "pages": [
+    "data/law/hu-HU.json#ui.gross"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for total amount due; states no amount or rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-bd2136a1ec93": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Érvényesség és előleg: Írd le, hány napig tartod az árat, és kérsz-e előleget.",
+   "pages": [
+    "hu-electrical-estimate#must_show[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field instruction on specifying quote validity and deposit."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field instruction."
+    }
+   ]
+  },
+  "prose-bf5905b8681a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "PDF letöltése",
+   "pages": [
+    "data/law/hu-HU.json#ui.buttons.pdf"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label to download PDF."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-bfa78557944d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Árajánlat elfogadása (név és aláírás): ______________________ Dátum: ____________",
+   "pages": [
+    "data/law/hu-HU.json#ui.accept_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for estimate acceptance signature and date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for signature and date."
+    }
+   ]
+  },
+  "prose-c17df8a7bbff": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Sorold fel, mi nem része az árnak, például a megrendelő által beszerzett burkolat vagy szerelvény.",
+   "pages": [
+    "hu-estimate-generator#form.sample.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample instruction prompting for price exclusions."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample placeholder text."
+    }
+   ]
+  },
+  "prose-c1c8a107a520": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Az ár véglegesítése előtt írd be a „Nem tartalmazza” mezőbe azokat a részeket, amelyeket bontás nélkül nem lehet felmérni, például a falban futó régi vezetékeket vagy a burkolat alatti aljzatot. Pótmunka esetén készíts külön írásos árajánlatot, és csak az ügyfél jóváhagyása után folytasd.",
+   "pages": [
+    "hu-estimate-generator#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on filling the exclusions field and quoting extra work."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions; no law or amount stated."
+    }
+   ]
+  },
+  "prose-c3272b86ba0f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "2017. évi CL. törvény az adózás rendjéről (Art.)",
+   "pages": [
+    "hu-electrical-estimate#source.law-hu-HU-4.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited statute title; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title, no rule stated."
+    }
+   ]
+  },
+  "prose-c50d697da5bc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Minden munkafázist külön sorba írj mennyiséggel és egységgel, például óra, m², db vagy alkalom. Válaszd külön a munkadíjat az anyagköltségtől, hogy egyértelmű legyen, mit adsz te és mit szerez be az ügyfél. Add meg az árajánlat érvényességi idejét és az esetleges előleg arányát is.",
+   "pages": [
+    "hu-estimate-generator#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on structuring quote items and explaining why separation is useful."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Pure instructions on filling the form."
+    }
+   ]
+  },
+  "prose-c67bb7cbc4bc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tétel hozzáadása",
+   "pages": [
+    "data/law/hu-HU.json#ui.buttons.add"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label to add an item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-c7d9311aa610": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Mit érdemes feltüntetni az árajánlatban",
+   "pages": [
+    "hu-estimate-generator#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading introducing quote-writing tips."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading only."
+    }
+   ]
+  },
+  "prose-cb6bb6754d01": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Típus",
+   "pages": [
+    "data/law/hu-HU.json#ui.kind"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for type; states no rule or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-cbaa0f2abd88": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Számlatervezet és elszámolási összesítő",
+   "pages": [
+    "hu-invoice-generator#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page heading describing the draft invoice and settlement summary."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-cd3a0733193e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Példa: Műanyag szerelvénydoboz és rögzítőanyag",
+   "pages": [
+    "hu-electrical-estimate#line_items.items[7].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line-item label; states no factual claim or rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example item label, no rule or amount."
+    }
+   ]
+  },
+  "prose-ce8178ed7b4e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ellenőrzés elszámolás előtt",
+   "pages": [
+    "hu-invoice-generator#body[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading for pre-settlement checks."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-cf949c689cbf": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Árajánlat és NAV Online Számla",
+   "pages": [
+    "hu-estimate-generator#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading naming quote and NAV Online Számla without stating a rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading; states no rule."
+    }
+   ]
+  },
+  "prose-cfe245ee5f2b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Mennyiség",
+   "pages": [
+    "data/law/hu-HU.json#ui.qty"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for quantity."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field (Quantity); no rule stated."
+    }
+   ]
+  },
+  "prose-d0856b7e844d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "SZÁMLATERVEZET",
+   "pages": [
+    "data/law/hu-HU.json#ui.title_invoice"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form document title label for an invoice draft; states no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a document heading."
+    }
+   ]
+  },
+  "prose-d1c50b3489b8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Példa: WAGO vezetékösszekötő és sorkapocs",
+   "pages": [
+    "hu-electrical-estimate#line_items.items[6].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line-item label; states no factual claim or rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example item label, no rule or amount."
+    }
+   ]
+  },
+  "prose-d30d4d6df4d1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Elvégzendő munka",
+   "pages": [
+    "data/law/hu-HU.json#ui.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the work to be performed field with no factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-d89373f3f305": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Mit tisztázz a villanyszerelő árajánlatban",
+   "pages": [
+    "hu-electrical-estimate#must_show.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading introducing advice on quote details."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-d9771cc3f1c9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ha munka közben bővül a feladat",
+   "pages": [
+    "hu-estimate-generator#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading for handling scope changes."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading only."
+    }
+   ]
+  },
+  "prose-d9c6f7c4a059": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Üres PDF",
+   "pages": [
+    "data/law/hu-HU.json#ui.buttons.blank"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label for blank PDF."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-da22637c21c2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Az űrlap mintaadatokat tartalmaz. Cseréld le a saját munkád adataira.",
+   "pages": [
+    "data/law/hu-HU.json#ui.sample_hint"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes form sample data and instructs user to replace it."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label telling reader the sample data is demo and to replace it."
+    }
+   ]
+  },
+  "prose-daa1f3ef88e3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "JóSzaki.hu: Villanyszerelés árak 2026",
+   "pages": [
+    "hu-electrical-estimate#source.prices-hu-HU.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title, no rule stated."
+    }
+   ]
+  },
+  "prose-df90057532a3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "legalább egy tétel",
+   "pages": [
+    "data/law/hu-HU.json#ui.required.items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form input requirement label stating at least one item is needed."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label saying at least one item is needed; a form instruction, not a legal rule."
+    }
+   ]
+  },
+  "prose-df9a8d23a2a6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Árajánlat dátuma",
+   "pages": [
+    "data/law/hu-HU.json#ui.est_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for estimate date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-e1902abfca4c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Még az árajánlatnál tartasz? Árajánlat készítő megnyitása",
+   "pages": [
+    "hu-invoice-generator#body[9]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Navigation link to the quote generator page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Link prompt."
+    }
+   ]
+  },
+  "prose-e27ebf87ae38": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ellenőrizd ezt a számot: {value}",
+   "pages": [
+    "data/law/hu-HU.json#ui.bad_number"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form validation instruction label."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: instruction to check a number."
+    }
+   ]
+  },
+  "prose-e498e576abf9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "1134 Budapest, Áram utca 6.",
+   "pages": [
+    "hu-electrical-estimate#form.sample.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional street address in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample."
+    }
+   ]
+  },
+  "prose-e65314136886": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Készíts árajánlatot a böngésződben, és töltsd le PDF, Word vagy Excel formátumban. A beírt adatok a böngésződben maradnak.",
+   "pages": [
+    "hu-estimate-generator#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "One document model feeds the live paper, PDF, Word and Excel. No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Tool builds PDF, Word, and Excel in the browser with no entered form data sent over the network."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Files are built in the browser (PDF, Word, Excel); typed form data never goes on the network."
+    }
+   ],
+   "source_url": "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/9a01ba53d5b39a5318341dc0e088a7a015fe789f/src/static/assets/tool.js",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "f9c612745e56bcb8b670da900a777f709fce066e728351a04dbfdd500638e78a"
+  },
+  "prose-e67d487ec7b9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Munkavégzés helyszíne (ha eltér)",
+   "pages": [
+    "data/law/hu-HU.json#ui.fields.siteAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the work location field with no legal or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-e6ecb0860c24": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Fizetési mód",
+   "pages": [
+    "data/law/hu-HU.json#ui.pay_by"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the payment method field with no legal or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-e895446855e3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Írd le az árajánlatban szereplő munkafázisokat és a teljesítés feltételeit.",
+   "pages": [
+    "hu-estimate-generator#form.sample.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample instruction prompting for work phases and terms."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample placeholder text."
+    }
+   ]
+  },
+  "prose-e93bb548df9e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Fizetési határidő",
+   "pages": [
+    "data/law/hu-HU.json#ui.due_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for payment due date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-ea36a3c336ac": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Készíts villanyszerelő árajánlatot munkadíjjal, anyagokkal és kizárásokkal. Magyar forrásból származó ársávok, PDF, Word és Excel.",
+   "pages": [
+    "hu-electrical-estimate#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction and description of page features and export formats."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes the page and its formats; states no rule or amount."
+    }
+   ]
+  },
+  "prose-ea8da946da82": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Hozzáadva",
+   "pages": [
+    "data/law/hu-HU.json#ui.added"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "UI form status label."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-ec6c0bf518ec": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Dokumentum előnézete",
+   "pages": [
+    "data/law/hu-HU.json#ui.preview"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form UI label for document preview; states no rule or fact."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-f08da5b6b953": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Beltéri falfesték, mélyalapozó és takarófólia csomag",
+   "pages": [
+    "hu-estimate-generator#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample demo material line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item."
+    }
+   ]
+  },
+  "prose-f21ac0d55783": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Gyakori kérdések a villanyszerelő árajánlatról",
+   "pages": [
+    "hu-electrical-estimate#faq_heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "FAQ section heading describing the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "FAQ section heading; no claim."
+    }
+   ]
+  },
+  "prose-f26c309b86c2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ügyfél",
+   "pages": [
+    "data/law/hu-HU.json#ui.fieldsets.customer"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form section label for client details; states no rule or fact."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-f3c78421093b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Érvényesség (nap)",
+   "pages": [
+    "data/law/hu-HU.json#ui.fields.validDays"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for validity period in days; states no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-fa4356af3621": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "FI-relé beépítése meglévő lakáselosztóba (munkadíj)",
+   "pages": [
+    "hu-electrical-estimate#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional labor line item in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample."
+    }
+   ]
+  },
+  "prose-faba1e00af8e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Excel",
+   "pages": [
+    "data/law/hu-HU.json#ui.buttons.xlsx"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form export format label."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "range-97bfe2aa2a4b": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Lámpa felszerelése (munkadíj): HUF 4750-HUF 7000 per db (column: Ft / egység (munkadíj, szerelvények és nagyobb anyagok nélkül) · Magyarország · a forrás táblázatai bruttó árakat jeleznek)",
+   "pages": [
+    "hu-electrical-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Egy lámpa felszerelése a szakemberek felénél 4 750–7 000 Ft munkadíj.",
+     "note": "Matches the labor-only per-unit range of 4,750–7,000 Ft/darab excluding fittings."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Lámpa felszerelése\t741\t4 750–7 000 Ft/darab",
+     "note": "Labour-fee range for lamp installation is 4750–7000 Ft per piece."
+    }
+   ],
+   "source_url": "https://joszaki.hu/arak/villanyszereles",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "afbf829f40a6b66a0f106826f76104df5566c9e71c7db25468c041faab489a8f"
+  },
+  "range-d505e3eee214": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Kiszállási díj: HUF 6000-HUF 24000 per alkalom (column: Ft / egység (munkadíj, szerelvények és nagyobb anyagok nélkül) · Magyarország · a forrás táblázatai bruttó árakat jeleznek)",
+   "pages": [
+    "hu-electrical-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Egyéb díj Kiszállási díj 6000–24000 Ft",
+     "note": "Matches the gross call-out fee range of 6,000–24,000 Ft listed in the source table."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Kiszállási díj\t6000–24000 Ft",
+     "note": "Table gives Kiszállási díj 6000–24000 Ft, bruttó."
+    }
+   ],
+   "source_url": "https://joszaki.hu/arak/villanyszereles",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "afbf829f40a6b66a0f106826f76104df5566c9e71c7db25468c041faab489a8f"
+  },
+  "range-e0c37bea6540": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Biztosítéktábla cseréje (munkadíj): HUF 30000-HUF 50000 per db (column: Ft / egység (munkadíj, szerelvények és nagyobb anyagok nélkül) · Magyarország · a forrás táblázatai bruttó árakat jeleznek)",
+   "pages": [
+    "hu-electrical-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Egy biztosítéktábla cseréje a szakemberek felénél 30 000–50 000 Ft munkadíj.",
+     "note": "Matches the labor-only per-unit range of 30,000–50,000 Ft/darab excluding fittings."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Biztosítéktábla cseréje\t645\t30 000–50 000 Ft/darab",
+     "note": "Labour-fee range for fuse board replacement is 30000–50000 Ft per piece."
+    }
+   ],
+   "source_url": "https://joszaki.hu/arak/villanyszereles",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "afbf829f40a6b66a0f106826f76104df5566c9e71c7db25468c041faab489a8f"
+  },
+  "range-f63ce6ad9d1b": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Villanyszerelő óradíj: HUF 5000-HUF 16000 per óra (column: Ft / egység (munkadíj, szerelvények és nagyobb anyagok nélkül) · Magyarország · a forrás táblázatai bruttó árakat jeleznek)",
+   "pages": [
+    "hu-electrical-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Tevékenység Bruttó árak Óradíjak Óradíj 5000–16000 Ft",
+     "note": "Matches the gross hourly rate range of 5,000–16,000 Ft excluding fittings and major materials."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Óradíj\t5000–16000 Ft",
+     "note": "Table gives Óradíj 5000–16000 Ft, bruttó."
+    }
+   ],
+   "source_url": "https://joszaki.hu/arak/villanyszereles",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "afbf829f40a6b66a0f106826f76104df5566c9e71c7db25468c041faab489a8f"
+  },
+  "range-f67d1c588967": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Konnektor cseréje (munkadíj): HUF 2400-HUF 5000 per db (column: Ft / egység (munkadíj, szerelvények és nagyobb anyagok nélkül) · Magyarország · a forrás táblázatai bruttó árakat jeleznek)",
+   "pages": [
+    "hu-electrical-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Egy konnektor cseréjének munkadíja a szakemberek árlistáján jellemzően 2 400–5 000 Ft.",
+     "note": "Matches the labor-only per-unit range of 2,400–5,000 Ft/darab excluding fittings."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Konnektor cseréje\t746\t2 400–5 000 Ft/darab",
+     "note": "Labour-fee range for socket replacement is 2400–5000 Ft per piece."
+    }
+   ],
+   "source_url": "https://joszaki.hu/arak/villanyszereles",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "afbf829f40a6b66a0f106826f76104df5566c9e71c7db25468c041faab489a8f"
+  },
+  "range-fc3205bccad7": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "FI-relé beépítése (munkadíj): HUF 14000-HUF 20000 per db (column: Ft / egység (munkadíj, szerelvények és nagyobb anyagok nélkül) · Magyarország · a forrás táblázatai bruttó árakat jeleznek)",
+   "pages": [
+    "hu-electrical-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Egy FI-relé beépítése a szakemberek felénél 14 000–20 000 Ft munkadíj, a relé ára nélkül.",
+     "note": "Matches the labor-only per-unit range of 14,000–20,000 Ft/darab excluding the relay cost."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "FI-relé beépítése\t778\t14 000–20 000 Ft/darab",
+     "note": "Labour-fee range for RCD installation is 14000–20000 Ft per piece."
+    }
+   ],
+   "source_url": "https://joszaki.hu/arak/villanyszereles",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "afbf829f40a6b66a0f106826f76104df5566c9e71c7db25468c041faab489a8f"
+  },
+  "rule-1ee4464d586c": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "NAV Online Számla. 2021. január 4-étől kötelező adatot küldeni a NAV-hoz az Online Számla rendszerben. Ez az űrlap a PDF-, Word- és Excel-fájlokat a böngészőben készíti el és nem küld beírt űrlapadatokat a hálózaton; a végleges számlát NAV Online Számla adatszolgáltatásra alkalmas számlázóprogramban állítsd ki.",
+   "pages": [
+    "hu-electrical-estimate#rules[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "2021. január 4-étől kötelező adatot küldeni a NAV-hoz minden olyan számláról, módosító, érvénytelenítő számláról, amire az áfatörvény számlázási szabályai vonatkoznak.",
+     "note": "NAV confirms mandatory Online Számla reporting from 2021-01-04; tool.js confirms browser PDF/Word/Excel generation without sending form data."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "2021. január 4-étől kötelező adatot küldeni a NAV-hoz minden olyan számláról, módosító, érvénytelenítő számláról, amire az áfatörvény számlázási szabályai vonatkoznak.",
+     "note": "NAV page confirms the 2021-01-04 duty. tool.js header says no form data on the network and PDF, Word and Excel output."
+    }
+   ],
+   "source_url": "https://onlineszamla.nav.gov.hu/",
+   "also_sources": [
+    "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/9a01ba53d5b39a5318341dc0e088a7a015fe789f/src/static/assets/tool.js"
+   ],
+   "source_fetched": "2026-12-06",
+   "source_sha256": "2f314177d6f983122995adca478007c804a7aa44cf5d4055b73c11094faf0a01"
+  },
+  "rule-6ff11d9702db": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Adóügyi iratmegőrzés (Art. 78., 202. §). Art. 78. § (3), 202. § (1): az iratokat az adó megállapításához való jog elévüléséig kell megőrizni; az adó megállapításához való jog annak a naptári évnek az utolsó napjától számított öt év elteltével évül el, amelyben az adóról bevallást, adatbejelentést, bejelentést kellett volna tenni.",
+   "pages": [
+    "hu-electrical-estimate#rules[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-carbon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "(1) Az adó megállapításához való jog annak a naptári évnek az utolsó napjától számított öt év elteltével évül el, amelyben az adóról bevallást, adatbejelentést, bejelentést kellett volna tenni",
+     "note": "Confirmed by Art. 78. § (3) (retention until prescription) and Art. 202. § (1) (5-year prescription)."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Az adó megállapításához való jog annak a naptári évnek az utolsó napjától számított öt év elteltével évül el, amelyben az adóról bevallást, adatbejelentést, bejelentést kellett volna tenni",
+     "note": "Art. 78. § (3) and 202. § (1) confirm retention until the five-year tax assessment limitation expires."
+    }
+   ],
+   "source_url": "https://net.jogtar.hu/jogszabaly?docid=a1700150.tv",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "a2fcb49bf25ac9a2ef4ffe97eecea12385b0f74f9bf87f0909ff0c23c2cfb731"
+  },
+  "rule-cd9080d1704b": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Számviteli megőrzés (Számviteli tv. 169. §). Számviteli tv. 169. § (2): számviteli bizonylatot legalább 8 évig olvasható és visszakereshető módon kell megőrizni.",
+   "pages": [
+    "hu-electrical-estimate#rules[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "legalább 8 évig kell olvasható formában, a könyvelési feljegyzések hivatkozása alapján visszakereshető módon megőrizni.",
+     "note": "169. § (2) requires retaining accounting vouchers for at least 8 years in a readable, retrievable form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "legalább 8 évig kell olvasható formában, a könyvelési feljegyzések hivatkozása alapján visszakereshető módon megőrizni.",
+     "note": "169. § (2): 8 years, readable, retrievable. Matches."
+    }
+   ],
+   "source_url": "https://net.jogtar.hu/jogszabaly?docid=a0000100.tv",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "2bb111acd347be65d514e5eeb53b84eb08daa3be6404a647f10d2cea9c097b37"
+  },
+  "rule-e15c4cfd2eb9": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Áfakulcsok (Áfa tv. 82. §). Áfa tv. 82. §: az adó mértéke az adó alapjának 27 százaléka; a 3., 3/A. és 3/B. mellékletnél 5, 18 és 0 százalék.",
+   "pages": [
+    "hu-electrical-estimate#rules[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-carbon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "82. § (1) *  Az adó mértéke az adó alapjának 27 százaléka. * \n\n(2) *  A 3. számú mellékletben felsorolt termékek, szolgáltatások esetében az adó mértéke az adó alapjának 5 százaléka.",
+     "note": "82. § (1)-(4): 27% standard rate; 5%, 18%, 0% for Annexes 3, 3/A, 3/B."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "82. § (1) *  Az adó mértéke az adó alapjának 27 százaléka. * \n\n(2) *  A 3. számú mellékletben felsorolt termékek, szolgáltatások esetében az adó mértéke az adó alapjának 5 százaléka.",
+     "note": "Áfa tv. 82. § (1)–(4) confirms 27% standard rate and 5%, 18%, 0% for Annexes 3, 3/A, 3/B."
+    }
+   ],
+   "source_url": "https://net.jogtar.hu/jogszabaly?docid=a0700127.tv",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "815125da158df32733026d6e93547b00c55ac0b1039c767868f322c62de8d4db"
+  }
+ }
+}

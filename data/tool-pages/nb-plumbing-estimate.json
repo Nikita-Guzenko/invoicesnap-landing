@@ -1,0 +1,227 @@
+{
+  "id": "nb-plumbing-estimate",
+  "checked": "2026-12-06",
+  "locale": "nb",
+  "law": "nb-NO",
+  "type": "trade_estimate",
+  "slug": "estimate-template/plumbing",
+  "title": "Tilbudsmal for rørlegger til å fylle ut",
+  "description": "Sett opp rørleggertilbud med arbeid, materialer og gyldighetstid, sammenlign med lenkede prisintervaller og last ned PDF, Word eller Excel.",
+  "h1": "Tilbudsmal for rørlegger",
+  "crumb": "Tilbudsmal rørlegger",
+  "link_text": "Tilbudsmal for rørlegger",
+  "lede_html": "Send et skriftlig pristilbud før du skifter blandebatteri, monterer toalett eller utbedrer lekkasje. Skjemaet viser et fiktivt rørleggeroppdrag, og lenger ned ligger et ekstra regneeksempel.",
+  "demand": [
+    "nb-NO:tilbud rørlegger"
+  ],
+  "parent": null,
+  "related": [
+    "nb-invoice-generator",
+    "nb-estimate-generator"
+  ],
+  "form": {
+    "kind": "estimate",
+    "sample": {
+      "bizName": "Eksempel Rør AS",
+      "bizAddr": "Industriveien 9, 7041 Trondheim",
+      "bizId": "",
+      "bizContact": "ror@example.com",
+      "custName": "Kunde Eksempel",
+      "custAddr": "Fjordgata 31, 7010 Trondheim",
+      "siteAddr": "Fjordgata 31, 2. etasje bad, 7010 Trondheim",
+      "no": "VVS-301",
+      "date": "2026-12-06",
+      "validDays": "14",
+      "start": "2027-01-12",
+      "depositPct": "",
+      "rate": "25",
+      "taxOn": "all",
+      "scope": "Utskifting av vegghengt blandebatteri på bad samt lekkasjekontroll av tilkoblinger.",
+      "exclusions": "Flisarbeid, riving av konstruksjon og skjulte rørskader i vegg er ikke inkludert.",
+      "terms": "Tilbudet gjelder i 14 dager. Endelig faktura sendes fra fakturaprogram etter utført arbeid.",
+      "items": [
+        {
+          "d": "Demontering av gammelt dusjarmatur og montering av nytt blandebatteri",
+          "q": 2,
+          "u": "time",
+          "r": 1100,
+          "k": "L"
+        },
+        {
+          "d": "Eksenterkoblinger, rosetter og pakningssett i krom",
+          "q": 1,
+          "u": "sett",
+          "r": 650,
+          "k": "M"
+        }
+      ]
+    }
+  },
+  "source_ids": [
+    "prices-nb-NO",
+    "law-nb-NO-1",
+    "law-nb-NO-2",
+    "law-nb-NO-3",
+    "law-nb-NO-4",
+    "law-nb-NO-5-b2b2027",
+    "product-browser-exports-wave3"
+  ],
+  "translation_group": "plumbing-estimate",
+  "must_show": {
+    "heading": "Dette bør komme tydelig frem i rørleggertilbudet",
+    "intro_html": "Skill tydelig mellom oppmøte, arbeidstid og deler slik at kunden vet hva prisen dekker. Hvis rør ligger skjult bak fliser eller vegg, skriv at ekstraarbeid som avdekkes etter åpning prises i eget skriftlig tilleggstilbud.",
+    "why_label": "Hvorfor punktet hjelper",
+    "rows": [
+      [
+        "Arbeidssted og rom",
+        "Oppgi adresse og hvilket rom eller våtrom rørleggerarbeidet gjelder."
+      ],
+      [
+        "Oppmøte og arbeid",
+        "Gjør det klart om servicebil, befaring og trykktesting er inkludert eller prises for seg."
+      ],
+      [
+        "Materialer og utstyr",
+        "Presiser om du leverer blandebatteri, rørdeler og pakninger, eller om kunden stiller med utstyret."
+      ],
+      [
+        "Gyldighet og tilleggsarbeid",
+        "Oppgi gyldighetsfrist og hvordan eventuelle endringer underveis skal godkjennes skriftlig."
+      ]
+    ]
+  },
+  "example": {
+    "heading": "Et annet fiktivt oppdrag: tett kjøkkenavløp og vannlås",
+    "intro_html": "Oppdiktede beløp som bare illustrerer oppstillingen for et mindre serviceoppdrag.",
+    "items": [
+      {
+        "d": "Demontering og rensing av vannlås samt spyling av avløpsrør på kjøkken",
+        "q": 1,
+        "u": "oppdrag",
+        "r": 1900,
+        "k": "L"
+      },
+      {
+        "d": "Nytt vannlåssett i plast med pakninger for kjøkkenkum",
+        "q": 1,
+        "u": "stk",
+        "r": 390,
+        "k": "M"
+      }
+    ],
+    "total_label": "Delsum"
+  },
+  "line_items": {
+    "heading": "Vanlige rørleggerposter i et tilbud",
+    "intro_html": "Åpne kilden ved hver linje for å kontrollere forutsetningene. Ta alltid hensyn til kjøring, bompenger, materiell og adkomst før du fastsetter prisen din.",
+    "range_label": "NOK per time eller oppdrag · Norge · mva kun oppgitt for vanlig timepris (inkl. mva.)",
+    "items": [
+      {
+        "name": "Rørlegger timepris, dagtid (inkl. mva.)",
+        "unit": "time",
+        "range_unit": "time",
+        "kind": "L",
+        "low": 900,
+        "high": 1500,
+        "sample": 1200.0,
+        "src": "prices-nb-NO",
+        "plus": false
+      },
+      {
+        "name": "Servicebil / oppmøte",
+        "unit": "oppdrag",
+        "range_unit": "oppdrag",
+        "kind": "L",
+        "low": 500,
+        "high": 1200,
+        "sample": 850.0,
+        "src": "prices-nb-NO",
+        "plus": false
+      },
+      {
+        "name": "Fastpris småoppdrag (montering av toalett, blandebatteri osv.)",
+        "unit": "oppdrag",
+        "range_unit": "oppdrag",
+        "kind": "L",
+        "low": 1800,
+        "high": 5000,
+        "sample": 3400.0,
+        "src": "prices-nb-NO",
+        "plus": false
+      },
+      {
+        "name": "Rørlegger kveld/helg (utenom normal arbeidstid)",
+        "unit": "time",
+        "range_unit": "time",
+        "kind": "L",
+        "low": 1500,
+        "high": 2500,
+        "sample": 2000.0,
+        "src": "prices-nb-NO",
+        "plus": false
+      },
+      {
+        "name": "Eksempel: Fleksibel tilkoblingsslange for blandebatteri",
+        "unit": "stk",
+        "kind": "M"
+      },
+      {
+        "name": "Eksempel: Pakninger, gjengetape og festemateriell",
+        "unit": "sett",
+        "kind": "M"
+      },
+      {
+        "name": "Eksempel: Demontering og bortkjøring av gammelt utstyr",
+        "unit": "oppdrag",
+        "kind": "L"
+      },
+      {
+        "name": "Eksempel: Trykktesting og kontroll av koblinger etter montering",
+        "unit": "oppdrag",
+        "kind": "L"
+      }
+    ]
+  },
+  "rules": {
+    "heading": "Punkter å sjekke før du sender faktura",
+    "items": [
+      {
+        "title": "Krav til fakturanummer og opplysninger",
+        "html": "Ifølge Altinn er det kun to måter å utstede en faktura på: et fakturaprogram hvor fakturanummer tildeles maskinelt, eller fakturablanketter med påtrykte fakturanummer fra trykkeri. Fakturaen må blant annet inneholde dato for salget, selgers navn og organisasjonsnummer (med MVA ved mva-registrering og ordet Foretaksregisteret for AS, ASA og registrerte NUF), kjøpers navn og adresse eller organisasjonsnummer, klar beskrivelse av tjenesten, tidspunkt og sted for levering, pris med MVA spesifisert i norske kroner, total pris, vederlag og betalingsfrist.",
+        "src": "law-nb-NO-2"
+      },
+      {
+        "title": "Satser for merverdiavgift i Norge",
+        "html": "Alminnelig sats for merverdiavgift er 25 prosent, mens reduserte satser er 15 prosent (næringsmidler samt vann- og avløpstjenester) og 12 prosent (persontransport, kinobilletter og utleie av rom).",
+        "src": "law-nb-NO-1"
+      },
+      {
+        "title": "Oppbevaring av regnskapsmateriale",
+        "html": "Etter bokføringsloven § 13 skal regnskapsmateriale som nevnt i første ledd nr. 1 til 4 oppbevares i Norge i fem år etter regnskapsårets slutt, mens materiale som nevnt i nr. 5 til 8 skal oppbevares i Norge i tre år og seks måneder etter regnskapsårets slutt.",
+        "src": "law-nb-NO-3"
+      },
+      {
+        "title": "Elektronisk faktura ved offentlige anskaffelser",
+        "html": "Ved offentlige anskaffelser omfattet av anskaffelsesloven skal oppdragsgiveren i sine kontrakter stille krav om bruk av elektronisk faktura i godkjent standardformat: EHF fakturering versjon 3.0 eller nyere eller PEPPOL BIS Billing v3.0 eller nyere under EØS-terskelverdi, og også andre godkjente standardformater som implementerer den europeiske normen (EN 16931) over EØS-terskelverdi.",
+        "src": "law-nb-NO-4"
+      },
+      {
+        "title": "Krav om e-faktura mellom bokføringspliktige fra 2027",
+        "html": "Fra 1. januar 2027 skal bokføringspliktige utstede elektronisk faktura ved salg av varer og tjenester til andre bokføringspliktige, og frem til 1. januar 2030 gjelder utstedelsesplikten i praksis når mottakeren kan motta slike fakturaer. Elektronisk faktura må støtte automatisert behandling i regnskapssystemet; faktura i PDF-formatet har ikke disse egenskapene og kan ikke brukes hvis bokføringspliktig kjøper kan motta elektronisk faktura.",
+        "src": "law-nb-NO-5-b2b2027"
+      }
+    ]
+  },
+  "faq_heading": "Spørsmål om rørleggertilbudet",
+  "faq": [
+    {
+      "q": "Hva gjør jeg hvis jeg avdekker skjulte skader etter at jobben har startet?",
+      "a": "Stopp arbeidet på tilleggsdelen, forklar kunden hva du har funnet, og send et nytt skriftlig tilbud for ekstraarbeidet. Fortsett først etter at kunden har godkjent det."
+    },
+    {
+      "q": "Er prisintervallene i tabellen prisen jeg må ta?",
+      "a": "Nei. Tallene er publisert av den lenkede kilden. Åpne kilden for å se forutsetningene, og beregn alltid egen pris ut fra tid, deler, kjøring og adkomst."
+    }
+  ],
+  "body_html": ""
+}

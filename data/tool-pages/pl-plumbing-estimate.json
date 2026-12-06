@@ -1,0 +1,226 @@
+{
+  "id": "pl-plumbing-estimate",
+  "checked": "2026-12-06",
+  "locale": "pl",
+  "law": "pl-PL",
+  "type": "trade_estimate",
+  "slug": "estimate-template/plumbing",
+  "title": "Kosztorys hydraulika — wzór do wypełnienia online",
+  "description": "Utwórz kosztorys usług hydraulicznych z materiałami, wyłączeniami i zaliczką, a następnie pobierz plik PDF, Word lub Excel.",
+  "h1": "Kosztorys hydraulika — wzór do wypełnienia",
+  "crumb": "Kosztorys hydraulika",
+  "link_text": "Wzór kosztorysu hydraulika",
+  "lede_html": "Ustal cenę przed rozpoczęciem naprawy: wymiana baterii, udrożnienie odpływu, montaż WC lub przeróbka punktu wod-kan. Formularz zawiera przykładowe zlecenie, a poniżej znajdziesz drugi osobny przykład.",
+  "demand": [
+    "pl-PL:kosztorys hydraulika"
+  ],
+  "parent": null,
+  "related": [
+    "pl-estimate-generator",
+    "pl-invoice-generator"
+  ],
+  "form": {
+    "kind": "estimate",
+    "sample": {
+      "bizName": "Przykładowy Zakład Hydrauliczny",
+      "bizAddr": "ul. Wodna 8, 30-001 Kraków",
+      "bizId": "",
+      "bizContact": "hydraulik@example.com",
+      "custName": "Przykładowy Zamawiający",
+      "custAddr": "ul. Ogrodowa 19, 30-002 Kraków",
+      "siteAddr": "ul. Ogrodowa 19 m. 4, 30-002 Kraków",
+      "no": "HYD-2001",
+      "date": "2026-12-06",
+      "validDays": "14",
+      "start": "2027-01-12",
+      "depositPct": "",
+      "rate": "",
+      "taxOn": "all",
+      "scope": "Wymiana baterii umywalkowej oraz kontrola szczelności połączeń w łazience.",
+      "exclusions": "Kucie płytek, przeróbka pionów kanalizacyjnych oraz zakup samej baterii.",
+      "terms": "Płatność przelewem po zakończeniu prac.",
+      "items": [
+        {
+          "d": "Demontaż starej baterii umywalkowej i montaż nowej",
+          "q": 1,
+          "u": "usługa",
+          "r": 210,
+          "k": "L"
+        },
+        {
+          "d": "Zawór kątowy grzybkowy 1/2 x 3/8 cala z rozetą",
+          "q": 2,
+          "u": "szt.",
+          "r": 35,
+          "k": "M"
+        }
+      ]
+    }
+  },
+  "source_ids": [
+    "prices-pl-PL",
+    "law-pl-PL-1",
+    "law-pl-PL-3",
+    "law-pl-PL-4",
+    "product-browser-exports-wave3"
+  ],
+  "translation_group": "plumbing-estimate",
+  "must_show": {
+    "heading": "Co wpisać w kosztorysie prac hydraulicznych",
+    "intro_html": "Rozdziel koszt dojazdu, diagnostyki, robocizny oraz armatury. Jeśli usterka może znajdować się w zabudowie lub pod płytkami, zapisz, że prace odkrywkowe wymagają osobnej wyceny.",
+    "why_label": "Dlaczego warto to zapisać",
+    "rows": [
+      [
+        "Adres i pomieszczenie",
+        "Wskaż lokal oraz konkretne miejsce montażu lub naprawy."
+      ],
+      [
+        "Robocizna i dojazd",
+        "Oddziel opłatę za dojazd od właściwej usługi instalacyjnej."
+      ],
+      [
+        "Armatura i materiały",
+        "Zapisz, kto kupuje baterię, stelaż, zawory oraz uszczelki."
+      ],
+      [
+        "Ważność i zaliczka",
+        "Podaj liczbę dni ważności ceny oraz kwotę zaliczki przed startem."
+      ]
+    ]
+  },
+  "example": {
+    "heading": "Drugi fikcyjny przykład: udrożnienie odpływu kuchennego",
+    "intro_html": "Przykładowe kwoty służą wyłącznie do pokazania sposobu wyliczenia innego zlecenia.",
+    "items": [
+      {
+        "d": "Mechaniczne udrożnienie odpływu zlewozmywaka w kuchni",
+        "q": 1,
+        "u": "usługa",
+        "r": 275,
+        "k": "L"
+      },
+      {
+        "d": "Syfon rurowy zlewozmywakowy z przyłączem do zmywarki",
+        "q": 1,
+        "u": "szt.",
+        "r": 65,
+        "k": "M"
+      }
+    ],
+    "total_label": "Suma częściowa"
+  },
+  "line_items": {
+    "heading": "Przykładowe usługi hydrauliczne i widełki ze źródła",
+    "intro_html": "Otwórz źródło przypisane do pozycji. Przed podaniem własnej ceny uwzględnij dojazd, materiały, stawkę VAT i stopień utrudnienia dostępu.",
+    "range_label": "PLN za jednostkę (robocizna bez materiałów) · Polska · źródło nie określa netto/brutto",
+    "items": [
+      {
+        "name": "Roboczogodzina hydraulika",
+        "unit": "godz.",
+        "range_unit": "godz.",
+        "kind": "L",
+        "low": 100,
+        "high": 200,
+        "sample": 150,
+        "src": "prices-pl-PL",
+        "plus": false
+      },
+      {
+        "name": "Punkt hydrauliczny (robocizna)",
+        "unit": "punkt",
+        "range_unit": "punkt",
+        "kind": "L",
+        "low": 200,
+        "high": 450,
+        "sample": 325,
+        "src": "prices-pl-PL",
+        "plus": false
+      },
+      {
+        "name": "Wymiana baterii",
+        "unit": "usługa",
+        "range_unit": "usługa",
+        "kind": "L",
+        "low": 120,
+        "high": 300,
+        "sample": 210,
+        "src": "prices-pl-PL",
+        "plus": false
+      },
+      {
+        "name": "Udrożnienie odpływu",
+        "unit": "usługa",
+        "range_unit": "usługa",
+        "kind": "L",
+        "low": 150,
+        "high": 400,
+        "sample": 275,
+        "src": "prices-pl-PL",
+        "plus": false
+      },
+      {
+        "name": "Montaż WC kompaktowego",
+        "unit": "usługa",
+        "range_unit": "usługa",
+        "kind": "L",
+        "low": 200,
+        "high": 500,
+        "sample": 350,
+        "src": "prices-pl-PL",
+        "plus": false
+      },
+      {
+        "name": "Przykład: Wężyk przyłączeniowy w oplocie",
+        "unit": "szt.",
+        "kind": "M"
+      },
+      {
+        "name": "Przykład: Taśma teflonowa, pakuły i uszczelki",
+        "unit": "kpl.",
+        "kind": "M"
+      },
+      {
+        "name": "Przykład: Demontaż i wyniesienie starej ceramiki",
+        "unit": "usługa",
+        "kind": "L"
+      },
+      {
+        "name": "Przykład: Próba szczelności i uprzątnięcie stanowiska",
+        "unit": "usługa",
+        "kind": "L"
+      }
+    ]
+  },
+  "rules": {
+    "heading": "Wskazówki przed wystawieniem faktury",
+    "items": [
+      {
+        "title": "Obowiązkowy KSeF i format XML FA(3)",
+        "html": "Faktura ustrukturyzowana (e-faktura) to dokument wystawiony drogą elektroniczną w Krajowym Systemie e-Faktur (KSeF) w formacie XML zgodnym ze strukturą FA(3). W 2026 roku zwolnieni z obowiązku są najmniejsi podatnicy przy miesięcznej sprzedaży (z podatkiem) nieprzekraczającej 10 000 zł — dla nich obowiązek zacznie się 1 stycznia 2027 roku. Ten formularz generuje PDF, Word i Excel i nie wysyła wpisanych danych formularza przez sieć; do wystawienia e-faktury użyj KSeF.",
+        "src": "law-pl-PL-3"
+      },
+      {
+        "title": "Stawki podatku VAT",
+        "html": "Podstawowa stawka podatku od towarów i usług (VAT) wynosi 23%; dla określonych towarów i usług przewidziano stawki obniżone 8% i 5% oraz stawkę preferencyjną 0%.",
+        "src": "law-pl-PL-4"
+      },
+      {
+        "title": "Okres przechowywania faktur",
+        "html": "Faktury należy przechowywać przez 5 lat, licząc od końca roku kalendarzowego, w którym upłynął termin płatności podatku.",
+        "src": "law-pl-PL-3"
+      }
+    ]
+  },
+  "faq_heading": "Pytania o kosztorys usług hydraulicznych",
+  "faq": [
+    {
+      "q": "Co zrobić, gdy po rozkuciu ściany zakres usterki okaże się większy?",
+      "a": "Zatrzymaj prace, pokaż klientowi wykryty problem i przygotuj osobny kosztorys na roboty dodatkowe. Kontynuuj dopiero po uzyskaniu akceptacji."
+    },
+    {
+      "q": "Czy widełki z tabeli oznaczają gotową cenę mojego zlecenia?",
+      "a": "Nie. Otwórz podlinkowane źródło i dostosuj wycenę do dojazdu, potrzebnych części, warunków technicznych oraz należnego podatku."
+    }
+  ],
+  "body_html": ""
+}

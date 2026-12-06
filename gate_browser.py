@@ -79,13 +79,13 @@ def has_money(text: str, value, law: dict) -> bool:
     v = round_to(value, law)
     hay = flat(text)
     want = re.escape(flat(tool_pages.money(v, law)))
-    if re.search(rf"(?<!\d){want}(?![\d.,٫٬])", hay) is not None:
+    if re.search(rf"(?<![\d.,٫٬]){want}(?![\d.,٫٬])", hay) is not None:
         return True
     if law.get("dir") == "rtl":
         num = re.escape(flat(tool_pages.local_number(v, law)))
         sym = re.escape(flat(law["fmt"]["symbol"]))
-        return (re.search(rf"(?<!\d){num}\s*{sym}", hay) is not None
-                or re.search(rf"{sym}\s*{num}(?![\d.,٫٬])", hay) is not None)
+        return (re.search(rf"(?<![\d.,٫٬]){num}\s*{sym}", hay) is not None
+                or re.search(rf"{sym}\s*{num}(?![\d.,٫٬%])", hay) is not None)
     return False
 
 
@@ -360,7 +360,7 @@ def check_page(ctx, base: str, path: str, out: Path, shots: Path | None) -> list
     labels = cfg["law"]["ui"]
     if labels["est_no"] not in blank and labels["inv_no"] not in blank:
         problems.append("gate 2: the blank PDF has no number label, so it cannot be filled in")
-    if "0.00" in blank or "0,00" in blank:
+    if "0.00" in blank or "0,00" in blank or "٠٫٠٠" in blank:
         problems.append("gate 2: the blank PDF prints zero amounts")
     office = bool(soffice()) and path in OFFICE_PATHS
     if path in OFFICE_PATHS and not soffice():

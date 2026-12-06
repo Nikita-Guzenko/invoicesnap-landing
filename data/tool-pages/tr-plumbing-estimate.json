@@ -1,0 +1,221 @@
+{
+  "id": "tr-plumbing-estimate",
+  "checked": "2026-12-06",
+  "locale": "tr",
+  "law": "tr-TR",
+  "type": "trade_estimate",
+  "slug": "estimate-template/plumbing",
+  "title": "Tesisatçı Teklif Formu Şablonu (Doldurulabilir)",
+  "description": "Sıhhi tesisat teklifinizi işçilik, parça ve kapsam dışı maddelerle hazırlayın. Türkiye kaynaklı aralıklar, PDF, Word ve Excel.",
+  "h1": "Tesisatçı teklif formu şablonu",
+  "crumb": "Tesisatçı teklif formu",
+  "link_text": "Tesisatçı teklif formu şablonu",
+  "lede_html": "Anahtarı elinize almadan önce fiyatı yazılı verin: musluk onarımı, tıkanıklık açma, gizli kaçak tespiti veya tesisat çekimi. Formda bir örnek iş, aşağıda ise ikinci farklı bir hesaplama örneği yer alır.",
+  "demand": [
+    "tr-TR:tesisat teklif formu"
+  ],
+  "parent": null,
+  "related": [
+    "tr-estimate-generator",
+    "tr-invoice-generator"
+  ],
+  "form": {
+    "kind": "estimate",
+    "sample": {
+      "bizName": "Örnek Sıhhi Tesisat",
+      "bizAddr": "Örnek Mah. 12. Sok. No:8, Çankaya / Ankara",
+      "bizId": "",
+      "bizContact": "tesisat@example.com",
+      "custName": "Örnek Müşteri",
+      "custAddr": "Model Bulvarı No:40, Çankaya / Ankara",
+      "siteAddr": "Model Bulvarı No:40 Daire 6, Çankaya / Ankara",
+      "no": "TES-2001",
+      "date": "2026-12-06",
+      "validDays": "10",
+      "start": "2027-01-12",
+      "depositPct": "",
+      "rate": "",
+      "taxOn": "all",
+      "scope": "Mutfak bataryası değişimi, ara musluk kontrolü ve işlem sonrası sızdırmazlık testi.",
+      "exclusions": "Tezgâh veya duvar kırma, fayans onarımı ve yeni batarya temini.",
+      "terms": "Ödeme iş tesliminde banka havalesi ile yapılır.",
+      "items": [
+        {
+          "d": "Mutfak evye bataryası sökümü ve yeni batarya montajı",
+          "q": 1,
+          "u": "iş",
+          "r": 2500,
+          "k": "L"
+        },
+        {
+          "d": "Krom taharet ve ara musluk değişimi (malzeme)",
+          "q": 2,
+          "u": "adet",
+          "r": 320,
+          "k": "M"
+        }
+      ]
+    }
+  },
+  "source_ids": [
+    "prices-tr-TR",
+    "law-tr-TR-1",
+    "law-tr-TR-2",
+    "law-tr-TR-3",
+    "law-tr-TR-4",
+    "product-browser-exports-wave3"
+  ],
+  "translation_group": "plumbing-estimate",
+  "must_show": {
+    "heading": "Tesisat teklifinde neleri açıkça yazmalısınız",
+    "intro_html": "Arıza tespiti, işçilik ve yedek parça bedelini ayrı satırlarda gösterin. Kırmadan görülemeyen tesisat arızalarının ayrı teklife tabi olduğunu baştan not edin.",
+    "why_label": "Sonradan anlaşmazlık çıkmaması için",
+    "rows": [
+      [
+        "İşin yapılacağı yer",
+        "Daireyi ve arızanın bulunduğu bölümü (mutfak, banyo, kombi hattı) yazın."
+      ],
+      [
+        "Tespit ve onarım",
+        "Kaçak tespitini kırma veya onarım işçiliğinden ayrı satırda gösterin."
+      ],
+      [
+        "Parça ve armatür",
+        "Batarya, fleks hortum veya vanayı kimin temin edeceğini belirtin."
+      ],
+      [
+        "Geçerlilik ve kapora",
+        "Fiyatın geçerli olduğu gün sayısını ve ön ödeme şartını ekleyin."
+      ]
+    ]
+  },
+  "example": {
+    "heading": "İkinci kurgusal örnek: banyo gider tıkanıklığı",
+    "intro_html": "Bu tutarlar yalnızca ikinci bir işin hesaplama biçimini göstermek için kurgulanmıştır.",
+    "items": [
+      {
+        "d": "Banyo lavabo sifonu sökümü ve gider hattı açma işçiliği",
+        "q": 1,
+        "u": "iş",
+        "r": 1950,
+        "k": "L"
+      },
+      {
+        "d": "Lavabo altı körüklü sifon ve bağlantı contası",
+        "q": 1,
+        "u": "adet",
+        "r": 280,
+        "k": "M"
+      }
+    ],
+    "total_label": "Ara Toplam"
+  },
+  "line_items": {
+    "heading": "Sıhhi tesisat iş kalemleri ve kaynak fiyat aralıkları",
+    "intro_html": "Her aralığın yanındaki kaynağı açıp inceleyin. Kendi fiyatınızı vermeden önce aciliyet, ulaşım, parça bedeli ve KDV durumunu hesaba katın.",
+    "range_label": "TRY / iş (yalnızca işçilik, parça hariç) · Türkiye · kaynak KDV durumunu belirtmiyor",
+    "items": [
+      {
+        "name": "Basit sıhhi tesisat onarımı (conta/musluk, planlı/randevulu)",
+        "unit": "iş",
+        "range_unit": "iş",
+        "kind": "L",
+        "low": 750,
+        "high": 1800,
+        "sample": 1275,
+        "src": "prices-tr-TR",
+        "plus": false
+      },
+      {
+        "name": "Orta ölçekli tesisat işi (batarya/tıkanıklık, planlı/randevulu)",
+        "unit": "iş",
+        "range_unit": "iş",
+        "kind": "L",
+        "low": 1500,
+        "high": 3500,
+        "sample": 2500,
+        "src": "prices-tr-TR",
+        "plus": false
+      },
+      {
+        "name": "Gizli kaçak tespiti (planlı/randevulu)",
+        "unit": "iş",
+        "range_unit": "iş",
+        "kind": "L",
+        "low": 2400,
+        "high": 5600,
+        "sample": 4000,
+        "src": "prices-tr-TR",
+        "plus": false
+      },
+      {
+        "name": "Kombi/tesisat çekimi (planlı/randevulu)",
+        "unit": "iş",
+        "range_unit": "iş",
+        "kind": "L",
+        "low": 3300,
+        "high": 7700,
+        "sample": 5500,
+        "src": "prices-tr-TR",
+        "plus": false
+      },
+      {
+        "name": "Örnek: Çelik örgülü fleks bağlantı hortumu",
+        "unit": "adet",
+        "kind": "M"
+      },
+      {
+        "name": "Örnek: Teflon bant, keten ve sızdırmazlık contaları",
+        "unit": "set",
+        "kind": "M"
+      },
+      {
+        "name": "Örnek: Eski armatür ve bağlantı elemanlarının sökümü",
+        "unit": "iş",
+        "kind": "L"
+      },
+      {
+        "name": "Örnek: Basınç testi ve çalışma alanı temizliği",
+        "unit": "iş",
+        "kind": "L"
+      }
+    ]
+  },
+  "rules": {
+    "heading": "e-Fatura / e-Arşiv, KDV ve belge saklama kuralları",
+    "items": [
+      {
+        "title": "GİB e-Fatura ve e-Arşiv Fatura zorunluluğu",
+        "html": "e-Arşiv Fatura uygulamasına kayıtlı mükellefler e-Fatura kayıtlı mükelleflere e-Fatura, diğer mükelleflere ve vergi mükellefi olmayanlara e-Arşiv Fatura düzenler; dahil olmayan basit usul ve işletme hesabı mükellefleri için 1/1/2025–31/12/2026 döneminde vergiler dahil 3.000 TL’yi aşan faturalarda (1/1/2027’den itibaren tutar sınırlaması olmaksızın), diğer mükellefler için 1/1/2026’dan itibaren tutar sınırlaması olmaksızın e-Arşiv Fatura Portalı üzerinden düzenleme gerekir. Bu form PDF, Word ve Excel dosyalarını tarayıcınızda oluşturur ve girilen form verilerini ağ üzerinden göndermez; yasal e-Arşiv veya e-Fatura için GİB portalını kullanın.",
+        "src": "law-tr-TR-4"
+      },
+      {
+        "title": "Genel ve indirimli KDV oranları",
+        "html": "7346 sayılı Cumhurbaşkanı Kararı ile 10/07/2023’ten itibaren ekli listeler hariç vergiye tabi işlemler için genel katma değer vergisi oranı %20, (I) sayılı listede %1 ve (II) sayılı listede %10’dur.",
+        "src": "law-tr-TR-1"
+      },
+      {
+        "title": "VUK 253 saklama",
+        "html": "VUK 253: defterleri ve vesikaları, takibeden takvim yılından itibaren beş yıl saklama zorunluluğu vardır.",
+        "src": "law-tr-TR-2"
+      },
+      {
+        "title": "Türk Ticaret Kanunu ticari belge saklama süresi (TTK 82)",
+        "html": "TTK Madde 82 (5): tacirlerin birinci fıkranın (a) ilâ (d) bentlerinde öngörülen belgeleri on yıl saklanır.",
+        "src": "law-tr-TR-3"
+      }
+    ]
+  },
+  "faq_heading": "Tesisat teklif formu hakkında sorular",
+  "faq": [
+    {
+      "q": "Duvar veya zemin açıldığında ek arıza çıkarsa ne yapmalıyım?",
+      "a": "İşi durdurun, bulduğunuz sorunu müşteriye gösterin ve ek kalemler için yeni bir teklif verin. Yalnızca müşteri onayladıktan sonra devam edin."
+    },
+    {
+      "q": "Tablodaki fiyat aralıkları uygulamam gereken tarife midir?",
+      "a": "Hayır. Bağlantılı kaynağı kontrol edin; kendi fiyatınızı belirlerken ulaşım, aciliyet, yedek parça ve vergi durumunu ayrıca hesaplayın."
+    }
+  ],
+  "body_html": ""
+}

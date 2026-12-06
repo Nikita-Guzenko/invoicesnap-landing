@@ -1,0 +1,4553 @@
+{
+ "locale": "nb-NO",
+ "method": "Automated. Each checker model read the fetched source text on its own and did not see the other verdicts. No person reviewed these facts.",
+ "updated": "2026-12-06",
+ "checkers": [
+  "AGY/gemini-4-carbon-high",
+  "AGY/gemini-4-neon-high",
+  "Claude/claude-sonnet-5-5"
+ ],
+ "statements": {
+  "law-0333832233e1": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "tax_name: Merverdiavgift",
+   "pages": [
+    "data/law/nb-NO.json#tax_name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Sats for: Merverdiavgift",
+     "note": "The source explicitly names the tax Merverdiavgift."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Merverdiavgift betales ved omsetning av de fleste varer og tjenester.",
+     "note": "Source names the tax Merverdiavgift."
+    }
+   ],
+   "source_url": "https://www.skatteetaten.no/satser/merverdiavgift/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "aef7217f6dcdd29de67b922e356f58b2e0154b61454880f55e71cbbdad2822cb"
+  },
+  "law-18385c1b17a6": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "tax_rate: I Norge er alminnelig sats for merverdiavgift 25 prosent, mens reduserte satser er 15 prosent (næringsmidler samt vann- og avløpstjenester) og 12 prosent (persontransport, kinobilletter og utleie av rom). Legg inn satsen som gjelder for oppdraget ditt.",
+   "pages": [
+    "data/law/nb-NO.json#tax_rate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Alminnelig sats 25 % Næringsmidler 15 % Vann- og avløpstjenester 15 % Persontransport, kinobilletter, utleie av rom* 12 %",
+     "note": "Matches Skatteetaten 2026 VAT rates: 25% standard, 15% food/water-wastewater, and 12% transport, cinema, room rental."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Alminnelig sats\t25 %\nNæringsmidler\t15 %\nVann- og avløpstjenester\t15 %\nPersontransport, kinobilletter, utleie av rom*\t12 %",
+     "note": "Fact matches; the instruction to enter the applicable rate is plain advice. Tax name merverdiavgift used."
+    }
+   ],
+   "source_url": "https://www.skatteetaten.no/satser/merverdiavgift/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "aef7217f6dcdd29de67b922e356f58b2e0154b61454880f55e71cbbdad2822cb"
+  },
+  "law-27e6eade2c21": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "required_fields: Ifølge Altinn er det kun to måter å utstede en faktura på: et fakturaprogram hvor fakturanummer tildeles maskinelt, eller fakturablanketter med påtrykte fakturanummer fra trykkeri. Fakturaen må inneholde dato for salget, selgers navn og organisasjonsnummer (med bokstavene MVA hvis du er registrert i Merverdiavgiftsregisteret, samt ordet Foretaksregisteret for AS, ASA og registrerte NUF), kjøpers navn og adresse eller organisasjonsnummer, en klar beskrivelse av varen eller tjenesten, tidspunkt og sted for levering, pris med MVA spesifisert i norske kroner, total pris, vederlag og betalingsfrist.",
+   "pages": [
+    "data/law/nb-NO.json#required_fields"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Fakturaen må inneholde: Dato for salget Selgers navn og organisasjonsnummer Bokstavene MVA etter organisasjonsnummeret hvis du er registrert i Merverdiavgiftsregisteret",
+     "note": "Both permitted issuance methods and every listed mandatory invoice field match the source text."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Bokstavene MVA etter organisasjonsnummeret hvis du er registrert i Merverdiavgiftsregisteret",
+     "note": "Two issuing methods and all required fields match source; Foretaksregisteret rule for AS, ASA, NUF matches."
+    }
+   ],
+   "source_url": "https://info.altinn.no/starte-og-drive/regnskap-og-revisjon/regnskap/faktura-salgsdokumentasjon/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "bf0d60cc8c5bd587176f02132bd1683a53296ba9ae31caca02762f5e6af202a7"
+  },
+  "law-29276d3b19d1": {
+   "type": "advice",
+   "kind": "law",
+   "claim": "estimate_word_html: Tilbud: Beskriv arbeidet, prisen i norske kroner, gyldighetsfristen og hva som ikke er inkludert før du ber kunden om godkjenning.",
+   "pages": [
+    "data/law/nb-NO.json#estimate_word_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Direct instruction telling the reader what to include in an estimate before requesting approval."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on what to include in a quote; states no law or amount."
+    }
+   ]
+  },
+  "law-41e8d85ab64e": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "e_invoice: Ved offentlige anskaffelser skal oppdragsgiveren i sine kontrakter stille krav om bruk av elektronisk faktura i godkjent standardformat som EHF fakturering versjon 3.0 eller nyere eller PEPPOL BIS Billing v3.0 eller nyere. Fra 1. januar 2027 skal bokføringspliktige utstede elektronisk faktura ved salg av varer og tjenester til andre bokføringspliktige, og faktura i PDF-formatet kan ikke brukes hvis bokføringspliktig kjøper kan motta elektronisk faktura. Skjemaet på denne siden lager PDF-, Word- og Excel-filer lokalt i nettleseren og sender ikke skjemadata over nettverket.",
+   "pages": [
+    "data/law/nb-NO.json#e_invoice"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Fra 1. januar 2027 skal bokføringspliktige utstede elektronisk faktura ved salg av varer og tjenester til andre bokføringspliktige",
+     "note": "Confirmed by Lovdata §§ 4-5, Skatteetaten 2027 B2B e-invoice rules, and tool.js local exports without sending form data."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Fra 1. januar 2027 skal bokføringspliktige utstede elektronisk faktura ved salg av varer og tjenester til andre bokføringspliktige",
+     "note": "All parts are covered: §5 contract duty, EHF/PEPPOL 3.0, 2027 duty, PDF limit, and the tool.js header on local files with no form data on the network."
+    }
+   ],
+   "source_url": "https://lovdata.no/dokument/SF/forskrift/2019-04-01-444",
+   "also_sources": [
+    "https://www.skatteetaten.no/rettskilder/type/uttalelser/uttalelser/forskrifter-til-lovendringer-om-digital-bokforing-og-e-fakturering/",
+    "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/9a01ba53d5b39a5318341dc0e088a7a015fe789f/src/static/assets/tool.js"
+   ],
+   "source_fetched": "2026-12-06",
+   "source_sha256": "7ba0e6282ca52d39a089168ad50ea0a7cb061fd2e37c94df0cd69378c4d8c3e1"
+  },
+  "law-8fcadd5b6f2d": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "retention: Etter bokføringsloven § 13 skal regnskapsmateriale som nevnt i første ledd nr. 1 til 4 oppbevares i Norge i fem år etter regnskapsårets slutt, og materiale som nevnt i nr. 5 til 8 i tre år og seks måneder etter regnskapsårets slutt.",
+   "pages": [
+    "data/law/nb-NO.json#retention"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "nr. 1 til 4 skal oppbevares i Norge i fem år etter regnskapsårets slutt. Regnskapsmateriale som nevnt i første ledd nr. 5 til 8 skal oppbevares i Norge i tre år og seks måneder",
+     "note": "Matches § 13 annet ledd: 5 years for nr. 1–4, 3 years 6 months for nr. 5–8, in Norway."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Regnskapsmateriale som nevnt i første ledd nr. 1 til 4 skal oppbevares i Norge i fem år etter regnskapsårets slutt. Regnskapsmateriale som nevnt i første ledd nr. 5 til 8 skal oppbevares i Norge i tre år og seks måneder",
+     "note": "Same § 13 content; five years for items 1–4, three years six months for items 5–8."
+    }
+   ],
+   "source_url": "https://lovdata.no/dokument/NL/lov/2004-11-19-73",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "075d6d7e55b92723f681201a1722061934a767ebc5c6215aa479328f55cd429a"
+  },
+  "prose-01125bcb5ca1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Arbeidssted",
+   "pages": [
+    "data/law/nb-NO.json#ui.service_at"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for job site or workplace."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for work location field."
+    }
+   ]
+  },
+  "prose-0223b7d2343c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tømrerarbeid og innvendig oppussing etter befaring",
+   "pages": [
+    "nb-estimate-generator#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Demo form sample line item description."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line description."
+    }
+   ]
+  },
+  "prose-0c1e5eb76979": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Skjemaet lager PDF-, Word- og Excel-filer lokalt i nettleseren din uten å sende skjemadata over nettverket.",
+   "pages": [
+    "nb-estimate-generator#body[7]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "One document model feeds the live paper, PDF, Word and Excel. No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "The browser form generates PDF, Word, and Excel locally and never sends form data over the network."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Local PDF/Word/Excel generation; no form data sent over the network."
+    }
+   ],
+   "source_url": "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/9a01ba53d5b39a5318341dc0e088a7a015fe789f/src/static/assets/tool.js",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "f9c612745e56bcb8b670da900a777f709fce066e728351a04dbfdd500638e78a"
+  },
+  "prose-0d39e2cbf2c0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Eksenterkoblinger, rosetter og pakningssett i krom",
+   "pages": [
+    "nb-plumbing-estimate#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo materials line item in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item."
+    }
+   ]
+  },
+  "prose-0e82c1ddc24b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "kundenavn",
+   "pages": [
+    "data/law/nb-NO.json#ui.required.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for customer name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for customer name field."
+    }
+   ]
+  },
+  "prose-0ecb5bd41687": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Forhåndsvisning av dokumentet",
+   "pages": [
+    "data/law/nb-NO.json#ui.preview"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "UI label for document preview; states no legal or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a preview field; no rule stated."
+    }
+   ]
+  },
+  "prose-0f27a2c0e879": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tom PDF",
+   "pages": [
+    "data/law/nb-NO.json#ui.buttons.blank"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label for blank PDF download."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label (button)."
+    }
+   ]
+  },
+  "prose-0f6afc40b05f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Lov om bokføring (bokføringsloven) – Lovdata",
+   "pages": [
+    "nb-plumbing-estimate#source.law-nb-NO-3.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title of the Bookkeeping Act; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title; no rule stated."
+    }
+   ]
+  },
+  "prose-0f7f03bf85ae": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Lovdata / Bokføringsloven",
+   "pages": [
+    "nb-plumbing-estimate#source.law-nb-NO-3.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source reference only; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title; no rule stated."
+    }
+   ]
+  },
+  "prose-1169c26f0b6c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Altinn: Faktura (salgsdokumentasjon)",
+   "pages": [
+    "nb-invoice-generator#source.law-nb-NO-2.name",
+    "nb-plumbing-estimate#source.law-nb-NO-2.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title; states no rule."
+    }
+   ]
+  },
+  "prose-11f2a95f90b2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "FAKTURAUTKAST",
+   "pages": [
+    "data/law/nb-NO.json#ui.title_invoice"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-carbon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for invoice draft; states no law or authority requirement."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming an invoice draft."
+    }
+   ]
+  },
+  "prose-12a26518d62f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Fjern denne linjen",
+   "pages": [
+    "data/law/nb-NO.json#ui.remove"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "UI button label instructing to remove a line."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for remove-line button."
+    }
+   ]
+  },
+  "prose-1303c06b0b01": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Type",
+   "pages": [
+    "data/law/nb-NO.json#ui.kind"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label ('Type'), states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-13267702f2e8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Beskriv arbeidet som inngår i dette tilbudet.",
+   "pages": [
+    "nb-estimate-generator#form.sample.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Demo form placeholder instructing user to describe work."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample placeholder instruction."
+    }
+   ]
+  },
+  "prose-14afea2b4b5d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "bedriftsnavn",
+   "pages": [
+    "data/law/nb-NO.json#ui.required.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for company name; states no requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-164055389461": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Demontering og rensing av vannlås samt spyling av avløpsrør på kjøkken",
+   "pages": [
+    "nb-plumbing-estimate#example.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo work line item in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item."
+    }
+   ]
+  },
+  "prose-16a0f3111cd7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Fjordgata 31, 2. etasje bad, 7010 Trondheim",
+   "pages": [
+    "nb-plumbing-estimate#form.sample.siteAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo work address in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample address."
+    }
+   ]
+  },
+  "prose-16b88a09f6a4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "E-faktura mellom virksomheter og lokale nettleserfiler",
+   "pages": [
+    "nb-invoice-generator#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Topic heading naming e-invoicing and local browser files without stating rules."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading only; states no rule."
+    }
+   ]
+  },
+  "prose-176bf686d51c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Gyldighet (dager)",
+   "pages": [
+    "data/law/nb-NO.json#ui.fields.validDays"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label ('Validity (days)'), states no statutory deadline."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-192b69d3e9d9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Adresse",
+   "pages": [
+    "data/law/nb-NO.json#ui.fields.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for address; states no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-194e86f0b7fe": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Sett opp arbeidsoppgaver, materialer og egne priser i et ryddig skriftlig tilbud før du starter på oppdraget.",
+   "pages": [
+    "nb-estimate-generator#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on preparing a written quote before starting work."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to write a clear written quote."
+    }
+   ]
+  },
+  "prose-1bcd1eb43e41": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Lovdata / FOR-2019-04-01-444",
+   "pages": [
+    "nb-plumbing-estimate#source.law-nb-NO-4.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source reference identifier only; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title/reference; no rule stated."
+    }
+   ]
+  },
+  "prose-1ea2a2d15669": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Forfallsdato",
+   "pages": [
+    "data/law/nb-NO.json#ui.due_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for due date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-1eb44a34f79a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Arbeidssted og rom: Oppgi adresse og hvilket rom eller våtrom rørleggerarbeidet gjelder.",
+   "pages": [
+    "nb-plumbing-estimate#must_show[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on entering address and room details."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on filling a field."
+    }
+   ]
+  },
+  "prose-21552d314cc2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tilbudsnr.",
+   "pages": [
+    "data/law/nb-NO.json#ui.est_no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for quote number; states no rule or requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-22a324c6a7f7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Navn",
+   "pages": [
+    "data/law/nb-NO.json#ui.fields.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for name; states no rule or fact."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-231cd17805b7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "InvoiceSnap export code",
+   "pages": [
+    "nb-estimate-generator#source.product-browser-exports-wave3.short",
+    "nb-invoice-generator#source.product-browser-exports-wave3.short",
+    "nb-plumbing-estimate#source.product-browser-exports-wave3.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source name stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only."
+    }
+   ]
+  },
+  "prose-264b08f28422": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Hvorfor punktet hjelper",
+   "pages": [
+    "nb-plumbing-estimate#must_show.why_label"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Column heading explaining why a field is useful."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading explaining why a point helps."
+    }
+   ]
+  },
+  "prose-2789f5dc6b52": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Beløp",
+   "pages": [
+    "data/law/nb-NO.json#ui.amount"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for amount."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-2804778b0740": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Nygårdsgaten 24, 5015 Bergen",
+   "pages": [
+    "nb-invoice-generator#form.sample.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional street address in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample address."
+    }
+   ]
+  },
+  "prose-2a873d65bf18": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "prosjekt",
+   "pages": [
+    "data/law/nb-NO.json#ui.required.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for project."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for project field."
+    }
+   ]
+  },
+  "prose-2ac435a0b31c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Din bedrift",
+   "pages": [
+    "data/law/nb-NO.json#ui.your_biz"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form section label ('Your company'), states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-2c9a0b0d5587": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Et annet fiktivt oppdrag: tett kjøkkenavløp og vannlås",
+   "pages": [
+    "nb-plumbing-estimate#example.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading introducing another fictional job example."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading for a fictional example job."
+    }
+   ]
+  },
+  "prose-2e7a44d76fc5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Norsk Byggebransje: Pris rørlegger – Hva tar en rørlegger i timepris?",
+   "pages": [
+    "nb-plumbing-estimate#source.prices-nb-NO.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title only; states no rule or fact."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title; no rule stated."
+    }
+   ]
+  },
+  "prose-2ec3b38a259c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Kontroller dette tallet: {value}",
+   "pages": [
+    "data/law/nb-NO.json#ui.bad_number"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form UI prompt instructing the user to check a number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label prompting a check of a number."
+    }
+   ]
+  },
+  "prose-312f682a7119": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Hva som hører hjemme i et godt tilbud",
+   "pages": [
+    "nb-estimate-generator#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading introducing quote-writing guidance."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading."
+    }
+   ]
+  },
+  "prose-318f090269c7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Planlagt oppstart",
+   "pages": [
+    "data/law/nb-NO.json#ui.start_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for planned start date; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-32d40e7304ee": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Estimert totalsum",
+   "pages": [
+    "data/law/nb-NO.json#ui.estimate_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for estimated total; states no rule or amount."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-338ab9134701": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Antall",
+   "pages": [
+    "data/law/nb-NO.json#ui.qty"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for quantity."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for quantity field."
+    }
+   ]
+  },
+  "prose-370243fe0e2b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tilbudsmal for rørlegger til å fylle ut",
+   "pages": [
+    "nb-plumbing-estimate#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title describing a fillable plumber quote template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading describing a template."
+    }
+   ]
+  },
+  "prose-37406b52ac5b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "nummer",
+   "pages": [
+    "data/law/nb-NO.json#ui.required.no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for number; states no rule or fact."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-37db69c6e28c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Delsum",
+   "pages": [
+    "data/law/nb-NO.json#ui.net"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form summary label ('Subtotal'), states no rule or amount."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-380eedd895c4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Eksporter gjerne utkastet til Excel eller Word dersom du vil dobbeltsjekke tallene sammen med regnskapsføreren eller flytte postene inn i fakturaprogrammet. Skal du sende pris før jobben starter? Lag tilbud online",
+   "pages": [
+    "nb-invoice-generator#body[8]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions to export the draft and call to action to create quotes."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Export suggestion and link prompt; no rule."
+    }
+   ]
+  },
+  "prose-381bf0e78969": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "TILBUD",
+   "pages": [
+    "data/law/nb-NO.json#ui.title_estimate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Document title label ('QUOTE'), states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a document title."
+    }
+   ]
+  },
+  "prose-398103e0b9ca": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Eksempel Service AS",
+   "pages": [
+    "nb-invoice-generator#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional company name in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional company name."
+    }
+   ]
+  },
+  "prose-3d9162dc806b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Legg til linje",
+   "pages": [
+    "data/law/nb-NO.json#ui.buttons.add"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label to add a line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label (button)."
+    }
+   ]
+  },
+  "prose-3fb1b2b8e126": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Derfor brukes siden som et forberedende utkast",
+   "pages": [
+    "nb-invoice-generator#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading describing the page as a preparatory draft."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading about the page's draft purpose; no law or amount."
+    }
+   ]
+  },
+  "prose-408b8847be5f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ikke inkludert",
+   "pages": [
+    "data/law/nb-NO.json#ui.fields.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for exclusions; states no rule or fact."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-40dd30b0e611": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Leveringsdato",
+   "pages": [
+    "data/law/nb-NO.json#ui.service_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for delivery date; states no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-43a816363d39": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Lag fakturautkast i nettleseren",
+   "pages": [
+    "nb-invoice-generator#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading describing the browser invoice draft tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page heading."
+    }
+   ]
+  },
+  "prose-47663766aab6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Mva-sats i %",
+   "pages": [
+    "data/law/nb-NO.json#ui.fields.rate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for VAT rate percentage; states no tax rule or rate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a VAT rate field; no rate stated."
+    }
+   ]
+  },
+  "prose-48bfa42f3c9f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tilbudet gjelder i 14 dager. Endelig faktura sendes fra fakturaprogram etter utført arbeid.",
+   "pages": [
+    "nb-plumbing-estimate#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo quote validity and invoicing note in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample terms text; demo content."
+    }
+   ]
+  },
+  "prose-49197b76e3c8": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Altinn slår fast at du ikke skal bestemme fakturanummeret selv: en faktura skal utstedes i et fakturaprogram med maskinelt tildelt nummer eller på trykte blanketter med påtrykt nummer.",
+   "pages": [
+    "nb-invoice-generator#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Det er kun to måter å utstede en faktura på: Bruke et fakturaprogram hvor fakturanummer tildeles maskinelt, eller Bruke fakturablanketter med påtrykte fakturanummer fra trykkeri.",
+     "note": "Matches Altinn's prohibition on choosing invoice numbers and the two permitted issuance methods."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Det er kun to måter å utstede en faktura på: Bruke et fakturaprogram hvor fakturanummer tildeles maskinelt, eller Bruke fakturablanketter med påtrykte fakturanummer fra trykkeri.",
+     "note": "Source also says you should not be able to decide the invoice number."
+    }
+   ],
+   "source_url": "https://info.altinn.no/starte-og-drive/regnskap-og-revisjon/regnskap/faktura-salgsdokumentasjon/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "bf0d60cc8c5bd587176f02132bd1683a53296ba9ae31caca02762f5e6af202a7"
+  },
+  "prose-4929226a8ce2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ta vare på hver utsendte versjon med eget tilbudsnummer og dato slik at dere ser hva som ble endret underveis. Oppgi tydelig om beløpene i tilbudet er oppgitt med eller uten merverdiavgift før kunden takker ja.",
+   "pages": [
+    "nb-estimate-generator#body[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions to save dated versions and clearly indicate VAT inclusion."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions to keep versions and state whether VAT is included."
+    }
+   ]
+  },
+  "prose-497cb317da19": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Betalingsmåte",
+   "pages": [
+    "data/law/nb-NO.json#ui.pay_by"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for payment method; states no requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-4b2f3090b3d3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Mva-pliktig",
+   "pages": [
+    "data/law/nb-NO.json#ui.taxed"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label indicating taxable status; states no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for VAT-liable field."
+    }
+   ]
+  },
+  "prose-4d48fba6cf5f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Alt",
+   "pages": [
+    "data/law/nb-NO.json#ui.fields.taxOn_all"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for an option ('All'), states no legal or factual rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-4dbf0ff84dd0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Sett opp et fakturautkast i nettleseren og last ned PDF, Word eller Excel.",
+   "pages": [
+    "nb-invoice-generator#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes the browser tool and instructs the user on downloading an invoice draft."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to set up an invoice draft and download it; states no rule or figure."
+    }
+   ]
+  },
+  "prose-4e3eeebdc4c5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Lag fakturautkast online | InvoiceSnap",
+   "pages": [
+    "nb-invoice-generator#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title describing the online invoice draft tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title."
+    }
+   ]
+  },
+  "prose-4e850a3ed79e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "TILBUD TIL",
+   "pages": [
+    "data/law/nb-NO.json#ui.prepared_for"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form section heading ('QUOTE FOR'), states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a document heading."
+    }
+   ]
+  },
+  "prose-4f98a7481cd4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Åpne kilden ved hver linje for å kontrollere forutsetningene. Ta alltid hensyn til kjøring, bompenger, materiell og adkomst før du fastsetter prisen din.",
+   "pages": [
+    "nb-plumbing-estimate#line_items.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Gives instructions on checking sources and calculating your own price."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions to open the source and consider costs; no rule or amount stated."
+    }
+   ]
+  },
+  "prose-52bd2bbf6c42": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Byggevarer og festemidler etter spesifikasjon",
+   "pages": [
+    "nb-estimate-generator#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Demo form sample material line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line description."
+    }
+   ]
+  },
+  "prose-53f419489291": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Bruksrett",
+   "pages": [
+    "data/law/nb-NO.json#ui.rights"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for usage rights; states no legal rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-542e4a70f6db": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Fakturaadresse",
+   "pages": [
+    "data/law/nb-NO.json#ui.fields.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for billing address; states no requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-54939486479f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Gyldig til",
+   "pages": [
+    "data/law/nb-NO.json#ui.valid_until"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for valid-until date; states no deadline rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for valid-until date field."
+    }
+   ]
+  },
+  "prose-5559e9d41190": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Hva gjør jeg hvis jeg avdekker skjulte skader etter at jobben har startet? Stopp arbeidet på tilleggsdelen, forklar kunden hva du har funnet, og send et nytt skriftlig tilbud for ekstraarbeidet. Fortsett først etter at kunden har godkjent det.",
+   "pages": [
+    "nb-plumbing-estimate#faq[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Gives step-by-step instructions for handling unexpected extra work."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Practical instructions on hidden damage: stop, explain, send new written quote."
+    }
+   ]
+  },
+  "prose-5561a7347e9d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Bygdøy allé 40, 0265 Oslo",
+   "pages": [
+    "nb-estimate-generator#form.sample.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Demo form sample customer address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional address."
+    }
+   ]
+  },
+  "prose-55680b110372": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Beregn på",
+   "pages": [
+    "data/law/nb-NO.json#ui.fields.taxOn"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for calculation basis; states no rule or rate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-5a556ca6365b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Skriv hvert arbeidsmoment på en egen linje med tydelig enhet som time, stykk, meter eller oppdrag. Skill arbeid fra materialer slik at kunden ser hvordan summen bygges opp og hvem som kjøper inn utstyret. Oppgi hvor lenge prisen står ved lag, og legg inn forskudd bare dersom dere har avtalt det.",
+   "pages": [
+    "nb-estimate-generator#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Practical instructions for listing labor, materials, validity, and deposits."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on how to structure quote lines; no legal claim."
+    }
+   ]
+  },
+  "prose-5adb0feeaf10": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Industriveien 9, 7041 Trondheim",
+   "pages": [
+    "nb-plumbing-estimate#form.sample.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo address in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample address."
+    }
+   ]
+  },
+  "prose-5cbd96407ebe": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Forsinkelsesgebyr",
+   "pages": [
+    "data/law/nb-NO.json#ui.late_fee"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for late fee; states no rule or amount."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-60077bfccfd6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Bankoverføring til kontonr. 1234.56.78901",
+   "pages": [
+    "nb-invoice-generator#form.sample.pay"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional bank account payment note in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample payment text."
+    }
+   ]
+  },
+  "prose-60da4433b405": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Storgata 15, 0155 Oslo",
+   "pages": [
+    "nb-estimate-generator#form.sample.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Demo form sample street address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional address."
+    }
+   ]
+  },
+  "prose-60ff9f3dc284": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Skill tydelig mellom oppmøte, arbeidstid og deler slik at kunden vet hva prisen dekker. Hvis rør ligger skjult bak fliser eller vegg, skriv at ekstraarbeid som avdekkes etter åpning prises i eget skriftlig tilleggstilbud.",
+   "pages": [
+    "nb-plumbing-estimate#must_show.intro"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on structuring quote items and wording extra work terms."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on what to write in the quote."
+    }
+   ]
+  },
+  "prose-63069cab7722": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Reservedeler og pakninger levert til servicejobben",
+   "pages": [
+    "nb-invoice-generator#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional spare parts line item in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line description."
+    }
+   ]
+  },
+  "prose-635b6e4e146f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Allerede betalt",
+   "pages": [
+    "data/law/nb-NO.json#ui.paid_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for amount already paid; states no fact."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-64dbb21f7702": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Arbeidsomfang",
+   "pages": [
+    "data/law/nb-NO.json#ui.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for scope of work; states no rule or fact."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-65ee205ef50e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Mangler ennå",
+   "pages": [
+    "data/law/nb-NO.json#ui.missing"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form status label ('Still missing'), describes form completion only."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label showing missing-field status."
+    }
+   ]
+  },
+  "prose-6d18ff7f9426": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Et salgsdokument skal etter bokføringsforskriften inneholde salgsdato, selgers navn og organisasjonsnummer (med bokstavene MVA for virksomheter registrert i Merverdiavgiftsregisteret og ordet Foretaksregisteret for AS, ASA og registrerte NUF), kjøpers navn og adresse eller organisasjonsnummer, klar beskrivelse av varen eller tjenesten, leveringssted og leveringstidspunkt, pris med MVA spesifisert i norske kroner, total pris, vederlag og betalingsfrist.",
+   "pages": [
+    "nb-invoice-generator#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Fakturaen må inneholde: Dato for salget Selgers navn og organisasjonsnummer Bokstavene MVA etter organisasjonsnummeret hvis du er registrert i Merverdiavgiftsregisteret",
+     "note": "All listed invoice fields, MVA suffix, Foretaksregisteret requirement for AS/ASA/registered NUF, and bokføringsforskriften reference match the source."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Bokstavene MVA etter organisasjonsnummeret hvis du er registrert i Merverdiavgiftsregisteret",
+     "note": "All listed items match the source's invoice requirements; Foretaksregisteret for AS, ASA, NUF also matches."
+    }
+   ],
+   "source_url": "https://info.altinn.no/starte-og-drive/regnskap-og-revisjon/regnskap/faktura-salgsdokumentasjon/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "bf0d60cc8c5bd587176f02132bd1683a53296ba9ae31caca02762f5e6af202a7"
+  },
+  "prose-6d64742ce367": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Totalt å betale",
+   "pages": [
+    "data/law/nb-NO.json#ui.gross"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form summary label ('Total to pay'), states no rule or amount."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-701e726ac441": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Skriv et oversiktlig tilbud i nettleseren og last ned PDF, Word eller Excel.",
+   "pages": [
+    "nb-estimate-generator#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes the browser tool and instructs the user on downloading a quote."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to write a quote in the browser and download a file; states no rule or figure."
+    }
+   ]
+  },
+  "prose-72d9c5052c26": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Nytt vannlåssett i plast med pakninger for kjøkkenkum",
+   "pages": [
+    "nb-plumbing-estimate#example.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo parts line item in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item."
+    }
+   ]
+  },
+  "prose-7385a1ab410f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Slik går du gjennom utkastet før fakturering",
+   "pages": [
+    "nb-invoice-generator#body[6]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading introducing instructions for reviewing the draft."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading introducing review steps."
+    }
+   ]
+  },
+  "prose-73d171ea984d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Eksempel: Pakninger, gjengetape og festemateriell",
+   "pages": [
+    "nb-plumbing-estimate#line_items.items[5].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item illustrating a quote entry."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item label."
+    }
+   ]
+  },
+  "prose-755ac01bd8b1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tilbudsdato",
+   "pages": [
+    "data/law/nb-NO.json#ui.est_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for quote date; states no rule or requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a date field."
+    }
+   ]
+  },
+  "prose-7560b641e05a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "en linje",
+   "pages": [
+    "data/law/nb-NO.json#ui.required.items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label referring to a line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a line item."
+    }
+   ]
+  },
+  "prose-7a2c3ad26d4e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Oppdragsgiver",
+   "pages": [
+    "data/law/nb-NO.json#ui.fieldsets.client"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label ('Client'), states no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-7bb3c5cd78eb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Notater",
+   "pages": [
+    "data/law/nb-NO.json#ui.fields.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label ('Notes'), states no rule or requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-7c9d6ab1cd87": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Mva",
+   "pages": [
+    "data/law/nb-NO.json#ui.taxLine"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for VAT; states no tax rate or rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for VAT field."
+    }
+   ]
+  },
+  "prose-7cc25785c2bb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tilbudsmal rørlegger",
+   "pages": [
+    "nb-plumbing-estimate#crumb"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading naming the plumber quote template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title for a quote template."
+    }
+   ]
+  },
+  "prose-7f7656d06a5d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Altinn",
+   "pages": [
+    "nb-invoice-generator#source.law-nb-NO-2.short",
+    "nb-plumbing-estimate#source.law-nb-NO-2.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source name stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source name only."
+    }
+   ]
+  },
+  "prose-8545ad7be844": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Utkastnr.",
+   "pages": [
+    "data/law/nb-NO.json#ui.inv_no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-carbon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for draft number; states no law or authority requirement."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the draft number field."
+    }
+   ]
+  },
+  "prose-865dea912594": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "materialer",
+   "pages": [
+    "data/law/nb-NO.json#ui.parts_short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label ('materials'), states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-86d6fce1e5cd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Bare materialer",
+   "pages": [
+    "data/law/nb-NO.json#ui.fields.taxOn_parts"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for an option ('Materials only'), states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-87525689a54f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "PDF-filen kan ikke vise disse tegnene: {chars}. Bruk Word eller Excel for denne teksten.",
+   "pages": [
+    "data/law/nb-NO.json#ui.pdf_lost"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "UI warning describing the PDF tool limitation and advising Word or Excel."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form message about PDF font limits; instruction, no law or amount."
+    }
+   ]
+  },
+  "prose-8a8c1a9f1460": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Oppmøte og arbeid: Gjør det klart om servicebil, befaring og trykktesting er inkludert eller prises for seg.",
+   "pages": [
+    "nb-plumbing-estimate#must_show[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to clarify whether call-out, inspection, and testing are included."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on clarifying inclusions."
+    }
+   ]
+  },
+  "prose-8e6ece2381a3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Eksempel Rør AS",
+   "pages": [
+    "nb-plumbing-estimate#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo company name in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample company name."
+    }
+   ]
+  },
+  "prose-8f330133fef7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Eksempel: Demontering og bortkjøring av gammelt utstyr",
+   "pages": [
+    "nb-plumbing-estimate#line_items.items[6].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item illustrating a quote entry."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item label."
+    }
+   ]
+  },
+  "prose-8f63fbbbd231": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Vilkår",
+   "pages": [
+    "data/law/nb-NO.json#ui.fieldsets.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label ('Terms'), states no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-9106ec830dbb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Enhet",
+   "pages": [
+    "data/law/nb-NO.json#ui.unit"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for unit."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for unit field."
+    }
+   ]
+  },
+  "prose-937411784560": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Dette bør komme tydelig frem i rørleggertilbudet",
+   "pages": [
+    "nb-plumbing-estimate#must_show.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading introducing recommended items for a quote."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading about what to include in a quote."
+    }
+   ]
+  },
+  "prose-9374564c0799": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Eksempel Bygg AS",
+   "pages": [
+    "nb-estimate-generator#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Demo form sample company name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional name."
+    }
+   ]
+  },
+  "prose-93bf0080ae5c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Forskudd i %",
+   "pages": [
+    "data/law/nb-NO.json#ui.fields.depositPct"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for deposit percentage; states no specific rate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a deposit percentage field; no rate stated."
+    }
+   ]
+  },
+  "prose-93c96727c795": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Alminnelig merverdiavgiftssats i Norge er 25 prosent, med reduserte satser på 15 prosent og 12 prosent på særskilte områder.",
+   "pages": [
+    "nb-estimate-generator#body[6]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Alminnelig sats 25 % Næringsmidler 15 % Vann- og avløpstjenester 15 % Persontransport, kinobilletter, utleie av rom* 12 %",
+     "note": "Matches Skatteetaten's 25% standard rate and 15% and 12% reduced rates for specific areas."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Alminnelig sats 25 % Næringsmidler 15 % Vann- og avløpstjenester 15 % Persontransport, kinobilletter, utleie av rom* 12 %",
+     "note": "Source lists 25% general, 15% and 12% reduced rates."
+    }
+   ],
+   "source_url": "https://www.skatteetaten.no/satser/merverdiavgift/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "aef7217f6dcdd29de67b922e356f58b2e0154b61454880f55e71cbbdad2822cb"
+  },
+  "prose-9436a03217e8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Strandgaten 18, 5013 Bergen",
+   "pages": [
+    "nb-invoice-generator#form.sample.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional street address in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample address."
+    }
+   ]
+  },
+  "prose-94e0c603547a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Gyldighet og tilleggsarbeid: Oppgi gyldighetsfrist og hvordan eventuelle endringer underveis skal godkjennes skriftlig.",
+   "pages": [
+    "nb-plumbing-estimate#must_show[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to state quote validity and written approval process for changes."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on stating validity and change approval."
+    }
+   ]
+  },
+  "prose-95ebf3514d57": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Kunde Eksempel",
+   "pages": [
+    "nb-estimate-generator#form.sample.custName",
+    "nb-invoice-generator#form.sample.custName",
+    "nb-plumbing-estimate#form.sample.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Demo form sample customer name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional name."
+    }
+   ]
+  },
+  "prose-9703fd0513e0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Skatteetaten",
+   "pages": [
+    "nb-estimate-generator#source.law-nb-NO-1.short",
+    "nb-invoice-generator#source.law-nb-NO-5-b2b2027.short",
+    "nb-plumbing-estimate#source.law-nb-NO-1.short",
+    "nb-plumbing-estimate#source.law-nb-NO-5-b2b2027.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source organization name stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source name only."
+    }
+   ]
+  },
+  "prose-98783c7a1204": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "De viktigste feltene er fylt ut.",
+   "pages": [
+    "data/law/nb-NO.json#ui.complete"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form status message noting key fields are filled out."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label describing page state; no rule."
+    }
+   ]
+  },
+  "prose-98c1eb4ee934": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Word",
+   "pages": [
+    "data/law/nb-NO.json#ui.buttons.docx"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form export format label for Word."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label (format name)."
+    }
+   ]
+  },
+  "prose-9c6f8753eacb": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Skjemaet lager PDF-, Word- og Excel-filer i nettleseren og sender ikke skjemadata over nettverket.",
+   "pages": [
+    "nb-invoice-generator#body[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "One document model feeds the live paper, PDF, Word and Excel.\n   No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Client-side JS builds PDF, Word, and Excel from one model with no form data sent over the network."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Source says no form data goes over the network. The file's title and head lines say PDF, Word and Excel are made in the page."
+    }
+   ],
+   "source_url": "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/9a01ba53d5b39a5318341dc0e088a7a015fe789f/src/static/assets/tool.js",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "f9c612745e56bcb8b670da900a777f709fce066e728351a04dbfdd500638e78a"
+  },
+  "prose-9e7e7c2e3490": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Beskrivelse",
+   "pages": [
+    "data/law/nb-NO.json#ui.desc"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for description."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-9ea680bef222": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Betalingsfrist (dager)",
+   "pages": [
+    "data/law/nb-NO.json#ui.fields.dueDays"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for payment term in days; states no specific deadline."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-9f88ee3558eb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Eksempeldata er fylt ut på forhånd. Bytt dem ut med opplysningene for oppdraget ditt.",
+   "pages": [
+    "data/law/nb-NO.json#ui.sample_hint"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form instruction telling the user to replace pre-filled sample data."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to replace pre-filled sample data; no law or rate."
+    }
+   ]
+  },
+  "prose-a182c30291ed": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Demontering av gammelt dusjarmatur og montering av nytt blandebatteri",
+   "pages": [
+    "nb-plumbing-estimate#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo work line item in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item."
+    }
+   ]
+  },
+  "prose-a5e17a508047": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Last ned PDF",
+   "pages": [
+    "data/law/nb-NO.json#ui.buttons.pdf"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label to download PDF."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label (button)."
+    }
+   ]
+  },
+  "prose-a72b733cf113": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Vanlige rørleggerposter i et tilbud",
+   "pages": [
+    "nb-plumbing-estimate#line_items.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading introducing example plumbing quote items; makes no factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading naming a section about common plumbing line items; no rule, amount or rate stated."
+    }
+   ]
+  },
+  "prose-a81805633421": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Materialer og arbeid",
+   "pages": [
+    "data/law/nb-NO.json#ui.fieldsets.lines"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form option label ('Materials and labor'), states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-a940adaa557f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Sammenlign hver post, mengde og sats mot tilbudet kunden godkjente, og før godkjente tilleggsarbeider på egne linjer slik at grunnlaget er lett å kontrollere. Dersom kunden allerede har betalt et forskudd, kan du skrive inn beløpet i feltet Allerede betalt for å se utestående saldo direkte i forhåndsvisningen.",
+   "pages": [
+    "nb-invoice-generator#body[7]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions for checking line items and using the already-paid form field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions and description of a form field; no law or rate."
+    }
+   ]
+  },
+  "prose-ab3175e73c56": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Materialer / kostnader",
+   "pages": [
+    "data/law/nb-NO.json#ui.material"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label ('Materials / costs'), states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-ac84d304700c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Punkter å sjekke før du sender faktura",
+   "pages": [
+    "nb-plumbing-estimate#rules.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructional heading introducing a pre-send invoice checklist; states no rule or fact."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading introducing a checklist before sending an invoice; no law, amount or rate stated."
+    }
+   ]
+  },
+  "prose-aec8a28ef3c7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Spørsmål om rørleggertilbudet",
+   "pages": [
+    "nb-plumbing-estimate#faq_heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page section heading about plumber estimate questions; makes no factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading naming a section of the page; states no rule."
+    }
+   ]
+  },
+  "prose-afcf9e4eb0ca": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Telefon eller e-post",
+   "pages": [
+    "data/law/nb-NO.json#ui.fields.bizContact"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for phone or email; states no requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-b0f5184c7276": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "InvoiceSnap browser export implementation",
+   "pages": [
+    "nb-estimate-generator#source.product-browser-exports-wave3.name",
+    "nb-invoice-generator#source.product-browser-exports-wave3.name",
+    "nb-plumbing-estimate#source.product-browser-exports-wave3.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source name stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only."
+    }
+   ]
+  },
+  "prose-b12f862df5e3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Prosjekt eller ordrenr.",
+   "pages": [
+    "data/law/nb-NO.json#ui.fields.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for project or order number; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-b16f4f4f269c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Merverdiavgift (mva)",
+   "pages": [
+    "data/law/nb-NO.json#ui.fieldsets.tax"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for VAT; states no tax rate or legal rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a VAT field; states no rule or rate."
+    }
+   ]
+  },
+  "prose-b43fa067ac02": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tilbudsmal for rørlegger",
+   "pages": [
+    "nb-plumbing-estimate#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading naming the plumber quote template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading only."
+    }
+   ]
+  },
+  "prose-b59e678c9c40": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Utkast og spesifikasjon til bruk ved endelig fakturering.",
+   "pages": [
+    "nb-invoice-generator#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional draft description in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample note text."
+    }
+   ]
+  },
+  "prose-b6a6483b4a07": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Lag tilbud online",
+   "pages": [
+    "nb-estimate-generator#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading describing the online quote tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page heading."
+    }
+   ]
+  },
+  "prose-b6c1dc4a01ef": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Organisasjonsnummer",
+   "pages": [
+    "data/law/nb-NO.json#ui.fields.bizId"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for organization number; states no legal rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field; states no requirement."
+    }
+   ]
+  },
+  "prose-b88ba7a650d6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Materialer og kostnader",
+   "pages": [
+    "data/law/nb-NO.json#ui.parts_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form section label ('Materials and costs'), states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-b956d7335fe3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Arbeidssted, hvis annet",
+   "pages": [
+    "data/law/nb-NO.json#ui.fields.siteAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for alternate work location; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-ba70ddc5159d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Dato",
+   "pages": [
+    "data/law/nb-NO.json#ui.fields.date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for date; states no rule or deadline."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-bd89224ce9a6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Arbeid",
+   "pages": [
+    "data/law/nb-NO.json#ui.labor"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field or option label ('Labor'), states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-be7b0204468d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Eksempel: Fleksibel tilkoblingsslange for blandebatteri",
+   "pages": [
+    "nb-plumbing-estimate#line_items.items[4].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item illustrating a quote entry."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item label."
+    }
+   ]
+  },
+  "prose-c02283230993": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Utestående beløp",
+   "pages": [
+    "data/law/nb-NO.json#ui.balance_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for balance due."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-c05227b487e9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Totalt",
+   "pages": [
+    "data/law/nb-NO.json#ui.total_small"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for total amount."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for total field."
+    }
+   ]
+  },
+  "prose-c184bd3b87e6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Legg til",
+   "pages": [
+    "data/law/nb-NO.json#ui.buttons.add_item"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label meaning add."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label (button)."
+    }
+   ]
+  },
+  "prose-c4306a4758a0": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Skatteetaten opplyser at bokføringspliktige fra 1. januar 2027 skal utstede elektronisk faktura ved salg til andre bokføringspliktige, og at en PDF ikke tilfredsstiller kravene til strukturert elektronisk faktura der mottakeren kan ta imot e-faktura.",
+   "pages": [
+    "nb-invoice-generator#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Faktura i PDF-formatet har ikke disse egenskapene og kan ikke brukes hvis bokføringspliktig kjøper kan motta elektronisk faktura.",
+     "note": "Confirms 1 Jan 2027 e-invoicing duty between bookkeeping-obligated entities and PDF exclusion when buyer accepts e-invoices."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Fra 1. januar 2027 skal bokføringspliktige utstede elektronisk faktura ved salg av varer og tjenester til andre bokføringspliktige",
+     "note": "PDF lacks the required properties and cannot be used if the buyer can receive e-invoice, matching the statement."
+    }
+   ],
+   "source_url": "https://www.skatteetaten.no/rettskilder/type/uttalelser/uttalelser/forskrifter-til-lovendringer-om-digital-bokforing-og-e-fakturering/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "c8bdcc8644a792c0a4f4390d766280a2fae51ccb7c06af305eabf8178820e114"
+  },
+  "prose-c4db84c9920a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Lagt til",
+   "pages": [
+    "data/law/nb-NO.json#ui.added"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form UI status label meaning added."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-c55d3b7c7327": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Merverdiavgift og daterte versjoner i nettleseren",
+   "pages": [
+    "nb-estimate-generator#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading about VAT clarity and dated browser versions."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading."
+    }
+   ]
+  },
+  "prose-c5f1bade1d91": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Skatteetaten: Forskrifter til lovendringer om digital bokføring og e-fakturering",
+   "pages": [
+    "nb-invoice-generator#source.law-nb-NO-5-b2b2027.name",
+    "nb-plumbing-estimate#source.law-nb-NO-5-b2b2027.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title referencing regulations without stating a rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title; states no rule."
+    }
+   ]
+  },
+  "prose-c68669b54eef": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Når omfanget endrer seg underveis",
+   "pages": [
+    "nb-estimate-generator#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading about handling scope changes."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading."
+    }
+   ]
+  },
+  "prose-c9b65a735e19": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Fjordgata 31, 7010 Trondheim",
+   "pages": [
+    "nb-plumbing-estimate#form.sample.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo address in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample address."
+    }
+   ]
+  },
+  "prose-cd6794165368": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Oppdiktede beløp som bare illustrerer oppstillingen for et mindre serviceoppdrag.",
+   "pages": [
+    "nb-plumbing-estimate#example.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes fictional example amounts on the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Says the amounts are invented and only illustrate the layout."
+    }
+   ]
+  },
+  "prose-ceab0c3a3e08": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Prisen gjelder i oppgitt gyldighetsperiode etter avtale.",
+   "pages": [
+    "nb-estimate-generator#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Demo form sample validity note stating no legal rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample text; states no law or authority requirement."
+    }
+   ]
+  },
+  "prose-d1a4ce2f9c03": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Lag tilbud online | InvoiceSnap",
+   "pages": [
+    "nb-estimate-generator#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title describing the online quote tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title."
+    }
+   ]
+  },
+  "prose-d4db9f7fef57": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Kunde",
+   "pages": [
+    "data/law/nb-NO.json#ui.fieldsets.customer"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label ('Customer'), states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-d662c12d8b22": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Utført serviceoppdrag og kontroll av anlegg",
+   "pages": [
+    "nb-invoice-generator#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional service line item in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line description."
+    }
+   ]
+  },
+  "prose-d83a19d988af": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Flisarbeid, riving av konstruksjon og skjulte rørskader i vegg er ikke inkludert.",
+   "pages": [
+    "nb-plumbing-estimate#form.sample.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo exclusions text in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample exclusions text."
+    }
+   ]
+  },
+  "prose-d96c3bd83108": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Godkjent (navn og signatur): ______________________ Dato: ____________",
+   "pages": [
+    "data/law/nb-NO.json#ui.accept_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for approval signature and date fields."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for signature line."
+    }
+   ]
+  },
+  "prose-db2bc938521f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Forskrift om elektronisk faktura i offentlige anskaffelser – Lovdata",
+   "pages": [
+    "nb-plumbing-estimate#source.law-nb-NO-4.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited regulation title only; states no specific rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title; no rule stated."
+    }
+   ]
+  },
+  "prose-de7e43a22af9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Vil du sette opp et utkast etter utført jobb eller se et fagspesifikt eksempel? Lag fakturautkast i nettleseren · Tilbudsmal for rørlegger",
+   "pages": [
+    "nb-estimate-generator#body[8]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Navigation prompt linking to other pages and templates."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Call to action and link labels."
+    }
+   ]
+  },
+  "prose-e2a781ee263f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Oppgi hva som ikke er inkludert, som riving eller materialer kunden skaffer selv.",
+   "pages": [
+    "nb-estimate-generator#form.sample.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Demo form placeholder instructing user to list exclusions."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample placeholder instruction."
+    }
+   ]
+  },
+  "prose-e4bfeecad59e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tenk gjennom hva du ikke kan kontrollere før du åpner en vegg, et gulv eller en skjult installasjon. Bruk feltet Ikke inkludert til å avklare forutsetninger før start. Dersom kunden ber om ekstra arbeid underveis, lag et nytt skriftlig tilleggstilbud og få godkjenning før du utfører endringen.",
+   "pages": [
+    "nb-estimate-generator#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on using the exclusions field and writing supplementary quotes."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on using the exclusions field and written addenda."
+    }
+   ]
+  },
+  "prose-e5447289fffc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Er prisintervallene i tabellen prisen jeg må ta? Nei. Tallene er publisert av den lenkede kilden. Åpne kilden for å se forutsetningene, og beregn alltid egen pris ut fra tid, deler, kjøring og adkomst.",
+   "pages": [
+    "nb-plumbing-estimate#faq[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes the page table and instructs the reader to calculate own prices."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Says ranges are not binding and tells reader to calculate own price; no rule stated."
+    }
+   ]
+  },
+  "prose-eb53897c54ff": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Enhetspris",
+   "pages": [
+    "data/law/nb-NO.json#ui.price"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for unit price; states no rule or amount."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for unit price field."
+    }
+   ]
+  },
+  "prose-eba149cedef8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Materialer og utstyr: Presiser om du leverer blandebatteri, rørdeler og pakninger, eller om kunden stiller med utstyret.",
+   "pages": [
+    "nb-plumbing-estimate#must_show[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to specify who supplies materials and equipment."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on clarifying materials."
+    }
+   ]
+  },
+  "prose-ec71aede2103": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Sett opp rørleggertilbud med arbeid, materialer og gyldighetstid, sammenlign med lenkede prisintervaller og last ned PDF, Word eller Excel.",
+   "pages": [
+    "nb-plumbing-estimate#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions and description of page features and download formats."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes page features and instructions; no law or amount."
+    }
+   ]
+  },
+  "prose-ed6854b0fb3e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Legg inn mva-satsen som gjelder for oppdraget, og velg om satsen skal beregnes på alt eller bare materialer.",
+   "pages": [
+    "data/law/nb-NO.json#ui.tax_hint"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form instruction for entering a VAT rate and selecting calculation scope."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on entering the VAT rate and choosing basis; states no specific rate or rule."
+    }
+   ]
+  },
+  "prose-ede9b8690ea2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Eksempel: Trykktesting og kontroll av koblinger etter montering",
+   "pages": [
+    "nb-plumbing-estimate#line_items.items[7].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item illustrating a quote entry."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item label."
+    }
+   ]
+  },
+  "prose-f22e7578089e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Forskudd ved oppstart",
+   "pages": [
+    "data/law/nb-NO.json#ui.deposit_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for upfront deposit."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for a field."
+    }
+   ]
+  },
+  "prose-f2f85a76ddce": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Skatteetaten: Satser for merverdiavgift",
+   "pages": [
+    "nb-estimate-generator#source.law-nb-NO-1.name",
+    "nb-plumbing-estimate#source.law-nb-NO-1.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only."
+    }
+   ]
+  },
+  "prose-f61d03c74827": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "norskbyggebransje.no",
+   "pages": [
+    "nb-plumbing-estimate#source.prices-nb-NO.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source domain name only; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source name; no rule stated."
+    }
+   ]
+  },
+  "prose-f6bc4fe9c31d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Utkastdato",
+   "pages": [
+    "data/law/nb-NO.json#ui.inv_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-carbon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for draft date; states no law or authority requirement."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the draft date field."
+    }
+   ]
+  },
+  "prose-f84ca512e733": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tøm skjema",
+   "pages": [
+    "data/law/nb-NO.json#ui.buttons.clear"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label to clear the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label (button)."
+    }
+   ]
+  },
+  "prose-faba1e00af8e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Excel",
+   "pages": [
+    "data/law/nb-NO.json#ui.buttons.xlsx"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form export format label for Excel."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label (format name)."
+    }
+   ]
+  },
+  "prose-fabe25c1a252": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Arbeidskostnad",
+   "pages": [
+    "data/law/nb-NO.json#ui.labor_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label ('Labor cost'), states no rate or rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-fc2c51fab95c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Send et skriftlig pristilbud før du skifter blandebatteri, monterer toalett eller utbedrer lekkasje. Skjemaet viser et fiktivt rørleggeroppdrag, og lenger ned ligger et ekstra regneeksempel.",
+   "pages": [
+    "nb-plumbing-estimate#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to send written quotes and description of the page's fictional examples."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction and description of the form; no rule."
+    }
+   ]
+  },
+  "prose-fcfd085ae4f9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Utskifting av vegghengt blandebatteri på bad samt lekkasjekontroll av tilkoblinger.",
+   "pages": [
+    "nb-plumbing-estimate#form.sample.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo job description in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample job description."
+    }
+   ]
+  },
+  "prose-fe8579b78ef8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Samle linjer, timer, materialer og datoer i norske kroner som et ryddig utkast før du fører endelig salgsdokument i ditt eget fakturaprogram.",
+   "pages": [
+    "nb-invoice-generator#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to collect draft details before using invoicing software."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to collect lines in NOK as a draft; no rule stated."
+    }
+   ]
+  },
+  "range-18418eea80d9": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Rørlegger timepris, dagtid (inkl. mva.): NOK 900-NOK 1500 per time (column: NOK per time eller oppdrag · Norge · mva kun oppgitt for vanlig timepris (inkl. mva.))",
+   "pages": [
+    "nb-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "En typisk rørlegger timepris for arbeid på dagtid ligger mellom 900 og 1.500 kroner per time, inkludert mva.",
+     "note": "Matches daytime hourly rate in Norway (900–1,500 NOK/hour incl. VAT); VAT is only specified for standard hourly rate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "En typisk rørlegger timepris for arbeid på dagtid ligger mellom 900 og 1.500 kroner per time, inkludert mva.",
+     "note": "Daytime hourly rate 900–1500 NOK incl. mva matches."
+    }
+   ],
+   "source_url": "https://norskbyggebransje.no/rorlegger/pris-hva-tar-en-rorlegger-i-timepris",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "35a5deede76446f23e516c480e4fd6aae1744850aba647061d90d33d7fdb0c99"
+  },
+  "range-93d24d3e25f3": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Servicebil / oppmøte: NOK 500-NOK 1200 per oppdrag (column: NOK per time eller oppdrag · Norge · mva kun oppgitt for vanlig timepris (inkl. mva.))",
+   "pages": [
+    "nb-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Servicebil/opmøte 500 – 1 200 kr Ofte fast tillegg per oppdrag.",
+     "note": "Matches service vehicle/call-out fee of 500–1,200 NOK per job in Norway; VAT not specified for this item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Servicebil/opmøte\t500 – 1 200 kr\tOfte fast tillegg per oppdrag.",
+     "note": "Table gives 500–1200 kr, a fixed add-on per job."
+    }
+   ],
+   "source_url": "https://norskbyggebransje.no/rorlegger/pris-hva-tar-en-rorlegger-i-timepris",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "35a5deede76446f23e516c480e4fd6aae1744850aba647061d90d33d7fdb0c99"
+  },
+  "range-bbd21fec7477": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Fastpris småoppdrag (montering av toalett, blandebatteri osv.): NOK 1800-NOK 5000 per oppdrag (column: NOK per time eller oppdrag · Norge · mva kun oppgitt for vanlig timepris (inkl. mva.))",
+   "pages": [
+    "nb-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Fastpris småoppdrag 1 800 – 5 000 kr Typisk montering av toalett, blandebatteri osv.",
+     "note": "Matches fixed price for small jobs (toilet, mixer tap, etc.) at 1,800–5,000 NOK per job; VAT not specified."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Fastpris småoppdrag\t1 800 – 5 000 kr\tTypisk montering av toalett, blandebatteri osv.",
+     "note": "Range and example jobs match."
+    }
+   ],
+   "source_url": "https://norskbyggebransje.no/rorlegger/pris-hva-tar-en-rorlegger-i-timepris",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "35a5deede76446f23e516c480e4fd6aae1744850aba647061d90d33d7fdb0c99"
+  },
+  "range-f1cbac94d7ba": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Rørlegger kveld/helg (utenom normal arbeidstid): NOK 1500-NOK 2500 per time (column: NOK per time eller oppdrag · Norge · mva kun oppgitt for vanlig timepris (inkl. mva.))",
+   "pages": [
+    "nb-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Kveld/helg 1 500 – 2 500 kr/t Gjelder utenom normal arbeidstid.",
+     "note": "Matches evening/weekend hourly rate outside normal hours at 1,500–2,500 NOK per hour; VAT not specified."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Kveld/helg\t1 500 – 2 500 kr/t\tGjelder utenom normal arbeidstid.",
+     "note": "Evening/weekend 1500–2500 kr per hour matches."
+    }
+   ],
+   "source_url": "https://norskbyggebransje.no/rorlegger/pris-hva-tar-en-rorlegger-i-timepris",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "35a5deede76446f23e516c480e4fd6aae1744850aba647061d90d33d7fdb0c99"
+  },
+  "rule-07434510a3c5": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Satser for merverdiavgift i Norge. Alminnelig sats for merverdiavgift er 25 prosent, mens reduserte satser er 15 prosent (næringsmidler samt vann- og avløpstjenester) og 12 prosent (persontransport, kinobilletter og utleie av rom).",
+   "pages": [
+    "nb-plumbing-estimate#rules[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Alminnelig sats 25 % Næringsmidler 15 % Vann- og avløpstjenester 15 % Persontransport, kinobilletter, utleie av rom* 12 %",
+     "note": "Matches Skatteetaten 2026 VAT rates: 25% standard, 15% food/water-wastewater, and 12% transport, cinema, room rental."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Alminnelig sats\t25 %\nNæringsmidler\t15 %\nVann- og avløpstjenester\t15 %\nPersontransport, kinobilletter, utleie av rom*\t12 %",
+     "note": "Rates 25/15/12 match; categories match, incl. footnote on transport, cinema, overnatting."
+    }
+   ],
+   "source_url": "https://www.skatteetaten.no/satser/merverdiavgift/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "aef7217f6dcdd29de67b922e356f58b2e0154b61454880f55e71cbbdad2822cb"
+  },
+  "rule-533339c58849": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Oppbevaring av regnskapsmateriale. Etter bokføringsloven § 13 skal regnskapsmateriale som nevnt i første ledd nr. 1 til 4 oppbevares i Norge i fem år etter regnskapsårets slutt, mens materiale som nevnt i nr. 5 til 8 skal oppbevares i Norge i tre år og seks måneder etter regnskapsårets slutt.",
+   "pages": [
+    "nb-plumbing-estimate#rules[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "nr. 1 til 4 skal oppbevares i Norge i fem år etter regnskapsårets slutt. Regnskapsmateriale som nevnt i første ledd nr. 5 til 8 skal oppbevares i Norge i tre år og seks måneder",
+     "note": "Matches § 13 annet ledd: 5 years for nr. 1–4, 3 years 6 months for nr. 5–8, in Norway."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Regnskapsmateriale som nevnt i første ledd nr. 1 til 4 skal oppbevares i Norge i fem år etter regnskapsårets slutt. Regnskapsmateriale som nevnt i første ledd nr. 5 til 8 skal oppbevares i Norge i tre år og seks måneder",
+     "note": "Both retention periods and item ranges match § 13 annet ledd."
+    }
+   ],
+   "source_url": "https://lovdata.no/dokument/NL/lov/2004-11-19-73",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "075d6d7e55b92723f681201a1722061934a767ebc5c6215aa479328f55cd429a"
+  },
+  "rule-a28baec47219": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Elektronisk faktura ved offentlige anskaffelser. Ved offentlige anskaffelser omfattet av anskaffelsesloven skal oppdragsgiveren i sine kontrakter stille krav om bruk av elektronisk faktura i godkjent standardformat: EHF fakturering versjon 3.0 eller nyere eller PEPPOL BIS Billing v3.0 eller nyere under EØS-terskelverdi, og også andre godkjente standardformater som implementerer den europeiske normen (EN 16931) over EØS-terskelverdi.",
+   "pages": [
+    "nb-plumbing-estimate#rules[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "EHF fakturering versjon 3.0 eller nyere, PEPPOL BIS Billing v3.0 eller nyere og andre godkjente standardformater som implementerer den europeiske normen for elektronisk faktura (EN16931).",
+     "note": "Confirmed by §§ 2, 4, and 5: scope, contractual requirement, and approved formats under/over EØS threshold."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Oppdragsgiveren skal i sine kontrakter stille krav om bruk av elektronisk faktura i godkjent standardformat.",
+     "note": "§5 sets the contract requirement; §4 lists EHF 3.0+/PEPPOL BIS Billing 3.0+ below threshold, plus EN16931 formats above."
+    }
+   ],
+   "source_url": "https://lovdata.no/dokument/SF/forskrift/2019-04-01-444",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "7ba0e6282ca52d39a089168ad50ea0a7cb061fd2e37c94df0cd69378c4d8c3e1"
+  },
+  "rule-c943a88a17a8": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Krav om e-faktura mellom bokføringspliktige fra 2027. Fra 1. januar 2027 skal bokføringspliktige utstede elektronisk faktura ved salg av varer og tjenester til andre bokføringspliktige, og frem til 1. januar 2030 gjelder utstedelsesplikten i praksis når mottakeren kan motta slike fakturaer. Elektronisk faktura må støtte automatisert behandling i regnskapssystemet; faktura i PDF-formatet har ikke disse egenskapene og kan ikke brukes hvis bokføringspliktig kjøper kan motta elektronisk faktura.",
+   "pages": [
+    "nb-plumbing-estimate#rules[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-carbon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Fra 1. januar 2027 skal bokføringspliktige utstede elektronisk faktura ved salg av varer og tjenester til andre bokføringspliktige, jf. bokføringsloven § 10 annet ledd første punktum.",
+     "note": "Confirmed: e-invoice required from 01.01.2027 when buyer can receive until 01.01.2030; automated processing required, PDF disallowed."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Fra 1. januar 2027 skal bokføringspliktige utstede elektronisk faktura ved salg av varer og tjenester til andre bokføringspliktige, jf. bokføringsloven § 10 annet ledd første punktum.",
+     "note": "Confirms B2B e-invoicing from 1 Jan 2027, recipient condition until 2030, automated processing, and PDF exclusion."
+    }
+   ],
+   "source_url": "https://www.skatteetaten.no/rettskilder/type/uttalelser/uttalelser/forskrifter-til-lovendringer-om-digital-bokforing-og-e-fakturering/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "c8bdcc8644a792c0a4f4390d766280a2fae51ccb7c06af305eabf8178820e114"
+  },
+  "rule-f056dab5f2d7": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Krav til fakturanummer og opplysninger. Ifølge Altinn er det kun to måter å utstede en faktura på: et fakturaprogram hvor fakturanummer tildeles maskinelt, eller fakturablanketter med påtrykte fakturanummer fra trykkeri. Fakturaen må blant annet inneholde dato for salget, selgers navn og organisasjonsnummer (med MVA ved mva-registrering og ordet Foretaksregisteret for AS, ASA og registrerte NUF), kjøpers navn og adresse eller organisasjonsnummer, klar beskrivelse av tjenesten, tidspunkt og sted for levering, pris med MVA spesifisert i norske kroner, total pris, vederlag og betalingsfrist.",
+   "pages": [
+    "nb-plumbing-estimate#rules[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Det er kun to måter å utstede en faktura på: Bruke et fakturaprogram hvor fakturanummer tildeles maskinelt, eller Bruke fakturablanketter med påtrykte fakturanummer fra trykkeri.",
+     "note": "Both invoice numbering methods and all listed required invoice fields match Altinn's guidance."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Det er kun to måter å utstede en faktura på: Bruke et fakturaprogram hvor fakturanummer tildeles maskinelt, eller Bruke fakturablanketter med påtrykte fakturanummer fra trykkeri.",
+     "note": "All listed invoice contents match the source list."
+    }
+   ],
+   "source_url": "https://info.altinn.no/starte-og-drive/regnskap-og-revisjon/regnskap/faktura-salgsdokumentasjon/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "bf0d60cc8c5bd587176f02132bd1683a53296ba9ae31caca02762f5e6af202a7"
+  }
+ }
+}

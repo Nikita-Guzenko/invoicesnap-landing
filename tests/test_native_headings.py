@@ -54,9 +54,10 @@ class NativeTradeHeading(unittest.TestCase):
                 self.assertEqual(''.join(parser.text), page['must_show']['heading'])
                 self.assertNotIn('{&#x27;bizName&#x27;', raw)
                 seen.add(tag)
-        # Wave 1 (NIK-864) + Wave 2 (NIK-865, 5 Dec 2026): every native trade page renders a scalar heading.
+        # Wave 1 (NIK-864) + Wave 2 (NIK-865) + Wave 3 (NIK-866, 6 Dec 2026): every native trade page renders a scalar heading.
         self.assertEqual(seen, {'de', 'fr', 'es', 'it', 'nl', 'en-GB', 'en-AU', 'en-CA',
-                                'pt-BR', 'pt-PT', 'es-MX', 'fr-CA', 'ja', 'ko', 'zh-Hans', 'zh-Hant'})
+                                'pt-BR', 'pt-PT', 'es-MX', 'fr-CA', 'ja', 'ko', 'zh-Hans', 'zh-Hant',
+                                'pl', 'tr', 'ar', 'he', 'sv', 'nb', 'da', 'fi', 'cs', 'hu', 'ro'})
 
 
 if __name__ == '__main__':

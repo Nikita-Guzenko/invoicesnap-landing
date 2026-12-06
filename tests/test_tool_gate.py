@@ -635,6 +635,57 @@ def main() -> int:
             pg.set_viewport_size({"width": 390, "height": 844})
             pg.locator(".languages").scroll_into_view_if_needed()
             pg.screenshot(path=str(Path.home()/".cache/nik-864-engine-mobile.png"))
+            # NIK-866: Arabic-Indic parseNum (0.875 / 1.500 / 15%), RTL PDF/DOCX/XLSX markers, embedded subsets, and RTL switcher fit.
+            pg.goto(base + ar_path)
+            pg.wait_for_function("window.__invoice!==undefined")
+            for typed, value in [("٠٫٨٧٥", 0.875), ("0.875", 0.875), ("١٫٢٥٠", 1.25), ("1.500", 1.5), ("١٥٪", 15), ("١٬٢٥٠٫٥٠", 1250.5)]:
+                got = pg.evaluate("v=>window.__invoice.parse(v)", typed)
+                expect(f"ar-SA number parse: {typed!r}", got == value, got)
+            pg.locator(".languages summary").click()
+            for width in (320, 390, 1440):
+                pg.set_viewport_size({"width": width, "height": 844})
+                expect(f"RTL language switcher fits viewport {width}", pg.locator(".languages ul").evaluate("e=>{const r=e.getBoundingClientRect();return r.left>=0 && r.right<=innerWidth}"))
+            import zipfile, zlib
+            for tag, path, exp_font in [("ar", ar_path, "NotoSansArabic"), ("he", he_path, "NotoSansHebrew"), ("pl", pl_path, "NotoSansLatinExt")]:
+                pg.goto(base + path)
+                pg.wait_for_function("window.__invoice!==undefined")
+                with pg.expect_download() as dl_pdf:
+                    pg.click("#dl-pdf")
+                pdf_f = tmp / f"w3-{tag}.pdf"
+                dl_pdf.value.save_as(pdf_f)
+                expect(f"w3 {tag}: PDF under 300 KB", pdf_f.stat().st_size < 300_000, pdf_f.stat().st_size)
+                fonts_out = subprocess.run(["pdffonts", str(pdf_f)], capture_output=True, text=True).stdout
+                expect(f"w3 {tag}: pdffonts embeds {exp_font} CID subset", bool(re.search(rf"[A-Z]{{6}}\+{exp_font}-PDF\s+CID TrueType\s+Identity-H\s+yes yes yes", fonts_out)), fonts_out)
+                if tag in ("ar", "he"):
+                    # Inflate FlateDecode streams (content + ToUnicode CMap) so we inspect real PDF operators and CMap entries.
+                    pdf_bytes = pdf_f.read_bytes()
+                    streams = []
+                    for m in re.finditer(rb"stream\r?\n(.*?)\r?\nendstream", pdf_bytes, re.S):
+                        raw_s = m.group(1)
+                        try:
+                            streams.append(zlib.decompress(raw_s).decode("latin1"))
+                        except zlib.error:
+                            streams.append(raw_s.decode("latin1"))
+                    all_streams = "\n".join(streams)
+                    # Verify RTL PDF mirrors both sides: business header (14 Tf) on right half (x >= 300) and title (20 Tf) on left margin (x = 50.00).
+                    expect(f"w3 {tag}: PDF mirrors RTL business header right and title left",
+                           bool(re.search(r"BT (?:[345]\d\d)\.\d+ \d+\.\d+ Td /U\d+ 14 Tf", all_streams))
+                           and bool(re.search(r"BT 50\.00 \d+\.\d+ Td /U\d+ 20 Tf", all_streams)), "")
+                    if tag == "ar":
+                        # Verify Lam-Alef ligature ToUnicode (U+FEF5..U+FEFC) emitted in inflated ToUnicode CMap stream.
+                        expect("w3 ar: PDF emits Arabic Lam-Alef ligature ToUnicode", bool(re.search(r"<[0-9a-f]{4}>\s*<fef[5-9a-c]>", all_streams, re.I)), "")
+                    with pg.expect_download() as dl_doc:
+                        pg.click("#dl-docx")
+                    doc_f = tmp / f"w3-{tag}.docx"
+                    dl_doc.value.save_as(doc_f)
+                    doc_xml = zipfile.ZipFile(doc_f).read("word/document.xml").decode("utf-8")
+                    expect(f"w3 {tag}: DOCX carries bidiVisual and bCs", "<w:bidiVisual/>" in doc_xml and "<w:bCs/>" in doc_xml, "")
+                    with pg.expect_download() as dl_xls:
+                        pg.click("#dl-xlsx")
+                    xls_f = tmp / f"w3-{tag}.xlsx"
+                    dl_xls.value.save_as(xls_f)
+                    xls_xml = zipfile.ZipFile(xls_f).read("xl/worksheets/sheet1.xml").decode("utf-8")
+                    expect(f"w3 {tag}: XLSX carries rightToLeft=1", 'rightToLeft="1"' in xls_xml, "")
             browser.close()
         server.shutdown()
 

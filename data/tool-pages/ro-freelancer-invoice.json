@@ -1,0 +1,255 @@
+{
+  "id": "ro-freelancer-invoice",
+  "checked": "2026-12-06",
+  "locale": "ro",
+  "law": "ro-RO",
+  "type": "freelancer_invoice",
+  "slug": "invoice-template/freelancer",
+  "title": "Model draft de factură PFA și freelancer | InvoiceSnap",
+  "description": "Pregătește un draft de factură PFA în RON și descarcă PDF, Word sau Excel din browser.",
+  "h1": "Model draft de factură pentru PFA și freelanceri",
+  "crumb": "Draft factură PFA",
+  "link_text": "Draft de factură PFA și freelancer",
+  "lede_html": "Întocmește un rezumat de plată pentru consultanță, marketing, contabilitate sau proiecte independente, cu rubrici pentru proiect, avans și drepturi. Formularul creează fișiere PDF, Word și Excel în browser și nu trimite datele completate în formular prin rețea; depune factura fiscală oficială în ANAF RO e-Factura (SPV).",
+  "demand": [
+    "ro-RO:factură servicii de consultanță",
+    "ro-RO:factură marketing"
+  ],
+  "parent": null,
+  "related": [
+    "ro-invoice-generator",
+    "ro-estimate-generator",
+    "ro-contractor-estimate"
+  ],
+  "form": {
+    "kind": "freelance",
+    "split": false,
+    "sample": {
+      "bizName": "Elena Popescu PFA — Consultanță",
+      "bizAddr": "Str. Aviatorilor 18, Cluj-Napoca",
+      "bizId": "CIF 00000000 (neplătitor de TVA)",
+      "bizContact": "elena@example.com",
+      "pay": "Transfer bancar, IBAN RO00XXXX0000000000000000",
+      "custName": "Atelier Digital Exemplu SRL",
+      "custAddr": "Calea Dorobanților 30, Cluj-Napoca",
+      "no": "DR-PFA-019",
+      "date": "2026-12-06",
+      "project": "Audit financiar și optimizare procese T4",
+      "dueDays": "15",
+      "paid": "500",
+      "rate": "",
+      "rights": "Rapoartele finale și materialele livrate pot fi utilizate de client după achitarea integrală.",
+      "lateFee": "Penalitățile de întârziere se aplică conform contractului de prestări servicii.",
+      "terms": "Rezumat orientativ de lucru pentru confirmarea livrabilelor.",
+      "items": [
+        {
+          "d": "Sesiuni de consultanță fiscală și financiară aplicată",
+          "q": 4,
+          "u": "oră",
+          "r": 300,
+          "k": "L"
+        },
+        {
+          "d": "Analiză cash-flow și structură bugetară trimestrială",
+          "q": 1,
+          "u": "raport",
+          "r": 950,
+          "k": "L"
+        },
+        {
+          "d": "Revizuire proceduri interne de evidență primară",
+          "q": 2,
+          "u": "oră",
+          "r": 250,
+          "k": "L"
+        }
+      ]
+    },
+    "labels": {
+      "bizId": "CUI / CIF (și statut TVA)",
+      "project": "Proiect sau contract",
+      "rights": "Drepturi de utilizare",
+      "custName": "Denumire client",
+      "pay": "Cont IBAN și modalitate de plată",
+      "paid": "Avans deja încasat"
+    }
+  },
+  "must_show": {
+    "heading": "Ce informații verifici în rezumatul de plată PFA",
+    "intro_html": "Aliniază cu clientul datele de identificare, livrabilele și avansul înainte de emiterea documentului final.",
+    "why_label": "Utilitatea rubricii pentru activitatea independentă",
+    "rows": [
+      [
+        "Datele PFA sau firmei",
+        "Notează denumirea completă, sediul și codul CUI/CIF ca departamentul financiar să verifice rapid identitatea."
+      ],
+      [
+        "Livrabilele predate",
+        "Menționează rapoartele, campaniile, orele de consultanță sau luna aferentă abonamentului."
+      ],
+      [
+        "Avansul și soldul rămas",
+        "Evidențiază suma încasată anterior ca diferența de plată să reiasă fără ambiguități."
+      ],
+      [
+        "Scadența și contul IBAN",
+        "Scrie termenul convenit prin contract și contul bancar în RON."
+      ],
+      [
+        "Drepturi și penalități",
+        "Reia pe scurt clauzele deja semnate privind transferul drepturilor și eventualele penalități."
+      ]
+    ]
+  },
+  "example": {
+    "heading": "Al doilea exemplu fictiv: consultanță de marketing digital",
+    "intro_html": "Cifre inventate doar pentru a exemplifica un rezumat lunar de servicii independente.",
+    "items": [
+      {
+        "d": "Audit campanii de promovare online și plan editorial",
+        "q": 1,
+        "u": "proiect",
+        "r": 1400,
+        "k": "L"
+      },
+      {
+        "d": "Configurare rapoarte lunare de conversii și trafic",
+        "q": 3,
+        "u": "oră",
+        "r": 280,
+        "k": "L"
+      },
+      {
+        "d": "Atelier online de aliniere cu echipa de vânzări",
+        "q": 2,
+        "u": "oră",
+        "r": 320,
+        "k": "L"
+      }
+    ],
+    "total_label": "Total rezumat"
+  },
+  "line_items": {
+    "heading": "Servicii de consultanță și contabilitate: repere din sursă",
+    "intro_html": "Folosește butonul <strong>Adaugă</strong> pentru a transfera un articol în formular. Adaptează fiecare tarif la propriile costuri și experiență.",
+    "range_label": "RON (lei) per unitate · România (2026) · TVA neprecizat de sursă",
+    "items": [
+      {
+        "name": "Consultanță contabilă și fiscală",
+        "unit": "oră",
+        "range_unit": "oră",
+        "kind": "L",
+        "low": 200,
+        "high": 400,
+        "sample": 300,
+        "src": "prices-ro-RO-freelancer",
+        "plus": false
+      },
+      {
+        "name": "Completare și depunere Declarația Unică",
+        "unit": "declarație",
+        "range_unit": "declarație",
+        "kind": "L",
+        "low": 250,
+        "high": 500,
+        "sample": 375,
+        "src": "prices-ro-RO-freelancer",
+        "plus": false
+      },
+      {
+        "name": "Servicii contabile pentru PFA cu activitate",
+        "unit": "lună",
+        "range_unit": "lună",
+        "kind": "L",
+        "low": 250,
+        "high": 700,
+        "sample": 475,
+        "src": "prices-ro-RO-freelancer",
+        "plus": false
+      },
+      {
+        "name": "Servicii contabile pentru SRL mic (fără activitate sau volum redus)",
+        "unit": "lună",
+        "range_unit": "lună",
+        "kind": "L",
+        "low": 300,
+        "high": 500,
+        "sample": 400,
+        "src": "prices-ro-RO-freelancer",
+        "plus": false
+      },
+      {
+        "name": "Servicii contabile pentru SRL cu activitate medie (20–50 documente/lună)",
+        "unit": "lună",
+        "range_unit": "lună",
+        "kind": "L",
+        "low": 600,
+        "high": 1200,
+        "sample": 900,
+        "src": "prices-ro-RO-freelancer",
+        "plus": false
+      },
+      {
+        "name": "Exemplu: Onorariu fix pe proiect",
+        "unit": "proiect",
+        "kind": "L"
+      },
+      {
+        "name": "Exemplu: Taxă de livrare în regim de urgență",
+        "unit": "lucrare",
+        "kind": "L"
+      },
+      {
+        "name": "Exemplu: Revizuire suplimentară peste numărul inclus",
+        "unit": "oră",
+        "kind": "L"
+      }
+    ]
+  },
+  "rules": {
+    "heading": "Repere de verificat înainte de facturare",
+    "items": [
+      {
+        "title": "Informații obligatorii pe factură",
+        "html": "Factura trebuie să cuprindă, printre altele, numărul de ordine, data emiterii, denumirea, adresa și codul de înregistrare în scopuri de TVA sau codul de identificare fiscală al prestatorului, precum și cota aplicată și taxa colectată exprimate în lei. Semnarea și ștampilarea facturilor nu sunt elemente obligatorii.",
+        "src": "law-ro-RO-2"
+      },
+      {
+        "title": "Termenul-limită de 5 zile lucrătoare în RO e-Factura (din 2026)",
+        "html": "Începând cu 1 ianuarie 2026, termenul-limită pentru transmiterea facturilor în sistemul național RO e-Factura este de 5 zile lucrătoare de la data emiterii facturii.",
+        "src": "law-ro-RO-5"
+      },
+      {
+        "title": "Obligația B2B și B2C în SPV",
+        "html": "Începând cu 1 iulie 2024 în relația B2B și cu 1 ianuarie 2025 în relația B2C (indiferent dacă furnizorul stabilit în România este sau nu înregistrat în scopuri de TVA), facturile se transmit în sistemul național RO e-Factura, accesibil prin Spațiul Privat Virtual (SPV). Acest formular creează fișiere PDF, Word și Excel în browser și nu trimite datele completate în formular prin rețea; emite factura oficială prin ANAF RO e-Factura (SPV).",
+        "src": "law-ro-RO-4"
+      }
+    ]
+  },
+  "faq_heading": "Întrebări frecvente despre draftul de factură PFA",
+  "faq": [
+    {
+      "q": "Cum afișez un avans încasat înainte de livrarea finală?",
+      "a": "Introdu suma primită în câmpul Avans deja încasat. Formularul scade automat avansul din total și afișează soldul de plată."
+    },
+    {
+      "q": "De ce folosește această pagină termenul draft de factură?",
+      "a": "Formularul creează fișiere PDF, Word și Excel în browser și nu trimite datele completate în formular prin rețea; pentru transmiterea oficială B2B și B2C folosește sistemul ANAF RO e-Factura prin Spațiul Privat Virtual (SPV)."
+    },
+    {
+      "q": "Cum procedez dacă nu aplic TVA?",
+      "a": "Lasă câmpul Cotă TVA gol."
+    }
+  ],
+  "source_ids": [
+    "prices-ro-RO-freelancer",
+    "law-ro-RO-1",
+    "law-ro-RO-2",
+    "law-ro-RO-4",
+    "law-ro-RO-5",
+    "law-ro-RO-6",
+    "product-browser-exports-wave3"
+  ],
+  "translation_group": "freelancer-invoice",
+  "body_html": ""
+}
