@@ -69,7 +69,9 @@ def flat(text: str) -> str:
 def has_money(text: str, value, law: dict) -> bool:
     """The full money text in the country's form, symbol included ("￥8", "8,42 $"). Review round 1 (5 Dec 2026): a bare "8"
     is in every yen PDF ("8.25%", dates), and the US form let a fr-CA PDF print "110.42", so both checks could never fail."""
-    return flat(tool_pages.money(round_to(value, law), law)) in flat(text)
+    # Review round 2 (6 Dec 2026): whole amounts only. A plain substring let the deposit "￥11" match inside the total "￥110".
+    want = re.escape(flat(tool_pages.money(round_to(value, law), law)))
+    return re.search(rf"(?<!\d){want}(?![\d.,])", flat(text)) is not None
 
 
 def has_number(text: str, value, law: dict) -> bool:

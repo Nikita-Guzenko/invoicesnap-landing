@@ -1,5 +1,5 @@
 {
- "_note": "NIK-865, 5 Dec 2026: CJK fixture pages for tests/test_tool_gate.py, built on de-plumbing.page.json. Throwaway text; never live.",
+ "_note": "NIK-865, 5 Dec 2026: CJK fixture pages for tests/test_tool_gate.py, built on de-plumbing.page.json. Throwaway text; never live. ko is an estimate page (KRW, 0 decimals): a deposit of ₩16 sits next to a total of ₩160 (review round 2, 6 Dec 2026).",
  "pages": {
   "ja": {
    "law": "ja-JP",
@@ -65,8 +65,8 @@
   "ko": {
    "law": "ko-KR",
    "slug": "cheonggu/seolbi",
-   "title": "설비 공사 청구서 테스트",
-   "h1": "설비 공사 청구서",
+   "title": "설비 공사 견적서 테스트",
+   "h1": "설비 공사 견적서",
    "crumb": "설비 공사",
    "pool": "검증용예시문장",
    "sample": {
@@ -77,7 +77,7 @@
     "pay": "예시은행 123-456-789012",
     "custName": "김민준 고객님",
     "custAddr": "서울특별시 마포구 견본길 7",
-    "no": "청구-2026-0147",
+    "no": "견적-2026-0147",
     "items": [
      {
       "d": "보일러 교체 작업",
@@ -100,7 +100,12 @@
       "r": 30000,
       "k": "M"
      }
-    ]
+    ],
+    "scope": "보일러 교체와 배관 연결, 시운전 포함",
+    "exclusions": "벽체 마감 공사는 제외",
+    "validDays": "30",
+    "start": "2026-12-20",
+    "depositPct": "10"
    },
    "example": [
     {
@@ -121,7 +126,8 @@
    "typed": {
     "custName": "한빛인테리어",
     "line": "주방 수전 교체"
-   }
+   },
+   "kind": "estimate"
   },
   "zh-Hans": {
    "law": "zh-CN",

@@ -194,6 +194,9 @@ def cjk_page(german: dict, tag: str, spec: dict) -> dict:
     sample = {**out["form"]["sample"], **spec["sample"], "mode": "", "rate": spec.get("rate", "10"), "taxOn": "all", "paid": ""}
     sample.pop("kind", None)
     out["form"] = {**out["form"], "sample": sample}
+    if spec.get("kind") == "estimate":
+        out["type"] = "trade_estimate"
+        out["form"]["kind"] = "estimate"
     return out
 
 
@@ -309,7 +312,7 @@ def cjk_proof(base: str, data: Path, paths: dict[str, str]) -> None:
             expect(f"3b {tag}: no font is fetched before an edit or a download", fonts == [], fonts)
             sample = download(pg, tmp / f"sample-{tag}.pdf")
             text, info = gate_browser.pdf_text(sample), pdf_fonts(sample)
-            native = [spec["sample"]["custName"], spec["sample"]["bizName"]] + [i["d"] for i in spec["sample"]["items"]] + [law["ui"]["title_invoice"], law["ui"]["gross"]]
+            native = [spec["sample"]["custName"], spec["sample"]["bizName"]] + [i["d"] for i in spec["sample"]["items"]] + ([law["ui"]["title_estimate"]] if spec.get("kind") == "estimate" else [law["ui"]["title_invoice"], law["ui"]["gross"]])
             expect(f"3b {tag}: pdftotext finds the native customer, lines and labels", all(n in text for n in native), [n for n in native if n not in text])
             lost = sorted({c for n in native for c in n if not c.isspace() and c not in text})
             expect(f"3b {tag}: zero lost glyphs", not lost and "?" not in text, lost)
@@ -519,6 +522,7 @@ def main() -> int:
             ("the embedded font has no ToUnicode map", "gate 3: PDF lost letters", lambda s: s.replace(" /ToUnicode '+(k+4)+' 0 R", ""), ja),
             ("yen prints cents", "server paper differs", lambda s: s.replace("var DEC=L.fmt.decimals!=null?+L.fmt.decimals:2", "var DEC=2"), ja),
             ("the yen tax line prints a wrong amount", "fixed case: PDF lacks tax", lambda s: s.replace("+')':''),fm(t.tax)]", "+')':''),fm(t.tax+1)]"), ja),
+            ("a won estimate prints a wrong deposit", "fixed case: PDF lacks deposit", lambda s: s.replace("U.deposit_line+' '+pct(s.depositPct)+'%',fm(t.deposit)]", "U.deposit_line+' '+pct(s.depositPct)+'%',fm(t.deposit+1)]"), cjk_paths["ko"]),
             ("a fr-CA PDF prints US decimal points", "fixed case: PDF lacks", lambda s: s.replace("T(x[1],R-4,y,x[2]?11:9.5,x[2],1)", "T(String(x[1]).replace(/,/g,'.'),R-4,y,x[2]?11:9.5,x[2],1)"), frca_path),
             ("a Latin-1 page fetches a font", "a Latin-1 page loaded a PDF font", lambda s: s.replace("function makePdf(d){", "function makePdf(d){load(FONTS[0]).catch(function(){});"), SOME_PATH),
         ]:
