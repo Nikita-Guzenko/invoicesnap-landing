@@ -45,6 +45,11 @@ fieldset.last{margin-bottom:0}
 /* min-width:0: a date input has a wide intrinsic size and pushed the second column past the card on phones (seen 9 Nov 2026). */
 .grid2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2>*,label input,label textarea{min-width:0;max-width:100%;box-sizing:border-box}
 #clear{white-space:nowrap;flex:none}
+/* NIK-866, 2026-12-06: RTL typography and brand isolation (negative letter-spacing breaks Arabic cursive joining in Chromium). */
+[dir=rtl] h1,[dir=rtl] section>h2,[dir=rtl] .answer h2,[dir=rtl] .p-title,[dir=rtl] form legend{letter-spacing:0}
+[dir=rtl] .brand{letter-spacing:0;direction:ltr;unicode-bidi:isolate}
+[dir=rtl] ul,[dir=rtl] ol{padding-inline-start:22px;padding-inline-end:0}
+[dir=rtl] .crumbs ol,[dir=rtl] .links{padding-inline-start:0}
 
 /* NIK-864, 2026-12-05: 21st.dev samsiavoshian2009/language-selector-dropdown #7450; native disclosure, existing InvoiceSnap tokens. */
 .languages{position:relative;inline-size:min(260px,100%);max-inline-size:100%;margin-block-start:10px;font:500 14px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Arial,sans-serif;color:var(--ink,#0b1220)}
