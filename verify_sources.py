@@ -30,28 +30,24 @@ def _indian_group(digits: str) -> str:
 def spellings(n: float) -> list[str]:
     """Locale-aware spellings: US comma, European dot/space/NBSP/NNBSP thousands, Indian lakhs/crores, and comma decimals."""
     out: set[str] = set()
-    whole_i = int(n)
-    whole_s = str(whole_i)
-    comma = f"{whole_i:,}"
-    groups = [("plain", whole_s), ("comma", comma), ("dot", comma.replace(",", ".")),
-              ("space", comma.replace(",", " ")), ("nbsp", comma.replace(",", "\u00a0")),
-              ("nnbsp", comma.replace(",", "\u202f")), ("indian", _indian_group(whole_s))]
-    if n == whole_i:
-        fracs = ["", "00"]
+    if n == int(n):
+        cands = [(str(int(n)), ""), (str(int(n)), "00")]
     else:
-        g = f"{n:g}".partition(".")[2]
-        f1 = f"{n:.1f}".partition(".")[2]
-        f2 = f"{n:.2f}".partition(".")[2]
-        fracs = list(dict.fromkeys([f2, g, f1]))
-    for kind, g in groups:
-        for frac in fracs:
+        exact = f"{n:.10f}".rstrip("0").rstrip(".")
+        cands = list(dict.fromkeys(s.partition(".")[::2] for s in (f"{n:.2f}", exact, f"{n:.1f}")))
+    for whole_s, frac in cands:
+        comma = f"{int(whole_s):,}"
+        groups = [("plain", whole_s), ("comma", comma), ("dot", comma.replace(",", ".")),
+                  ("space", comma.replace(",", " ")), ("nbsp", comma.replace(",", "\u00a0")),
+                  ("nnbsp", comma.replace(",", "\u202f")), ("indian", _indian_group(whole_s))]
+        for kind, g in groups:
             if not frac:
                 out.add(g)
-                continue
-            if kind != "dot":
-                out.add(f"{g}.{frac}")
-            if kind != "comma" and kind != "indian":
-                out.add(f"{g},{frac}")
+            else:
+                if kind != "dot":
+                    out.add(f"{g}.{frac}")
+                if kind not in ("comma", "indian"):
+                    out.add(f"{g},{frac}")
     if n < 1:  # EFA prints 25 cents as 25.0¢, and the pages quote 0.25.
         out |= {f"{n * 100:.1f}¢", f"{n * 100:g}¢"}
     return sorted(out)
@@ -72,13 +68,15 @@ def _num_regex(s: str) -> str:
 
 
 def spans(n: float, text: str) -> list[tuple[int, int]]:
+    out: list[tuple[int, int]] = []
     norm = text.translate(ARAB_NORM)
     if n in WORDS and WORDS[n] in " ".join(norm.lower().split()):
         pat = r"\s+".join(re.escape(p) for p in WORDS[n].split())
-        return [m.span() for m in re.finditer(pat, norm, re.I)]
+        out.extend(m.span() for m in re.finditer(pat, norm, re.I))
     # Keep NBSP/NNBSP distinct from ASCII space so "Price 1\u00a0500 ₽" never matches bare 500 while still normalizing Arabic digits.
     arab_only = text.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩٫٬\u2009", "0123456789., "))
-    return [m.span() for s in spellings(n) for m in re.finditer(_num_regex(s), arab_only)]
+    out.extend(m.span() for s in spellings(n) for m in re.finditer(_num_regex(s), arab_only))
+    return out
 
 
 def on_page(n: float, text: str) -> bool:

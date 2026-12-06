@@ -192,6 +192,12 @@ class LocaleReviewBoundary(unittest.TestCase):
         self.assertFalse(rc.quote_ok('1 500 000 ₽', rc.norm_q('Цена 1 500 000 ₽'), 'Work: RUB 500000-RUB 1500000', 'range'))
         self.assertFalse(rc.quote_ok('1 500 ₽', rc.norm_q('Цена 1 500 ₽'), 'Work: RUB 500-RUB 1500', 'range'))
         self.assertTrue(rc.quote_ok('500 – 1 500 ₽', rc.norm_q('Цена 500 – 1 500 ₽'), 'Work: RUB 500-RUB 1500', 'range'))
+        # Round 2 regressions (NIK-867): WORDS must not hide later numeric spans; large/rounded floats must not emit corrupt spellings.
+        self.assertTrue(vs.near(30, 60, 'Valid for thirty days. ' + 'x ' * 300 + 'Costs $30 to $60.'))
+        self.assertFalse(vs.on_page(1000000.5, 'Total 1000000 USD'))
+        self.assertTrue(vs.on_page(1000000.5, 'Total 1,000,000.50 USD'))
+        self.assertFalse(vs.on_page(12.96, 'Total 12.0 USD'))
+        self.assertTrue(vs.on_page(12.96, 'Total 13.0 USD'))
 
 
 if __name__ == '__main__':

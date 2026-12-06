@@ -815,6 +815,21 @@ def main() -> int:
                     if tag == "ar":
                         # Verify Lam-Alef ligature ToUnicode (U+FEF5..U+FEFC) emitted in inflated ToUnicode CMap stream.
                         expect("w3 ar: PDF emits Arabic Lam-Alef ligature ToUnicode", bool(re.search(r"<[0-9a-f]{4}>\s*<fef[5-9a-c]>", all_streams, re.I)), "")
+                        # Round 2 regression (NIK-867): mixed RTL Arabic + Devanagari keeps Arabic Lam-Alef shaping and RTL order.
+                        pg.fill('[data-f="custName"]', 'شركة السلام للسباكة नमस्ते')
+                        with pg.expect_download() as dl_mix:
+                            pg.click("#dl-pdf")
+                        mix_f = tmp / "w3-ar-deva.pdf"
+                        dl_mix.value.save_as(mix_f)
+                        mix_txt = gate_browser.pdf_text(mix_f)
+                        mix_streams = "\n".join(
+                            (zlib.decompress(m.group(1)).decode("latin1") if m.group(1).startswith(b"\x78") else m.group(1).decode("latin1"))
+                            for m in re.finditer(rb"stream\r?\n(.*?)\r?\nendstream", mix_f.read_bytes(), re.S)
+                        )
+                        expect("w3+w4 mixed ar+Deva: keeps Arabic Lam-Alef + Devanagari text",
+                               "السلام" in mix_txt and all(ch in mix_txt for ch in "नमस्ते")
+                               and "feff0928092e0938094d09240947" in mix_streams.lower()
+                               and bool(re.search(r"<[0-9a-f]{4}>\s*<fef[5-9a-c]>", mix_streams, re.I)), mix_txt[:300])
                     with pg.expect_download() as dl_doc:
                         pg.click("#dl-docx")
                     doc_f = tmp / f"w3-{tag}.docx"
