@@ -1,0 +1,6061 @@
+{
+ "locale": "hi-IN",
+ "method": "Automated. Each checker model read the fetched source text on its own and did not see the other verdicts. No person reviewed these facts.",
+ "updated": "2026-12-06",
+ "checkers": [
+  "AGY/gemini-4-neon-high",
+  "Claude/claude-sonnet-5-5"
+ ],
+ "statements": {
+  "law-0114b61ccc61": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "required_fields: CGST नियम, 2017 के नियम 46 के अंतर्गत टैक्स इनवॉइस के लिए कोई निश्चित प्रारूप निर्धारित नहीं है, लेकिन इनवॉइस नियमों के अनुसार आपूर्तिकर्ता का नाम, पता और GSTIN, वित्तीय वर्ष के लिए क्रमिक सीरियल नंबर, जारी करने की तिथि और लागू होने पर प्राप्तकर्ता का विवरण, वस्तुओं या सेवाओं का विवरण, कर योग्य मूल्य, कर की दर और कर की राशि जैसे लागू विवरण होना अनिवार्य है।",
+   "pages": [
+    "data/law/hi-IN.json#required_fields"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "There is no format prescribed for an invoice, however, Invoice\nrules makes it mandatory for an invoice to have following\nfields (only applicable field are to be filled):",
+     "note": "Source confirms Rule 46 of CGST Rules, 2017, no prescribed format, and all listed mandatory applicable invoice fields."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "There is no format prescribed for an invoice, however, Invoice rules makes it mandatory for an invoice to have following fields (only applicable field are to be filled):",
+     "note": "Rule 46 fields listed match; no prescribed format."
+    }
+   ],
+   "source_url": "https://gstcouncil.gov.in/sites/default/files/e-version-gst-flyers/Tax_Invoice_and_other_new.pdf",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "116f05bbfc28b67d54d96d6784e3a588d214eac0b4e80e7970b3c988e3245625"
+  },
+  "law-1ab14e5064a7": {
+   "type": "advice",
+   "kind": "law",
+   "claim": "estimate_word_html: कोटेशन (Quotation): काम शुरू करने से पहले कार्य का विवरण, दरें, संभावित अवधि और कोटेशन की वैधता स्पष्ट लिखें और ग्राहक की सहमति लें।",
+   "pages": [
+    "data/law/hi-IN.json#estimate_word_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to list quotation details clearly and obtain customer approval."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on writing a quotation and getting consent; no legal claim."
+    }
+   ]
+  },
+  "law-64bfd8324262": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "e_invoice: भारत में अधिसूचित करदाताओं (1 अगस्त 2023 से 5 करोड़ रुपये या उससे अधिक कुल वार्षिक टर्नओवर) के लिए GST e-Invoicing में B2B आपूर्ति के GST इनवॉइस अधिकृत Invoice Registration Portal (IRP) पर Form GST INV-1 में रिपोर्ट करके Invoice Reference Number (IRN) और QR कोड प्राप्त करना होता है; B2B लेनदेन के लिए GST इनवॉइस वैध IRN के साथ ही मान्य होता है। इस फ़ॉर्म में दर्ज किया गया कोई भी डेटा नेटवर्क पर नहीं भेजा जाता।",
+   "pages": [
+    "data/law/hi-IN.json#e_invoice"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Currently, the notified aggregate turnover\nis 5 crore and above is applicable from 1st August 2023.",
+     "note": "Confirmed: 5 crore threshold (1 Aug 2023), Form GST INV-1, IRP/IRN/QR B2B validity, and local-only form data."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "is 5 crore and above is applicable from 1st August 2023.",
+     "note": "The GST text covers turnover, IRP, INV-1, IRN, QR and B2B validity. tool.js states that no form data goes on the network."
+    }
+   ],
+   "source_url": "https://tutorial.gst.gov.in/downloads/news/e_invoice_overview.pdf",
+   "also_sources": [
+    "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/038183491b24aeffa19eb5b48fd891b5c0828610/src/static/assets/tool.js"
+   ],
+   "source_fetched": "2026-12-06",
+   "source_sha256": "3d961a9ebedd84a4887a2be31fcc3e70d9e40874d688a189b95143b5e9a17326"
+  },
+  "law-9edf167be4c0": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "tax_name: GST",
+   "pages": [
+    "data/law/hi-IN.json#tax_name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "relevant sections of the GST Act and Rules",
+     "note": "The source refers to the tax as GST, citing the GST Act and GST invoices."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "‘e-Invoicing’ means reporting details of specified GST\ndocuments to a Government-notified portal",
+     "note": "Source uses GST as the name of the tax throughout (GST invoices, GSTR-1)."
+    }
+   ],
+   "source_url": "https://tutorial.gst.gov.in/downloads/news/e_invoice_overview.pdf",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "3d961a9ebedd84a4887a2be31fcc3e70d9e40874d688a189b95143b5e9a17326"
+  },
+  "law-c5f9cd870530": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "retention: पंजीकृत व्यक्ति को अपने लेखा-बही और अन्य रिकॉर्ड संबंधित वित्तीय वर्ष के वार्षिक रिटर्न (Annual Return) दाखिल करने की नियत तिथि से 72 महीने (6 वर्ष) की अवधि तक सुरक्षित रखने होते हैं।",
+   "pages": [
+    "data/law/hi-IN.json#retention"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Books of accounts and others records have to be retained and preserved for a period of 72 months (6 years) from the due date of furnishing of Annual Return for the year",
+     "note": "Matches source: registered persons must preserve books and records for 72 months (6 years) from Annual Return due date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Books of accounts and others records have to be retained and preserved for a period of 72 months (6 years) from the due date of furnishing of Annual Return for the year relating",
+     "note": "Matches: 72 months (6 years) from annual return due date."
+    }
+   ],
+   "source_url": "https://tutorial.gst.gov.in/downloads/news/welcome_kit_for_new_taxpyers.pdf",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "1ae2624ab9b762c51aaff7c952ddc5c9396859ef6800ca28cf966b68daf132a1"
+  },
+  "law-fb0dca221497": {
+   "type": "advice",
+   "kind": "law",
+   "claim": "tax_rate: यदि आपकी आपूर्ति पर GST लागू होता है, तो अपनी सेवा या सामग्री पर लागू होने वाली दर प्रतिशत में भरें।",
+   "pages": [
+    "data/law/hi-IN.json#tax_rate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Conditional form instruction to enter applicable GST rate percentage."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to enter the applicable GST rate; no rate or rule stated."
+    }
+   ]
+  },
+  "prose-007a37424f38": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "14 विकास नगर, लखनऊ, उत्तर प्रदेश 226022",
+   "pages": [
+    "hi-estimate-generator#form.sample.bizAddr",
+    "hi-invoice-generator#form.sample.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional address."
+    }
+   ]
+  },
+  "prose-0273e414bcc5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "मकान 42, मानसरोवर, जयपुर, राजस्थान 302020",
+   "pages": [
+    "hi-plumbing-estimate#form.sample.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo client address in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample; fictional address."
+    }
+   ]
+  },
+  "prose-0332be6ddfc3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "पता",
+   "pages": [
+    "data/law/hi-IN.json#ui.fields.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming an address field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-049befc56894": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "व्यवसाय या आपका नाम",
+   "pages": [
+    "data/law/hi-IN.json#ui.fields.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a business or personal name field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-04c50ceb4c4a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "यह पंक्ति हटाएं",
+   "pages": [
+    "data/law/hi-IN.json#ui.remove"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "UI button label to remove a row."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Button label."
+    }
+   ]
+  },
+  "prose-052373b4b14a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "अधिकार और फ़ाइल स्वामित्व",
+   "pages": [
+    "hi-freelancer-invoice#form.labels.rights"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for rights and file ownership."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-05b81b1a1a9d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "उदाहरण सेवा केंद्र",
+   "pages": [
+    "hi-estimate-generator#form.sample.bizName",
+    "hi-invoice-generator#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample business name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional name."
+    }
+   ]
+  },
+  "prose-065d7e6b66e2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "नल बदलना, लीकेज रोकना, जाम पाइप साफ़ करना या बिजली, पेंटिंग और बढ़ई का काम शुरू करने से पहले स्पष्ट कोटेशन दें। यदि आप अंग्रेज़ी में \"plumber invoice format\" या \"quotation format\" के लिए दस्तावेज़ तैयार कर रहे हैं, तो भी आप इसी फ़ॉर्म में हिंदी या अंग्रेज़ी में विवरण भर सकते हैं।",
+   "pages": [
+    "hi-plumbing-estimate#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to give a quote and description of form language support."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction and form description."
+    }
+   ]
+  },
+  "prose-081e78e40523": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "उप-योग",
+   "pages": [
+    "data/law/hi-IN.json#ui.net"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for subtotal field; states no rule or fact."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for subtotal."
+    }
+   ]
+  },
+  "prose-0825767fd4d4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "अधिकार और स्वामित्व",
+   "pages": [
+    "data/law/hi-IN.json#ui.fields.rights"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a rights and ownership field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-0a2fff4ac844": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ऑनलाइन इनवॉइस और बिल बनाएं | InvoiceSnap",
+   "pages": [
+    "hi-invoice-generator#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Website page title describing the online invoice tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title."
+    }
+   ]
+  },
+  "prose-0a3fac9db8c7": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "इस फ़ॉर्म में दर्ज किया गया कोई भी डेटा नेटवर्क पर नहीं भेजा जाता; PDF, Word और Excel फ़ाइलें सीधे आपके ब्राउज़र में बनती हैं।",
+   "pages": [
+    "hi-estimate-generator#body[6]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "One document model feeds the live paper, PDF, Word and Excel. No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Form builds PDF, Word, and Excel client-side in the browser and sends no form data over the network."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Source says no form data goes on the network and files are built in-browser (hand-written PDF, zip for Word/Excel)."
+    }
+   ],
+   "source_url": "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/038183491b24aeffa19eb5b48fd891b5c0828610/src/static/assets/tool.js",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "5f9a8828f252f92369aea6099dded5b728bdc0272e81badc92a3da5f9fd2afda"
+  },
+  "prose-0a4b845953b9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "उदाहरण: एंगल वाल्व और फ़्लेक्सिबल कनेक्शन पाइप",
+   "pages": [
+    "hi-plumbing-estimate#line_items.items[4].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Illustrative example of plumbing parts to list on the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item text, no rule or amount."
+    }
+   ]
+  },
+  "prose-0a79f2c5bdc3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "बाथरूम के वॉल मिक्सर और लीकेज पाइप की मरम्मत",
+   "pages": [
+    "hi-plumbing-estimate#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo repair line item in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample; demo line item."
+    }
+   ]
+  },
+  "prose-0a85e7b002a1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "इनवॉइस",
+   "pages": [
+    "data/law/hi-IN.json#ui.title_invoice"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming invoice document type; states no rule or fact."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming invoice type."
+    }
+   ]
+  },
+  "prose-0ad9b66cbb01": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "स्वतंत्र काम के लिए क्यों महत्वपूर्ण है",
+   "pages": [
+    "hi-freelancer-invoice#must_show.why_label"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading introducing why a field or invoice matters for freelancers."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading about why a field is useful; no rule stated."
+    }
+   ]
+  },
+  "prose-100e5f46ade8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "₹8,000 का अग्रिम भुगतान प्राप्त हो चुका है। शेष राशि नियत तिथि तक भेजें।",
+   "pages": [
+    "hi-freelancer-invoice#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional advance payment amount and note in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample with invented amount."
+    }
+   ]
+  },
+  "prose-102d47c54981": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "पांच पेज की बिज़नेस वेबसाइट का फ़्रंट-एंड विकास",
+   "pages": [
+    "hi-freelancer-invoice#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional website development line item in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented demo text."
+    }
+   ]
+  },
+  "prose-10ece1a5d412": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "काम शुरू होने पर 30% अग्रिम और पूरा होने पर शेष भुगतान UPI या बैंक ट्रांसफर से।",
+   "pages": [
+    "hi-estimate-generator#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample payment terms without legal claims."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample payment terms; fiction."
+    }
+   ]
+  },
+  "prose-112d8b73ae25": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "सामग्री और मज़दूरी",
+   "pages": [
+    "data/law/hi-IN.json#ui.fieldsets.lines"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for materials and labor section; states no rule or fact."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for materials and labour section."
+    }
+   ]
+  },
+  "prose-122619b26ecb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "काम पूरा होने के बाद बिल कैसे तैयार करें",
+   "pages": [
+    "hi-invoice-generator#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading describing how to prepare a bill."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading about how to prepare a bill."
+    }
+   ]
+  },
+  "prose-142b52bd1a96": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "मात्रा",
+   "pages": [
+    "data/law/hi-IN.json#ui.qty"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for quantity."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label."
+    }
+   ]
+  },
+  "prose-1b922d665b24": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "उदाहरण: अतिरिक्त संशोधन दौर",
+   "pages": [
+    "hi-freelancer-invoice#line_items.items[6].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading labeling an example additional revision round."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example heading; no fact stated."
+    }
+   ]
+  },
+  "prose-1dda63937d03": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "विवाद से बचने के लिए क्यों ज़रूरी है",
+   "pages": [
+    "hi-plumbing-estimate#must_show.why_label"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading framing why quotation fields help avoid disputes."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading about why clarity helps; no rule or amount."
+    }
+   ]
+  },
+  "prose-206d94c8cd8c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "कोटेशन और GST e-Invoice में अंतर",
+   "pages": [
+    "hi-estimate-generator#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading naming the comparison topic."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading only; states no rule."
+    }
+   ]
+  },
+  "prose-21a9d235fa98": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "आप इस फ़ॉर्म में जो लिखते हैं वह आपके ब्राउज़र में ही रहता है और किसी सर्वर पर नहीं भेजा जाता।",
+   "pages": [
+    "hi-invoice-generator#body[6]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Typed form values stay local in the browser; no form data is sent over the network."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Typed values never appear in requests, so they stay in the browser and are not sent to a server."
+    }
+   ],
+   "source_url": "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/038183491b24aeffa19eb5b48fd891b5c0828610/src/static/assets/tool.js",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "5f9a8828f252f92369aea6099dded5b728bdc0272e81badc92a3da5f9fd2afda"
+  },
+  "prose-21c13263f77e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "कम से कम एक पंक्ति",
+   "pages": [
+    "data/law/hi-IN.json#ui.required.items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form validation message requiring at least one row."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form validation label, not a legal rule."
+    }
+   ]
+  },
+  "prose-22d6c3a2dffd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "प्लंबर और घरेलू मरम्मत कोटेशन टेम्पलेट (भारत)",
+   "pages": [
+    "hi-plumbing-estimate#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title describing the quotation template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title."
+    }
+   ]
+  },
+  "prose-231cd17805b7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "InvoiceSnap export code",
+   "pages": [
+    "hi-estimate-generator#source.product-browser-exports.short",
+    "hi-freelancer-invoice#source.product-browser-exports.short",
+    "hi-invoice-generator#source.product-browser-exports.short",
+    "hi-plumbing-estimate#source.product-browser-exports.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title."
+    }
+   ]
+  },
+  "prose-23d1ab9fa986": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "मकान 42, दूसरी मंज़िल बाथरूम, मानसरोवर, जयपुर",
+   "pages": [
+    "hi-plumbing-estimate#form.sample.siteAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo job site location in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample; fictional job site."
+    }
+   ]
+  },
+  "prose-24316cb7a954": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "कर लागू करें",
+   "pages": [
+    "data/law/hi-IN.json#ui.fields.taxOn"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for applying tax option; states no tax rule or requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: apply tax option; no rule stated."
+    }
+   ]
+  },
+  "prose-2740630b3cfa": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "फ़ोन या ईमेल",
+   "pages": [
+    "data/law/hi-IN.json#ui.fields.bizContact"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a phone or email field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-28ae7773d205": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "प्लंबिंग और घरेलू काम की मदें व स्रोत-आधारित दर सीमाएं",
+   "pages": [
+    "hi-plumbing-estimate#line_items.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading describing the page's rate reference table."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading; no rule or amount stated."
+    }
+   ]
+  },
+  "prose-29c9b923085b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "हर वित्तीय वर्ष में बिल की संख्या क्रम से आगे बढ़ाएं और पहले स्वीकृत कोटेशन की मदों से मिलान करें। यदि काम शुरू होने से पहले अग्रिम राशि ली थी, तो उसे \"पहले से प्राप्त राशि\" खाने में लिखें ताकि शेष देय राशि स्वतः निकल आए। भुगतान के लिए UPI आईडी, खाता संख्या या IFSC और देय दिन स्पष्ट लिखें।",
+   "pages": [
+    "hi-invoice-generator#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions for numbering, entering advances in the form, and payment details."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on numbering, advance and payment details; no rule stated."
+    }
+   ]
+  },
+  "prose-29e1105ccb46": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "उदाहरण ग्राहक",
+   "pages": [
+    "hi-estimate-generator#form.sample.custName",
+    "hi-invoice-generator#form.sample.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample client name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional customer."
+    }
+   ]
+  },
+  "prose-2a29804eb6cc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ग्राहक द्वारा खरीदी गई अतिरिक्त सजावटी सामग्री और बाद में जोड़े गए काम शामिल नहीं हैं।",
+   "pages": [
+    "hi-estimate-generator#form.sample.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample exclusions text."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample exclusions text."
+    }
+   ]
+  },
+  "prose-2a683a0d3d36": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "काम पूरा हो गया है? इनवॉइस बनाएं",
+   "pages": [
+    "hi-estimate-generator#body[8]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Call to action linking to the invoice creator."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Call-to-action heading."
+    }
+   ]
+  },
+  "prose-2aaf97e2ee0e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "उदाहरण: बढ़ई कार्य (कब्ज़ा, ताला या कैबिनेट मरम्मत)",
+   "pages": [
+    "hi-plumbing-estimate#line_items.items[8].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example carpentry work description for filling a form field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item text, no rule or amount."
+    }
+   ]
+  },
+  "prose-2b105780e08f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "फ़ॉर्म में उदाहरण डेटा पहले से भरा है। इसे अपने काम के विवरण से बदलें।",
+   "pages": [
+    "data/law/hi-IN.json#ui.sample_hint"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form instruction to replace pre-filled sample data."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Tells the reader to replace the demo data."
+    }
+   ]
+  },
+  "prose-2b2644f729a8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "काम का स्थान",
+   "pages": [
+    "data/law/hi-IN.json#ui.service_at"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for work location."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label."
+    }
+   ]
+  },
+  "prose-2eba64c7b353": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "GST Portal: Steps for e-Invoicing (e_invoice_overview.pdf)",
+   "pages": [
+    "hi-estimate-generator#source.law-hi-IN-1.name",
+    "hi-freelancer-invoice#source.law-hi-IN-1.name",
+    "hi-invoice-generator#source.law-hi-IN-1.name",
+    "hi-plumbing-estimate#source.law-hi-IN-1.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title."
+    }
+   ]
+  },
+  "prose-2ed840f98aec": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "कर की दर तभी भरें जब आप उप-योग पर अलग से GST जोड़ रहे हों। अपनी पंजीकरण स्थिति के अनुसार दर की जांच स्वयं करें।",
+   "pages": [
+    "data/law/hi-IN.json#ui.tax_hint"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form instruction on when to enter GST rate and to verify it."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to the reader; states no rate or rule."
+    }
+   ]
+  },
+  "prose-2fc643246ee6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "सामग्री और खर्च",
+   "pages": [
+    "data/law/hi-IN.json#ui.parts_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for materials and expenses section; states no rule or fact."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for materials and expenses."
+    }
+   ]
+  },
+  "prose-310f51f43bf2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "शर्मा प्लंबिंग एवं होम रिपेयर (उदाहरण)",
+   "pages": [
+    "hi-plumbing-estimate#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo business name in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample; fictional business name."
+    }
+   ]
+  },
+  "prose-31bb235862bf": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "विलंब शुल्क की शर्त: केवल वही विलंब शुल्क लिखें जिस पर पहले से क्लाइंट के साथ समझौता या ईमेल सहमति हुई हो।",
+   "pages": [
+    "hi-freelancer-invoice#must_show[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to include only late fees previously agreed with the client."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to write only an agreed late fee."
+    }
+   ]
+  },
+  "prose-31f428ed0b44": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "GST पोर्टल की गाइड के अनुसार, लेखा-पुस्तकों और संबंधित अभिलेखों को वार्षिक रिटर्न की अंतिम तारीख़ से छह वर्ष (72 माह) तक संभालकर रखना आवश्यक है।",
+   "pages": [
+    "hi-invoice-generator#body[9]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Books of accounts and others records have to be retained and preserved for a period of 72 months (6 years) from the due date of furnishing of Annual Return for the year",
+     "note": "Matches source: books and records must be retained 72 months (6 years) from the Annual Return due date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Books of accounts and others records have to be retained and preserved for a period of 72 months (6 years) from the due date of furnishing of Annual Return for the year relating",
+     "note": "Source states 72 months (6 years) from the annual return due date."
+    }
+   ],
+   "source_url": "https://tutorial.gst.gov.in/downloads/news/welcome_kit_for_new_taxpyers.pdf",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "1ae2624ab9b762c51aaff7c952ddc5c9396859ef6800ca28cf966b68daf132a1"
+  },
+  "prose-325cbbd261c0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "उदाहरण: तत्काल डिलीवरी शुल्क",
+   "pages": [
+    "hi-freelancer-invoice#line_items.items[7].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading labeling an example rush delivery fee."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example heading; no fact stated."
+    }
+   ]
+  },
+  "prose-33eef0c36b8f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "कुल देय राशि",
+   "pages": [
+    "data/law/hi-IN.json#ui.gross"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for total amount due; states no rule or money claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for total amount due."
+    }
+   ]
+  },
+  "prose-3451ea4b80f1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "18 इंदिरानगर, बेंगलुरु, कर्नाटक 560038",
+   "pages": [
+    "hi-freelancer-invoice#form.sample.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional client address in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample address."
+    }
+   ]
+  },
+  "prose-34596fded568": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "पीवीसी कप्लर, टेफ़्लॉन टेप और वॉशर सेट",
+   "pages": [
+    "hi-plumbing-estimate#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo plumbing materials list in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample; demo materials line."
+    }
+   ]
+  },
+  "prose-35f026195f59": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "भुगतान की समय-सीमा (दिन)",
+   "pages": [
+    "data/law/hi-IN.json#ui.fields.dueDays"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a payment deadline in days field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-3607735a436d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "शामिल नहीं है",
+   "pages": [
+    "data/law/hi-IN.json#ui.fields.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming an exclusions field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-37ddd3cd666d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "अनन्या मेहता डिज़ाइन स्टूडियो (उदाहरण)",
+   "pages": [
+    "hi-freelancer-invoice#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional studio name in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample name."
+    }
+   ]
+  },
+  "prose-3856ea3d91af": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "प्रकार",
+   "pages": [
+    "data/law/hi-IN.json#ui.kind"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for type field; states no rule or fact."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for type field."
+    }
+   ]
+  },
+  "prose-3923ea3a2798": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "GST Portal: Welcome Kit",
+   "pages": [
+    "hi-invoice-generator#source.law-hi-IN-3.short",
+    "hi-plumbing-estimate#source.law-hi-IN-3.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title."
+    }
+   ]
+  },
+  "prose-3a479289e50f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "सामग्री कौन खरीदेगा: नल, पाइप, तार, पेंट या लकड़ी का सामान आप लाएंगे या ग्राहक खुद खरीदेगा, यह पहले तय करें।",
+   "pages": [
+    "hi-plumbing-estimate#must_show[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to decide upfront who supplies materials."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to decide who buys materials."
+    }
+   ]
+  },
+  "prose-3b470ffe6866": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "प्रमुख फ्रीलांस सेवाओं की मदें और स्रोत-आधारित दर सीमाएं",
+   "pages": [
+    "hi-freelancer-invoice#line_items.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading describing service items and rate ranges without stating amounts."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading; states no specific rate."
+    }
+   ]
+  },
+  "prose-3d1f1db34c13": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "दीवार की टाइल तोड़ना, छिपी हुई मुख्य पाइपलाइन बदलना और नया मिक्सर सेट खरीदना।",
+   "pages": [
+    "hi-plumbing-estimate#form.sample.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo excluded work items in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample; demo exclusions text."
+    }
+   ]
+  },
+  "prose-3dadb3ebfa0a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "उदाहरण: फिक्स्ड-प्राइस प्रोजेक्ट पैकेज",
+   "pages": [
+    "hi-freelancer-invoice#line_items.items[5].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading labeling an example fixed-price project package."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example heading; no fact stated."
+    }
+   ]
+  },
+  "prose-3dae2d71a23f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "काम पूरा होने और लीकेज जांच के बाद UPI या नकद भुगतान।",
+   "pages": [
+    "hi-plumbing-estimate#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo payment note in form sample, no legal rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample; demo payment terms."
+    }
+   ]
+  },
+  "prose-3de4cd9462db": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "फ्रीलांसर इनवॉइस में कौन-सी जानकारी शामिल करें",
+   "pages": [
+    "hi-freelancer-invoice#must_show.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading guiding what details to include on an invoice."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading telling what to include; no rule stated."
+    }
+   ]
+  },
+  "prose-41522cd3ce5e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "खाता-बही और पुरानी प्रतियाँ सहेजें",
+   "pages": [
+    "hi-invoice-generator#body[8]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading giving record-keeping instruction."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading about saving records."
+    }
+   ]
+  },
+  "prose-41fec960705e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "काम शुरू करने से पहले ब्राउज़र में कोटेशन तैयार करें और PDF, Word या Excel डाउनलोड करें।",
+   "pages": [
+    "hi-estimate-generator#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to create a quote in the browser and download it."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to prepare a quotation and download it."
+    }
+   ]
+  },
+  "prose-42f6d0deee1c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "वैधता अवधि (दिन)",
+   "pages": [
+    "data/law/hi-IN.json#ui.fields.validDays"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for validity period in days; states no deadline rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for validity period field."
+    }
+   ]
+  },
+  "prose-4622988b7f41": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ऑनलाइन कोटेशन बनाएं (PDF, Word, Excel) | InvoiceSnap",
+   "pages": [
+    "hi-estimate-generator#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title describing the quotation tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title naming the tool."
+    }
+   ]
+  },
+  "prose-46e2b6822756": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "क्या तालिका में दी गई दर सीमाएं ही मुझे चार्ज करनी चाहिए? नहीं। ये केवल दिए गए स्रोत की संदर्भ सीमाएं हैं। अपना भाव तय करने से पहले अपने शहर, यात्रा खर्च, सामग्री और काम की जटिलता की गणना खुद करें।",
+   "pages": [
+    "hi-plumbing-estimate#faq[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes table ranges as reference only and instructs self-calculation."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Tells reader the table limits are only references and to calculate own price."
+    }
+   ]
+  },
+  "prose-479c731f6413": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "इनवॉइस संख्या",
+   "pages": [
+    "data/law/hi-IN.json#ui.inv_no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for invoice number field; states no rule or fact."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for invoice number."
+    }
+   ]
+  },
+  "prose-47a52218fdfc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "काम शुरू करने से पहले हर चरण, सामग्री और अपनी दरें लिखकर ग्राहक के लिए साफ़ कोटेशन तैयार करें।",
+   "pages": [
+    "hi-estimate-generator#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to prepare a quotation before starting work."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to write steps, materials and rates."
+    }
+   ]
+  },
+  "prose-48aa8c436937": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "इकाई दर",
+   "pages": [
+    "data/law/hi-IN.json#ui.price"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for unit rate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label."
+    }
+   ]
+  },
+  "prose-4a5b022f8558": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "सभी मदों पर",
+   "pages": [
+    "data/law/hi-IN.json#ui.fields.taxOn_all"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form option label meaning on all items; states no rule or fact."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label option: on all items."
+    }
+   ]
+  },
+  "prose-4a6d16577b09": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "दस्तावेज़ का पूर्वावलोकन",
+   "pages": [
+    "data/law/hi-IN.json#ui.preview"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "UI label for document preview."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label."
+    }
+   ]
+  },
+  "prose-4a92361c6bf8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "20/11/2026",
+   "pages": [
+    "hi-freelancer-invoice#source.prices-hi-IN-freelance.page_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Citation date marked as source name stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source date."
+    }
+   ]
+  },
+  "prose-4b6b84b16028": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "इस कोटेशन में शामिल कमरों की मरम्मत और रंगाई का पूरा विवरण लिखें।",
+   "pages": [
+    "hi-estimate-generator#form.sample.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample placeholder instruction for scope details."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample text."
+    }
+   ]
+  },
+  "prose-4e8c56f08f0d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "NoBroker Forum: How much do plumbers charge per hour in India",
+   "pages": [
+    "hi-plumbing-estimate#source.prices-hi-IN.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title; states no rule or fact."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title; states no rule."
+    }
+   ]
+  },
+  "prose-4f11e507f300": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "अनुमानित कुल राशि",
+   "pages": [
+    "data/law/hi-IN.json#ui.estimate_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming an estimated total amount field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-4fc6810db048": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "व्यवसाय का नाम",
+   "pages": [
+    "data/law/hi-IN.json#ui.required.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for business name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label."
+    }
+   ]
+  },
+  "prose-50c810084d68": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "शेष देय राशि",
+   "pages": [
+    "data/law/hi-IN.json#ui.balance_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for balance due."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-512829a536d8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "प्लंबर और घरेलू मरम्मत कोटेशन से जुड़े सवाल",
+   "pages": [
+    "hi-plumbing-estimate#faq_heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "FAQ section heading describing the page content."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading about questions; states no fact."
+    }
+   ]
+  },
+  "prose-5177a6154e0c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "स्वीकृति (नाम और हस्ताक्षर): ______________________ तिथि: ____________",
+   "pages": [
+    "data/law/hi-IN.json#ui.accept_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for approval signature and date fields."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for signature and date."
+    }
+   ]
+  },
+  "prose-51b5b25d6577": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "विवरण",
+   "pages": [
+    "data/law/hi-IN.json#ui.desc"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a description field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-53f23979f043": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "साइट का सटीक स्थान: मकान, मंज़िल और कमरा (बाथरूम, रसोई, छत या स्विचबोर्ड) लिखें ताकि काम की सीमा तय रहे।",
+   "pages": [
+    "hi-plumbing-estimate#must_show[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on specifying site location and why it helps define scope."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on site location."
+    }
+   ]
+  },
+  "prose-54a3f060d038": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "स्टॉक फ़ोटो और लाइसेंस फ़ॉन्ट शुल्क",
+   "pages": [
+    "hi-freelancer-invoice#form.sample.items[2].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample item stating no legal or authority requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented demo text."
+    }
+   ]
+  },
+  "prose-57c48dc132b2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ग्राहक के लिए बिल या इनवॉइस बनाएं और सीधे ब्राउज़र में PDF, Word या Excel डाउनलोड करें।",
+   "pages": [
+    "hi-invoice-generator#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction describing how to create an invoice and download it as PDF, Word, or Excel in the browser."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes what the tool does: create an invoice and download it as PDF, Word or Excel. No law, rate or rule."
+    }
+   ]
+  },
+  "prose-584ae0436aeb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "जोड़ा गया",
+   "pages": [
+    "data/law/hi-IN.json#ui.added"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form UI status label."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-58cee6081dbb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ऑनलाइन कोटेशन बनाने का टूल",
+   "pages": [
+    "hi-estimate-generator#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading describing the online quotation tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Tool name heading."
+    }
+   ]
+  },
+  "prose-59e5909b499b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "PDF इन अक्षरों को नहीं दिखा सकता: {chars}। इस टेक्स्ट के लिए Word या Excel का उपयोग करें।",
+   "pages": [
+    "data/law/hi-IN.json#ui.pdf_lost"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form export warning and instruction to use Word or Excel."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Tells the reader the PDF cannot show some characters; suggests Word or Excel. No law or rate."
+    }
+   ]
+  },
+  "prose-5a07aa337665": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "सूर्योदय बेकरी प्रा. लि. (उदाहरण)",
+   "pages": [
+    "hi-freelancer-invoice#form.sample.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional client company name in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample client name."
+    }
+   ]
+  },
+  "prose-5b80c6594054": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "आपका कानूनी या स्टूडियो नाम और PAN/GSTIN: क्लाइंट की अकाउंट टीम को भुगतान मिलान और कर विवरण दर्ज करने में आसानी के लिए सही नाम लिखें।",
+   "pages": [
+    "hi-freelancer-invoice#must_show[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructs entering accurate name and explains why the field is useful."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field instruction and why the field helps."
+    }
+   ]
+  },
+  "prose-5bf2924d9672": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "क्लाइंट",
+   "pages": [
+    "data/law/hi-IN.json#ui.fieldsets.client"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for client field; states no rule or fact."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for client field."
+    }
+   ]
+  },
+  "prose-5dafb5bd0f86": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "सामग्री",
+   "pages": [
+    "data/law/hi-IN.json#ui.parts_short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for materials."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label."
+    }
+   ]
+  },
+  "prose-5ee34edaad5c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ग्राहक",
+   "pages": [
+    "data/law/hi-IN.json#ui.fieldsets.customer"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for customer field; states no rule or fact."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for customer field."
+    }
+   ]
+  },
+  "prose-60ad692bce8f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "GST दर (%)",
+   "pages": [
+    "data/law/hi-IN.json#ui.fields.rate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a GST rate percentage field without stating a tax rate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field; states no rate."
+    }
+   ]
+  },
+  "prose-60cabb284e83": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ग्राहक का नाम",
+   "pages": [
+    "data/law/hi-IN.json#ui.required.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for customer name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label."
+    }
+   ]
+  },
+  "prose-620532c5bdf6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "दूसरी मंज़िल के बाथरूम में वॉल मिक्सर की मरम्मत, लीकेज जांच और प्रेशर टेस्ट।",
+   "pages": [
+    "hi-plumbing-estimate#form.sample.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo scope of plumbing work in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample; demo job description."
+    }
+   ]
+  },
+  "prose-6212e0301a58": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "कर दर केवल तभी भरें जब आप उप-योग पर अलग से कर जोड़ना चाहते हों। अपनी कर स्थिति की जांच स्वयं करें।",
+   "pages": [
+    "hi-freelancer-invoice#form.tax_hint"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field instruction and reminder to verify your own tax status."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form instruction. States no tax rule."
+    }
+   ]
+  },
+  "prose-62669f39ae12": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "GST Portal: Welcome Kit for New Businesses",
+   "pages": [
+    "hi-invoice-generator#source.law-hi-IN-3.name",
+    "hi-plumbing-estimate#source.law-hi-IN-3.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title."
+    }
+   ]
+  },
+  "prose-63fb4514f0bf": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "यह केवल गणना का तरीका दिखाने के लिए एक अलग काल्पनिक उदाहरण है।",
+   "pages": [
+    "hi-plumbing-estimate#example.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes a hypothetical calculation example shown on the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Says the example is fictional and only shows the method."
+    }
+   ]
+  },
+  "prose-64721f893c6b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ब्रांड रिफ़्रेश और वेबसाइट चरण-1",
+   "pages": [
+    "hi-freelancer-invoice#form.sample.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional project title in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample project name."
+    }
+   ]
+  },
+  "prose-64af7510aa50": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "भारत में अधिसूचित करदाताओं (1 अगस्त 2023 से 5 करोड़ रुपये या उससे अधिक कुल वार्षिक टर्नओवर) के लिए GST e-Invoicing के अंतर्गत B2B आपूर्ति के इनवॉइस अधिकृत Invoice Registration Portal (IRP) पर Form GST INV-1 में रिपोर्ट करके Invoice Reference Number (IRN) और QR कोड प्राप्त करना होता है।",
+   "pages": [
+    "hi-estimate-generator#body[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "reported to any of the six authorized ‘Invoice Registration\nPortals (IRPs)’ in a standard format (called ‘Schema’ & notified\nas Form GST INV-1)",
+     "note": "Source confirms 5 crore from 1 Aug 2023, Form GST INV-1 IRP reporting, IRN, and QR code."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Currently, the notified aggregate turnover is 5 crore and above is applicable from 1st August 2023.",
+     "note": "Source confirms the threshold and date, the INV-1 schema, the IRP, and the IRN with QR code. It covers B2B supplies."
+    }
+   ],
+   "source_url": "https://tutorial.gst.gov.in/downloads/news/e_invoice_overview.pdf",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "3d961a9ebedd84a4887a2be31fcc3e70d9e40874d688a189b95143b5e9a17326"
+  },
+  "prose-653b3a28a6cc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "नाम",
+   "pages": [
+    "data/law/hi-IN.json#ui.fields.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a name field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-6590ba699bd7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "इस पृष्ठ पर आपूर्तिकर्ता का नाम, ग्राहक का पता, पूर्ण की गई सेवाओं का ब्योरा, मात्रा, इकाई दर और भुगतान की अंतिम तारीख़ भरें। काम के दौरान जो सामग्री खरीदी गई, उसे मज़दूरी से अलग पंक्ति में दिखाने से ग्राहक को कुल राशि मिलाने में आसानी होती है।",
+   "pages": [
+    "hi-invoice-generator#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form instructions and explanation of why separating materials helps."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form instructions; separate lines explained as convenience."
+    }
+   ]
+  },
+  "prose-666cc52c1c27": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "सेवाओं की बिलिंग से जुड़े GST नियम",
+   "pages": [
+    "hi-freelancer-invoice#rules.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading introducing GST billing rules without stating any rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading; states no specific rule."
+    }
+   ]
+  },
+  "prose-69ad3cdae4ee": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "GSTIN या PAN (यदि लागू हो)",
+   "pages": [
+    "data/law/hi-IN.json#ui.fields.bizId"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for optional GSTIN or PAN field without stating a legal rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field; no rule stated."
+    }
+   ]
+  },
+  "prose-6affc7bb6524": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "इनवॉइस तिथि",
+   "pages": [
+    "data/law/hi-IN.json#ui.inv_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for invoice date field; states no rule or fact."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for invoice date."
+    }
+   ]
+  },
+  "prose-6c166b97dbaf": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "शामिल कार्य",
+   "pages": [
+    "data/law/hi-IN.json#ui.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming an included work field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-6e25cc6bd761": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "रसोई सिंक के नीचे जमे वेस्ट पाइप की सफ़ाई",
+   "pages": [
+    "hi-plumbing-estimate#example.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo sink cleaning line item in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample; demo line item."
+    }
+   ]
+  },
+  "prose-6e2e24248011": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "क्लाइंट भुगतान कैसे करेगा",
+   "pages": [
+    "hi-freelancer-invoice#form.labels.pay"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label asking how the client will pay."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-6e8b73aee7a8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "इस संख्या की जांच करें: {value}",
+   "pages": [
+    "data/law/hi-IN.json#ui.bad_number"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form validation prompt asking user to check a number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for a validation message."
+    }
+   ]
+  },
+  "prose-6f88a12ecfe2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "नोट्स और शर्तें",
+   "pages": [
+    "data/law/hi-IN.json#ui.fields.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for notes and terms field; states no rule or fact."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for notes and terms field."
+    }
+   ]
+  },
+  "prose-707652503d60": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "काम के दौरान बदलाव कैसे संभालें",
+   "pages": [
+    "hi-estimate-generator#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading for instructions on handling changes."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading."
+    }
+   ]
+  },
+  "prose-70e81ffc7a7a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "काम पूरा होने के बाद अपने व्यवसाय के लिए लागू ई-इनवॉइसिंग प्रक्रिया की जांच स्वयं करें।",
+   "pages": [
+    "hi-invoice-generator#body[7]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to check applicable e-invoicing procedures yourself after work."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to check e-invoicing applicability."
+    }
+   ]
+  },
+  "prose-74025ae4c185": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "प्लंबिंग, बिजली, पेंटिंग और बढ़ई काम के लिए कोटेशन बनाएं। भारत की स्रोत-आधारित दर सीमाएं, PDF, Word और Excel डाउनलोड।",
+   "pages": [
+    "hi-plumbing-estimate#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes the page's quotation tool, rate ranges, and download formats."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page description; no specific rate or rule stated."
+    }
+   ]
+  },
+  "prose-76d93aaf5513": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "भुगतान की नियत तिथि और माध्यम: UPI आईडी या बैंक खाता विवरण (खाता संख्या और IFSC) तथा भुगतान की अंतिम तारीख़ लिखें।",
+   "pages": [
+    "hi-freelancer-invoice#must_show[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to enter payment due date and bank or UPI details."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on what payment details to write."
+    }
+   ]
+  },
+  "prose-78042f256e63": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "बिलिंग पता",
+   "pages": [
+    "data/law/hi-IN.json#ui.fields.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a billing address field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-799767207e3a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "कोटेशन संख्या",
+   "pages": [
+    "data/law/hi-IN.json#ui.est_no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a quotation number field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-7b12375c88b0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "कोटेशन में क्या-क्या साफ़ लिखें",
+   "pages": [
+    "hi-estimate-generator#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading introducing quotation writing instructions."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading."
+    }
+   ]
+  },
+  "prose-7bb4a6f93418": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "आपका व्यवसाय",
+   "pages": [
+    "data/law/hi-IN.json#ui.your_biz"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for your business section; states no rule or fact."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for business field."
+    }
+   ]
+  },
+  "prose-7bec723def1c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "UPI (ananya@example) या NEFT/IMPS बैंक ट्रांसफर",
+   "pages": [
+    "hi-freelancer-invoice#form.sample.pay"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional payment method text in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample payment method."
+    }
+   ]
+  },
+  "prose-7ca3cee28f05": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "तिथि",
+   "pages": [
+    "data/law/hi-IN.json#ui.fields.date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a date field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-7ce1288fd307": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "पेंट, प्राइमर और रोलर सामग्री",
+   "pages": [
+    "hi-estimate-generator#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample materials line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item."
+    }
+   ]
+  },
+  "prose-7f217368cfa3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "वैधता और अग्रिम राशि: कोटेशन कितने दिन मान्य रहेगा और बुकिंग या सामग्री के लिए कितना एडवांस चाहिए, यह स्पष्ट लिखें।",
+   "pages": [
+    "hi-plumbing-estimate#must_show[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructs reader to clearly specify quotation validity and advance payment."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Tells the reader to state validity period and advance clearly; no rule or amount stated."
+    }
+   ]
+  },
+  "prose-809525f888f7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "नियत तिथि",
+   "pages": [
+    "data/law/hi-IN.json#ui.due_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a due date field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-8218d5a1aac7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "उदाहरण: परामर्श और समीक्षा सत्र",
+   "pages": [
+    "hi-freelancer-invoice#line_items.items[8].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading labeling an example consultation and review session."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example heading; no fact stated."
+    }
+   ]
+  },
+  "prose-82340286313c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "एडवांस, भुगतान विधि और क्रमिक नंबर",
+   "pages": [
+    "hi-invoice-generator#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading listing bill fields and topics."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading."
+    }
+   ]
+  },
+  "prose-8386e59d4455": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "एमसीबी, स्विच और कॉपर तार सामग्री",
+   "pages": [
+    "hi-invoice-generator#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample material line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample."
+    }
+   ]
+  },
+  "prose-8471b941fa78": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "क्लाइंट से पहले मिल चुके एडवांस को बिल में कैसे दिखाएं? मिली हुई राशि को \"प्राप्त एडवांस राशि\" फ़ील्ड में लिखें। फ़ॉर्म कुल राशि में से एडवांस घटाकर शेष देय राशि अपने आप दिखा देगा।",
+   "pages": [
+    "hi-freelancer-invoice#faq[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Explains how to enter advance payments and how the form calculates balance."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Explains how the form handles an advance."
+    }
+   ]
+  },
+  "prose-84bed57600bd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "संख्या",
+   "pages": [
+    "data/law/hi-IN.json#ui.required.no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a number field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-86b3ee18fab1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "उपयोग के अधिकार",
+   "pages": [
+    "data/law/hi-IN.json#ui.rights"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for usage rights."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label."
+    }
+   ]
+  },
+  "prose-871f55f0674b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "तीन प्रमोशनल रील्स की वीडियो एडिटिंग और कलर ग्रेडिंग",
+   "pages": [
+    "hi-freelancer-invoice#example.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample line item for video editing."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented demo text."
+    }
+   ]
+  },
+  "prose-8748afd9dc11": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "कर योग्य",
+   "pages": [
+    "data/law/hi-IN.json#ui.taxed"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for taxable status."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label."
+    }
+   ]
+  },
+  "prose-87f02337fae7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "डिज़ाइन, वेब डेवलपमेंट, लेखन और वीडियो एडिटिंग के लिए फ्रीलांसर इनवॉइस बनाएं। अधिकार, एडवांस, विलंब शुल्क और PDF, Word, Excel।",
+   "pages": [
+    "hi-freelancer-invoice#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page description listing supported professions and template features."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes the page and what the form covers."
+    }
+   ]
+  },
+  "prose-8973a80cf6c7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "क्लाइंट या कंपनी का नाम",
+   "pages": [
+    "hi-freelancer-invoice#form.labels.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for client or company name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-8af423cbe132": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "विलंब शुल्क",
+   "pages": [
+    "data/law/hi-IN.json#ui.late_fee"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a late fee field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-8b96ba4bf948": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "फ़ाइल और उपयोग के अधिकार: स्पष्ट लिखें कि अंतिम फ़ाइलें और उपयोग अधिकार पूरे भुगतान के बाद मिलेंगे या किस शर्त पर।",
+   "pages": [
+    "hi-freelancer-invoice#must_show[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to clearly state conditions for file and usage rights transfer."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to state when file rights pass."
+    }
+   ]
+  },
+  "prose-8c1c6f0c5cf0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "क्या मैं यही फ़ॉर्म बिजली, पेंटिंग या बढ़ई के कोटेशन के लिए भी उपयोग कर सकता हूँ? हाँ। आप ऊपर के उदाहरण हटाकर या जोड़ें बटन से अपनी पसंद के काम की पंक्तियाँ भरकर किसी भी घरेलू मरम्मत कार्य के लिए कोटेशन तैयार कर सकते हैं।",
+   "pages": [
+    "hi-plumbing-estimate#faq[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Explains how to customize and reuse the form for other repairs."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes how the form can be reused for other trades."
+    }
+   ]
+  },
+  "prose-8c4708eee83d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "पहले से प्राप्त राशि",
+   "pages": [
+    "data/law/hi-IN.json#ui.fields.paid"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming an amount already received field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-8d34ced28d7d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "nobroker.in",
+   "pages": [
+    "hi-plumbing-estimate#source.prices-hi-IN.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source domain name; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source name only."
+    }
+   ]
+  },
+  "prose-8ddf3028de7a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "बिलिंग, GST e-Invoice और रिकॉर्ड सहेजने के नियम",
+   "pages": [
+    "hi-plumbing-estimate#rules.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading describing page topic; states no actual rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading naming a topic; states no rule itself."
+    }
+   ]
+  },
+  "prose-8eb665feb815": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "अकेले काम करते समय एक स्पष्ट बिल यह बताता है कि आपने क्या डिलीवर किया, पहले कितना एडवांस मिला, कितना शेष है और अंतिम फ़ाइलों के अधिकार कब हस्तांतरित होंगे।",
+   "pages": [
+    "hi-freelancer-invoice#must_show.intro"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Explains why a clear invoice is useful when working solo."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Explains what a clear bill shows. States no rule or amount."
+    }
+   ]
+  },
+  "prose-90e05eabe125": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "केवल सामग्री पर",
+   "pages": [
+    "data/law/hi-IN.json#ui.fields.taxOn_parts"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form option label meaning on materials only; states no rule or fact."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label option: on materials only."
+    }
+   ]
+  },
+  "prose-91ec5ff11b94": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "क्या इस फ़ॉर्म में टाइप किया गया डेटा नेटवर्क पर भेजा जाता है? नहीं। इस फ़ॉर्म में टाइप किया गया कोई भी डेटा नेटवर्क पर नहीं भेजा जाता।",
+   "pages": [
+    "hi-freelancer-invoice#faq[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Source explicitly confirms no form data or typed values are sent over the network."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Source says no form data goes on the network; typed values in requests fail the gate. Only file type and page go to GA4."
+    }
+   ],
+   "source_url": "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/038183491b24aeffa19eb5b48fd891b5c0828610/src/static/assets/tool.js",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "5f9a8828f252f92369aea6099dded5b728bdc0272e81badc92a3da5f9fd2afda"
+  },
+  "prose-97098b600c66": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "जोड़ें",
+   "pages": [
+    "data/law/hi-IN.json#ui.buttons.add_item"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label to add an item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for a button."
+    }
+   ]
+  },
+  "prose-980b3cf6ab7f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "प्लंबर कोटेशन टेम्पलेट",
+   "pages": [
+    "hi-plumbing-estimate#crumb"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page or template title describing the quotation form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title; no rule or amount."
+    }
+   ]
+  },
+  "prose-98a0238d695f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "यदि दीवार या पाइप खोलने पर खराबी अनुमान से बड़ी निकले तो क्या करें? काम रोककर ग्राहक को स्थिति दिखाएं, अतिरिक्त कार्य और सामग्री के लिए नया कोटेशन लिखें और लिखित मंज़ूरी मिलने के बाद ही आगे का काम शुरू करें।",
+   "pages": [
+    "hi-plumbing-estimate#faq[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Gives step-by-step instructions on handling unexpected extra repair work."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on what to do if damage is bigger than expected; no law or amount."
+    }
+   ]
+  },
+  "prose-98c1eb4ee934": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Word",
+   "pages": [
+    "data/law/hi-IN.json#ui.buttons.docx"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form export format label for Word."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for a download format."
+    }
+   ]
+  },
+  "prose-99040172bbac": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "दुकान 7, सदर बाजार, जयपुर, राजस्थान 302001",
+   "pages": [
+    "hi-plumbing-estimate#form.sample.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo shop address in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample; fictional address."
+    }
+   ]
+  },
+  "prose-9e464fd8859d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "काम पूरा होने पर किए गए कार्य, सामग्री, पहले मिले एडवांस और शेष राशि का साफ़ बिल तैयार करें।",
+   "pages": [
+    "hi-invoice-generator#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on preparing a bill after work completion."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to prepare a clear bill."
+    }
+   ]
+  },
+  "prose-9f0ea64c6d5a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "फ्लैट 504, कोरामांगला, बेंगलुरु, कर्नाटक 560034",
+   "pages": [
+    "hi-freelancer-invoice#form.sample.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional sender address in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample address."
+    }
+   ]
+  },
+  "prose-a1ea7f10b27c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "काम का पता (यदि अलग हो)",
+   "pages": [
+    "data/law/hi-IN.json#ui.fields.siteAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming an optional work address field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-a3d74682d11d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Xflow: Freelancer Charges in India (2026 Rate Card)",
+   "pages": [
+    "hi-freelancer-invoice#source.prices-hi-IN-freelance.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title, no rule stated."
+    }
+   ]
+  },
+  "prose-a43167aa990b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "हर सीमा के साथ दिए गए स्रोत को खोलकर देखें। अपनी कीमत तय करने से पहले आने-जाने का खर्च, शहर, सामग्री और साइट की कठिनाई खुद जोड़ें।",
+   "pages": [
+    "hi-plumbing-estimate#line_items.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructs reader to check sources and calculate own pricing factors."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructs the reader to open sources and add own costs; no fact stated."
+    }
+   ]
+  },
+  "prose-a494b1f22e66": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "खाली PDF",
+   "pages": [
+    "data/law/hi-IN.json#ui.buttons.blank"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label for blank PDF."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for a button."
+    }
+   ]
+  },
+  "prose-a7133477ad75": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "28 गोमती एन्क्लेव, लखनऊ, उत्तर प्रदेश 226010",
+   "pages": [
+    "hi-estimate-generator#form.sample.custAddr",
+    "hi-invoice-generator#form.sample.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample client address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional address."
+    }
+   ]
+  },
+  "prose-a729ca6b8292": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "UPI या बैंक ट्रांसफर (NEFT/IMPS)",
+   "pages": [
+    "hi-invoice-generator#form.sample.pay"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample payment method text."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample."
+    }
+   ]
+  },
+  "prose-a78eccec67af": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "हर भेजे गए बिल की PDF या Excel प्रति अपने फ़ोल्डर में वर्ष के अनुसार सहेजकर रखें ताकि बाद में भुगतान मिलान और कर फाइलिंग सरल रहे।",
+   "pages": [
+    "hi-invoice-generator#body[10]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to save copies by year and why it is useful."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to save copies; states no requirement."
+    }
+   ]
+  },
+  "prose-a8ef92f59dc0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "डिलीवरी का स्पष्ट विवरण: केवल \"सेवा\" लिखने के बजाय फ़ाइलों, पेजों, वीडियो की संख्या या काम किए गए घंटों का उल्लेख करें।",
+   "pages": [
+    "hi-freelancer-invoice#must_show[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on writing specific deliverable details instead of generic text."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on describing the delivery."
+    }
+   ]
+  },
+  "prose-aaa3121ca69f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "प्रोजेक्ट",
+   "pages": [
+    "data/law/hi-IN.json#ui.required.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for project."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label."
+    }
+   ]
+  },
+  "prose-ab21429acaa4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "फ्रीलांसर इनवॉइस टेम्पलेट (भारत, रुपये में)",
+   "pages": [
+    "hi-freelancer-invoice#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title describing the freelancer invoice template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Template title; no rule stated."
+    }
+   ]
+  },
+  "prose-ac5e2d17a545": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "सेवाएं",
+   "pages": [
+    "data/law/hi-IN.json#ui.fieldsets.lines_plain"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for services field; states no rule or fact."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for services section."
+    }
+   ]
+  },
+  "prose-acbf8ec5dcd5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "कमरे की दीवारों पर पुट्टी और दो कोट पेंटिंग की मज़दूरी",
+   "pages": [
+    "hi-estimate-generator#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample labor line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item."
+    }
+   ]
+  },
+  "prose-ad346312e0df": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "हिंदी ब्लॉग और प्रोडक्ट पेज के लिए कंटेंट लेखन",
+   "pages": [
+    "hi-freelancer-invoice#example.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample line item for content writing."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented demo text."
+    }
+   ]
+  },
+  "prose-af64ca2da04e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "किसी भी सेवा को फ़ॉर्म में जोड़ने के लिए जोड़ें दबाएं। हर दर सीमा के आगे उसका स्रोत दिया गया है। अपनी दर तय करते समय अपने समय, सॉफ़्टवेयर खर्च और प्रोजेक्ट की जटिलता का हिसाब खुद लगाएं।",
+   "pages": [
+    "hi-freelancer-invoice#line_items.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes page controls and instructs users to calculate their own rates."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form instruction. Tells the reader to set their own rate."
+    }
+   ]
+  },
+  "prose-afc52a7644b1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ब्रांड लोगो डिज़ाइन (3 विकल्प और 2 संशोधन)",
+   "pages": [
+    "hi-freelancer-invoice#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional logo design line item in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item."
+    }
+   ]
+  },
+  "prose-b0f5184c7276": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "InvoiceSnap browser export implementation",
+   "pages": [
+    "hi-estimate-generator#source.product-browser-exports.name",
+    "hi-freelancer-invoice#source.product-browser-exports.name",
+    "hi-invoice-generator#source.product-browser-exports.name",
+    "hi-plumbing-estimate#source.product-browser-exports.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title."
+    }
+   ]
+  },
+  "prose-b2588b4d7ea3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "सेवा की तिथि",
+   "pages": [
+    "data/law/hi-IN.json#ui.service_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for service date field; states no rule or fact."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a date field."
+    }
+   ]
+  },
+  "prose-b408f4a34b41": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "GST",
+   "pages": [
+    "data/law/hi-IN.json#ui.taxLine"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for GST."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label."
+    }
+   ]
+  },
+  "prose-b4fe5d5b0211": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "प्रस्तावित आरंभ तिथि",
+   "pages": [
+    "data/law/hi-IN.json#ui.start_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a proposed start date field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a date field."
+    }
+   ]
+  },
+  "prose-b54378b361a0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "कुल",
+   "pages": [
+    "data/law/hi-IN.json#ui.total_small"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for total."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label."
+    }
+   ]
+  },
+  "prose-b59e1b2b1d6a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "विज़िट और मरम्मत अलग लिखें: जांच के लिए आने का शुल्क और वास्तविक मरम्मत की मज़दूरी अलग पंक्ति में दिखाएं।",
+   "pages": [
+    "hi-plumbing-estimate#must_show[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to list visit fee and repair labor separately."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to separate visit and repair lines."
+    }
+   ]
+  },
+  "prose-b6dd107965de": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "CBIC / GST Council",
+   "pages": [
+    "hi-freelancer-invoice#source.law-hi-IN-2.short",
+    "hi-plumbing-estimate#source.law-hi-IN-2.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited authority name stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source name."
+    }
+   ]
+  },
+  "prose-b92f91ef31d0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "काम शुरू होने से पहले भाव तय करना है? कोटेशन बनाएं",
+   "pages": [
+    "hi-invoice-generator#body[11]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page prompt directing the reader to create a quotation."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Prompt to create a quotation."
+    }
+   ]
+  },
+  "prose-b9be31f7706e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "प्लंबिंग और घरेलू मरम्मत कोटेशन में क्या स्पष्ट लिखें",
+   "pages": [
+    "hi-plumbing-estimate#must_show.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading introducing guidance on writing clear quotations."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading; no rule or amount."
+    }
+   ]
+  },
+  "prose-b9d97713f523": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ग्राफ़िक डिज़ाइन, वेब डेवलपमेंट, कंटेंट लेखन, वीडियो एडिटिंग या डिजिटल मार्केटिंग के काम के लिए ब्राउज़र में इनवॉइस तैयार करें। फ़ॉर्म में एक काल्पनिक ब्रांडिंग प्रोजेक्ट भरा है; इसे अपने प्रोजेक्ट विवरण से बदलें।",
+   "pages": [
+    "hi-freelancer-invoice#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes the browser form and instructs replacing fictional sample details."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes the form and tells the reader to replace the demo project."
+    }
+   ]
+  },
+  "prose-ba0030edae6f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ऑनलाइन इनवॉइस बनाने का टूल",
+   "pages": [
+    "hi-invoice-generator#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Short description of the online invoice creation tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title."
+    }
+   ]
+  },
+  "prose-ba315806cbf4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "राजेश वर्मा (उदाहरण)",
+   "pages": [
+    "hi-plumbing-estimate#form.sample.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo client name in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample; fictional client name."
+    }
+   ]
+  },
+  "prose-bb0bc5d6f199": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "मज़दूरी / सेवा",
+   "pages": [
+    "data/law/hi-IN.json#ui.labor"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for labor or service category; states no rule or fact."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for labour/service field."
+    }
+   ]
+  },
+  "prose-bbfd312541a9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "उदाहरण: टेफ़्लॉन टेप, सॉल्वेंट सीमेंट और वॉशर",
+   "pages": [
+    "hi-plumbing-estimate#line_items.items[5].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example plumbing material description for filling a form field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item text, no rule or amount."
+    }
+   ]
+  },
+  "prose-bedbf471e933": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "कोटेशन",
+   "pages": [
+    "data/law/hi-IN.json#ui.title_estimate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming quotation document type; states no rule or fact."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming quotation type."
+    }
+   ]
+  },
+  "prose-bfdb59c92435": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "मुख्य फ़ील्ड भर दिए गए हैं।",
+   "pages": [
+    "data/law/hi-IN.json#ui.complete"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form status message indicating key fields are filled."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label status message; no rule."
+    }
+   ]
+  },
+  "prose-c22028f92969": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "एक अलग प्रोजेक्ट की गणना दिखाने के लिए काल्पनिक उदाहरण।",
+   "pages": [
+    "hi-freelancer-invoice#example.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes a fictional example shown on the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Says the example is fictional."
+    }
+   ]
+  },
+  "prose-c2a3bc93f46b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "राशि",
+   "pages": [
+    "data/law/hi-IN.json#ui.amount"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for amount."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-c2bcce1e6e3d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "नियम और शर्तें",
+   "pages": [
+    "data/law/hi-IN.json#ui.fieldsets.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for terms and conditions field; states no rule or fact."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for terms and conditions field."
+    }
+   ]
+  },
+  "prose-c2bf9f193183": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "वैधता तिथि",
+   "pages": [
+    "data/law/hi-IN.json#ui.valid_until"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for validity date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label."
+    }
+   ]
+  },
+  "prose-c47af311f918": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "कोटेशन प्राप्तकर्ता",
+   "pages": [
+    "data/law/hi-IN.json#ui.prepared_for"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for quotation recipient."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label."
+    }
+   ]
+  },
+  "prose-c5dc5242c373": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "PAN या GSTIN (यदि क्लाइंट को चाहिए)",
+   "pages": [
+    "hi-freelancer-invoice#form.labels.bizId"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for optional PAN or GSTIN without stating a law."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-cad2aeb6b376": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "उदाहरण: पेंटिंग (दीवार टच-अप और पुट्टी कार्य)",
+   "pages": [
+    "hi-plumbing-estimate#line_items.items[7].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example painting work description for filling a form field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item text, no rule or amount."
+    }
+   ]
+  },
+  "prose-cd0e16463e1d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "नियत तिथि तक UPI या बैंक ट्रांसफर द्वारा भुगतान करें।",
+   "pages": [
+    "hi-invoice-generator#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample payment instruction text."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample."
+    }
+   ]
+  },
+  "prose-cf18cc1f93a6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "प्रोजेक्ट या पीओ संख्या",
+   "pages": [
+    "hi-freelancer-invoice#form.labels.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label naming project or PO number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-d1d218f308e0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "अग्रिम भुगतान",
+   "pages": [
+    "data/law/hi-IN.json#ui.deposit_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for advance payment."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-d5288a025874": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "फ़ॉर्म साफ़ करें",
+   "pages": [
+    "data/law/hi-IN.json#ui.buttons.clear"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label to clear the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for a button."
+    }
+   ]
+  },
+  "prose-d5a4bb8c1264": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "पंक्ति जोड़ें",
+   "pages": [
+    "data/law/hi-IN.json#ui.buttons.add"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label to add a line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for a button."
+    }
+   ]
+  },
+  "prose-d5bf10ddea6b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "इकाई",
+   "pages": [
+    "data/law/hi-IN.json#ui.unit"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for unit."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label."
+    }
+   ]
+  },
+  "prose-d652052187e0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "प्लंबर और घरेलू मरम्मत कोटेशन टेम्पलेट",
+   "pages": [
+    "hi-plumbing-estimate#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading describing the quotation template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title."
+    }
+   ]
+  },
+  "prose-d879e4317f48": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "फ्रीलांसर इनवॉइस से जुड़े सवाल",
+   "pages": [
+    "hi-freelancer-invoice#faq_heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "FAQ section heading about freelancer invoices."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "FAQ heading; no claim."
+    }
+   ]
+  },
+  "prose-d8ee9d437e68": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "भुगतान विधि",
+   "pages": [
+    "data/law/hi-IN.json#ui.pay_by"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for payment method."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label."
+    }
+   ]
+  },
+  "prose-d9151b001fbc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "बिल पाने वाला",
+   "pages": [
+    "data/law/hi-IN.json#ui.bill_to"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for billing recipient."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-da0fcf05712e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "GST Portal: e-Invoicing",
+   "pages": [
+    "hi-estimate-generator#source.law-hi-IN-1.short",
+    "hi-freelancer-invoice#source.law-hi-IN-1.short",
+    "hi-invoice-generator#source.law-hi-IN-1.short",
+    "hi-plumbing-estimate#source.law-hi-IN-1.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title."
+    }
+   ]
+  },
+  "prose-da16d2c76631": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "PDF डाउनलोड करें",
+   "pages": [
+    "data/law/hi-IN.json#ui.buttons.pdf"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label to download PDF."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for a button."
+    }
+   ]
+  },
+  "prose-dcccc838eb11": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "पहले से भुगतान",
+   "pages": [
+    "data/law/hi-IN.json#ui.paid_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for amount already paid; states no rule or fact."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label, no rule stated."
+    }
+   ]
+  },
+  "prose-dce07af94a06": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "दूसरा काल्पनिक उदाहरण: रसोई सिंक का जाम पाइप",
+   "pages": [
+    "hi-plumbing-estimate#example.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading introducing a second hypothetical quotation example."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading for a fictional example."
+    }
+   ]
+  },
+  "prose-df4222d79d8a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "घर के स्विचबोर्ड और वायरिंग की मरम्मत",
+   "pages": [
+    "hi-invoice-generator#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample service description."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample."
+    }
+   ]
+  },
+  "prose-df91eac04591": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "नियत तिथि के बाद देरी पर अनुबंध में तय विलंब शुल्क लागू होगा।",
+   "pages": [
+    "hi-freelancer-invoice#form.sample.lateFee"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional contract late fee note in form sample, states no law."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample late-fee text."
+    }
+   ]
+  },
+  "prose-dfc28484adaf": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "दीवार, वायरिंग या पाइप खोलने से पहले जो हिस्से दिखाई नहीं देते, उन्हें \"शामिल नहीं है\" बॉक्स में लिख दें। यदि काम शुरू होने के बाद ग्राहक अतिरिक्त कार्य जुड़वाए, तो अतिरिक्त हिस्से के लिए अलग कोटेशन बनाकर पहले लिखित मंज़ूरी लें और फिर आगे बढ़ें।",
+   "pages": [
+    "hi-estimate-generator#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions for listing exclusions and getting written approval."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on exclusions and written approval for extra work."
+    }
+   ]
+  },
+  "prose-e0bd3912648a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "सिंक कपलिंग और नया फ़्लेक्सिबल वेस्ट पाइप",
+   "pages": [
+    "hi-plumbing-estimate#example.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo replacement parts in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample; demo materials line."
+    }
+   ]
+  },
+  "prose-e3e9d478f929": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "क्या प्रोजेक्ट के आधार पर फिक्स्ड कीमत का बिल बना सकते हैं? हाँ। इकाई कॉलम में \"प्रोजेक्ट\" लिखें, मात्रा 1 रखें और इकाई दर में तय कुल शुल्क दर्ज करें।",
+   "pages": [
+    "hi-freelancer-invoice#faq[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions for entering a fixed-price project fee in the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Explains how to enter a fixed-price project in the form."
+    }
+   ]
+  },
+  "prose-e54596ec649e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "xflowpay.com",
+   "pages": [
+    "hi-freelancer-invoice#source.prices-hi-IN-freelance.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source domain name stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source name."
+    }
+   ]
+  },
+  "prose-e5c68c1aeb68": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "फ्रीलांसर इनवॉइस टेम्पलेट",
+   "pages": [
+    "hi-freelancer-invoice#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page heading naming the freelancer invoice template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title only."
+    }
+   ]
+  },
+  "prose-e684cc798bea": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "प्रोजेक्ट या ऑर्डर संख्या",
+   "pages": [
+    "data/law/hi-IN.json#ui.fields.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a project or order number field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-e68645116d23": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "चाहे प्लंबिंग हो या बिजली, पेंटिंग और बढ़ई का काम, ग्राहक को पहले से बताएं कि विज़िट शुल्क, मज़दूरी और सामग्री अलग-अलग कितनी होगी। जो हिस्सा दीवार या फ़र्श के भीतर छिपा है, उसके लिए अलग कोटेशन की शर्त लिखें।",
+   "pages": [
+    "hi-plumbing-estimate#must_show.intro"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on itemizing fees and adding a hidden-work clause."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on itemizing charges."
+    }
+   ]
+  },
+  "prose-e80634950936": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "प्राप्त एडवांस और शेष राशि: पहले से प्राप्त अग्रिम राशि को अलग पंक्ति में घटाकर दिखाएं ताकि अंतिम देय राशि स्पष्ट रहे।",
+   "pages": [
+    "hi-freelancer-invoice#must_show[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to subtract advance received on a separate line for clarity."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on showing the advance as a separate line."
+    }
+   ]
+  },
+  "prose-ea2d418aab18": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "तोड़फोड़ और सफ़ाई की शर्त: टाइल, प्लास्टर या मलबा हटाने का काम शामिल है या नहीं, इसे \"शामिल नहीं है\" में दर्ज करें।",
+   "pages": [
+    "hi-plumbing-estimate#must_show[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on noting demolition and cleanup exclusions in the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to record whether demolition/cleanup is included; no legal or money claim."
+    }
+   ]
+  },
+  "prose-ea9e56407adc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "पूरा भुगतान प्राप्त होने पर अंतिम लोगो और वेबसाइट फ़ाइलों के उपयोग का अधिकार क्लाइंट को हस्तांतरित होगा।",
+   "pages": [
+    "hi-freelancer-invoice#form.sample.rights"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional usage rights clause in form sample, states no law."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample terms text. Not a legal rule."
+    }
+   ]
+  },
+  "prose-eb89f0c0cf15": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "CBIC / GST Council Flyer: Tax Invoice and other such instruments in GST",
+   "pages": [
+    "hi-freelancer-invoice#source.law-hi-IN-2.name",
+    "hi-plumbing-estimate#source.law-hi-IN-2.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited official flyer title stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title, no rule stated."
+    }
+   ]
+  },
+  "prose-ee01264d0ddb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "अग्रिम भुगतान (%)",
+   "pages": [
+    "data/law/hi-IN.json#ui.fields.depositPct"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming an advance payment percentage field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-ef4f5069f3b3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "भुगतान का तरीका (UPI / बैंक)",
+   "pages": [
+    "data/law/hi-IN.json#ui.fields.pay"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a payment method field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-f15dd1e07670": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "अभी भरना बाकी",
+   "pages": [
+    "data/law/hi-IN.json#ui.missing"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form status label meaning still remaining to fill; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: still to fill in."
+    }
+   ]
+  },
+  "prose-f3a546348533": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "सामान्य बिल और GST e-Invoice में फर्क",
+   "pages": [
+    "hi-invoice-generator#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading introducing a comparison section without stating a rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading only."
+    }
+   ]
+  },
+  "prose-f4275f2a9762": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "प्लंबर और मरम्मत कोटेशन टेम्पलेट",
+   "pages": [
+    "hi-plumbing-estimate#link_text"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page or template heading describing the quotation form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title; no rule or amount."
+    }
+   ]
+  },
+  "prose-f45559d9e594": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "कोटेशन तिथि",
+   "pages": [
+    "data/law/hi-IN.json#ui.est_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a quotation date field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-f65a46db2cde": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "दूसरा काल्पनिक उदाहरण: कंटेंट लेखन और वीडियो एडिटिंग",
+   "pages": [
+    "hi-freelancer-invoice#example.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page heading introducing a second fictional invoice example."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading for a fictional example."
+    }
+   ]
+  },
+  "prose-f6bb062d8852": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "इस कोटेशन को काम और कीमत पर सहमति बनाने के लिए उपयोग करें। अपने कर दायित्व की जांच स्वयं करें।",
+   "pages": [
+    "hi-estimate-generator#body[7]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on using the quote and checking your own tax obligation."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Usage instruction and advice to check own tax duty."
+    }
+   ]
+  },
+  "prose-f7ba225fd0f2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "उदाहरण: इलेक्ट्रीशियन स्विचबोर्ड और पॉइंट मरम्मत",
+   "pages": [
+    "hi-plumbing-estimate#line_items.items[6].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example electrical service description for filling a form field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item text, no rule or amount."
+    }
+   ]
+  },
+  "prose-f7ebca17feae": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "अधिसूचित सीमा (5 करोड़ रुपये या उससे अधिक टर्नओवर) पार करने वाले व्यवसायों के लिए B2B बिलिंग में अधिकृत IRP पोर्टल से IRN और QR कोड लेना अनिवार्य है, क्योंकि ऐसे B2B लेनदेन में वैध IRN के बिना टैक्स इनवॉइस मान्य नहीं होता।",
+   "pages": [
+    "hi-invoice-generator#body[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "A GST invoice for B2B transaction will be valid\nonly with a valid IRN",
+     "note": "Source confirms 5 crore threshold, IRP IRN/QR issuance, and B2B GST invoice validity requires valid IRN."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "A GST invoice for B2B transaction will be valid only with a valid IRN",
+     "note": "Source states the IRN validity rule, the 5 crore threshold, and the IRP and QR code."
+    }
+   ],
+   "source_url": "https://tutorial.gst.gov.in/downloads/news/e_invoice_overview.pdf",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "3d961a9ebedd84a4887a2be31fcc3e70d9e40874d688a189b95143b5e9a17326"
+  },
+  "prose-f83dc45e6317": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "हर काम को अलग पंक्ति में लिखें और उसके साथ मात्रा, इकाई (घंटा, दिन, वर्ग फुट या लॉट) और दर दर्ज करें। मज़दूरी और सामग्री को अलग रखने से ग्राहक को पता रहता है कि सामान कौन लाएगा और श्रम का शुल्क कितना है। कोटेशन की वैधता अवधि और तारीख़ पक्की करने के लिए अग्रिम प्रतिशत भी भरें।",
+   "pages": [
+    "hi-estimate-generator#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on filling fields and why separating them helps."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form instructions and why separating labour and materials helps; no rule or amount."
+    }
+   ]
+  },
+  "prose-f9cd82150513": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "मज़दूरी और सेवा",
+   "pages": [
+    "data/law/hi-IN.json#ui.labor_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for labor and service section; states no rule or fact."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for labour and service."
+    }
+   ]
+  },
+  "prose-faba1e00af8e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Excel",
+   "pages": [
+    "data/law/hi-IN.json#ui.buttons.xlsx"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form export format label for Excel."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for a download format."
+    }
+   ]
+  },
+  "prose-fe6982e8b5a8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "GST / कर",
+   "pages": [
+    "data/law/hi-IN.json#ui.fieldsets.tax"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for GST or tax field; states no tax rate or rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for GST/tax field."
+    }
+   ]
+  },
+  "range-02a556be970a": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "वेब डेवलपमेंट: INR 1500-INR 3000 per घंटा (column: ₹ प्रति घंटा (मध्यम स्तर, 2–5 वर्ष अनुभव) · भारत · स्रोत तालिका में GST शामिल होने का उल्लेख नहीं)",
+   "pages": [
+    "hi-freelancer-invoice#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Web developers\t800 - 1,500\t1,500 - 3,000\t3,000 - 4,000+",
+     "note": "Matches Intermediate (2 to 5 years) hourly INR rate for web developers in India; table omits GST."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Web developers\t800 - 1,500\t1,500 - 3,000\t3,000 - 4,000+",
+     "note": "Intermediate web developers: ₹1,500–3,000/hr, matches."
+    }
+   ],
+   "source_url": "https://www.xflowpay.com/blog/freelancer-charges",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "59c1d607e1da12533340c23f6aaba3260b001d1bca12e8f2237e5e04f197ea35"
+  },
+  "range-1e974b942ac9": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "वीडियो एडिटिंग: INR 1200-INR 2500 per घंटा (column: ₹ प्रति घंटा (मध्यम स्तर, 2–5 वर्ष अनुभव) · भारत · स्रोत तालिका में GST शामिल होने का उल्लेख नहीं)",
+   "pages": [
+    "hi-freelancer-invoice#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Video editors\t500 - 1,200\t1,200 - 2,500\t2,500 - 3,000+",
+     "note": "Matches Intermediate (2 to 5 years) hourly INR rate for video editors in India; table omits GST."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Video editors\t500 - 1,200\t1,200 - 2,500\t2,500 - 3,000+",
+     "note": "Intermediate video editors: ₹1,200–2,500/hr, matches."
+    }
+   ],
+   "source_url": "https://www.xflowpay.com/blog/freelancer-charges",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "59c1d607e1da12533340c23f6aaba3260b001d1bca12e8f2237e5e04f197ea35"
+  },
+  "range-36c27096564a": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "सामान्य प्लंबिंग कार्य (प्रति घंटा): INR 150-INR 400 per घंटा (column: ₹ (केवल मज़दूरी, सामग्री अलग) · भारत · स्रोत में GST का उल्लेख नहीं)",
+   "pages": [
+    "hi-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Plumbers in India generally charge Rs. 150 to Rs. 400 per hour for regular work",
+     "note": "Matches Rs. 150-400/hour for regular plumbing in India; source states labour only, materials separate, no GST mentioned."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Plumbers in India generally charge Rs. 150 to Rs. 400 per hour for regular work and Rs. 400 to Rs. 800 for specialist tasks.",
+     "note": "Regular work Rs. 150-400 per hour; GST not mentioned; labour-only noted elsewhere."
+    }
+   ],
+   "source_url": "https://www.nobroker.in/forum/how-much-do-plumbers-charge-per-hour/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "8393b421f7ed336f51005c5596397bb2b8899d445e259fcf9ccf69b2899a6215"
+  },
+  "range-4ff74ffb583c": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "छिपे हुए लीकेज की जांच और मरम्मत (दीवार या फ़र्श): INR 500-INR 1500 per पॉइंट (column: ₹ (केवल मज़दूरी, सामग्री अलग) · भारत · स्रोत में GST का उल्लेख नहीं)",
+   "pages": [
+    "hi-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "If the leak is concealed inside walls, floors, or ceilings, the cost can be higher. Detecting and repairing such leaks may cost around Rs. 500 to Rs. 1,500 for each leakage point",
+     "note": "Matches Rs. 500-1,500 per point for concealed wall/floor leak detection and repair in India; labour only, materials separate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "may cost around Rs. 500 to Rs. 1,500 for each leakage point",
+     "note": "Concealed leak detection and repair Rs. 500-1,500 per point; labour only, materials separate."
+    }
+   ],
+   "source_url": "https://www.nobroker.in/forum/how-much-do-plumbers-charge-per-hour/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "8393b421f7ed336f51005c5596397bb2b8899d445e259fcf9ccf69b2899a6215"
+  },
+  "range-5d638e703810": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "साधारण लीकेज मरम्मत (नल या बाहरी पाइप): INR 200-INR 600 per काम (column: ₹ (केवल मज़दूरी, सामग्री अलग) · भारत · स्रोत में GST का उल्लेख नहीं)",
+   "pages": [
+    "hi-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Simple leakage repairs, such as taps or exposed pipes, may cost Rs. 200 to Rs. 600 per job.",
+     "note": "Matches Rs. 200-600 per job for simple tap or exposed pipe leaks in India; labour only, materials separate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "the repair cost is usually around Rs. 200 to Rs. 600.",
+     "note": "Simple visible leak (tap, exposed pipe) Rs. 200-600 per job; charges cover labour only."
+    }
+   ],
+   "source_url": "https://www.nobroker.in/forum/how-much-do-plumbers-charge-per-hour/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "8393b421f7ed336f51005c5596397bb2b8899d445e259fcf9ccf69b2899a6215"
+  },
+  "range-9812b0dde1d1": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "ग्राफ़िक डिज़ाइन: INR 1200-INR 2500 per घंटा (column: ₹ प्रति घंटा (मध्यम स्तर, 2–5 वर्ष अनुभव) · भारत · स्रोत तालिका में GST शामिल होने का उल्लेख नहीं)",
+   "pages": [
+    "hi-freelancer-invoice#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Graphic designers\t700 - 1,200\t1,200 - 2,500\t2,500 - 3,000+",
+     "note": "Matches Intermediate (2 to 5 years) hourly INR rate for graphic designers in India; table omits GST."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Graphic designers\t700 - 1,200\t1,200 - 2,500\t2,500 - 3,000+",
+     "note": "Intermediate (2–5 years) graphic designers: ₹1,200–2,500/hr. Source does not mention GST in the table."
+    }
+   ],
+   "source_url": "https://www.xflowpay.com/blog/freelancer-charges",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "59c1d607e1da12533340c23f6aaba3260b001d1bca12e8f2237e5e04f197ea35"
+  },
+  "range-a802157d2522": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "SEO और डिजिटल मार्केटिंग: INR 1300-INR 2500 per घंटा (column: ₹ प्रति घंटा (मध्यम स्तर, 2–5 वर्ष अनुभव) · भारत · स्रोत तालिका में GST शामिल होने का उल्लेख नहीं)",
+   "pages": [
+    "hi-freelancer-invoice#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "SEO & digital marketers\t700 - 1,300\t1,300 - 2,500\t2,500 - 3,500+",
+     "note": "Matches Intermediate (2 to 5 years) hourly INR rate for SEO and digital marketers in India; table omits GST."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "SEO & digital marketers\t700 - 1,300\t1,300 - 2,500\t2,500 - 3,500+",
+     "note": "Intermediate SEO & digital marketers: ₹1,300–2,500/hr, matches."
+    }
+   ],
+   "source_url": "https://www.xflowpay.com/blog/freelancer-charges",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "59c1d607e1da12533340c23f6aaba3260b001d1bca12e8f2237e5e04f197ea35"
+  },
+  "range-ac4547a17268": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "कंटेंट राइटिंग: INR 800-INR 2000 per घंटा (column: ₹ प्रति घंटा (मध्यम स्तर, 2–5 वर्ष अनुभव) · भारत · स्रोत तालिका में GST शामिल होने का उल्लेख नहीं)",
+   "pages": [
+    "hi-freelancer-invoice#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Content writers\t300 - 800\t800 - 2,000\t2,000 - 2,500+",
+     "note": "Matches Intermediate (2 to 5 years) hourly INR rate for content writers in India; table omits GST."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Content writers\t300 - 800\t800 - 2,000\t2,000 - 2,500+",
+     "note": "Intermediate content writers: ₹800–2,000/hr, matches."
+    }
+   ],
+   "source_url": "https://www.xflowpay.com/blog/freelancer-charges",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "59c1d607e1da12533340c23f6aaba3260b001d1bca12e8f2237e5e04f197ea35"
+  },
+  "range-dceb3be6f093": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "विशेष प्लंबिंग कार्य (छिपी फिटिंग या बाथरूम कार्य): INR 400-INR 800 per घंटा (column: ₹ (केवल मज़दूरी, सामग्री अलग) · भारत · स्रोत में GST का उल्लेख नहीं)",
+   "pages": [
+    "hi-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "For specialist work, such as concealed plumbing or bathroom fittings, the cost can be around Rs. 400 to Rs. 800 per hour.",
+     "note": "Matches Rs. 400-800/hour for specialist concealed/bathroom work in India; labour only, materials separate, no GST mentioned."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "For specialist work, such as concealed plumbing or bathroom fittings, the cost can be around Rs. 400 to Rs. 800 per hour.",
+     "note": "Specialist work Rs. 400-800 per hour matches; labour-only stated."
+    }
+   ],
+   "source_url": "https://www.nobroker.in/forum/how-much-do-plumbers-charge-per-hour/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "8393b421f7ed336f51005c5596397bb2b8899d445e259fcf9ccf69b2899a6215"
+  },
+  "rule-59c107d389b4": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "लेखा-बही और रिकॉर्ड सहेजने की अवधि. पंजीकृत व्यक्ति को अपने लेखा-बही और अन्य रिकॉर्ड संबंधित वित्तीय वर्ष के वार्षिक रिटर्न (Annual Return) दाखिल करने की नियत तिथि से 72 महीने (6 वर्ष) की अवधि तक सुरक्षित रखने होते हैं।",
+   "pages": [
+    "hi-plumbing-estimate#rules[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Books of accounts and others records have to be retained and preserved for a period of 72 months (6 years) from the due date of furnishing of Annual Return for the year",
+     "note": "Matches source: registered persons must preserve books and records for 72 months (6 years) from Annual Return due date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Books of accounts and others records have to be retained and preserved for a period of 72 months (6 years) from the due date of furnishing of Annual Return for the year relating",
+     "note": "Matches: 72 months (6 years) from annual return due date."
+    }
+   ],
+   "source_url": "https://tutorial.gst.gov.in/downloads/news/welcome_kit_for_new_taxpyers.pdf",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "1ae2624ab9b762c51aaff7c952ddc5c9396859ef6800ca28cf966b68daf132a1"
+  },
+  "rule-8ca53fae16fc": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "GST टैक्स इनवॉइस के अनिवार्य विवरण. CGST अधिनियम, 2017 की धारा 31 और नियम 46 के अंतर्गत इनवॉइस के लिए कोई निश्चित प्रारूप निर्धारित नहीं है, लेकिन इनवॉइस नियमों में आपूर्तिकर्ता का नाम, पता और GSTIN, वित्तीय वर्ष का क्रमिक सीरियल नंबर, जारी करने की तिथि, विवरण, कर योग्य मूल्य, कर की दर और कर की राशि जैसे लागू विवरण अनिवार्य किए गए हैं।",
+   "pages": [
+    "hi-plumbing-estimate#rules[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "There is no format prescribed for an invoice, however, Invoice\nrules makes it mandatory for an invoice to have following\nfields (only applicable field are to be filled):",
+     "note": "Source confirms Section 31, Rule 46, no prescribed format, and all listed mandatory applicable invoice fields."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "There is no format prescribed for an invoice, however, Invoice rules makes it mandatory for an invoice to have following fields (only applicable field are to be filled):",
+     "note": "No format; section 31 and rule 46 referenced; listed fields match."
+    }
+   ],
+   "source_url": "https://gstcouncil.gov.in/sites/default/files/e-version-gst-flyers/Tax_Invoice_and_other_new.pdf",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "116f05bbfc28b67d54d96d6784e3a588d214eac0b4e80e7970b3c988e3245625"
+  },
+  "rule-9b32fdf17638": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "अग्रिम भुगतान पर रसीद वाउचर. जब कोई पंजीकृत व्यक्ति किसी आपूर्ति के लिए अग्रिम भुगतान प्राप्त करता है, तो उसे प्राप्तकर्ता को रसीद वाउचर (Receipt Voucher) जारी करना होता है। अग्रिम राशि प्राप्त होने पर GST केवल सेवाओं के मामले में देय होता है।",
+   "pages": [
+    "hi-freelancer-invoice#rules[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Whenever a registered person receives an advance payment\nwith respect to any supply of goods or services or both, he\nhas to issue a receipt voucher",
+     "note": "Source confirms receipt voucher requirement on advance payment and that GST on advance is payable only for services."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "It may be noted that GST is payable on receipt of advance in case of services only.",
+     "note": "Receipt voucher required on advance; GST on advance only for services."
+    }
+   ],
+   "source_url": "https://gstcouncil.gov.in/sites/default/files/e-version-gst-flyers/Tax_Invoice_and_other_new.pdf",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "116f05bbfc28b67d54d96d6784e3a588d214eac0b4e80e7970b3c988e3245625"
+  },
+  "rule-b8730d25ace3": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "B2B और निर्यात सेवाओं पर ई-इनवॉइसिंग. अधिसूचित टर्नओवर सीमा (5 करोड़ रुपये या उससे अधिक) वाले करदाताओं के लिए B2B आपूर्ति, SEZ आपूर्ति और निर्यात से जुड़े GST इनवॉइस, क्रेडिट नोट और डेबिट नोट छह अधिकृत Invoice Registration Portals (IRPs) में से किसी पर रिपोर्ट किए जाते हैं, जिसके बाद पोर्टल IRN और QR कोड लौटाता है।",
+   "pages": [
+    "hi-freelancer-invoice#rules[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "GST invoices, Credit Notes and Debit Notes in respect of B2B\nSupplies, Supplies to SEZs (with and without payment), Exports\n(with and without payment) and Deemed Exports.",
+     "note": "Source confirms 5 crore limit and B2B, SEZ, export documents reported on six IRPs returning IRN and QR."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "GST invoices, Credit Notes and Debit Notes in respect of B2B Supplies, Supplies to SEZs (with and without payment), Exports (with and without payment) and Deemed Exports.",
+     "note": "Source covers B2B, SEZ and export documents, six IRPs, and the IRN and QR code on reporting. It does not limit exports to services, though."
+    }
+   ],
+   "source_url": "https://tutorial.gst.gov.in/downloads/news/e_invoice_overview.pdf",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "3d961a9ebedd84a4887a2be31fcc3e70d9e40874d688a189b95143b5e9a17326"
+  },
+  "rule-d1e1a25719e1": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "GST e-Invoicing (IRP और IRN). 1 अगस्त 2023 से 5 करोड़ रुपये या उससे अधिक कुल वार्षिक टर्नओवर वाले अधिसूचित करदाताओं को B2B आपूर्ति के GST इनवॉइस अधिकृत Invoice Registration Portal (IRP) पर Form GST INV-1 में रिपोर्ट करके Invoice Reference Number (IRN) और QR कोड प्राप्त करना होता है। B2B लेनदेन के लिए GST इनवॉइस केवल वैध IRN के साथ ही मान्य होता है।",
+   "pages": [
+    "hi-plumbing-estimate#rules[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Currently, the notified aggregate turnover\nis 5 crore and above is applicable from 1st August 2023.",
+     "note": "Source confirms 1 Aug 2023 5 crore limit, Form GST INV-1 IRP reporting, IRN/QR, and valid IRN rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "A GST invoice for B2B transaction will be valid only with a valid IRN",
+     "note": "Source confirms the 5 crore and 1 Aug 2023 threshold, IRP reporting in INV-1, IRN with QR code, and IRN validity."
+    }
+   ],
+   "source_url": "https://tutorial.gst.gov.in/downloads/news/e_invoice_overview.pdf",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "3d961a9ebedd84a4887a2be31fcc3e70d9e40874d688a189b95143b5e9a17326"
+  },
+  "rule-dbc8e87a3e2b": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "सेवाओं के लिए इनवॉइस की दो प्रतियां. सेवाओं की आपूर्ति के मामले में इनवॉइस दो प्रतियों में तैयार किया जाता है: प्राप्तकर्ता के लिए मूल प्रति (ORIGINAL FOR RECIPIENT) और आपूर्तिकर्ता के लिए दूसरी प्रति (DUPLICATE FOR SUPPLIER)।",
+   "pages": [
+    "hi-freelancer-invoice#rules[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "in duplicate, in case of supply\nof services, in the following manner:\n(a) The original copy being marked as ORIGINAL FOR\nRECIPIENT; and\n(b) The duplicate copy being marked as DUPLICATE FOR\nSUPPLIER",
+     "note": "Source confirms service invoices are prepared in duplicate: ORIGINAL FOR RECIPIENT and DUPLICATE FOR SUPPLIER."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "The invoice shall be prepared in duplicate, in case of supply of services, in the following manner: (a) The original copy being marked as ORIGINAL FOR RECIPIENT; and (b) The duplicate copy being marked as DUPLICATE FOR SUPPLIER.",
+     "note": "Two copies for services, marked original for recipient and duplicate for supplier."
+    }
+   ],
+   "source_url": "https://gstcouncil.gov.in/sites/default/files/e-version-gst-flyers/Tax_Invoice_and_other_new.pdf",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "116f05bbfc28b67d54d96d6784e3a588d214eac0b4e80e7970b3c988e3245625"
+  }
+ }
+}

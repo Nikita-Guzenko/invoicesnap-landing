@@ -51,9 +51,11 @@ ADVICE = "advice"
 MODELS = {
     "gemini": ("agy", "AGY", "gemini-4-neon-high"),
     "gemini-carbon": ("agy", "AGY", "gemini-4-carbon-high"),
+    "agy": ("agy", "AGY", "gemini-4-neon-high"),
+    "claude": ("claude", "Claude", "claude-sonnet-5-5"),
 }
-WORKERS = 4
-# Linux MAX_ARG_STRLEN is 128 KB; keep each packet under 90 KB UTF-8 so --print=... never hits E2BIG even on multi-byte scripts.
+WORKERS = 2
+# Linux MAX_ARG_STRLEN is 128 KB; stdin piping avoids ARG_MAX, and MAX_PACKET_BYTES remains for CLI safety.
 MAX_PACKET_BYTES = 90000
 
 
@@ -103,7 +105,8 @@ def fetch(only: set[str], law_id: str = "en-US") -> int:
                     with tempfile.NamedTemporaryFile(suffix=".pdf", dir=CACHE) as f:
                         f.write(urllib.request.urlopen(req, timeout=60).read())
                         f.flush()
-                        text = subprocess.run(["pdftotext", "-layout", f.name, "-"], capture_output=True, text=True).stdout
+                        # Reading-order pdftotext avoids interleaving multi-column brochures (matches verify_sources.py).
+                        text = subprocess.run(["pdftotext", f.name, "-"], capture_output=True, text=True).stdout
                 else:
                     r = page.goto(url, timeout=45000, wait_until="domcontentloaded")
                     page.wait_for_timeout(1500)
@@ -114,9 +117,9 @@ def fetch(only: set[str], law_id: str = "en-US") -> int:
                     if r is None or r.status != 200:
                         why = f"HTTP {r.status if r else 'none'}"
                     # textContent too: Kirkland keeps the permit types in closed accordion steps, which innerText leaves out (9 Nov 2026).
-                    # Separate td/th cells with spaces so adjacent numeric table columns (e.g. "45–75" and "50–150") never fuse into "45–7550–150".
+                    # Separate block/table cells with spaces so adjacent numeric columns never fuse.
                     text = page.evaluate("(() => { const c = document.body.cloneNode(true); c.querySelectorAll('script,style,noscript').forEach(n => n.remove()); "
-                                         "c.querySelectorAll('td,th').forEach(n => n.after(' ')); "
+                                         "c.querySelectorAll('td,th,tr,li,p,div').forEach(n => n.append(' ')); "
                                          "return document.body.innerText + ' ' + [...document.querySelectorAll('table')].map(t=>t.innerText).join(' ') + ' ' + c.textContent.replace(/\\s+/g, ' '); })()")
             except Exception as e:  # A failed look stays a failed look: no text file, so no statement can pass on this source.
                 why = str(e).split("\n")[0][:120]
@@ -136,20 +139,27 @@ def fetch(only: set[str], law_id: str = "en-US") -> int:
 ARAB_HEB_MARKS = re.compile(r"[\u0591-\u05BD\u05BF-\u05C7\u0640\u064B-\u065F\u0670\u200E\u200F\u061C\u202A-\u202E\u2066-\u2069]")
 
 
+def _keep_char(ch: str) -> str:
+    """Keep letters, digits, $, %, and Unicode combining marks (Devanagari/Thai/Vietnamese Mn/Mc) so words stay whole."""
+    if ch in "$%" or (ch.isalnum() and ch != "_") or unicodedata.category(ch) in ("Mn", "Mc"):
+        return ch
+    return " "
+
+
 def norm_q(s: str) -> str:
-    # 2026-12-05 NIK-865: keep letters of every script. The old [a-z0-9] class turned a Japanese quote into "" and
-    # "Retenção" into "reten o", so a real CJK quote could never match its source and every confirmed verdict became not_found.
-    # 2026-12-06 NIK-866: strip optional Arabic/Hebrew vowel marks & tatweel before splitting so vocalized words stay whole.
+    # 2026-12-05 NIK-865 / NIK-866 / NIK-867: keep letters + Devanagari/Thai/Vietnamese combining marks (Mn/Mc),
+    # while stripping optional Arabic/Hebrew vowel marks, tatweel, and Poppler bidi controls.
     cleaned = ARAB_HEB_MARKS.sub("", unicodedata.normalize("NFKC", s)).casefold()
     # Poppler RTL PDFs drop the space after list numbers like "( )2\u202cהמלה"; separate ASCII digits [0-9] from Arabic/Hebrew letters (not Arabic-Indic digits U+0660..U+066D).
     cleaned = re.sub(r"(?<=[0-9])(?=[\u0590-\u05FF\u0600-\u065F\u066E-\u06FF])|(?<=[\u0590-\u05FF\u0600-\u065F\u066E-\u06FF])(?=[0-9])", " ", cleaned)
-    out = " ".join(re.sub(r"[^\w$%]+", " ", cleaned).replace("_", " ").split())
-    # Sources break lines inside CJK sentences ("應於\n會計年度", zh-TW law text, 5 Dec 2026) and CJK has no word spaces,
-    # so a gap between two CJK characters carries no meaning: drop it on both sides of the comparison.
-    return re.sub(rf"(?<=[{CJK}]) (?=[{CJK}])", "", out)
+    out = " ".join("".join(_keep_char(ch) for ch in cleaned).split())
+    # Sources break lines inside CJK/Thai sentences and CJK/Thai have no word spaces,
+    # so a gap between two CJK/Thai characters carries no meaning: drop it on both sides of the comparison.
+    return re.sub(rf"(?<=[{NO_SPACE}]) (?=[{NO_SPACE}])", "", out)
 
 
 CJK = "぀-ヿ㐀-鿿가-힯豈-﫿"
+NO_SPACE = CJK + "\u0E00-\u0E7F"  # CJK + Thai (scripts without inter-word spaces)
 
 
 def trim_source(text: str, claims: list[str], limit: int = MAX_SOURCE) -> str:
@@ -159,9 +169,9 @@ def trim_source(text: str, claims: list[str], limit: int = MAX_SOURCE) -> str:
     # 2026-12-06 NIK-866: match Unicode words + statutory section refs (§ 29, 78. §) and rank by rarity in `text`
     # so common words early in a 1 MB statute never crowd out § 26 / § 29 / § 35 / 78. § later in the file.
     words = {w for c in claims for w in re.findall(r"§\s*\d+|\b\d+\.\s*§|[^\W_][\w,.$-]{3,}", c)}
-    # CJK text has no spaces, so a "word" would be a whole clause: use 4-character pieces of each CJK run instead (NIK-865, 5 Dec 2026).
+    # CJK and Thai have no word spaces: use 4-character pieces of each run instead (NIK-865, NIK-867).
     for c in claims:
-        for run in re.findall(r"[぀-ヿ㐀-鿿가-힯]{4,}", c):
+        for run in re.findall(rf"[{NO_SPACE}]{{4,}}", c):
             words |= {run[i:i + 4] for i in range(0, len(run) - 3, 2)}
     low = text.casefold()
     ranked: list[tuple[int, int, list[tuple[int, int]]]] = []
@@ -289,13 +299,14 @@ def packets(retry: str = "", law_id: str = "en-US") -> int:
 
 
 def quote_numbers(quote: str) -> set[float]:
-    """Parse numbers in a quote across US (1,500.50), European dot/space (1.500,50 / 1 500,50) and Arabic-Indic spellings."""
+    """Parse numbers in a quote across US (1,500.50), Indian (1,00,000), European dot/space (1.500,50 / 1 500,50) and Arabic-Indic spellings."""
     q = quote.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩٫٬", "0123456789.,")).replace("\u00a0", " ").replace("\u202f", " ").replace("\u2009", " ")
     out: set[float] = set()
     # Match each grouping convention cleanly so ','/'.' never fuses with an adjacent space-separated table column
     # and a dash-bounded table cell pair like "45–75 100–300" never fuses "75 100" into 75100.
     pat = re.compile(
-        r"\d{1,3}(?:,\d{3})+(?:\.\d+)?"
+        r"\d{1,2}(?:,\d{2})+,\d{3}(?:\.\d+)?"
+        r"|\d{1,3}(?:,\d{3})+(?:\.\d+)?"
         r"|\d{1,3}(?:\.\d{3})+(?:,\d+)?"
         r"|(?<![–—-])\d{1,3}(?: \d{3})+(?:,\d+)?"
         r"|\d{1,3}(?: \d{3})+(?:,\d+)?(?![–—-])"
@@ -307,7 +318,7 @@ def quote_numbers(quote: str) -> set[float]:
         if "." in s and "," in s:
             s = s.replace(".", "").replace(",", ".") if s.rfind(",") > s.rfind(".") else s.replace(",", "")
         elif "," in s:
-            s = s.replace(",", "") if re.fullmatch(r"\d{1,3}(?:,\d{3})+", s) else s.replace(",", ".")
+            s = s.replace(",", "") if re.fullmatch(r"\d{1,3}(?:,\d{3})+|\d{1,2}(?:,\d{2})+,\d{3}", s) else s.replace(",", ".")
         elif "." in s and re.fullmatch(r"\d{1,3}(?:\.\d{3})+", s):
             out.add(float(s.replace(".", "")))
         try:
@@ -322,17 +333,16 @@ def quote_ok(quote: str, source_norm: str, claim: str = "", kind: str = "") -> b
     q = norm_q(quote)
     if not q or q not in source_norm:
         return False
-    # Review round 1 (5 Dec 2026): a short quote is in almost every source ("消費税" has 3 characters and no word gaps), so it
-    # confirms nothing. Need 8 CJK characters, or 3 words in other scripts. Exceptions: a range (both numbers are checked
-    # below), and a short name claim ("tax_name: 消費税", "tax_name: Btw") whose quote holds that name.
-    cjk = len(re.findall(f"[{CJK}]", q))
+    # Review round 1 (5 Dec 2026) / NIK-867: a short quote confirms nothing. Need 8 CJK/Thai characters, or 3 words in other scripts.
+    # Exceptions: a range (both numbers are checked below), and a short name claim ("tax_name: 消費税", "tax_name: Btw") whose quote holds that name.
+    no_space = len(re.findall(f"[{NO_SPACE}]", q))
     value = norm_q(claim.split(": ", 1)[1]) if kind == "law" and ": " in claim else ""
-    if kind != "range" and (cjk < 8 if cjk else len(q.split()) < 3) and not (value and value in q):
+    if kind != "range" and (no_space < 8 if no_space else len(q.split()) < 3) and not (value and value in q):
         return False
     if kind == "range":
         low_high = re.match(r".*?: (?:\$|[A-Z]{3} )([\d.]+)-(?:\$|[A-Z]{3} )([\d.]+)", claim)
         if low_high and float(low_high.group(1)) >= 1:
-            # As numbers, not text: supports US (1,500), European (1 500 / 1.500 / 150,50) and Arabic-Indic digits.
+            # As numbers, not text: supports US (1,500), Indian (1,00,000), European (1 500 / 1.500 / 150,50) and Arabic-Indic digits.
             found = quote_numbers(quote)
             return all(float(n) in found for n in low_high.groups())
     return True
@@ -378,17 +388,37 @@ def pi_once(provider: str, model: str, packet: Path, out_file: Path) -> list[dic
 
 
 def agy_once(model: str, packet: Path, out_file: Path, work_dir: Path) -> list[dict] | None:
-    """One AGY print run from an isolated empty directory. Truncates only UTF-8 byte excess past MAX_PACKET_BYTES."""
+    """One AGY print run from an isolated empty directory, piping the prompt on stdin to avoid ARG_MAX."""
     env = {**os.environ, "PATH": f"{os.environ['HOME']}/.npm-global/bin:{os.environ['HOME']}/.local/bin:{os.environ['PATH']}"}
     prompt = packet.read_text("utf-8")
-    raw = prompt.encode("utf-8")
-    if len(raw) > MAX_PACKET_BYTES:
-        prompt = raw[:MAX_PACKET_BYTES].decode("utf-8", "ignore")
     iso = work_dir / f"iso-{packet.stem}"
     iso.mkdir(parents=True, exist_ok=True)
-    cmd = ["agy", "--model", model, "--disable-slash-commands", f"--print={prompt}"]
+    cmd = ["agy", "-p", "--model", model, "--disable-slash-commands", "--output-format", "stream-json"]
     try:
-        res = subprocess.run(cmd, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=240, env=env, cwd=iso)
+        res = subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=240, env=env, cwd=iso)
+        out_file.write_text(res.stdout + ("\n--- STDERR ---\n" + res.stderr if res.stderr else ""), "utf-8")
+        texts = []
+        for ln in res.stdout.splitlines():
+            try:
+                ev = json.loads(ln)
+            except json.JSONDecodeError:
+                continue
+            if ev.get("type") == "text" and isinstance(ev.get("text"), str):
+                texts.append(ev["text"])
+        return parse_json("".join(texts) or res.stdout)
+    except (subprocess.TimeoutExpired, OSError):
+        return None
+
+
+def claude_once(model: str, packet: Path, out_file: Path, work_dir: Path) -> list[dict] | None:
+    """One Claude CLI print run from an isolated directory with tools disabled."""
+    env = {**os.environ, "PATH": f"{os.environ['HOME']}/.local/bin:{os.environ['PATH']}"}
+    prompt = packet.read_text("utf-8")
+    iso = work_dir / f"iso-{packet.stem}"
+    iso.mkdir(parents=True, exist_ok=True)
+    cmd = ["claude", "-p", "--model", model, "--tools", "", "--no-session-persistence", "--output-format", "text"]
+    try:
+        res = subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=240, env=env, cwd=iso)
         out_file.write_text(res.stdout + ("\n--- STDERR ---\n" + res.stderr if res.stderr else ""), "utf-8")
         return parse_json(res.stdout)
     except (subprocess.TimeoutExpired, OSError):
@@ -409,7 +439,12 @@ def run_model(checker: str, only: set[str]) -> int:
             return True
         for attempt in range(3):
             out_file = work / f"{checker}-{packet.stem}.out"
-            parsed = agy_once(model, packet, out_file, work) if runner == "agy" else pi_once(provider, model, packet, out_file)
+            if runner == "agy":
+                parsed = agy_once(model, packet, out_file, work)
+            elif runner == "claude":
+                parsed = claude_once(model, packet, out_file, work)
+            else:
+                parsed = pi_once(provider, model, packet, out_file)
             if parsed is not None:
                 target.write_text(json.dumps(parsed, indent=1, ensure_ascii=False), "utf-8")
                 print(f"ok {checker} {packet.stem} {len(parsed)}", flush=True)

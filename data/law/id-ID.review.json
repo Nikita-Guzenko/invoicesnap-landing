@@ -1,0 +1,4709 @@
+{
+ "locale": "id-ID",
+ "method": "Automated. Each checker model read the fetched source text on its own and did not see the other verdicts. No person reviewed these facts.",
+ "updated": "2026-12-06",
+ "checkers": [
+  "AGY/gemini-4-neon-high",
+  "Claude/claude-sonnet-5-5"
+ ],
+ "statements": {
+  "law-185a033a9909": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "required_fields: Menurut PER-03/PJ/2022 Pasal 5, Faktur Pajak paling sedikit memuat nama, alamat, dan NPWP penjual; identitas pembeli (nama, alamat, dan NPWP atau NIK); jenis barang atau jasa, jumlah harga jual atau penggantian, dan potongan harga; PPN yang dipungut; kode, nomor seri, dan tanggal pembuatan Faktur Pajak; serta nama dan tanda tangan yang berhak menandatangani.",
+   "pages": [
+    "data/law/id-ID.json#required_fields"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "c. jenis barang atau jasa, jumlah harga jual atau penggantian, dan potongan harga; d. PPN yang dipungut; e. PPnBM yang dipungut; f. kode, nomor seri, dan tanggal pembuatan Faktur Pajak;",
+     "note": "Matches Pasal 5(a)-(d),(f)-(g); note Pasal 5 also lists PPnBM and passport/name-address rules for foreign buyers."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "jenis barang atau jasa, jumlah harga jual atau penggantian, dan potongan harga;",
+     "note": "Pasal 5 lists all these items; buyer identity, PPN, code/serial/date, and signer also match. PPnBM omitted but 'paling sedikit' holds."
+    }
+   ],
+   "source_url": "https://www.pajak.go.id/id/peraturan/4O1aGQRlPG-per-03-pj-2022",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "2c0d88c4c7dea0260fc1a40195e95d29f5acf088bb09da3f0082fd86b2d4c274"
+  },
+  "law-48a7eca22bca": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "e_invoice: Menurut PER-03/PJ/2022, Faktur Pajak yang dibuat oleh PKP atas penyerahan BKP dan/atau JKP wajib berbentuk elektronik (e-Faktur), dibuat menggunakan aplikasi atau sistem yang disediakan dan/atau ditentukan oleh Direktorat Jenderal Pajak dan dicantumkan Tanda Tangan Elektronik. Data yang Anda ketik di formulir ini tetap berada di peramban Anda; berkas PDF dari halaman ini bukan e-Faktur dan tidak dikirim ke sistem DJP.",
+   "pages": [
+    "data/law/id-ID.json#e_invoice"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "dibuat dengan menggunakan aplikasi atau sistem yang disediakan dan/atau ditentukan oleh Direktorat Jenderal Pajak dan dicantumkan tanda tangan berbentuk Tanda Tangan Elektronik.",
+     "note": "Matches PER-03/PJ/2022 Pasal 2(3), 12(1)-(2); tool.js builds PDF locally without sending form data over the network."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Faktur Pajak berbentuk elektronik sebagaimana dimaksud dalam Pasal 2 ayat (3) dibuat dengan menggunakan aplikasi atau sistem yang disediakan dan/atau ditentukan oleh Direktorat Jenderal Pajak dan dicantumkan tanda tangan berbentuk Tanda Tan",
+     "note": "Pasal 2(3) and 12(1) support the legal part. Browser-only data and not-an-e-Faktur claims are consistent with tool.js (no network, own PDF)."
+    }
+   ],
+   "source_url": "https://www.pajak.go.id/id/peraturan/4O1aGQRlPG-per-03-pj-2022",
+   "also_sources": [
+    "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/038183491b24aeffa19eb5b48fd891b5c0828610/src/static/assets/tool.js"
+   ],
+   "source_fetched": "2026-12-06",
+   "source_sha256": "2c0d88c4c7dea0260fc1a40195e95d29f5acf088bb09da3f0082fd86b2d4c274"
+  },
+  "law-50713782dd53": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "tax_rate: Menurut PMK Nomor 131 Tahun 2024 Pasal 2 dan Pasal 3, PPN dihitung dengan tarif 12%; untuk penyerahan Jasa Kena Pajak dan Barang Kena Pajak selain barang mewah, PPN dihitung dengan mengalikan tarif 12% dengan Dasar Pengenaan Pajak berupa nilai lain sebesar 11/12 dari harga jual atau penggantian. Masukkan tarif yang berlaku untuk transaksi Anda.",
+   "pages": [
+    "data/law/id-ID.json#tax_rate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "tarif 12% (dua belas persen) dengan Dasar Pengenaan Pajak berupa nilai lain. (3) Nilai lain sebagaimana dimaksud pada ayat (2) dihitung sebesar 11/12",
+     "note": "Pasal 2 and Pasal 3 confirm 12% VAT and 11/12 other-value base; final sentence is plain instruction."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "dihitung dengan cara mengalikan tarif 12% (dua belas persen) dengan Dasar Pengenaan Pajak berupa nilai lain.",
+     "note": "Same fact as the first; the extra instruction to enter the applicable rate is plain guidance, not judged."
+    }
+   ],
+   "source_url": "https://www.pajak.go.id/id/peraturan/ob1jjz41VB-131-tahun-2024",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "005cffd67899ace612fb1abbe6e53d9396793db07f3b3cae41ff9cbffa34fa1e"
+  },
+  "law-6b1066a0b5fb": {
+   "type": "advice",
+   "kind": "law",
+   "claim": "estimate_word_html: Penawaran harga (RAB): uraikan lingkup pekerjaan, harga satuan, jadwal pengerjaan, dan masa berlaku penawaran sebelum meminta persetujuan klien.",
+   "pages": [
+    "data/law/id-ID.json#estimate_word_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction telling the user what to include in a quote."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on what a quote should contain; no law or amount."
+    }
+   ]
+  },
+  "law-bc3fc9ee285d": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "retention: Buku, catatan, dan dokumen yang menjadi dasar pembukuan atau pencatatan dan dokumen lain termasuk hasil pengolahan data dari pembukuan yang dikelola secara elektronik atau secara program aplikasi daring wajib disimpan selama 10 (sepuluh) tahun di Indonesia, yaitu di tempat kegiatan atau tempat tinggal Wajib Pajak orang pribadi, atau di tempat kedudukan Wajib Pajak badan.",
+   "pages": [
+    "data/law/id-ID.json#retention"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "wajib disimpan selama 10 (sepuluh) tahun di Indonesia, yaitu di tempat kegiatan atau tempat tinggal Wajib Pajak orang pribadi, atau di tempat kedudukan Wajib Pajak badan.",
+     "note": "Matches Pasal 11 ayat (1) verbatim on 10-year retention in Indonesia at individual activity/residence or corporate domicile."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "wajib disimpan selama 10 (sepuluh) tahun di Indonesia, yaitu di tempat kegiatan atau tempat tinggal Wajib Pajak orang pribadi, atau di tempat kedudukan Wajib Pajak badan.",
+     "note": "Matches Pasal 11 ayat (1): 10 years, in Indonesia, at activity/residence of individuals or seat of entities."
+    }
+   ],
+   "source_url": "https://www.pajak.go.id/id/peraturan/vlJWwiGQJ3",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "b0f5fbdfa11468e2a9ab2dd5079ba1d668fd3c2a86422a2fc7b9cffe7a6ac94b"
+  },
+  "law-d749f50a0457": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "tax_name: PPN",
+   "pages": [
+    "data/law/id-ID.json#tax_name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Pajak Pertambahan Nilai yang selanjutnya disingkat PPN adalah Pajak Pertambahan Nilai sebagaimana diatur dalam Undang-Undang PPN.",
+     "note": "The source defines and uses PPN as the name for Pajak Pertambahan Nilai."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Pajak Pertambahan Nilai yang selanjutnya disingkat PPN adalah Pajak Pertambahan Nilai sebagaimana diatur dalam Undang-Undang PPN.",
+     "note": "Source uses PPN as the abbreviation of the tax Pajak Pertambahan Nilai (VAT)."
+    }
+   ],
+   "source_url": "https://www.pajak.go.id/id/peraturan/4O1aGQRlPG-per-03-pj-2022",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "2c0d88c4c7dea0260fc1a40195e95d29f5acf088bb09da3f0082fd86b2d4c274"
+  },
+  "prose-05a4d06a5f6d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Rincian yang perlu tercantum di penawaran harga",
+   "pages": [
+    "id-estimate-generator#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading introducing recommended quote details."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading."
+    }
+   ]
+  },
+  "prose-06888882586b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Pembayaran uang muka dilakukan setelah penawaran disetujui, pelunasan setelah serah terima pekerjaan.",
+   "pages": [
+    "id-estimate-generator#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional payment terms in form sample; states no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented demo terms; no legal requirement stated."
+    }
+   ]
+  },
+  "prose-0a09c212e948": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "No. penawaran",
+   "pages": [
+    "data/law/id-ID.json#ui.est_no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for quote number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: quote number field."
+    }
+   ]
+  },
+  "prose-0a0f9a47061b": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Data yang Anda ketik di formulir ini tetap berada di peramban Anda.",
+   "pages": [
+    "id-estimate-generator#body[6]",
+    "id-invoice-generator#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Source confirms no form data is sent over the network; GA4 tracks only file format and page path."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Source says no form data goes over the network; typed values are checked to never appear in requests."
+    }
+   ],
+   "source_url": "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/038183491b24aeffa19eb5b48fd891b5c0828610/src/static/assets/tool.js",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "5f9a8828f252f92369aea6099dded5b728bdc0272e81badc92a3da5f9fd2afda"
+  },
+  "prose-11239872d178": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Total",
+   "pages": [
+    "data/law/id-ID.json#ui.total_small"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for total."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-1161f2ca11cd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Contoh: Cat dasar (primer) dan perlengkapan pengecatan",
+   "pages": [
+    "id-contractor-estimate#line_items.items[8].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line-item description for primer and painting supplies."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item label, no amount or rule."
+    }
+   ]
+  },
+  "prose-148ed87db4a5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Alamat",
+   "pages": [
+    "data/law/id-ID.json#ui.fields.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: address field."
+    }
+   ]
+  },
+  "prose-14a4dbaee431": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Jumlah",
+   "pages": [
+    "data/law/id-ID.json#ui.amount"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for amount or total."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-14f2c2e86163": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Volume dan satuan: Cantumkan luas (m²), panjang, atau jumlah titik agar perhitungan dapat diperiksa ulang.",
+   "pages": [
+    "id-contractor-estimate#must_show[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to list measurements and units for rechecking calculations."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on quantities and units."
+    }
+   ]
+  },
+  "prose-1962823cc31c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Contoh: Pembongkaran dinding lama dan pembuangan puing",
+   "pages": [
+    "id-contractor-estimate#line_items.items[6].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line-item description for demolition and debris removal."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item label, no amount or rule."
+    }
+   ]
+  },
+  "prose-1baae2d5aa22": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Total penawaran",
+   "pages": [
+    "data/law/id-ID.json#ui.estimate_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for quote total."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: quote total field."
+    }
+   ]
+  },
+  "prose-1d80386078af": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Jl. Melati Contoh No. 42, Jakarta Selatan",
+   "pages": [
+    "id-estimate-generator#form.sample.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional client address in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional address."
+    }
+   ]
+  },
+  "prose-1f0746dd6026": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "nama usaha",
+   "pages": [
+    "data/law/id-ID.json#ui.required.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for business name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-20f95e8297a9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Budi Santoso (Contoh)",
+   "pages": [
+    "id-estimate-generator#form.sample.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional client name in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional name."
+    }
+   ]
+  },
+  "prose-231cd17805b7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "InvoiceSnap export code",
+   "pages": [
+    "id-contractor-estimate#source.product-browser-exports.short",
+    "id-estimate-generator#source.product-browser-exports.short",
+    "id-invoice-generator#source.product-browser-exports.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Title of a cited source; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only."
+    }
+   ]
+  },
+  "prose-25821fab98bc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Pengadaan bahan perekat, kompon gypsum, dan aksesoris pemasangan",
+   "pages": [
+    "id-contractor-estimate#form.sample.items[3].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item describing fictional adhesive materials."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample text, invented demo line item."
+    }
+   ]
+  },
+  "prose-26a7aa59d59a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Pos pekerjaan renovasi dan kisaran harga dari sumber",
+   "pages": [
+    "id-contractor-estimate#line_items.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading describing a list of renovation items and prices."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading for a section of items and price ranges; states no figure itself."
+    }
+   ]
+  },
+  "prose-282f63dcca47": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Buat penawaran harga (RAB) online",
+   "pages": [
+    "id-estimate-generator#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page heading describing the online quote tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page heading."
+    }
+   ]
+  },
+  "prose-295af790008b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Sudah dibayar",
+   "pages": [
+    "data/law/id-ID.json#ui.paid_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label indicating paid status; states no rule or fact."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: already paid."
+    }
+   ]
+  },
+  "prose-2b3150adfcdb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Hanya material",
+   "pages": [
+    "data/law/id-ID.json#ui.fields.taxOn_parts"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form option label for applying to materials only."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: materials only."
+    }
+   ]
+  },
+  "prose-2b8b26bbe491": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Pengadaan talang PVC, lem kedap air, dan pelapis antibocor",
+   "pages": [
+    "id-invoice-generator#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample describing a fictional materials line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, demo item text."
+    }
+   ]
+  },
+  "prose-2ca731c9676d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "NPWP (jika ada)",
+   "pages": [
+    "data/law/id-ID.json#ui.fields.bizId"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Optional tax ID field label; states no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: tax ID field, optional; states no rule."
+    }
+   ]
+  },
+  "prose-2d34e375908f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tanggung jawab material: Jelaskan material mana yang Anda sediakan dan mana yang dibeli langsung oleh pemilik rumah.",
+   "pages": [
+    "id-contractor-estimate#must_show[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to clarify material responsibilities in the quote."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on stating material responsibility."
+    }
+   ]
+  },
+  "prose-2d80d1056e4f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Pekerjaan perbaikan plesteran dan pengecatan dinding interior",
+   "pages": [
+    "id-estimate-generator#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional labor line item in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented demo text."
+    }
+   ]
+  },
+  "prose-2e7ceea0f25a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tempo pembayaran (hari)",
+   "pages": [
+    "data/law/id-ID.json#ui.fields.dueDays"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for payment terms in days."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: payment terms in days field."
+    }
+   ]
+  },
+  "prose-2f3e5a389bcb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Berlaku hingga",
+   "pages": [
+    "data/law/id-ID.json#ui.valid_until"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for valid-until date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label (Indonesian 'Valid until'); names a field, states no rule."
+    }
+   ]
+  },
+  "prose-310d34bb58c7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Contoh proyek fiktif kedua: perbaikan kamar mandi",
+   "pages": [
+    "id-contractor-estimate#example.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading introducing a second fictional example project."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading introducing a fictional example."
+    }
+   ]
+  },
+  "prose-323b1aa2783e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Buat invoice kontraktor online | InvoiceSnap",
+   "pages": [
+    "id-invoice-generator#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title describing the online contractor invoice tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title, no rule or amount."
+    }
+   ]
+  },
+  "prose-334e848ee85a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Pengadaan semen instan, nat keramik, dan pelapis antibocor",
+   "pages": [
+    "id-contractor-estimate#example.items[2].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item describing fictional bathroom materials."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample text, invented demo line item."
+    }
+   ]
+  },
+  "prose-35a95ec42b07": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tarif pajak (%)",
+   "pages": [
+    "data/law/id-ID.json#ui.fields.rate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for entering a tax rate percentage."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: tax rate field, no rate stated."
+    }
+   ]
+  },
+  "prose-3920449294f2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Lokasi pekerjaan",
+   "pages": [
+    "data/law/id-ID.json#ui.service_at"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for job location."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-3ca8bdbff744": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tenaga kerja",
+   "pages": [
+    "data/law/id-ID.json#ui.labor_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for labor."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-3cae5818c332": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Jl. Kemuning Contoh No. 7, Depok",
+   "pages": [
+    "id-invoice-generator#form.sample.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample showing a fictional street address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional address."
+    }
+   ]
+  },
+  "prose-3dba8b319b76": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Alamat penagihan",
+   "pages": [
+    "data/law/id-ID.json#ui.fields.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for billing address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: billing address field."
+    }
+   ]
+  },
+  "prose-3ea56cbbf2c4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Transfer bank BCA / Mandiri sesuai nomor rekening pada catatan",
+   "pages": [
+    "id-invoice-generator#form.sample.pay"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample showing fictional bank transfer payment instructions."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, demo payment text."
+    }
+   ]
+  },
+  "prose-40b30b4e8f0d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "material",
+   "pages": [
+    "data/law/id-ID.json#ui.parts_short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for material."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-418208d3dc2e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "DJP: Coretaxpedia e-Faktur",
+   "pages": [
+    "id-contractor-estimate#source.law-id-ID-4.short",
+    "id-invoice-generator#source.law-id-ID-4.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Title of a cited source; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only."
+    }
+   ]
+  },
+  "prose-41ed92b0abe6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Belum diisi",
+   "pages": [
+    "data/law/id-ID.json#ui.missing"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form placeholder indicating an empty field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label, placeholder state text."
+    }
+   ]
+  },
+  "prose-43aa3ca44003": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Angka contoh berikut bersifat fiktif untuk memperagakan susunan RAB pekerjaan perbaikan rumah yang berbeda.",
+   "pages": [
+    "id-contractor-estimate#example.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes that the example figures on the page are fictional."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "States the example figures are fictional."
+    }
+   ]
+  },
+  "prose-46584c163afc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Nama usaha atau kontraktor",
+   "pages": [
+    "data/law/id-ID.json#ui.fields.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for business or contractor name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: business or contractor name field."
+    }
+   ]
+  },
+  "prose-476f0195f363": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Klien",
+   "pages": [
+    "data/law/id-ID.json#ui.fieldsets.customer"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for client details section."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: client."
+    }
+   ]
+  },
+  "prose-4af6124e0567": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Buat penawaran harga (RAB) online | InvoiceSnap",
+   "pages": [
+    "id-estimate-generator#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title describing the online quote tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title describing the tool."
+    }
+   ]
+  },
+  "prose-4c34bcaddb70": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Proyek atau nomor PO",
+   "pages": [
+    "data/law/id-ID.json#ui.fields.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for project or purchase order number field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: project or PO number."
+    }
+   ]
+  },
+  "prose-4c7ee7ffca7d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Kolom utama sudah terisi.",
+   "pages": [
+    "data/law/id-ID.json#ui.complete"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes form state that main fields are prefilled."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: says main fields are filled; no law or amount."
+    }
+   ]
+  },
+  "prose-4db9e1d6d073": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Buka sumber yang ditautkan pada tiap baris untuk memeriksa konteksnya. Sesuaikan tarif dengan lokasi proyek, spesifikasi merek material, dan kondisi lapangan Anda.",
+   "pages": [
+    "id-contractor-estimate#line_items.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions to check linked sources and adjust rates to local conditions."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to check sources and adjust rates."
+    }
+   ]
+  },
+  "prose-522a338ffc29": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Mengapa perlu ditulis",
+   "pages": [
+    "id-contractor-estimate#must_show.why_label"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading asking why a field should be written."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading asking why to write it; states no fact."
+    }
+   ]
+  },
+  "prose-5231dce0a1d9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Pemasangan plafon gypsum dan rangka hollow ruang keluarga",
+   "pages": [
+    "id-contractor-estimate#form.sample.items[2].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item describing fictional ceiling work."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample text, invented demo line item."
+    }
+   ]
+  },
+  "prose-523cf48a110b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Belum menyepakati biaya sebelum proyek mulai? Buat penawaran harga (RAB) terlebih dahulu.",
+   "pages": [
+    "id-invoice-generator#body[9]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Suggests creating a quote before starting a project."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Suggestion to create a quote first."
+    }
+   ]
+  },
+  "prose-52d6e3de4fa0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "INVOICE",
+   "pages": [
+    "data/law/id-ID.json#ui.title_invoice"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form header label for an invoice document."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: document title invoice."
+    }
+   ]
+  },
+  "prose-539de9d18861": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Coretaxpedia DJP: Cara membuat faktur (pajak.go.id)",
+   "pages": [
+    "id-contractor-estimate#source.law-id-ID-4.name",
+    "id-invoice-generator#source.law-id-ID-4.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Title of a cited source; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only."
+    }
+   ]
+  },
+  "prose-546afc13b465": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Susun rincian pekerjaan, pisahkan tenaga kerja dan material, lalu bagikan penawaran harga dalam Rupiah sebelum proyek berjalan.",
+   "pages": [
+    "id-estimate-generator#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on how to prepare and share a quote."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on how to prepare a quote; no legal claim."
+    }
+   ]
+  },
+  "prose-549e225db941": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ringkasan tagihan dan catatan pajak",
+   "pages": [
+    "id-invoice-generator#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading describing the invoice summary and tax notes area."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading."
+    }
+   ]
+  },
+  "prose-54db38919165": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Pembongkaran struktur dinding, perbaikan instalasi listrik, serta pemindahan perabot berat.",
+   "pages": [
+    "id-estimate-generator#form.sample.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional excluded-work description in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented demo text."
+    }
+   ]
+  },
+  "prose-579c2559118a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Lokasi pekerjaan, jika berbeda",
+   "pages": [
+    "data/law/id-ID.json#ui.fields.siteAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for alternate job location field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: job location."
+    }
+   ]
+  },
+  "prose-579e75e06f1e": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Menurut PER-03/PJ/2022, Faktur Pajak yang dibuat oleh PKP atas penyerahan BKP dan/atau JKP wajib berbentuk elektronik (e-Faktur), dibuat menggunakan aplikasi atau sistem yang disediakan dan/atau ditentukan oleh Direktorat Jenderal Pajak dan dicantumkan Tanda Tangan Elektronik.",
+   "pages": [
+    "id-estimate-generator#body[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Faktur Pajak yang dibuat oleh PKP atas penyerahan BKP dan/atau JKP wajib berbentuk elektronik.",
+     "note": "Confirmed by Pasal 2(3) and Pasal 12(1)-(2) requiring electronic Faktur Pajak (e-Faktur) via DJP system with Tanda Tangan Elektronik."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Faktur Pajak yang dibuat oleh PKP atas penyerahan BKP dan/atau JKP wajib berbentuk elektronik.",
+     "note": "Pasal 2(3) plus Pasal 12(1) cover the DJP system and Tanda Tangan Elektronik conditions."
+    }
+   ],
+   "source_url": "https://www.pajak.go.id/id/peraturan/4O1aGQRlPG-per-03-pj-2022",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "2c0d88c4c7dea0260fc1a40195e95d29f5acf088bb09da3f0082fd86b2d4c274"
+  },
+  "prose-58b2db58dfd5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Contoh: Pembersihan area proyek setelah pekerjaan selesai",
+   "pages": [
+    "id-contractor-estimate#line_items.items[9].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line-item description for post-project area cleanup."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item label, no amount or rule."
+    }
+   ]
+  },
+  "prose-5a9d9784f11b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Kenakan pada",
+   "pages": [
+    "data/law/id-ID.json#ui.fields.taxOn"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for tax application target selector."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: apply to."
+    }
+   ]
+  },
+  "prose-5abc42edff59": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tambah baris",
+   "pages": [
+    "data/law/id-ID.json#ui.buttons.add"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label to add a row."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: add row button."
+    }
+   ]
+  },
+  "prose-5b55849c6cc9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "PDF tidak dapat menampilkan karakter berikut: {chars}. Gunakan Word atau Excel untuk teks tersebut.",
+   "pages": [
+    "data/law/id-ID.json#ui.pdf_lost"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes PDF export character limitation and instructs user to use Word or Excel."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form message about PDF font limits and a tool suggestion; no law or rate."
+    }
+   ]
+  },
+  "prose-5beba1c7bc4f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Hendra Wijaya (Contoh)",
+   "pages": [
+    "id-contractor-estimate#form.sample.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional client name form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional client name."
+    }
+   ]
+  },
+  "prose-5e7b0a8abc97": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Susun draf tagihan kontraktor dalam Rupiah dan unduh PDF, Word, atau Excel tanpa akun.",
+   "pages": [
+    "id-invoice-generator#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction describing the tool's invoice drafting and download features."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes what the page lets the reader do."
+    }
+   ]
+  },
+  "prose-5e916e861530": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Setelah pekerjaan diserahterimakan, rinci item yang dikerjakan, jumlah tagihan dalam Rupiah, serta tanggal jatuh tempo.",
+   "pages": [
+    "id-invoice-generator#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction telling the reader which billing details to include."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on what to list in the invoice."
+    }
+   ]
+  },
+  "prose-618a17a80391": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Usaha Anda",
+   "pages": [
+    "data/law/id-ID.json#ui.your_biz"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for sender business details section."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: your business."
+    }
+   ]
+  },
+  "prose-620f6f32a0c5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Bagaimana cara memisahkan upah tukang dan material di formulir ini? Pilih jenis Tenaga kerja atau Material / biaya pada setiap baris item. Jumlah upah dan material akan dihitung terpisah pada ringkasan total di bagian bawah dokumen.",
+   "pages": [
+    "id-contractor-estimate#faq[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions for separating labor and materials in the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Explains how the form separates labor and material."
+    }
+   ]
+  },
+  "prose-6256dc4d2b5a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Susun penawaran harga kontraktor dan RAB dalam Rupiah lalu unduh PDF, Word, atau Excel.",
+   "pages": [
+    "id-estimate-generator#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction describing how to create and download a contractor quote."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes what the page lets the reader do; no rule or amount."
+    }
+   ]
+  },
+  "prose-62980fe69d67": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Uang muka (DP)",
+   "pages": [
+    "data/law/id-ID.json#ui.deposit_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for down payment."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming down payment field."
+    }
+   ]
+  },
+  "prose-62d7a6b1211d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Volume",
+   "pages": [
+    "data/law/id-ID.json#ui.qty"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for volume or quantity."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-6500586bd32d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Satuan",
+   "pages": [
+    "data/law/id-ID.json#ui.unit"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for unit."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-697a5e1b2945": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "CV Karya Contoh Mandiri",
+   "pages": [
+    "id-estimate-generator#form.sample.bizName",
+    "id-invoice-generator#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional company name in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional company name."
+    }
+   ]
+  },
+  "prose-69e18a4b54d7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Mengatur perubahan lingkup proyek",
+   "pages": [
+    "id-estimate-generator#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading about managing project scope changes."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading."
+    }
+   ]
+  },
+  "prose-6cbc13dde19c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ditambahkan",
+   "pages": [
+    "data/law/id-ID.json#ui.added"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label indicating an added status."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-6cfc970814f5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Pekerjaan tidak termasuk: Tuliskan batasan seperti perbaikan pipa tersembunyi, kerusakan struktur, atau perizinan.",
+   "pages": [
+    "id-contractor-estimate#must_show[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on listing excluded work items."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on listing exclusions."
+    }
+   ]
+  },
+  "prose-6d0602db8d6b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tanggal",
+   "pages": [
+    "data/law/id-ID.json#ui.fields.date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: date field."
+    }
+   ]
+  },
+  "prose-6ec8b357242c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "nomor",
+   "pages": [
+    "data/law/id-ID.json#ui.required.no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: number."
+    }
+   ]
+  },
+  "prose-6f5efb937d99": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Telepon atau email",
+   "pages": [
+    "data/law/id-ID.json#ui.fields.bizContact"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for phone or email."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: phone or email field."
+    }
+   ]
+  },
+  "prose-70618efefb69": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tanggal pekerjaan",
+   "pages": [
+    "data/law/id-ID.json#ui.service_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for work date field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: work date."
+    }
+   ]
+  },
+  "prose-726bc5f41deb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Periksa ketentuan pajak yang berlaku untuk usaha Anda sebelum mengirim tagihan akhir.",
+   "pages": [
+    "id-invoice-generator#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction reminding the reader to check applicable tax rules without stating any."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to check tax rules; states no rule."
+    }
+   ]
+  },
+  "prose-78267c83dbb5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tanggal penawaran",
+   "pages": [
+    "data/law/id-ID.json#ui.est_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for quote date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: quote date field."
+    }
+   ]
+  },
+  "prose-785e04de6c6a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Peraturan Direktur Jenderal Pajak Nomor PER-03/PJ/2022 tentang Faktur Pajak (pajak.go.id)",
+   "pages": [
+    "id-contractor-estimate#source.law-id-ID-1.name",
+    "id-estimate-generator#source.law-id-ID-1.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited regulation title stating no specific rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title of a regulation; states no rule itself."
+    }
+   ]
+  },
+  "prose-7aa66a3af816": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Disetujui oleh (nama dan tanda tangan): ______________________ Tanggal: ____________",
+   "pages": [
+    "data/law/id-ID.json#ui.accept_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for approval signature and date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label, signature line."
+    }
+   ]
+  },
+  "prose-7b705ad6e1c4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Buat invoice tagihan online",
+   "pages": [
+    "id-invoice-generator#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page heading instructing the user to create an online invoice."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading only."
+    }
+   ]
+  },
+  "prose-7ece13acd01a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tidak termasuk",
+   "pages": [
+    "data/law/id-ID.json#ui.fields.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for exclusions."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: exclusions field."
+    }
+   ]
+  },
+  "prose-805a923e7aaa": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Metode pembayaran",
+   "pages": [
+    "data/law/id-ID.json#ui.fields.pay"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for payment method field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: payment method."
+    }
+   ]
+  },
+  "prose-820d64fe4acb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "nama klien",
+   "pages": [
+    "data/law/id-ID.json#ui.required.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for client name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: client name field."
+    }
+   ]
+  },
+  "prose-833d073ae68c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Jl. Sudirman Contoh No. 55, Jakarta Pusat",
+   "pages": [
+    "id-contractor-estimate#form.sample.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional contractor address form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional address."
+    }
+   ]
+  },
+  "prose-83aa9b338425": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Semua item",
+   "pages": [
+    "data/law/id-ID.json#ui.fields.taxOn_all"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form option label for applying to all items."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: all items."
+    }
+   ]
+  },
+  "prose-83ca9c80b17e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Apartment Renovation in Jakarta: Indicative 2026 Cost Ranges (Noble Design Asia)",
+   "pages": [
+    "id-contractor-estimate#source.prices-id-ID.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title; states no rule."
+    }
+   ]
+  },
+  "prose-853934d42a44": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Unduh berkas PDF siap kirim untuk klien, atau ambil format Word dan Excel apabila perlu disesuaikan lagi di komputer Anda. Simpan salinan tagihan bersama bukti pembayaran dan catatan proyek Anda.",
+   "pages": [
+    "id-invoice-generator#body[8]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes download formats and instructs user to save copies."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on downloading and saving."
+    }
+   ]
+  },
+  "prose-8675d173381b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Peraturan Pemerintah Nomor 50 Tahun 2022 tentang Tata Cara Pelaksanaan Hak dan Pemenuhan Kewajiban Perpajakan (pajak.go.id)",
+   "pages": [
+    "id-contractor-estimate#source.law-id-ID-3.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited regulation title stating no specific rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only; states no rule itself."
+    }
+   ]
+  },
+  "prose-87c4f2380b36": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Perkiraan mulai",
+   "pages": [
+    "data/law/id-ID.json#ui.start_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for estimated start date field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: estimated start."
+    }
+   ]
+  },
+  "prose-87c99b6ad2ed": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Hapus baris ini",
+   "pages": [
+    "data/law/id-ID.json#ui.remove"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form action label to delete a row."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for a delete button."
+    }
+   ]
+  },
+  "prose-8956b450cb68": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Hak penggunaan",
+   "pages": [
+    "data/law/id-ID.json#ui.rights"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for usage rights field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: usage rights."
+    }
+   ]
+  },
+  "prose-898c9627d9ba": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Rincikan setiap pos pekerjaan agar pemilik rumah memahami apa saja yang tercakup dalam total biaya. Pisahkan bagian yang sudah dihitung dari pekerjaan yang memerlukan survei tambahan.",
+   "pages": [
+    "id-contractor-estimate#must_show.intro"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructs how to itemize work and explains why it helps."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on itemizing work."
+    }
+   ]
+  },
+  "prose-8a20697fe935": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Apartment Renovation Services in Jakarta: 2026 Price Guide (Kontraktor.app)",
+   "pages": [
+    "id-contractor-estimate#source.prices-id-ID-2.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title; states no rule."
+    }
+   ]
+  },
+  "prose-8b45add882b0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Gunakan penomoran urut yang rapi dan pastikan setiap baris pekerjaan sesuai dengan penawaran harga atau RAB yang disepakati. Catat uang muka yang telah diterima di kolom Sudah dibayar agar saldo akhir tampil otomatis. Sertakan nomor rekening transfer bank dan tenggat waktu pelunasan.",
+   "pages": [
+    "id-invoice-generator#body[6]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Gives instructions on filling out form fields and explains automatic balance calculation."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Only instructions on filling the form."
+    }
+   ]
+  },
+  "prose-8b545a33815e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Material / biaya",
+   "pages": [
+    "data/law/id-ID.json#ui.material"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for materials or costs."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-8e6a00b0e0b1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Pengadaan bahan plester, semen, dan cat tembok dasar",
+   "pages": [
+    "id-estimate-generator#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional material line item in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented demo text."
+    }
+   ]
+  },
+  "prose-8ef9a011f423": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Bagaimana jika ditemukan kerusakan tersembunyi setelah pembongkaran dimulai? Hentikan bagian pekerjaan tersebut sementara, dokumentasikan kondisi lapangan, lalu buat penawaran tambahan secara tertulis. Lanjutkan pengerjaan hanya setelah klien menyetujui perubahan biaya.",
+   "pages": [
+    "id-contractor-estimate#faq[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Step-by-step instructions on handling hidden damage during renovation."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions for handling hidden damage; no rule or amount stated."
+    }
+   ]
+  },
+  "prose-8fda1d3768a1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Jatuh tempo",
+   "pages": [
+    "data/law/id-ID.json#ui.due_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for due date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: due date field."
+    }
+   ]
+  },
+  "prose-8fdacf22daf6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "PENAWARAN UNTUK",
+   "pages": [
+    "data/law/id-ID.json#ui.prepared_for"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form heading label for quote recipient."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-91871f9c3f03": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Renovasi lantai dan plafon ruang tamu seluas 28 m²: bongkar keramik lama, pasang lantai vinyl, pasang plafon gypsum rangka hollow, dan perapian sambungan.",
+   "pages": [
+    "id-contractor-estimate#form.sample.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional renovation scope description form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional scope text."
+    }
+   ]
+  },
+  "prose-92243984920d": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Pada Coretax DJP, drafter atau signer masuk ke menu e-Faktur lalu Pajak Keluaran untuk membuat faktur melalui skema Key In atau unggah file XML sesuai template dari DJP, kemudian mengonfirmasi tanda tangan digital saat Upload Faktur.",
+   "pages": [
+    "id-invoice-generator#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Login ke akun Coretax DJP menggunakan akun pihak yang ditunjuk sebagai drafter atau signer.\nMasuk pada menu e-Faktur kemudian pilih Pajak Keluaran.",
+     "note": "Matches source: drafter/signer creates via Key In or XML template and confirms signature during Upload Faktur."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Login ke akun Coretax DJP menggunakan akun pihak yang ditunjuk sebagai drafter atau signer.",
+     "note": "Drafter/signer, menu path, Key In/XML schemes, and signature confirmation at Upload Faktur all match."
+    }
+   ],
+   "source_url": "https://pajak.go.id/id/coretaxpedia/cara-membuat-faktur",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "65978c62e010daa4d1ee97e71836a7452838d10add1f7c199e941f7f19681d48"
+  },
+  "prose-94d30b4e70fa": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ketentuan",
+   "pages": [
+    "data/law/id-ID.json#ui.fieldsets.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for terms section."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: terms."
+    }
+   ]
+  },
+  "prose-9516c5ebb57b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Siti Rahma (Contoh)",
+   "pages": [
+    "id-invoice-generator#form.sample.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample showing a fictional client name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional name."
+    }
+   ]
+  },
+  "prose-987c3ebfad99": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "DJP: PP 50/2022",
+   "pages": [
+    "id-contractor-estimate#source.law-id-ID-3.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Title of a cited source; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only."
+    }
+   ]
+  },
+  "prose-98851e6151c4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tanggal invoice",
+   "pages": [
+    "data/law/id-ID.json#ui.inv_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for invoice date field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-98c1eb4ee934": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Word",
+   "pages": [
+    "data/law/id-ID.json#ui.buttons.docx"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "File format button label ('Word')."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: Word format."
+    }
+   ]
+  },
+  "prose-993a3da22816": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Contoh: Pengecatan ulang dinding interior",
+   "pages": [
+    "id-contractor-estimate#line_items.items[0].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Illustrative example of a service description for filling an invoice field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item label, no amount or rule."
+    }
+   ]
+  },
+  "prose-9af786b96f2f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Material dan tenaga kerja",
+   "pages": [
+    "data/law/id-ID.json#ui.fieldsets.lines"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for materials and labor line items."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: materials and labor."
+    }
+   ]
+  },
+  "prose-9b4cfebc3c74": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Gunakan dokumen ini untuk menyepakati lingkup pekerjaan dan rincian harga sebelum proyek dimulai.",
+   "pages": [
+    "id-estimate-generator#body[7]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction explaining how to use the document before starting a project."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes the purpose of the document; no rule stated."
+    }
+   ]
+  },
+  "prose-9bab761d98c9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "CV Bangun Contoh Nusantara",
+   "pages": [
+    "id-contractor-estimate#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional company name form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional company name."
+    }
+   ]
+  },
+  "prose-9cdc7a477dcf": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Peraturan Menteri Keuangan Nomor 131 Tahun 2024 tentang Perlakuan Pajak Pertambahan Nilai (pajak.go.id)",
+   "pages": [
+    "id-contractor-estimate#source.law-id-ID-2.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited regulation title stating no specific rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title of a regulation; states no rule itself."
+    }
+   ]
+  },
+  "prose-9e90ff961b19": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Pratinjau dokumen",
+   "pages": [
+    "data/law/id-ID.json#ui.preview"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for document preview."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a preview area."
+    }
+   ]
+  },
+  "prose-9fbf34a48004": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Susun penawaran harga kontraktor dan RAB renovasi rumah dalam Rupiah. Dilengkapi kisaran harga Indonesia bersumber, unduh PDF, Word, atau Excel.",
+   "pages": [
+    "id-contractor-estimate#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes the template features and download formats."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes the page and its download options."
+    }
+   ]
+  },
+  "prose-a4ad13349cfe": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tambah",
+   "pages": [
+    "data/law/id-ID.json#ui.buttons.add_item"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form action button label ('Add')."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: add button."
+    }
+   ]
+  },
+  "prose-a4b0a312c9b1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Masa berlaku (hari)",
+   "pages": [
+    "data/law/id-ID.json#ui.fields.validDays"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for quote validity period in days."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: validity in days."
+    }
+   ]
+  },
+  "prose-a5542a2248b5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Sebelum mengirim tagihan ke klien",
+   "pages": [
+    "id-invoice-generator#body[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading introducing pre-sending instructions."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading only."
+    }
+   ]
+  },
+  "prose-a600b3b0f987": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "DJP: PER-03/PJ/2022",
+   "pages": [
+    "id-contractor-estimate#source.law-id-ID-1.short",
+    "id-estimate-generator#source.law-id-ID-1.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Short cited regulation name stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source name only."
+    }
+   ]
+  },
+  "prose-a8a964f3dd58": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "PDF kosong",
+   "pages": [
+    "data/law/id-ID.json#ui.buttons.blank"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label for downloading a blank PDF."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: blank PDF button."
+    }
+   ]
+  },
+  "prose-a9697bfa0e90": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Pekerjaan",
+   "pages": [
+    "data/law/id-ID.json#ui.fieldsets.lines_plain"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for job or work section."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: work."
+    }
+   ]
+  },
+  "prose-a99ec8c92d09": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Jasa perbaikan kebocoran talang dan penggantian seng atap",
+   "pages": [
+    "id-invoice-generator#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample describing a fictional repair service line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, demo job description."
+    }
+   ]
+  },
+  "prose-ab467c76a514": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Mohon cantumkan nomor invoice pada berita transfer pembayaran.",
+   "pages": [
+    "id-invoice-generator#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample showing a fictional payment reference note."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, demo payment note."
+    }
+   ]
+  },
+  "prose-ab83c8e73ec1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Total tagihan",
+   "pages": [
+    "data/law/id-ID.json#ui.gross"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for total amount due."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: total due."
+    }
+   ]
+  },
+  "prose-abb8d93235d2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tuliskan setiap pos pekerjaan pada baris tersendiri beserta volume dan satuannya, misalnya m², titik, atau paket. Pisahkan upah tenaga kerja dari material agar klien dapat melihat bagian mana yang Anda sediakan dan bagian mana yang dibeli sendiri oleh klien. Tetapkan masa berlaku penawaran dan persentase uang muka (DP) untuk mengunci jadwal kerja.",
+   "pages": [
+    "id-estimate-generator#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions for filling quote fields and why they are useful."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on structuring quote items, validity and DP; no law or rate stated."
+    }
+   ]
+  },
+  "prose-b0f5184c7276": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "InvoiceSnap browser export implementation",
+   "pages": [
+    "id-contractor-estimate#source.product-browser-exports.name",
+    "id-estimate-generator#source.product-browser-exports.name",
+    "id-invoice-generator#source.product-browser-exports.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Title of a cited source; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only."
+    }
+   ]
+  },
+  "prose-b0f97e2d4b5b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Pertanyaan tentang penawaran harga kontraktor dan RAB",
+   "pages": [
+    "id-contractor-estimate#faq_heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "FAQ section heading about contractor quotes and budgets."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading for a question section; states no fact."
+    }
+   ]
+  },
+  "prose-b1e18c3990d4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "No. invoice",
+   "pages": [
+    "data/law/id-ID.json#ui.inv_no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for invoice number field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-b3260c43fdeb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "DITAGIHKAN KEPADA",
+   "pages": [
+    "data/law/id-ID.json#ui.bill_to"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for the recipient section."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-b49028829560": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Pelapisan antibocor (waterproofing) lantai dan dinding kamar mandi",
+   "pages": [
+    "id-contractor-estimate#example.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item describing fictional waterproofing work."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample text, invented demo line item."
+    }
+   ]
+  },
+  "prose-b4c52ba31269": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Gunakan halaman ini untuk menagih pembayaran komersial setelah pekerjaan selesai: identitas penagih, data klien, rincian pos kerja, serta sisa tagihan yang harus dilunasi.",
+   "pages": [
+    "id-invoice-generator#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes how to use the page and lists invoice fields."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes the page and what to fill in."
+    }
+   ]
+  },
+  "prose-b5f3e7f4203c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Unduh PDF",
+   "pages": [
+    "data/law/id-ID.json#ui.buttons.pdf"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label to download PDF."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: download PDF button."
+    }
+   ]
+  },
+  "prose-b6017035ec48": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Denda keterlambatan",
+   "pages": [
+    "data/law/id-ID.json#ui.late_fee"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for late fee."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field (late fee); states no rule."
+    }
+   ]
+  },
+  "prose-ba4b1d8870bf": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "satu baris item",
+   "pages": [
+    "data/law/id-ID.json#ui.required.items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label referring to one line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-bc53121b10ac": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Simpan salinan untuk pencatatan usaha",
+   "pages": [
+    "id-invoice-generator#body[7]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to keep a copy for business records."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading with a keep-a-copy instruction."
+    }
+   ]
+  },
+  "prose-bd7364082521": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Jl. Cempaka Contoh No. 14, Tangerang Selatan",
+   "pages": [
+    "id-contractor-estimate#form.sample.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional client address form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional address."
+    }
+   ]
+  },
+  "prose-c03534bd2c0d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Sebelum menyepakati harga renovasi atau perbaikan rumah, catat kondisi yang belum bisa diperiksa tanpa pembongkaran, seperti pipa di balik keramik atau rangka atap lama. Masukkan hal-hal tersebut ke kolom tidak termasuk. Jika klien meminta tambahan pekerjaan, buat penawaran baru untuk pekerjaan tambah dan minta persetujuan tertulis sebelum dikerjakan.",
+   "pages": [
+    "id-estimate-generator#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Practical instructions on using exclusions and handling extra work."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions to the reader on recording exclusions and change orders."
+    }
+   ]
+  },
+  "prose-c2c6fdaba311": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Noble Design Asia (Jakarta)",
+   "pages": [
+    "id-contractor-estimate#source.prices-id-ID.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source name stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source name only."
+    }
+   ]
+  },
+  "prose-c789fd4ed4e4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Sisa tagihan",
+   "pages": [
+    "data/law/id-ID.json#ui.balance_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for remaining balance due."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-c7a0e8e24244": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Periksa angka ini: {value}",
+   "pages": [
+    "data/law/id-ID.json#ui.bad_number"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form validation prompt asking the user to check a number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label, validation prompt."
+    }
+   ]
+  },
+  "prose-c814894d117a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Pembayaran melalui",
+   "pages": [
+    "data/law/id-ID.json#ui.pay_by"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for payment method."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-c9720f24147e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Jl. Contoh Raya No. 18, Jakarta Selatan",
+   "pages": [
+    "id-estimate-generator#form.sample.bizAddr",
+    "id-invoice-generator#form.sample.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional address in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional address."
+    }
+   ]
+  },
+  "prose-cbed2b69c470": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Lokasi dan area kerja: Sebutkan alamat proyek serta ruangan atau bagian bangunan yang dikerjakan.",
+   "pages": [
+    "id-contractor-estimate#must_show[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on what to enter in the location field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on what to fill in."
+    }
+   ]
+  },
+  "prose-cc5ce23dd0c1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Isi tarif pajak hanya jika Anda memang memungut PPN atau pajak lain pada transaksi ini. Periksa status PKP dan tarif yang berlaku.",
+   "pages": [
+    "data/law/id-ID.json#ui.tax_hint"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on filling tax rate and checking own PKP status and applicable rate; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to fill tax rate only if collecting VAT; no rate or rule stated."
+    }
+   ]
+  },
+  "prose-cc72a763c3f3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Pembongkaran keramik lama dan perataan permukaan lantai ruang tamu",
+   "pages": [
+    "id-contractor-estimate#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional work line item form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional line item."
+    }
+   ]
+  },
+  "prose-cef48fb49398": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Aturan Faktur Pajak, PPN, dan penyimpanan dokumen di Indonesia",
+   "pages": [
+    "id-contractor-estimate#rules.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading naming the Indonesian tax rules topic without stating rules."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading naming a topic; asserts no specific rule."
+    }
+   ]
+  },
+  "prose-cef786da2c69": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Harga satuan",
+   "pages": [
+    "data/law/id-ID.json#ui.price"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for unit price."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-cfac97707079": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Pekerjaan struktur beton, penggantian kabel listrik utama, perabotan tanam, serta pengurusan izin bangunan.",
+   "pages": [
+    "id-contractor-estimate#form.sample.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional excluded work list form sample without legal claims."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional exclusions."
+    }
+   ]
+  },
+  "prose-cfda07e13e41": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Uang muka (%)",
+   "pages": [
+    "data/law/id-ID.json#ui.fields.depositPct"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for down payment percentage."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: down payment percent field."
+    }
+   ]
+  },
+  "prose-cfefc3c6b5a2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Material dan biaya",
+   "pages": [
+    "data/law/id-ID.json#ui.parts_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for materials and costs."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-d01c2d653882": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Kena pajak",
+   "pages": [
+    "data/law/id-ID.json#ui.taxed"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for taxable status."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-d0e93f16a279": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Kontraktor.app (Jakarta)",
+   "pages": [
+    "id-contractor-estimate#source.prices-id-ID-2.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source name stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source name only."
+    }
+   ]
+  },
+  "prose-d21b7f725c7b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Kosongkan formulir",
+   "pages": [
+    "data/law/id-ID.json#ui.buttons.clear"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label to clear form fields."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: clear form button."
+    }
+   ]
+  },
+  "prose-d6577e95efba": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Subtotal",
+   "pages": [
+    "data/law/id-ID.json#ui.net"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for subtotal."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-d7729ea8b3a8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "proyek",
+   "pages": [
+    "data/law/id-ID.json#ui.required.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for project."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-d8053a812c34": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Termin dan masa berlaku: Tentukan jadwal pembayaran bertahap serta lama berlakunya penawaran harga.",
+   "pages": [
+    "id-contractor-estimate#must_show[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to specify payment stages and quote validity."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on payment terms and validity."
+    }
+   ]
+  },
+  "prose-d8cc59eebe8b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Lingkup pekerjaan",
+   "pages": [
+    "data/law/id-ID.json#ui.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for scope of work field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: scope of work."
+    }
+   ]
+  },
+  "prose-dabb4382065d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Template penawaran harga kontraktor dan RAB perbaikan rumah",
+   "pages": [
+    "id-contractor-estimate#title",
+    "id-contractor-estimate#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title describing the contractor quote and RAB template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title."
+    }
+   ]
+  },
+  "prose-db1ab5a17fd7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Contoh: Semen, pasir, dan adukan plesteran",
+   "pages": [
+    "id-contractor-estimate#line_items.items[7].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line-item description for cement, sand, and mortar."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item label, no amount or rule."
+    }
+   ]
+  },
+  "prose-db3f967ec6de": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "PENAWARAN HARGA",
+   "pages": [
+    "data/law/id-ID.json#ui.title_estimate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form header label for a price quote document."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: document title quote."
+    }
+   ]
+  },
+  "prose-dcc00ddacab0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Penawaran kontraktor",
+   "pages": [
+    "id-contractor-estimate#crumb"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Document heading naming the contractor quote form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Document heading."
+    }
+   ]
+  },
+  "prose-dfd8b6879a39": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "DJP: PMK 131/2024 (PPN)",
+   "pages": [
+    "id-contractor-estimate#source.law-id-ID-2.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Short cited regulation name stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source name only."
+    }
+   ]
+  },
+  "prose-e9ca1ec6373c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Catatan",
+   "pages": [
+    "data/law/id-ID.json#ui.fields.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for notes field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: notes."
+    }
+   ]
+  },
+  "prose-e9f3f85c52f2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Pemasangan ubin keramik lantai kamar mandi antiselip",
+   "pages": [
+    "id-contractor-estimate#example.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item describing fictional tile installation."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample text, invented demo line item."
+    }
+   ]
+  },
+  "prose-ea6e25aa41f5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Formulir ini sudah berisi contoh data. Ganti dengan rincian pekerjaan Anda.",
+   "pages": [
+    "data/law/id-ID.json#ui.sample_hint"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes sample data in the form and instructs user to replace it."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Says form has sample data; instructs to replace it."
+    }
+   ]
+  },
+  "prose-ed98a76de4be": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Pemasangan lantai vinyl ruang tamu sesuai gambar kerja",
+   "pages": [
+    "id-contractor-estimate#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional work line item form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional line item."
+    }
+   ]
+  },
+  "prose-f09f451f47ec": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Subtotal contoh",
+   "pages": [
+    "id-contractor-estimate#example.total_label"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Label identifying an example subtotal on the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Label for an example subtotal; no rule or amount."
+    }
+   ]
+  },
+  "prose-f1b6413056d8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Hal yang perlu jelas pada RAB dan penawaran kontraktor",
+   "pages": [
+    "id-contractor-estimate#must_show.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading introducing what to clarify on a quote."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading describing what a quote should make clear; no law or amount stated."
+    }
+   ]
+  },
+  "prose-f4435ec544de": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "PPN",
+   "pages": [
+    "data/law/id-ID.json#ui.taxLine"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for VAT field; states no rate or rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: VAT, no rate stated."
+    }
+   ]
+  },
+  "prose-f44fbc4a7f17": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Jenis",
+   "pages": [
+    "data/law/id-ID.json#ui.kind"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for type."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-f7b3bae022f2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Termin 1 (30%) saat penawaran disetujui, termin 2 (40%) saat plafon selesai, pelunasan (30%) saat serah terima.",
+   "pages": [
+    "id-contractor-estimate#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional staged payment schedule form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional payment terms."
+    }
+   ]
+  },
+  "prose-f831cf84b176": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Uraian",
+   "pages": [
+    "data/law/id-ID.json#ui.desc"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for item description."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: description field."
+    }
+   ]
+  },
+  "prose-f90d7b22b601": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Penawaran harga dan Faktur Pajak (e-Faktur)",
+   "pages": [
+    "id-estimate-generator#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading naming quotes and e-Faktur; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading."
+    }
+   ]
+  },
+  "prose-f956a90e3948": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Jl. Cempaka Contoh No. 14, Blok B2, Tangerang Selatan",
+   "pages": [
+    "id-contractor-estimate#form.sample.siteAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional project address form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional address."
+    }
+   ]
+  },
+  "prose-faba1e00af8e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Excel",
+   "pages": [
+    "data/law/id-ID.json#ui.buttons.xlsx"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "File format button label ('Excel')."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: Excel format."
+    }
+   ]
+  },
+  "prose-fc52cfa5e6d7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Pekerjaan sudah selesai dan disetujui klien? Buat invoice tagihan atau lihat template penawaran harga kontraktor .",
+   "pages": [
+    "id-estimate-generator#body[8]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Navigation prompt linking to other pages on the site."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Navigation prompt pointing to other pages."
+    }
+   ]
+  },
+  "prose-fdbb7238f14b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Perbaikan plesteran retak dan pengecatan ulang dinding interior ruang keluarga sesuai rincian di atas.",
+   "pages": [
+    "id-estimate-generator#form.sample.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional work scope description in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented demo text."
+    }
+   ]
+  },
+  "prose-fdeb9dfe1294": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Siapkan penawaran harga atau RAB renovasi dan perbaikan rumah dalam Rupiah sebelum proyek dimulai. Formulir di atas berisi satu contoh proyek fiktif, dan di bawahnya tersedia contoh proyek kedua yang berbeda.",
+   "pages": [
+    "id-contractor-estimate#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Gives preparation advice and describes the page's fictional examples."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction and description of the form and its fictional example."
+    }
+   ]
+  },
+  "prose-ff6edc6a6440": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Apakah kisaran harga pada tabel harus dijadikan tarif proyek saya? Tidak. Angka tersebut berasal dari sumber publikasi yang ditautkan. Hitung sendiri biaya tukang, merek material, akses lokasi, dan jadwal kerja sebelum menentukan harga penawaran Anda.",
+   "pages": [
+    "id-contractor-estimate#faq[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes the table's linked sources and advises calculating own project rates."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Says table ranges come from linked sources; instructs reader to compute own costs."
+    }
+   ]
+  },
+  "range-3e8fa6543679": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Pemasangan ubin lantai (kisaran dasar kota besar): IDR 80000-IDR 150000 per m² (column: Rp per m² · Jakarta dan kota besar Indonesia · estimasi dari sumber, status pajak tidak disebutkan)",
+   "pages": [
+    "id-contractor-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Floor tile installation (per m²) Rp 80,000–Rp 150,000",
+     "note": "Matches the 2026 Jakarta/major Indonesian cities price guide estimate per m²; tax status is unstated."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Floor tile installation (per m²) Rp 80,000–Rp 150,000",
+     "note": "Range matches; source says 2026 estimates for major Indonesian cities, no tax status mentioned."
+    }
+   ],
+   "source_url": "https://kontraktor.app/services/apartment-renovation/jakarta?lang=en",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "cfb979ced1be1bda846fb314d36fef60dd6d9c37f59185108e546bb93b4b7560"
+  },
+  "range-5f5420e5132e": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Pemasangan lantai kayu rekayasa atau keramik berkualitas (Jakarta): IDR 500000-IDR 1500000 per m² (column: Rp per m² · Jakarta dan kota besar Indonesia · estimasi dari sumber, status pajak tidak disebutkan)",
+   "pages": [
+    "id-contractor-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Engineered wood or quality tile flooring\tIDR 500,000 – 1,500,000 / m²",
+     "note": "Matches indicative Jakarta apartment cost for engineered wood or quality tile flooring."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Engineered wood or quality tile flooring IDR 500,000 – 1,500,000 / m²",
+     "note": "Range matches; the statement says 'keramik' for tile, which fits."
+    }
+   ],
+   "source_url": "https://nobleasiaid.com/insights/design-and-build/apartment-renovation-in-jakarta/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "8b54e9279216ef80dcf94594845ef49bd9430ed3666c0a1f067edf84be31c643"
+  },
+  "range-8e4d69a89673": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Pengecatan dinding dan plafon (kisaran dasar kota besar): IDR 25000-IDR 45000 per m² (column: Rp per m² · Jakarta dan kota besar Indonesia · estimasi dari sumber, status pajak tidak disebutkan)",
+   "pages": [
+    "id-contractor-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Wall & ceiling paint (per m²) Rp 25,000–Rp 45,000",
+     "note": "Matches the 2026 Jakarta/major Indonesian cities price guide estimate per m²; tax status is unstated."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Wall & ceiling paint (per m²) Rp 25,000–Rp 45,000",
+     "note": "Range matches; source says 2026 estimates for major Indonesian cities, no tax status mentioned."
+    }
+   ],
+   "source_url": "https://kontraktor.app/services/apartment-renovation/jakarta?lang=en",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "cfb979ced1be1bda846fb314d36fef60dd6d9c37f59185108e546bb93b4b7560"
+  },
+  "range-a1423cf455d3": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Pemasangan plafon gypsum dan pencahayaan (Jakarta): IDR 250000-IDR 500000 per m² (column: Rp per m² · Jakarta dan kota besar Indonesia · estimasi dari sumber, status pajak tidak disebutkan)",
+   "pages": [
+    "id-contractor-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Gypsum ceiling with lighting\tIDR 250,000 – 500,000 / m²",
+     "note": "Matches indicative Jakarta apartment cost for gypsum ceiling with lighting."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Gypsum ceiling with lighting IDR 250,000 – 500,000 / m²",
+     "note": "Range matches exactly, per m²."
+    }
+   ],
+   "source_url": "https://nobleasiaid.com/insights/design-and-build/apartment-renovation-in-jakarta/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "8b54e9279216ef80dcf94594845ef49bd9430ed3666c0a1f067edf84be31c643"
+  },
+  "range-c93f18eb1f3d": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Pemasangan lantai vinyl atau laminasi (Jakarta): IDR 200000-IDR 500000 per m² (column: Rp per m² · Jakarta dan kota besar Indonesia · estimasi dari sumber, status pajak tidak disebutkan)",
+   "pages": [
+    "id-contractor-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Vinyl or laminate flooring\tIDR 200,000 – 500,000 / m²",
+     "note": "Matches indicative Jakarta apartment cost for vinyl or laminate flooring."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Vinyl or laminate flooring IDR 200,000 – 500,000 / m²",
+     "note": "Source gives this range per m²; Jakarta context and tax status unmentioned, which the statement concedes."
+    }
+   ],
+   "source_url": "https://nobleasiaid.com/insights/design-and-build/apartment-renovation-in-jakarta/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "8b54e9279216ef80dcf94594845ef49bd9430ed3666c0a1f067edf84be31c643"
+  },
+  "rule-2291d8203022": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Faktur Pajak wajib berbentuk elektronik (e-Faktur). Menurut PER-03/PJ/2022 Pasal 2 dan Pasal 12, Pengusaha Kena Pajak (PKP) yang menyerahkan Barang Kena Pajak dan/atau Jasa Kena Pajak wajib membuat Faktur Pajak berbentuk elektronik (e-Faktur) menggunakan aplikasi atau sistem yang disediakan dan/atau ditentukan oleh Direktorat Jenderal Pajak dan dicantumkan Tanda Tangan Elektronik.",
+   "pages": [
+    "id-contractor-estimate#rules[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "dibuat dengan menggunakan aplikasi atau sistem yang disediakan dan/atau ditentukan oleh Direktorat Jenderal Pajak dan dicantumkan tanda tangan berbentuk Tanda Tangan Elektronik.",
+     "note": "Matches Pasal 2(1),(3) and Pasal 12(1)-(2); PKP must issue e-Faktur via DJP app/system with electronic signature."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Faktur Pajak berbentuk elektronik sebagaimana dimaksud dalam Pasal 2 ayat (3) dibuat dengan menggunakan aplikasi atau sistem yang disediakan dan/atau ditentukan oleh Direktorat Jenderal Pajak dan dicantumkan tanda tangan berbentuk Tanda Tan",
+     "note": "Pasal 2(3) requires electronic form; Pasal 12(1) states DJP system and electronic signature. Matches."
+    }
+   ],
+   "source_url": "https://www.pajak.go.id/id/peraturan/4O1aGQRlPG-per-03-pj-2022",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "2c0d88c4c7dea0260fc1a40195e95d29f5acf088bb09da3f0082fd86b2d4c274"
+  },
+  "rule-6ad451522d71": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Penyimpanan dokumen pembukuan selama 10 tahun. Menurut Peraturan Pemerintah Nomor 50 Tahun 2022 Pasal 11 ayat (1), buku, catatan, dan dokumen yang menjadi dasar pembukuan atau pencatatan serta dokumen lain termasuk hasil pengolahan data dari pembukuan yang dikelola secara elektronik atau secara program aplikasi daring wajib disimpan selama 10 (sepuluh) tahun di Indonesia.",
+   "pages": [
+    "id-contractor-estimate#rules[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "dokumen lain termasuk hasil pengolahan data dari pembukuan yang dikelola secara elektronik atau secara program aplikasi daring wajib disimpan selama 10 (sepuluh) tahun di Indonesia",
+     "note": "Pasal 11 ayat (1) PP 50/2022 requires 10-year retention in Indonesia for accounting books, records, and electronic data."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "wajib disimpan selama 10 (sepuluh) tahun di Indonesia, yaitu di tempat kegiatan atau tempat tinggal Wajib Pajak orang pribadi, atau di tempat kedudukan Wajib Pajak badan.",
+     "note": "Pasal 11 ayat (1) states a 10-year retention duty for books, records, documents, including electronic data."
+    }
+   ],
+   "source_url": "https://www.pajak.go.id/id/peraturan/vlJWwiGQJ3",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "b0f5fbdfa11468e2a9ab2dd5079ba1d668fd3c2a86422a2fc7b9cffe7a6ac94b"
+  },
+  "rule-c5f3380d5d6e": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Pembuatan Faktur Pajak melalui Coretax DJP. Menurut Coretaxpedia DJP, pembuatan faktur pajak di Coretax DJP dilakukan melalui menu e-Faktur > Pajak Keluaran dengan skema Key In atau unggah berkas XML sesuai template dari DJP, lalu divalidasi dengan tanda tangan digital pada tahap Upload Faktur.",
+   "pages": [
+    "id-contractor-estimate#rules[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Pilih penyedia penandatangan serta isi tanda tangan digital berupa ID dan kata sandi untuk validasi akhir pembuatan faktur.",
+     "note": "Confirms e-Faktur, Pajak Keluaran, Key In or DJP XML template upload, and digital signature validation at Upload Faktur."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Masuk pada menu e-Faktur kemudian pilih Pajak Keluaran.",
+     "note": "Source covers menu, Key In, XML upload per DJP template, and digital signature validation at Upload Faktur."
+    }
+   ],
+   "source_url": "https://pajak.go.id/id/coretaxpedia/cara-membuat-faktur",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "65978c62e010daa4d1ee97e71836a7452838d10add1f7c199e941f7f19681d48"
+  },
+  "rule-ca068dbdf2b1": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Tarif PPN dan Dasar Pengenaan Pajak nilai lain. Menurut PMK Nomor 131 Tahun 2024 Pasal 2 dan Pasal 3, PPN dihitung dengan tarif 12%; untuk penyerahan Jasa Kena Pajak dan Barang Kena Pajak selain barang mewah, PPN dihitung dengan mengalikan tarif 12% dengan Dasar Pengenaan Pajak berupa nilai lain sebesar 11/12 dari harga jual atau penggantian.",
+   "pages": [
+    "id-contractor-estimate#rules[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "tarif 12% (dua belas persen) dengan Dasar Pengenaan Pajak berupa nilai lain. (3) Nilai lain sebagaimana dimaksud pada ayat (2) dihitung sebesar 11/12",
+     "note": "Pasal 2 and Pasal 3 confirm 12% VAT and 11/12 other-value base for non-luxury goods and services."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "dihitung dengan cara mengalikan tarif 12% (dua belas persen) dengan Dasar Pengenaan Pajak berupa nilai lain.",
+     "note": "Pasal 3(2)-(3): 12% on nilai lain of 11/12 for non-luxury BKP and JKP; Pasal 2 covers luxury goods at 12% of harga jual."
+    }
+   ],
+   "source_url": "https://www.pajak.go.id/id/peraturan/ob1jjz41VB-131-tahun-2024",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "005cffd67899ace612fb1abbe6e53d9396793db07f3b3cae41ff9cbffa34fa1e"
+  }
+ }
+}

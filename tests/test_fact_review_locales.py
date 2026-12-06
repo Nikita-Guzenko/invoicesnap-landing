@@ -133,6 +133,66 @@ class LocaleReviewBoundary(unittest.TestCase):
         self.assertIn('§ 29 Náležitosti', trimmed)
         self.assertIn('§ 35 uchovávají 10 let', trimmed)
 
+    def test_wave4_quotes_and_number_spellings(self):
+        """NIK-867: Devanagari/Thai combining marks, Thai NO_SPACE, Indian grouping, and strict verify_sources boundaries."""
+        import tool_pages as tp
+        import verify_sources as vs
+        # Devanagari matras and Thai vowel/tone marks must stay attached to their words in norm_q.
+        hi_src = 'जीएसटी अधिनियम के अंतर्गत ₹5 करोड़ से अधिक टर्नओवर पर ई-इनवॉइस अनिवार्य है।'
+        self.assertIn('अंतर्गत', rc.norm_q(hi_src))
+        self.assertTrue(rc.quote_ok('₹5 करोड़ से अधिक टर्नओवर पर ई-इनवॉइस अनिवार्य है', rc.norm_q(hi_src)))
+        th_src = 'กรมสรรพากรกำหนดอัตราภาษีมูลค่าเพิ่มร้อยละ 7 สำหรับการขายสินค้าหรือให้บริการ'
+        self.assertIn('ภาษีมูลค่าเพิ่ม', rc.norm_q(th_src))
+        self.assertTrue(rc.quote_ok('อัตราภาษีมูลค่าเพิ่มร้อยละ 7', rc.norm_q(th_src)))
+        self.assertFalse(rc.quote_ok('ภาษี', rc.norm_q(th_src)))  # short Thai (< 8 chars) rejected
+        self.assertEqual(rc.quote_numbers('₹1,00,000 - ₹12,34,567.89'), {100000.0, 1234567.89})
+        self.assertTrue(rc.quote_ok('₹1,00,000 - ₹5,00,000', rc.norm_q('Budget ₹1,00,000 - ₹5,00,000'), 'Job: INR 100000-INR 500000', 'range'))
+
+        # Indian lakhs/crores grouping in tool_pages.py matches hi-IN Intl.NumberFormat.
+        hi_law = {'locale': 'hi-IN', 'currency': 'INR', 'fmt': {'symbol': '₹', 'after': False, 'space': False, 'thousands': ',', 'decimal': '.', 'group_secondary': 2}}
+        probe = [1234.5, 1234567.891, 60, 0.5]
+        self.assertEqual([tp.money(v, hi_law) for v in probe], ['₹1,234.50', '₹12,34,567.89', '₹60.00', '₹0.50'])
+        self.assertEqual([tp.thousands(v, hi_law) for v in probe], ['1,234.5', '12,34,567.89', '60', '0.5'])
+        self.assertEqual(tp.money(100000, hi_law), '₹1,00,000.00')
+        self.assertEqual(tp.money(-12345678.9, hi_law), '-₹1,23,45,678.90')
+
+        # Dot thousands, space/NBSP/NNBSP thousands, Indian thousands, comma decimal.
+        self.assertTrue(vs.on_page(1500, 'Cena 1.500 € bez DPH'))
+        self.assertTrue(vs.on_page(150000, 'Итого 150.000 или 150 000'))
+        self.assertTrue(vs.on_page(1250000, 'Budget 1.250.000 VND'))
+        self.assertTrue(vs.on_page(1500, 'Цена 1 500 ₽'))
+        self.assertTrue(vs.on_page(1500, 'Цена 1\u00a0500\u00a0₽'))
+        self.assertTrue(vs.on_page(1500, 'Цена 1\u202f500\u202f₽'))
+        self.assertTrue(vs.on_page(150000, 'Сума 150 000 грн'))
+        self.assertTrue(vs.on_page(100000, 'Limit ₹1,00,000 per year'))
+        self.assertTrue(vs.on_page(1234567, 'Total ₹12,34,567'))
+        self.assertTrue(vs.on_page(1234567.89, 'Total ₹12,34,567.89'))
+        self.assertTrue(vs.on_page(12.5, 'Tarif 12,50 €'))
+        self.assertTrue(vs.on_page(1234.5, 'Montant 1.234,50 €'))
+        self.assertTrue(vs.on_page(1234.5, 'Montant 1 234,50 €'))
+        self.assertTrue(vs.on_page(12, 'Cost is 12, or 15.'))
+        self.assertTrue(vs.near(1500, 3000, 'От 1 500 до 3 000 ₽'))
+        self.assertTrue(vs.near(12.5, 25, 'Od 12,50 do 25,00 €'))
+
+        # Strictness: never match substrings of larger or fractional numbers.
+        self.assertFalse(vs.on_page(1500, 'Total 1.500.000 VND'))
+        self.assertFalse(vs.on_page(1500, 'Total 1 500 000 ₽'))
+        self.assertFalse(vs.on_page(1500, 'Total 1,500,000 USD'))
+        self.assertFalse(vs.on_page(1500, 'Total 15000 USD'))
+        self.assertFalse(vs.on_page(1500, 'Total 1.500,50 €'))
+        self.assertFalse(vs.on_page(12, 'Price 12,50 €'))
+        self.assertFalse(vs.on_page(50, 'Price 12,50 €'))
+        self.assertFalse(vs.on_page(500, 'Price 1.500 €'))
+        self.assertFalse(vs.on_page(500, 'Price 1\u00a0500 ₽'))
+        self.assertFalse(vs.on_page(567, 'Total ₹12,34,567'))
+        self.assertFalse(vs.on_page(12, 'Total ₹12,34,567'))
+        self.assertFalse(vs.on_page(500000, 'Total 1 500 000 ₽'))
+        self.assertFalse(vs.near(500000, 1500000, 'Total 1 500 000 ₽'))
+        self.assertFalse(vs.near(500, 1500, 'Price 1 500 ₽'))
+        self.assertFalse(rc.quote_ok('1 500 000 ₽', rc.norm_q('Цена 1 500 000 ₽'), 'Work: RUB 500000-RUB 1500000', 'range'))
+        self.assertFalse(rc.quote_ok('1 500 ₽', rc.norm_q('Цена 1 500 ₽'), 'Work: RUB 500-RUB 1500', 'range'))
+        self.assertTrue(rc.quote_ok('500 – 1 500 ₽', rc.norm_q('Цена 500 – 1 500 ₽'), 'Work: RUB 500-RUB 1500', 'range'))
+
 
 if __name__ == '__main__':
     unittest.main()

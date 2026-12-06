@@ -51,13 +51,14 @@ class NativeTradeHeading(unittest.TestCase):
                 parser = RequiredHeading()
                 raw = site.render_tool(page, site.origin + site.tools.url_path(page), False)
                 parser.feed(raw)
-                self.assertEqual(''.join(parser.text), page['must_show']['heading'])
+                self.assertEqual(''.join(parser.text), page['must_show'].get('field_label') or page['must_show']['heading'])
                 self.assertNotIn('{&#x27;bizName&#x27;', raw)
                 seen.add(tag)
-        # Wave 1 (NIK-864) + Wave 2 (NIK-865) + Wave 3 (NIK-866, 6 Dec 2026): every native trade page renders a scalar heading.
+        # Waves 1–4 (NIK-864..NIK-867): every native trade page across all 38 non-US locales renders a scalar heading.
         self.assertEqual(seen, {'de', 'fr', 'es', 'it', 'nl', 'en-GB', 'en-AU', 'en-CA',
                                 'pt-BR', 'pt-PT', 'es-MX', 'fr-CA', 'ja', 'ko', 'zh-Hans', 'zh-Hant',
-                                'pl', 'tr', 'ar', 'he', 'sv', 'nb', 'da', 'fi', 'cs', 'hu', 'ro'})
+                                'pl', 'tr', 'ar', 'he', 'sv', 'nb', 'da', 'fi', 'cs', 'hu', 'ro',
+                                'hi', 'id', 'ms', 'th', 'vi', 'el', 'ru', 'uk', 'sk', 'hr', 'ca'})
 
 
 if __name__ == '__main__':

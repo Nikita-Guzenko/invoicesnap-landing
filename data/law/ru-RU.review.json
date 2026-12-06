@@ -1,0 +1,4940 @@
+{
+ "locale": "ru-RU",
+ "method": "Automated. Each checker model read the fetched source text on its own and did not see the other verdicts. No person reviewed these facts.",
+ "updated": "2026-12-06",
+ "checkers": [
+  "AGY/gemini-4-neon-high",
+  "Claude/claude-sonnet-5-5"
+ ],
+ "statements": {
+  "law-26d91b962824": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "tax_rate: С 1 января 2026 года основная ставка НДС составляет 22%, пониженная ставка 10% сохраняется для социально значимых товаров по п. 2 ст. 164 НК РФ, а для плательщиков на УСН при превышении лимита доходов предусмотрены также пониженные ставки 5% и 7%. Укажите ставку, применимую к вашей операции, или оставьте поле пустым.",
+   "pages": [
+    "data/law/ru-RU.json#tax_rate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "с 20 до 22%. При этом сохраняется пониженная ставка НДС в размере 10% на социально значимые товары (продукты, лекарства, детские товары), перечень которых предусмотрен п. 2 ст. 164 НК РФ.",
+     "note": "Source confirms 22% rate from 2026, 10% under Art. 164(2), and 5%/7% reduced VAT rates for USN payers."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "При этом сохраняется пониженная ставка НДС в размере 10% на социально значимые товары (продукты, лекарства, детские товары), перечень которых предусмотрен п. 2 ст. 164 НК РФ.",
+     "note": "22% from 2026, 10% kept, 5%/7% for USN taxpayers are all in the source; the instruction part is not judged."
+    }
+   ],
+   "source_url": "https://www.nalog.gov.ru/rn25/news/activities_fts/16590316/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "31ffc64025ec3430302aa43483377a3028ec6cdf8f13dcd10cedf6aaf46d7dee"
+  },
+  "law-3bd83fd6ef83": {
+   "type": "advice",
+   "kind": "law",
+   "claim": "estimate_word_html: Смета: перечислите работы, материалы, единицы измерения, цены и срок действия расчёта, чтобы согласовать объём с заказчиком до начала работ.",
+   "pages": [
+    "data/law/ru-RU.json#estimate_word_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction telling the reader what to list in an estimate and why."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to list items in the estimate; no law or amount."
+    }
+   ]
+  },
+  "law-4111616c621a": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "e_invoice: По Федеральному закону № 54-ФЗ продавец обязан выдавать покупателю кассовый чек ККТ с QR-кодом, самозанятые выдают электронные чеки из приложения «Мой налог» без применения ККТ, а при операциях с прослеживаемыми товарами плательщики НДС выставляют счета-фактуры в электронной форме.",
+   "pages": [
+    "data/law/ru-RU.json#e_invoice"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Продавцы товаров, подлежащих прослеживаемости, которые являются плательщиками НДС (не освобождены от обязанностей налогоплательщика), должны выставлять счета-фактуры в электронной форме.",
+     "note": "Both ФНС sources confirm 54-ФЗ QR receipts, self-employed Мой налог e-receipts, and electronic VAT invoices for traceable goods."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Продавцы товаров, подлежащих прослеживаемости, которые являются плательщиками НДС (не освобождены от обязанностей налогоплательщика), должны выставлять счета-фактуры в электронной форме.",
+     "note": "All three parts are supported: a 54-ФЗ check with a QR code, self-employed e-checks from «Мой налог» without a ККТ, and e-form invoices for VAT payers."
+    }
+   ],
+   "source_url": "https://www.nalog.gov.ru/rn25/ifns/r25_17/info/16592307/",
+   "also_sources": [
+    "https://www.nalog.gov.ru/rn28/news/activities_fts/14408219/"
+   ],
+   "source_fetched": "2026-12-06",
+   "source_sha256": "ae0b16e2a2630176bb0ac9ae024ac17270b739de086ee7549700f29d8d8991e0"
+  },
+  "law-84446ed11695": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "required_fields: По части 2 статьи 9 Федерального закона № 402-ФЗ обязательными реквизитами первичного учётного документа являются наименование документа, дата составления, наименование экономического субъекта, содержание факта хозяйственной жизни, величина натурального и (или) денежного измерения с указанием единиц измерения, должности и подписи ответственных лиц с указанием фамилий и инициалов либо иных реквизитов для идентификации.",
+   "pages": [
+    "data/law/ru-RU.json#required_fields"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "2. Обязательными реквизитами первичного учетного документа являются: 1) наименование документа; 2) дата составления документа; 3) наименование экономического субъекта, составившего документ;",
+     "note": "All seven mandatory fields match Article 9 Part 2 of Federal Law No. 402-FZ."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "7) подписи лиц, предусмотренных пунктом 6 настоящей части, с указанием их фамилий и инициалов либо иных реквизитов, необходимых для идентификации этих лиц.",
+     "note": "All seven required details in part 2 match the statement."
+    }
+   ],
+   "source_url": "https://base.garant.ru/70103036/493aff9450b0b89b29b367693300b74a/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "3eb30aa57c9aef466af9fd51dbfffa096866885f60f8fa984baf10fa38d98a1f"
+  },
+  "law-ded76c0b02bf": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "tax_name: НДС",
+   "pages": [
+    "data/law/ru-RU.json#tax_name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Основная ставка налога на добавленную стоимость (НДС)",
+     "note": "Source explicitly defines the tax as налог на добавленную стоимость (НДС) and uses НДС throughout."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Основная ставка налога на добавленную стоимость (НДС) в соответствии п. 8 ст. 2, ч. 3 ст. 25 Федерального закона от 28.11.2025 № 425-ФЗ увеличится с 20 до 22%.",
+     "note": "Source names the tax 'налог на добавленную стоимость (НДС)'."
+    }
+   ],
+   "source_url": "https://www.nalog.gov.ru/rn25/news/activities_fts/16590316/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "31ffc64025ec3430302aa43483377a3028ec6cdf8f13dcd10cedf6aaf46d7dee"
+  },
+  "law-fee4b334bb7e": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "retention: По части 1 статьи 29 Федерального закона № 402-ФЗ первичные учётные документы, регистры бухгалтерского учёта и бухгалтерская отчётность подлежат хранению в течение сроков, устанавливаемых правилами организации государственного архивного дела, но не менее пяти лет после отчётного года.",
+   "pages": [
+    "data/law/ru-RU.json#retention"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "подлежат хранению экономическим субъектом в течение сроков, устанавливаемых в соответствии с правилами организации государственного архивного дела, но не менее пяти лет после отчетного года.",
+     "note": "Matches Part 1, Article 29 of 402-FZ: archival rules apply, minimum five years after reporting year."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "подлежат хранению экономическим субъектом в течение сроков, устанавливаемых в соответствии с правилами организации государственного архивного дела, но не менее пяти лет после отчетного года.",
+     "note": "Part 1 matches: archive-rule periods, minimum five years after the reporting year."
+    }
+   ],
+   "source_url": "https://base.garant.ru/70103036/7a69fb6632f5876efd3160114758a106/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "0685831c8f3e31d04a85f862596e9c21d3296ef3baecfaa4a9eff3dcebfbbb59"
+  },
+  "prose-00de141a72fe": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Итого к оплате",
+   "pages": [
+    "data/law/ru-RU.json#ui.gross"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming total amount due line."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a total field."
+    }
+   ]
+  },
+  "prose-01d3412e2ebb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Основные поля заполнены.",
+   "pages": [
+    "data/law/ru-RU.json#ui.complete"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form UI status message about filled fields."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form status label, no rule stated."
+    }
+   ]
+  },
+  "prose-0237071ec8ca": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Московский пр., д. 110, Санкт-Петербург",
+   "pages": [
+    "ru-invoice-generator#form.sample.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo client address in a form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional address."
+    }
+   ]
+  },
+  "prose-02d121043224": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Пример: Сифон с гофрой для кухонной мойки",
+   "pages": [
+    "ru-plumbing-estimate#line_items.items[6].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Illustrative example of a material line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example item name, no amount or rule."
+    }
+   ]
+  },
+  "prose-04a14febe3ed": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Чётко разделите стоимость самого монтажа, демонтажа старого прибора и расходных материалов, чтобы заказчик понимал состав итоговой суммы до начала ремонта.",
+   "pages": [
+    "ru-plumbing-estimate#must_show.intro"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to separate costs and explanation of why it helps."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on how to split costs."
+    }
+   ]
+  },
+  "prose-04a4431006ea": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Шаблон сметы на сантехнические работы",
+   "pages": [
+    "ru-plumbing-estimate#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title describing the plumbing estimate template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading only."
+    }
+   ]
+  },
+  "prose-066cebfc4671": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Безналичный перевод на расчётный счёт по договору № 19",
+   "pages": [
+    "ru-invoice-generator#form.sample.pay"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo payment method text in a form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, demo payment text."
+    }
+   ]
+  },
+  "prose-082b758d1dc9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Федеральный закон № 402-ФЗ «О бухгалтерском учете», статья 9 (ГАРАНТ)",
+   "pages": [
+    "ru-invoice-generator#source.law-ru-RU-2.name",
+    "ru-plumbing-estimate#source.law-ru-RU-2.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title referencing a law without stating a rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only, states no rule."
+    }
+   ]
+  },
+  "prose-084c79190e4a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Монтаж перегородки из гипсокартона в переговорной",
+   "pages": [
+    "ru-invoice-generator#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo service line item in a form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, demo work description."
+    }
+   ]
+  },
+  "prose-08ec555c4be6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Тип",
+   "pages": [
+    "data/law/ru-RU.json#ui.kind"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for item type."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a type field."
+    }
+   ]
+  },
+  "prose-08fff595ae2d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ЗАКАЗЧИК",
+   "pages": [
+    "data/law/ru-RU.json#ui.prepared_for"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming customer or client section."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-09d98b123094": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Срок оплаты (дней)",
+   "pages": [
+    "data/law/ru-RU.json#ui.fields.dueDays"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for payment term in days."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-0af680ed60fb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Шаблон сметы на сантехнические работы в рублях",
+   "pages": [
+    "ru-plumbing-estimate#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title describing the plumbing estimate template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title; no rule or amount."
+    }
+   ]
+  },
+  "prose-0cc1f10e7601": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Смета онлайн",
+   "pages": [
+    "ru-estimate-generator#crumb"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Short label describing the online estimate tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page label."
+    }
+   ]
+  },
+  "prose-10fee4494190": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ФНС России (422-ФЗ / НПД)",
+   "pages": [
+    "ru-invoice-generator#source.law-ru-RU-6.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Short FNS source citation label stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source citation label only."
+    }
+   ]
+  },
+  "prose-1177c05064ee": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ФНС России: выдача кассового чека по 54-ФЗ и чеки самозанятых",
+   "pages": [
+    "ru-estimate-generator#source.law-ru-RU-4.name",
+    "ru-invoice-generator#source.law-ru-RU-4.name",
+    "ru-plumbing-estimate#source.law-ru-RU-4.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Title of a cited tax service topic; does not state a specific rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only."
+    }
+   ]
+  },
+  "prose-11f665511d30": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ООО «СтройПрофиль»",
+   "pages": [
+    "ru-invoice-generator#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo company name in a form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional company name."
+    }
+   ]
+  },
+  "prose-128ec28c1770": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Облагается налогом",
+   "pages": [
+    "data/law/ru-RU.json#ui.taxed"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form checkbox label indicating taxable status."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for taxable checkbox."
+    }
+   ]
+  },
+  "prose-1528a2ad2bcb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ул. Лесная, д. 14, Москва",
+   "pages": [
+    "ru-estimate-generator#form.sample.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional street address in a form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional address."
+    }
+   ]
+  },
+  "prose-15780e4f12b3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "mysantehnic-spb.ru",
+   "pages": [
+    "ru-plumbing-estimate#source.prices-ru-RU.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source domain name; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source name, states no rule."
+    }
+   ]
+  },
+  "prose-173d2702cf33": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ИНН / КПП",
+   "pages": [
+    "data/law/ru-RU.json#ui.fields.bizId"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for tax IDs; states no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-19fd7ac22be8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Заказчик (ФИО или компания)",
+   "pages": [
+    "data/law/ru-RU.json#ui.fields.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for customer name or company."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-1a539a7db0c3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Согласовано (ФИО и подпись): ______________________ Дата: ____________",
+   "pages": [
+    "data/law/ru-RU.json#ui.accept_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for approval signature and date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for signature line."
+    }
+   ]
+  },
+  "prose-1ad29db289d8": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "При операциях с прослеживаемыми товарами, в том числе при их передаче в составе выполненных работ, плательщики НДС (не освобождённые от обязанностей налогоплательщика) должны выставлять счета-фактуры в электронной форме.",
+   "pages": [
+    "ru-invoice-generator#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Продавцы товаров, подлежащих прослеживаемости, которые являются плательщиками НДС (не освобождены от обязанностей налогоплательщика), должны выставлять счета-фактуры в электронной форме.",
+     "note": "Matches FNS text; the next sentence explicitly extends the e-invoice rule to transfers within performed works."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Продавцы товаров, подлежащих прослеживаемости, которые являются плательщиками НДС (не освобождены от обязанностей налогоплательщика), должны выставлять счета-фактуры в электронной форме.",
+     "note": "Source also says this extends to prohibited-traceable goods transferred within completed work."
+    }
+   ],
+   "source_url": "https://www.nalog.gov.ru/rn28/news/activities_fts/14408219/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "3fdbdea422053da42ece70d0d5fe4a07952d82085a07c106a11e18b8e1d648e9"
+  },
+  "prose-1beeb89f4bf7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Укажите ставку НДС, только если выделяете налог отдельно. Проверьте ваш налоговый режим и ставку перед отправкой.",
+   "pages": [
+    "data/law/ru-RU.json#ui.tax_hint"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form instruction to fill VAT only if itemized and verify regime."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label instruction; tells reader to check their rate, states no rate or rule."
+    }
+   ]
+  },
+  "prose-1cb69bc26e3a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Налоговые ставки и границы документа",
+   "pages": [
+    "ru-estimate-generator#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading describing page content; states no tax rate or rule itself."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading only."
+    }
+   ]
+  },
+  "prose-1cebe2c0b19c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Адрес объекта, если отличается",
+   "pages": [
+    "data/law/ru-RU.json#ui.fields.siteAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming optional site address field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-1db489db515f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ваша компания",
+   "pages": [
+    "data/law/ru-RU.json#ui.your_biz"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label naming the user's company."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for the user's company field; states no rule."
+    }
+   ]
+  },
+  "prose-1ea73e2eb53a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Уже оплачено",
+   "pages": [
+    "data/law/ru-RU.json#ui.paid_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming an amount already paid field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-20f03132cb3c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Наименование организации или ФИО ИП",
+   "pages": [
+    "data/law/ru-RU.json#ui.fields.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for organization or sole proprietor name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-2102fdc99584": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Исключения и скрытые работы: Укажите, что вскрытие короба, замена прикипевших кранов или сварка стояка считаются отдельно.",
+   "pages": [
+    "ru-plumbing-estimate#must_show[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field guidance instructing what exclusions to state in the estimate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on what to list as exclusions."
+    }
+   ]
+  },
+  "prose-231cd17805b7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "InvoiceSnap export code",
+   "pages": [
+    "ru-estimate-generator#source.product-browser-exports.short",
+    "ru-invoice-generator#source.product-browser-exports.short",
+    "ru-plumbing-estimate#source.product-browser-exports.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source name label stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title, no rule stated."
+    }
+   ]
+  },
+  "prose-2579043c961e": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Форма создаёт файлы PDF, Word и Excel на вашем устройстве и не передаёт введённые значения по сети.",
+   "pages": [
+    "ru-estimate-generator#body[7]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "One document model feeds the live paper, PDF, Word and Excel. No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Client-side JS builds PDF, Word, and Excel blobs locally; no entered form values are sent over the network."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "PDF, Word, Excel are built in the browser; typed values must not appear in any request."
+    }
+   ],
+   "source_url": "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/038183491b24aeffa19eb5b48fd891b5c0828610/src/static/assets/tool.js",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "5f9a8828f252f92369aea6099dded5b728bdc0272e81badc92a3da5f9fd2afda"
+  },
+  "prose-28e8305a4cc6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ул. Варшавская, д. 37, Санкт-Петербург",
+   "pages": [
+    "ru-plumbing-estimate#form.sample.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample address with no legal claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional address."
+    }
+   ]
+  },
+  "prose-2c628dcd9a06": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Удалить строку",
+   "pages": [
+    "data/law/ru-RU.json#ui.remove"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label to remove a row."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for delete row button."
+    }
+   ]
+  },
+  "prose-2cb2e0a4980e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ул. Типанова, д. 18, кв. 64, санузел",
+   "pages": [
+    "ru-plumbing-estimate#form.sample.siteAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample site location with no legal claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional address."
+    }
+   ]
+  },
+  "prose-2d4376b62f23": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ИНН 7810000000 / КПП 781001001",
+   "pages": [
+    "ru-invoice-generator#form.sample.bizId"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo tax identification numbers in a form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional tax IDs."
+    }
+   ]
+  },
+  "prose-2d952ba233d2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Оформите счёт на оплату в рублях прямо в браузере и скачайте PDF, Word или Excel.",
+   "pages": [
+    "ru-invoice-generator#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction describing how to create and download an invoice in the browser tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to create and download an invoice."
+    }
+   ]
+  },
+  "prose-2fe17f896c99": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ПЛАТЕЛЬЩИК",
+   "pages": [
+    "data/law/ru-RU.json#ui.bill_to"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for payer."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-2fffae9bc58a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ул. Новая, д. 28, кв. 42, Москва",
+   "pages": [
+    "ru-estimate-generator#form.sample.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional client address in a form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional address."
+    }
+   ]
+  },
+  "prose-305d62916604": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Укажите срок действия расчёта в днях и процент аванса на закупку черновых смесей. Чёткая дата актуальности защищает мастера при колебании цен в строительных магазинах, а поэтапная схема оплаты снижает споры при сдаче помещения.",
+   "pages": [
+    "ru-estimate-generator#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions to specify validity and advance percentage, explaining why these fields are useful."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on fields and why they help; no law or amount."
+    }
+   ]
+  },
+  "prose-313f4c39d657": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Второй учебный пример: ремонт бачка и замена подводки",
+   "pages": [
+    "ru-plumbing-estimate#example.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading introducing a tutorial example on the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading for a worked example."
+    }
+   ]
+  },
+  "prose-32123c18a1d8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Нужно сначала согласовать объём и цену? Составить смету на ремонт",
+   "pages": [
+    "ru-invoice-generator#body[7]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Navigation prompt linking to the repair estimate form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Link prompt to another tool."
+    }
+   ]
+  },
+  "prose-32cc5212b038": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ул. Типанова, д. 18, кв. 64, Санкт-Петербург",
+   "pages": [
+    "ru-plumbing-estimate#form.sample.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample client address with no legal claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional address."
+    }
+   ]
+  },
+  "prose-33f4eb9b7573": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Предпросмотр документа",
+   "pages": [
+    "data/law/ru-RU.json#ui.preview"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "UI label for document preview."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for preview."
+    }
+   ]
+  },
+  "prose-38d329b3274d": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "При расчётах по закону № 54-ФЗ продавец выдаёт покупателю бумажный или электронный кассовый чек с QR-кодом, тогда как самозанятые оформляют электронный чек через «Мой налог» без кассового аппарата.",
+   "pages": [
+    "ru-estimate-generator#body[6]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Федерального закона от 22.05.2003 № 54-ФЗ «О применении контрольно-кассовой техники», продавец обязан предоставить покупателю чек на бумажном носителе или в электронной форме",
+     "note": "Source confirms 54-ФЗ paper/electronic receipts with QR-code and self-employed electronic receipts via «Мой налог» without ККТ."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "«самозанятые» выдают потребителям электронные чеки, сформированные в приложении «Мой налог» без применения ККТ",
+     "note": "Source covers paper or electronic receipt, QR code on KKT receipt, and self-employed using Мой налог without KKT."
+    }
+   ],
+   "source_url": "https://www.nalog.gov.ru/rn25/ifns/r25_17/info/16592307/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "ae0b16e2a2630176bb0ac9ae024ac17270b739de086ee7549700f29d8d8991e0"
+  },
+  "prose-3a1650c139dd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Адрес объекта",
+   "pages": [
+    "data/law/ru-RU.json#ui.service_at"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for site address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for site address."
+    }
+   ]
+  },
+  "prose-3a39ce4ddb25": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Услуги",
+   "pages": [
+    "data/law/ru-RU.json#ui.fieldsets.lines_plain"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming services section."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-3c6fbd67072f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ИП Морозов Дмитрий Сергеевич",
+   "pages": [
+    "ru-estimate-generator#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional contractor name in a form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional name."
+    }
+   ]
+  },
+  "prose-3defd333ce60": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Дата",
+   "pages": [
+    "data/law/ru-RU.json#ui.fields.date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-3ffb6a410d2d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Начислять налог на",
+   "pages": [
+    "data/law/ru-RU.json#ui.fields.taxOn"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming tax application setting."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-40ce33fc64e2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Замена сливного механизма бачка унитаза без снятия чаши",
+   "pages": [
+    "ru-plumbing-estimate#example.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample text describing a plumbing task."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented demo text."
+    }
+   ]
+  },
+  "prose-4513184a4a49": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Проект или договор",
+   "pages": [
+    "data/law/ru-RU.json#ui.fields.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming project or contract field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-478464b1dfe6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Используйте смету для предварительного согласования состава и стоимости работ с заказчиком.",
+   "pages": [
+    "ru-estimate-generator#body[8]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Imperative instruction explaining how the reader can use the estimate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to use an estimate to pre-agree scope and cost with the client; states no law, rate or amount."
+    }
+   ]
+  },
+  "prose-47bc2ef97120": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ФНС России (ст. 169 НК РФ)",
+   "pages": [
+    "ru-invoice-generator#source.law-ru-RU-5.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Short FNS source citation label stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source citation label only."
+    }
+   ]
+  },
+  "prose-496232302fd9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Опишите этапы ремонта, разделите работы и материалы, укажите срок действия расчёта и скачайте готовую смету до выхода на объект.",
+   "pages": [
+    "ru-estimate-generator#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions to the reader on how to fill out and download an estimate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions for using the form."
+    }
+   ]
+  },
+  "prose-4b0ecfd94648": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Заполните смету на сантехнические работы: замена смесителя, унитаза, счётчика воды. Ориентиры цен в рублях с источником, PDF, Word, Excel.",
+   "pages": [
+    "ru-plumbing-estimate#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form instructions and page description stating no specific prices or rules."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes the page and its contents; no specific rule or amount."
+    }
+   ]
+  },
+  "prose-4c40f91605c4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Что включить в смету на сантехнические работы",
+   "pages": [
+    "ru-plumbing-estimate#must_show.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading introducing what to include in the estimate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading about what to include in an estimate."
+    }
+   ]
+  },
+  "prose-509187f3eb91": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Способ оплаты",
+   "pages": [
+    "data/law/ru-RU.json#ui.pay_by"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for payment method."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for payment method."
+    }
+   ]
+  },
+  "prose-52726c8bdf55": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Предоплата, %",
+   "pages": [
+    "data/law/ru-RU.json#ui.fields.depositPct"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for prepayment percentage."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-546f2180f5eb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ФНС России: как исчислять НДС по новым правилам с 2026 года",
+   "pages": [
+    "ru-estimate-generator#source.law-ru-RU-1.name",
+    "ru-plumbing-estimate#source.law-ru-RU-1.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Title of a cited tax service guide; does not state a specific rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title; states no rule itself."
+    }
+   ]
+  },
+  "prose-558f6deab3d9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ФНС России (54-ФЗ / ККТ)",
+   "pages": [
+    "ru-estimate-generator#source.law-ru-RU-4.short",
+    "ru-invoice-generator#source.law-ru-RU-4.short",
+    "ru-plumbing-estimate#source.law-ru-RU-4.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Short citation label for a tax authority source; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only."
+    }
+   ]
+  },
+  "prose-5670a43bb787": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "материалы",
+   "pages": [
+    "data/law/ru-RU.json#ui.parts_short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for materials."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming materials."
+    }
+   ]
+  },
+  "prose-57539bc761dd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Пропишите в блоке исключений скрытые участки, которые нельзя проверить до демонтажа. Если после вскрытия стен или перекрытий потребуются дополнительные операции, оформите отдельную смету и согласуйте её до продолжения ремонта.",
+   "pages": [
+    "ru-estimate-generator#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on listing exclusions and preparing a separate estimate for extra work."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on filling the exclusions block."
+    }
+   ]
+  },
+  "prose-57ca2884b19b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Не заполнено",
+   "pages": [
+    "data/law/ru-RU.json#ui.missing"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form status label indicating an empty field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: empty field indicator."
+    }
+   ]
+  },
+  "prose-58113efa5e4e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Кол-во",
+   "pages": [
+    "data/law/ru-RU.json#ui.qty"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for quantity."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for quantity."
+    }
+   ]
+  },
+  "prose-5890c78b3028": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Если подрядчик начисляет налог на добавленную стоимость, в 2026 году действует обновлённая базовая ставка 22%, а пониженные 10% сохранены для перечня социально значимых товаров по ст. 164 НК РФ.",
+   "pages": [
+    "ru-estimate-generator#body[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "с 20 до 22%. При этом сохраняется пониженная ставка НДС в размере 10% на социально значимые товары (продукты, лекарства, детские товары), перечень которых предусмотрен п. 2 ст. 164 НК РФ.",
+     "note": "Source confirms 22% standard VAT rate in 2026 and 10% reduced rate for socially significant goods under Art. 164."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Основная ставка налога на добавленную стоимость (НДС) в соответствии п. 8 ст. 2, ч. 3 ст. 25 Федерального закона от 28.11.2025 № 425-ФЗ увеличится с 20 до 22%.",
+     "note": "22% base rate from 2026 confirmed; 10% kept for socially significant goods under art. 164 (same text). Updated-rate framing fine."
+    }
+   ],
+   "source_url": "https://www.nalog.gov.ru/rn25/news/activities_fts/16590316/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "31ffc64025ec3430302aa43483377a3028ec6cdf8f13dcd10cedf6aaf46d7dee"
+  },
+  "prose-58ace65f21db": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Планируемая дата начала",
+   "pages": [
+    "data/law/ru-RU.json#ui.fields.start"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming planned start date field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-5992ab23b1be": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Вывоз строительного мусора, перенос электрощита и закупка финишной краски заказчиком.",
+   "pages": [
+    "ru-estimate-generator#form.sample.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional exclusions text in a form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample text."
+    }
+   ]
+  },
+  "prose-5bac7f828071": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "номер",
+   "pages": [
+    "data/law/ru-RU.json#ui.required.no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a document number field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-5d354d1e36eb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ИНН 770100000000",
+   "pages": [
+    "ru-estimate-generator#form.sample.bizId"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional placeholder tax ID in a form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional tax ID."
+    }
+   ]
+  },
+  "prose-5dcaaef2e4ea": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Исполнитель",
+   "pages": [
+    "data/law/ru-RU.json#ui.fieldsets.business"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming contractor or provider section."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-60d6f2cf3b78": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Фёдорова Елена Николаевна",
+   "pages": [
+    "ru-plumbing-estimate#form.sample.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample client name with no legal claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional name."
+    }
+   ]
+  },
+  "prose-65be87ac7d9b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "наб. Реки Фонтанки, д. 52, Санкт-Петербург",
+   "pages": [
+    "ru-invoice-generator#form.sample.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo address in a form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional address."
+    }
+   ]
+  },
+  "prose-6634d1ad62b4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Подготовка и шпаклёвка стен прихожей под окраску",
+   "pages": [
+    "ru-estimate-generator#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional labor line item in a form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item."
+    }
+   ]
+  },
+  "prose-67f895dd6e16": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Номер сметы",
+   "pages": [
+    "data/law/ru-RU.json#ui.est_no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for estimate number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-689a467f805f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "В PDF не удалось отобразить символы: {chars}. Для этого текста скачайте Word или Excel.",
+   "pages": [
+    "data/law/ru-RU.json#ui.pdf_lost"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "UI warning about PDF font support with export instruction."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: tool message about PDF characters, no law or rule."
+    }
+   ]
+  },
+  "prose-6aa480c34686": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "402-ФЗ, ст. 9",
+   "pages": [
+    "ru-invoice-generator#source.law-ru-RU-2.short",
+    "ru-plumbing-estimate#source.law-ru-RU-2.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Short source citation label stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source citation label only."
+    }
+   ]
+  },
+  "prose-6c3f2c99787a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Перечень работ по позициям: Выделите демонтаж, установку, подключение и проверку герметичности в понятные строки.",
+   "pages": [
+    "ru-plumbing-estimate#must_show[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field guidance instructing how to itemize plumbing tasks."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field instruction."
+    }
+   ]
+  },
+  "prose-6e4a36fdaccc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Нужно ли брать цены из таблицы как фиксированный прайс? Нет. Диапазоны показывают опубликованные расценки конкретного источника. Закладывайте собственный тариф с учётом выезда, региона, сложности доступа и стоимости комплектующих.",
+   "pages": [
+    "ru-plumbing-estimate#faq[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Explains what the page table displays and advises setting own rates."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes the table and tells the reader to set own rates."
+    }
+   ]
+  },
+  "prose-70189b8c3577": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "402-ФЗ, ст. 29",
+   "pages": [
+    "ru-plumbing-estimate#source.law-ru-RU-3.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Short cited legal source title; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source citation label, no rule stated."
+    }
+   ]
+  },
+  "prose-7246cc511213": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "название компании или ФИО",
+   "pages": [
+    "data/law/ru-RU.json#ui.required.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for company or individual name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for name field."
+    }
+   ]
+  },
+  "prose-727c21cc7067": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Счёт на оплату, первичный документ и чеки",
+   "pages": [
+    "ru-invoice-generator#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading listing document topics without stating any rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading, no claim."
+    }
+   ]
+  },
+  "prose-741b3438c7f8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Федеральный закон № 402-ФЗ «О бухгалтерском учете», статья 29 (ГАРАНТ)",
+   "pages": [
+    "ru-plumbing-estimate#source.law-ru-RU-3.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited legal source title; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only, no rule stated."
+    }
+   ]
+  },
+  "prose-76b6c20eec13": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Работы уже согласованы и выполнены? Создать счёт на оплату",
+   "pages": [
+    "ru-estimate-generator#body[9]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Navigation prompt directing the user to create an invoice."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Link prompt to create an invoice."
+    }
+   ]
+  },
+  "prose-76eb18b16925": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Дата сметы",
+   "pages": [
+    "data/law/ru-RU.json#ui.est_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for estimate date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-77a21a84b14d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "СЧЁТ НА ОПЛАТУ",
+   "pages": [
+    "data/law/ru-RU.json#ui.title_invoice"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Document title label for an invoice."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: document title 'Invoice for payment'."
+    }
+   ]
+  },
+  "prose-7872f28a7738": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Пример: Шаровой кран 1/2 дюйма на подводку",
+   "pages": [
+    "ru-plumbing-estimate#line_items.items[5].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Illustrative example of a material line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example item name, no amount or rule."
+    }
+   ]
+  },
+  "prose-78f601014b1a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ФНС России: счета-фактуры при операциях с прослеживаемыми товарами (ст. 169 НК РФ)",
+   "pages": [
+    "ru-invoice-generator#source.law-ru-RU-5.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited FNS source title naming a topic without stating a rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only, states no rule."
+    }
+   ]
+  },
+  "prose-78fe10b8712a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Сумма",
+   "pages": [
+    "data/law/ru-RU.json#ui.amount"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for amount."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-791758b70976": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Заполните наименования сторон, ИНН, номер, дату, список выполненных позиций и платёжные реквизиты. Если заказчик внёс предоплату, впишите её в поле «Уже оплачено», чтобы форма показала остаток к перечислению.",
+   "pages": [
+    "ru-invoice-generator#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form instructions explaining which fields to fill and what the form calculates."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form filling instructions; no law or amount stated."
+    }
+   ]
+  },
+  "prose-799a75a227ab": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Налог (НДС)",
+   "pages": [
+    "data/law/ru-RU.json#ui.fieldsets.tax"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming VAT tax line without stating a rule or rate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-7c0e13eeeced": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Не входит в смету",
+   "pages": [
+    "data/law/ru-RU.json#ui.fields.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for exclusions from estimate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-7c2fe36d6a4c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ковалёв Андрей Петрович",
+   "pages": [
+    "ru-estimate-generator#form.sample.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional client name in a form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional name."
+    }
+   ]
+  },
+  "prose-7df1513414c9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Оплата по факту проверки работы оборудования после монтажа.",
+   "pages": [
+    "ru-plumbing-estimate#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample payment note with no legal claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample payment term."
+    }
+   ]
+  },
+  "prose-7ea4985690df": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Добавить строку",
+   "pages": [
+    "data/law/ru-RU.json#ui.buttons.add"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label to add a row."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Button label."
+    }
+   ]
+  },
+  "prose-811acf4e2b06": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Срок оплаты",
+   "pages": [
+    "data/law/ru-RU.json#ui.due_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for payment term."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-84790199ba88": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Права на результат",
+   "pages": [
+    "data/law/ru-RU.json#ui.rights"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming rights to the work result field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-84f4fe2cd6dd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Сформируйте счёт на оплату за выполненный этап или поставку, учтите ранее внесённый аванс и сохраните файл на своё устройство.",
+   "pages": [
+    "ru-invoice-generator#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions to the reader on generating and saving an invoice."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on using the form and saving the file."
+    }
+   ]
+  },
+  "prose-85f5c818b148": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Все позиции",
+   "pages": [
+    "data/law/ru-RU.json#ui.fields.taxOn_all"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form option label for selecting all line items."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-87da35472e36": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Добавлено",
+   "pages": [
+    "data/law/ru-RU.json#ui.added"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "UI form status label."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-88b5781c34e6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Работы и материалы",
+   "pages": [
+    "data/law/ru-RU.json#ui.fieldsets.lines"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming labor and materials section."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-8b4e0187d543": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Что делать, если при разборе старой трубы обнаружились скрытые дефекты? Остановите работу на спорном участке, покажите проблему заказчику и составьте дополнительную смету на выявленный объём. Продолжайте монтаж после согласования новой суммы.",
+   "pages": [
+    "ru-plumbing-estimate#faq[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Step-by-step instructions on handling hidden defects during work."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Procedural instructions; no law or amount."
+    }
+   ]
+  },
+  "prose-8c336f29a0da": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Нажмите Добавить , чтобы перенести строку в форму. Откройте источник в строке, проверьте условия прайса и укажите собственные расценки с учётом выезда, сложности доступа и материалов.",
+   "pages": [
+    "ru-plumbing-estimate#line_items.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "UI instructions for adding a row and entering custom rates."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on using the form."
+    }
+   ]
+  },
+  "prose-8e09d0c82c33": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Действует до",
+   "pages": [
+    "data/law/ru-RU.json#ui.valid_until"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label naming a validity date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for validity date field; states no rule."
+    }
+   ]
+  },
+  "prose-8fec69d2c778": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Материалы и сантехприборы: Запишите, какие детали привозит мастер, а какие покупает заказчик.",
+   "pages": [
+    "ru-plumbing-estimate#must_show[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field guidance instructing to list who supplies which materials."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field instruction."
+    }
+   ]
+  },
+  "prose-907c2d0a4ec3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Создать счёт подрядчика на оплату — PDF, Word, Excel",
+   "pages": [
+    "ru-invoice-generator#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title describing the invoice form and export formats."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title describing the tool and file formats."
+    }
+   ]
+  },
+  "prose-9298c53f636d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Адрес объекта и помещение: Уточните квартиру и конкретный узел: кухня, ванная комната или стояк.",
+   "pages": [
+    "ru-plumbing-estimate#must_show[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field guidance instructing what address and room details to enter."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field instruction."
+    }
+   ]
+  },
+  "prose-9311c75b83f5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Неустойка за просрочку",
+   "pages": [
+    "data/law/ru-RU.json#ui.late_fee"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for late payment penalty; states no rate or rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-9585dc50eaf3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Пример: Вывоз демонтированной сантехники",
+   "pages": [
+    "ru-plumbing-estimate#line_items.items[8].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Illustrative example of a service line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example item name, no amount or rule."
+    }
+   ]
+  },
+  "prose-97992c71950c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Дата счёта",
+   "pages": [
+    "data/law/ru-RU.json#ui.inv_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming invoice date field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for invoice date."
+    }
+   ]
+  },
+  "prose-98c1eb4ee934": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Word",
+   "pages": [
+    "data/law/ru-RU.json#ui.buttons.docx"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form export format label."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Format button label."
+    }
+   ]
+  },
+  "prose-996df84ede52": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Гибкая подводка в оплётке и ремкомплект заливного клапана",
+   "pages": [
+    "ru-plumbing-estimate#example.items[2].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample text listing plumbing materials."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented demo text."
+    }
+   ]
+  },
+  "prose-9976642ea4d6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Остаток к оплате",
+   "pages": [
+    "data/law/ru-RU.json#ui.balance_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for balance due."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-9cd41c4c6859": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Передаются ли введённые данные сметы на сервер? Нет. Форма создаёт файлы PDF, Word и Excel на вашем устройстве и не передаёт введённые значения по сети.",
+   "pages": [
+    "ru-plumbing-estimate#faq[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "One document model feeds the live paper, PDF, Word and Excel. No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Client-side JS builds PDF, Word, and Excel locally (including estimates) without sending entered values to any server."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Files are generated client-side; only file type and page go to GA4, never form values."
+    }
+   ],
+   "source_url": "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/038183491b24aeffa19eb5b48fd891b5c0828610/src/static/assets/tool.js",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "5f9a8828f252f92369aea6099dded5b728bdc0272e81badc92a3da5f9fd2afda"
+  },
+  "prose-9cd8152ca93b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Форма заполнена вымышленным примером. Замените данные на свои.",
+   "pages": [
+    "data/law/ru-RU.json#ui.sample_hint"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form notice explaining sample data and instructing replacement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label telling user the sample data is fictional."
+    }
+   ]
+  },
+  "prose-9cf78c7495b0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Создать счёт подрядчика на оплату",
+   "pages": [
+    "ru-invoice-generator#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading describing the action of creating a contractor invoice."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading naming the tool."
+    }
+   ]
+  },
+  "prose-9d9b856a5de9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Предоплата 30% перед началом этапа, окончательный расчёт после приёмки работ.",
+   "pages": [
+    "ru-estimate-generator#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo payment terms in a form sample; states no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample text, demo terms."
+    }
+   ]
+  },
+  "prose-a26513ca3e3a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Состав работ",
+   "pages": [
+    "data/law/ru-RU.json#ui.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming scope of work field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-a59ad4b2b201": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Что указать в смете на ремонт",
+   "pages": [
+    "ru-estimate-generator#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading introducing guidance on what to include in an estimate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-a6d6a91d4382": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Налоги, первичные документы и чеки при расчётах",
+   "pages": [
+    "ru-plumbing-estimate#rules.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading naming a topic without stating any tax or legal rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading; states no rule."
+    }
+   ]
+  },
+  "prose-a81007c8f37b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Демонтаж старого и монтаж настенного смесителя в ванной",
+   "pages": [
+    "ru-plumbing-estimate#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample line item description with no legal claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item."
+    }
+   ]
+  },
+  "prose-aa74a5ac7a1a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Типовые сантехнические работы и ориентиры цен из источника",
+   "pages": [
+    "ru-plumbing-estimate#line_items.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading describing page content without stating any prices or rules."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading only; states no amount or rule."
+    }
+   ]
+  },
+  "prose-aa768232e4de": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Замена гибкой подводки к бачку с прочисткой сетчатого фильтра",
+   "pages": [
+    "ru-plumbing-estimate#example.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample text describing a plumbing task."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented demo text."
+    }
+   ]
+  },
+  "prose-ab80db88976b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "имя заказчика",
+   "pages": [
+    "data/law/ru-RU.json#ui.required.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for client name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for customer name."
+    }
+   ]
+  },
+  "prose-abb9751a9b7d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Счёт",
+   "pages": [
+    "data/law/ru-RU.json#ui.fieldsets.document_invoice"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming invoice document title."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-abc0fd04d329": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Косметический ремонт прихожей: выравнивание стен под окраску и замена напольного плинтуса.",
+   "pages": [
+    "ru-estimate-generator#form.sample.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional renovation scope description in a form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample text."
+    }
+   ]
+  },
+  "prose-ac9012f10edf": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ИП Соколов Артём Викторович",
+   "pages": [
+    "ru-plumbing-estimate#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample contractor name with no legal claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional name."
+    }
+   ]
+  },
+  "prose-b0f5184c7276": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "InvoiceSnap browser export implementation",
+   "pages": [
+    "ru-estimate-generator#source.product-browser-exports.name",
+    "ru-invoice-generator#source.product-browser-exports.name",
+    "ru-plumbing-estimate#source.product-browser-exports.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Title of an implementation source; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title, no rule stated."
+    }
+   ]
+  },
+  "prose-b14fbd464b32": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Способ оплаты и реквизиты",
+   "pages": [
+    "data/law/ru-RU.json#ui.fields.pay"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming payment method and details field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-b257de55c02e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Условия",
+   "pages": [
+    "data/law/ru-RU.json#ui.fieldsets.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming terms section."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-b42f851f50ca": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Составить смету на ремонт онлайн",
+   "pages": [
+    "ru-estimate-generator#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page heading describing the online renovation estimate tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-b7253b7fbb45": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Планируемое начало",
+   "pages": [
+    "data/law/ru-RU.json#ui.start_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for planned start date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for planned start."
+    }
+   ]
+  },
+  "prose-b7a9ea51d624": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "НДС",
+   "pages": [
+    "data/law/ru-RU.json#ui.taxLine"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for VAT without stating rules."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming VAT field."
+    }
+   ]
+  },
+  "prose-b7dde45dfe09": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Цены на сантехнические работы в Санкт-Петербурге (Мой сантехник)",
+   "pages": [
+    "ru-plumbing-estimate#source.prices-ru-RU.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title, states no rule."
+    }
+   ]
+  },
+  "prose-b804975ffb7e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Срок действия и предоплата: Задайте количество дней, пока расчёт актуален, и размер аванса, если он требуется на закупку.",
+   "pages": [
+    "ru-plumbing-estimate#must_show[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field guidance instructing to set estimate validity and optional deposit."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field instruction; no required amount or deadline."
+    }
+   ]
+  },
+  "prose-ba0fa709d38e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Примечания и условия",
+   "pages": [
+    "data/law/ru-RU.json#ui.fields.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming notes and terms field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-ba166464460a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ФНС России: формирование чеков самозанятыми в приложении «Мой налог» (422-ФЗ)",
+   "pages": [
+    "ru-invoice-generator#source.law-ru-RU-6.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited FNS source title naming a topic without stating a rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only, states no rule."
+    }
+   ]
+  },
+  "prose-ba272c37779f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Цена",
+   "pages": [
+    "data/law/ru-RU.json#ui.price"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for price."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for price field."
+    }
+   ]
+  },
+  "prose-bc309d972a3d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Итого",
+   "pages": [
+    "data/law/ru-RU.json#ui.total_small"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for total amount."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for total field; states no rule."
+    }
+   ]
+  },
+  "prose-c0f6b051756f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Вопросы по заполнению сметы сантехника",
+   "pages": [
+    "ru-plumbing-estimate#faq_heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "FAQ section heading describing the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading for a questions section."
+    }
+   ]
+  },
+  "prose-c281958fb663": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Грунтовочная смесь и сухая финишная шпаклёвка",
+   "pages": [
+    "ru-estimate-generator#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional materials line item in a form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item."
+    }
+   ]
+  },
+  "prose-c466cb24f563": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Пример: Санитарный герметик и фум-лента",
+   "pages": [
+    "ru-plumbing-estimate#line_items.items[7].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Illustrative example of a consumables line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example item name, no amount or rule."
+    }
+   ]
+  },
+  "prose-c53744958727": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Оплата остатка в течение 5 календарных дней с даты счёта.",
+   "pages": [
+    "ru-invoice-generator#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo payment deadline text in a form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, demo payment term; no legal requirement stated."
+    }
+   ]
+  },
+  "prose-cc21173c67cd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Проверьте число: {value}",
+   "pages": [
+    "data/law/ru-RU.json#ui.bad_number"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form validation prompt asking the user to check a number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form validation label, no rule stated."
+    }
+   ]
+  },
+  "prose-cc35fadb3ec8": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Плательщики налога на профессиональный доход по Федеральному закону № 422-ФЗ обязаны через приложение «Мой налог» передать сведения о расчёте в налоговый орган, сформировать чек и передать его заказчику; обязанность выставлять счета на оплату этим законом не установлена.",
+   "pages": [
+    "ru-invoice-generator#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "обязаны через мобильное приложение «Мой налог» передать сведения о расчёте в налоговый орган, сформировать чек и передать его покупателю или заказчику.",
+     "note": "Source confirms 422-FZ receipt obligation via Moy Nalog and that invoicing is not required."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "обязаны через мобильное приложение «Мой налог» передать сведения о расчёте в налоговый орган, сформировать чек и передать его покупателю или заказчику",
+     "note": "Source states the duty under 422-ФЗ and separately that the law sets no duty to issue invoices for payment."
+    }
+   ],
+   "source_url": "https://www.nalog.gov.ru/rn16/news/activities_fts/16671651/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "77ef8595ae313beded283bc497acb2a744e7e2f5f325285ba523954d0c724189"
+  },
+  "prose-ce55f250c1a8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ставка НДС, %",
+   "pages": [
+    "data/law/ru-RU.json#ui.fields.rate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming VAT rate input field without stating any rate or rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-cefcd953a0ce": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Профиль металлический, крепёж и гипсокартонные листы",
+   "pages": [
+    "ru-invoice-generator#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo materials line item in a form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, demo materials text."
+    }
+   ]
+  },
+  "prose-d053d914675c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Очистить форму",
+   "pages": [
+    "data/law/ru-RU.json#ui.buttons.clear"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label to clear the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Button label."
+    }
+   ]
+  },
+  "prose-d304e705c2f2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Раздел сметы",
+   "pages": [
+    "ru-plumbing-estimate#must_show.field_label"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Column or section heading describing part of an estimate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading naming an estimate section."
+    }
+   ]
+  },
+  "prose-d3dd35b40ba2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Зачем указывать заранее",
+   "pages": [
+    "ru-plumbing-estimate#must_show.why_label"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Table heading introducing why fields are useful to fill in advance."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading explaining why a field is useful."
+    }
+   ]
+  },
+  "prose-d4838c356614": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Подготовьте расчёт стоимости перед выездом на объект: замена смесителя, унитаза, сливной арматуры или счётчика воды. В форме приведён первый учебный пример, а ниже показан второй расчёт для другой задачи.",
+   "pages": [
+    "ru-plumbing-estimate#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to prepare an estimate and description of page examples."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction and description of the form examples."
+    }
+   ]
+  },
+  "prose-d4f29d729dd6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Штробление плитки, замена скрытой разводки труб в стене и покупка самого смесителя.",
+   "pages": [
+    "ru-plumbing-estimate#form.sample.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample exclusions text with no legal claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample exclusions."
+    }
+   ]
+  },
+  "prose-d6570e87da0c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Разбейте заказ на конкретные операции с единицей измерения: квадратный метр, погонный метр, штука или комплект. Отдельные строки для работ и расходных материалов помогают заказчику видеть структуру суммы и заранее определить, кто покупает комплектующие.",
+   "pages": [
+    "ru-estimate-generator#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on itemizing tasks and explanation of why separating labor and materials is useful."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on structuring lines; explains usefulness of separate rows."
+    }
+   ]
+  },
+  "prose-d6b55d75f4c4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Вымышленные числа для демонстрации расчёта другого типового заказа.",
+   "pages": [
+    "ru-plumbing-estimate#example.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page note explaining that demo numbers are fictional."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Says the numbers are fictional demo data."
+    }
+   ]
+  },
+  "prose-d6b9e5e75353": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Адрес",
+   "pages": [
+    "data/law/ru-RU.json#ui.fields.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-d70821b7fca1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ИНН 781000000000",
+   "pages": [
+    "ru-plumbing-estimate#form.sample.bizId"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample tax ID with no legal requirement stated."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional tax ID."
+    }
+   ]
+  },
+  "prose-d76a0efb7759": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "хотя бы одна строка",
+   "pages": [
+    "data/law/ru-RU.json#ui.required.items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form validation label requiring at least one row."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: at least one line required by form, not a law."
+    }
+   ]
+  },
+  "prose-dacd93545980": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Только материалы",
+   "pages": [
+    "data/law/ru-RU.json#ui.fields.taxOn_parts"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form option label for selecting materials only."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-df4a91d0b355": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Локальное сохранение файлов",
+   "pages": [
+    "ru-invoice-generator#body[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Short label describing the local file-saving feature of the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading, no claim."
+    }
+   ]
+  },
+  "prose-dfb992e6d06a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "проект",
+   "pages": [
+    "data/law/ru-RU.json#ui.required.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for project."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for project field."
+    }
+   ]
+  },
+  "prose-e130911e77db": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Соберите смету на ремонт в рублях прямо в браузере и скачайте PDF, Word или Excel.",
+   "pages": [
+    "ru-estimate-generator#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction describing how to create and download a renovation estimate in the browser tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes what the page lets you do."
+    }
+   ]
+  },
+  "prose-e38d502b98bd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Составить смету на ремонт онлайн — PDF, Word, Excel",
+   "pages": [
+    "ru-estimate-generator#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title describing the online renovation estimate tool and export formats."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title naming the tool and formats."
+    }
+   ]
+  },
+  "prose-e48f5be64b58": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Дата выполнения работ",
+   "pages": [
+    "data/law/ru-RU.json#ui.service_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming work completion date field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-e4f1c31e496b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Итого по смете",
+   "pages": [
+    "data/law/ru-RU.json#ui.estimate_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for estimate total."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-e4fb5b41dd4b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Добавить",
+   "pages": [
+    "data/law/ru-RU.json#ui.buttons.add_item"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label to add an item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Button label."
+    }
+   ]
+  },
+  "prose-e510a4a6297c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Предоплата",
+   "pages": [
+    "data/law/ru-RU.json#ui.deposit_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for prepayment."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-e6cb8ba18609": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Наименование",
+   "pages": [
+    "data/law/ru-RU.json#ui.desc"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for item name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-e9ae923f87c6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Промежуточный итог",
+   "pages": [
+    "data/law/ru-RU.json#ui.net"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for subtotal."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-ea2ea8303bec": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "СМЕТА",
+   "pages": [
+    "data/law/ru-RU.json#ui.title_estimate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming estimate document title."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-ee415e4c4f70": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ед. изм.",
+   "pages": [
+    "data/law/ru-RU.json#ui.unit"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for unit of measurement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for unit of measure field; states no rule."
+    }
+   ]
+  },
+  "prose-eeacd1fcf635": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "По части 2 статьи 9 Федерального закона № 402-ФЗ обязательными реквизитами первичного учётного документа являются наименование документа, дата составления, наименование экономического субъекта, содержание факта хозяйственной жизни, величина натурального и (или) денежного измерения с указанием единиц измерения, должности и подписи ответственных лиц с фамилиями и инициалами либо иными реквизитами для идентификации.",
+   "pages": [
+    "ru-invoice-generator#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "2. Обязательными реквизитами первичного учетного документа являются: 1) наименование документа; 2) дата составления документа; 3) наименование экономического субъекта, составившего документ;",
+     "note": "All seven mandatory fields match Article 9 Part 2 of Federal Law No. 402-FZ."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "6) наименование должности лица (лиц), совершившего (совершивших) сделку, операцию и ответственного (ответственных) за ее оформление",
+     "note": "All seven required details in part 2 match the statement."
+    }
+   ],
+   "source_url": "https://base.garant.ru/70103036/493aff9450b0b89b29b367693300b74a/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "3eb30aa57c9aef466af9fd51dbfffa096866885f60f8fa984baf10fa38d98a1f"
+  },
+  "prose-f1d5b635b243": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Адрес заказчика",
+   "pages": [
+    "data/law/ru-RU.json#ui.fields.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for customer address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-f492250b7f37": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Материалы и расходы",
+   "pages": [
+    "data/law/ru-RU.json#ui.parts_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for materials and expenses."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for materials and expenses section."
+    }
+   ]
+  },
+  "prose-f4a460125d22": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Пустой PDF",
+   "pages": [
+    "data/law/ru-RU.json#ui.buttons.blank"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form action label for a blank PDF."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Button label."
+    }
+   ]
+  },
+  "prose-f51a03093f5f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ООО «Балтийский Офис»",
+   "pages": [
+    "ru-invoice-generator#form.sample.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo client company name in a form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional company name."
+    }
+   ]
+  },
+  "prose-f51e3500641a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Смета сантехника",
+   "pages": [
+    "ru-plumbing-estimate#crumb"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading naming the plumber estimate form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Title only."
+    }
+   ]
+  },
+  "prose-f6b5b4cd171b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Номер счёта",
+   "pages": [
+    "data/law/ru-RU.json#ui.inv_no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for invoice number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for invoice number."
+    }
+   ]
+  },
+  "prose-f6d97928eaf6": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Всё, что вы вводите в эту форму, остаётся в вашем браузере и не передаётся на сервер.",
+   "pages": [
+    "ru-invoice-generator#body[6]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Files are generated locally in the browser; no typed form values are ever sent over the network."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Code states no form data goes over the network; PDF, Word, Excel are built client-side; GA4 gets only file type."
+    }
+   ],
+   "source_url": "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/038183491b24aeffa19eb5b48fd891b5c0828610/src/static/assets/tool.js",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "5f9a8828f252f92369aea6099dded5b728bdc0272e81badc92a3da5f9fd2afda"
+  },
+  "prose-f756f923d55e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Работы",
+   "pages": [
+    "data/law/ru-RU.json#ui.labor_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for labor or works."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for work section."
+    }
+   ]
+  },
+  "prose-f7fbd67b459f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ФНС России (НДС 2026)",
+   "pages": [
+    "ru-estimate-generator#source.law-ru-RU-1.short",
+    "ru-plumbing-estimate#source.law-ru-RU-1.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Short citation label for a tax authority source; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only."
+    }
+   ]
+  },
+  "prose-f8156a572a8c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Комплект эксцентриков, отражателей и уплотнительных прокладок",
+   "pages": [
+    "ru-plumbing-estimate#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample materials line item with no legal claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented demo text."
+    }
+   ]
+  },
+  "prose-f827d5f83fd1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Срок действия (дней)",
+   "pages": [
+    "data/law/ru-RU.json#ui.fields.validDays"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming validity period in days field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-f8ed2609f959": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Замена настенного смесителя в ванной комнате и проверка герметичности соединений под давлением.",
+   "pages": [
+    "ru-plumbing-estimate#form.sample.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample work description with no legal claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample work description."
+    }
+   ]
+  },
+  "prose-fa97f4161c12": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Телефон или эл. почта",
+   "pages": [
+    "data/law/ru-RU.json#ui.fields.bizContact"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for phone or email."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-faba1e00af8e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Excel",
+   "pages": [
+    "data/law/ru-RU.json#ui.buttons.xlsx"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form export format label."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Format button label."
+    }
+   ]
+  },
+  "prose-fd6eac825fad": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Скачать PDF",
+   "pages": [
+    "data/law/ru-RU.json#ui.buttons.pdf"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label to download PDF."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Button label."
+    }
+   ]
+  },
+  "range-16407d444e12": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Установка одного счётчика воды (работа, без материалов): RUB 3000-RUB 4000 per шт. (column: ₽ за услугу или шт. · Санкт-Петербург, Россия · НДС источником не указан)",
+   "pages": [
+    "ru-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Установка одного счетчика(работа, без материалов) 3000-4000",
+     "note": "Matches 3000-4000 RUB range under water meter installation section; VAT is not specified."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Установка одного счетчика(работа, без материалов)\t3000-4000",
+     "note": "Range 3000-4000 matches."
+    }
+   ],
+   "source_url": "https://mysantehnic-spb.ru/ceny/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "2a138c48ad9ed7f32c5142807230229830f3d7580508cef4997c094ecc1dbffd"
+  },
+  "range-2ad6b93b53f1": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Замена гибкой подводки и прочистка фильтра: RUB 1500-RUB 2000 per усл. (column: ₽ за услугу или шт. · Санкт-Петербург, Россия · НДС источником не указан)",
+   "pages": [
+    "ru-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Замена гибкой подводки, прочистка фильтра, если только это требуется 1500-2000",
+     "note": "Matches 1500-2000 RUB range under toilet repair; source adds \"if only this is required\"."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Замена гибкой подводки, прочистка фильтра, если только это требуется\t1500-2000",
+     "note": "Range 1500-2000 matches."
+    }
+   ],
+   "source_url": "https://mysantehnic-spb.ru/ceny/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "2a138c48ad9ed7f32c5142807230229830f3d7580508cef4997c094ecc1dbffd"
+  },
+  "range-7b3fa1a9373b": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Замена настенного смесителя в ванной: RUB 3000-RUB 3500 per шт. (column: ₽ за услугу или шт. · Санкт-Петербург, Россия · НДС источником не указан)",
+   "pages": [
+    "ru-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Замена настенного смесителя в ванной 3000-3500",
+     "note": "Matches listed price range in RUB for St. Petersburg; VAT is not specified in source."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Замена настенного смесителя в ванной\t3000-3500",
+     "note": "Price range 3000-3500 matches."
+    }
+   ],
+   "source_url": "https://mysantehnic-spb.ru/ceny/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "2a138c48ad9ed7f32c5142807230229830f3d7580508cef4997c094ecc1dbffd"
+  },
+  "range-aa048609303f": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Замена унитаза (демонтаж, сборка, монтаж, подключение): RUB 4500-RUB 5000 per шт. (column: ₽ за услугу или шт. · Санкт-Петербург, Россия · НДС источником не указан)",
+   "pages": [
+    "ru-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Замена унитаза (демонтаж, удаление старых манжетов, сборка, монтаж, подключение) 4500-5000",
+     "note": "Matches 4500-5000 RUB range; source also lists removing old cuffs among included steps."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Замена унитаза (демонтаж, удаление старых манжетов, сборка, монтаж, подключение)\t4500-5000",
+     "note": "Range 4500-5000 matches; source adds removal of old cuffs."
+    }
+   ],
+   "source_url": "https://mysantehnic-spb.ru/ceny/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "2a138c48ad9ed7f32c5142807230229830f3d7580508cef4997c094ecc1dbffd"
+  },
+  "range-bd49179ec58d": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Замена или регулировка механизма без снятия бачка: RUB 1500-RUB 2500 per усл. (column: ₽ за услугу или шт. · Санкт-Петербург, Россия · НДС источником не указан)",
+   "pages": [
+    "ru-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Замена или регулировка механизма без снятия бачка 1500-2500",
+     "note": "Matches 1500-2500 RUB range listed under toilet repair; VAT is not specified."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Замена или регулировка механизма без снятия бачка\t1500-2500",
+     "note": "Range 1500-2500 matches."
+    }
+   ],
+   "source_url": "https://mysantehnic-spb.ru/ceny/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "2a138c48ad9ed7f32c5142807230229830f3d7580508cef4997c094ecc1dbffd"
+  },
+  "rule-1cdde6fad9ea": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Ставка НДС с 2026 года. В соответствии с Федеральным законом от 28.11.2025 № 425-ФЗ с 1 января 2026 года основная ставка НДС увеличена с 20% до 22%, пониженная ставка 10% сохраняется для социально значимых товаров по п. 2 ст. 164 НК РФ, а для налогоплательщиков на УСН при превышении лимита доходов (20 млн руб. в 2026 году) действуют также пониженные ставки 5% и 7%.",
+   "pages": [
+    "ru-plumbing-estimate#rules[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Основная ставка налога на добавленную стоимость (НДС) в соответствии п. 8 ст. 2, ч. 3 ст. 25 Федерального закона от 28.11.2025 № 425-ФЗ увеличится с 20 до 22%.",
+     "note": "Source confirms Law 425-FZ 22% rate from 2026, 10% under Art. 164(2), 20M RUB USN limit, and 5%/7% rates."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Налогоплательщики (юридические лица и индивидуальные предприниматели), применяющие упрощенный режим налогообложения (УСН), чей доход превышает установленные лимиты: в 2026 году — 20 млн руб.",
+     "note": "Law 425-ФЗ, 20→22%, 10% under п.2 ст.164, USN limit 20 mln, 5%/7% reduced rates all appear in the source."
+    }
+   ],
+   "source_url": "https://www.nalog.gov.ru/rn25/news/activities_fts/16590316/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "31ffc64025ec3430302aa43483377a3028ec6cdf8f13dcd10cedf6aaf46d7dee"
+  },
+  "rule-8530e41d16e0": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Обязательные реквизиты первичного документа. По части 2 статьи 9 Федерального закона № 402-ФЗ первичный учётный документ должен содержать наименование документа, дату составления, наименование экономического субъекта, содержание факта хозяйственной жизни, величину натурального и (или) денежного измерения с единицами измерения, должности и подписи ответственных лиц с фамилиями и инициалами либо иными реквизитами для идентификации.",
+   "pages": [
+    "ru-plumbing-estimate#rules[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "2. Обязательными реквизитами первичного учетного документа являются: 1) наименование документа; 2) дата составления документа; 3) наименование экономического субъекта, составившего документ;",
+     "note": "All seven mandatory fields match Article 9 Part 2 of Federal Law No. 402-FZ."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "7) подписи лиц, предусмотренных пунктом 6 настоящей части, с указанием их фамилий и инициалов либо иных реквизитов, необходимых для идентификации этих лиц.",
+     "note": "The list of required details in part 2 matches the statement."
+    }
+   ],
+   "source_url": "https://base.garant.ru/70103036/493aff9450b0b89b29b367693300b74a/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "3eb30aa57c9aef466af9fd51dbfffa096866885f60f8fa984baf10fa38d98a1f"
+  },
+  "rule-90a30e287dba": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Срок хранения первичных документов. По части 1 статьи 29 Федерального закона № 402-ФЗ первичные учётные документы, регистры бухгалтерского учёта и бухгалтерская отчётность подлежат хранению в течение сроков, устанавливаемых по правилам государственного архивного дела, но не менее пяти лет после отчётного года.",
+   "pages": [
+    "ru-plumbing-estimate#rules[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "подлежат хранению экономическим субъектом в течение сроков, устанавливаемых в соответствии с правилами организации государственного архивного дела, но не менее пяти лет после отчетного года.",
+     "note": "Matches Part 1, Article 29 of 402-FZ: archival rules apply, minimum five years after reporting year."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "подлежат хранению экономическим субъектом в течение сроков, устанавливаемых в соответствии с правилами организации государственного архивного дела, но не менее пяти лет после отчетного года.",
+     "note": "Part 1 matches: archive-rule periods, minimum five years after the reporting year."
+    }
+   ],
+   "source_url": "https://base.garant.ru/70103036/7a69fb6632f5876efd3160114758a106/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "0685831c8f3e31d04a85f862596e9c21d3296ef3baecfaa4a9eff3dcebfbbb59"
+  },
+  "rule-fd37fb0b3519": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Кассовый чек ККТ и чек «Мой налог». По Федеральному закону № 54-ФЗ продавец обязан выдавать покупателю кассовый чек на бумажном носителе или в электронной форме с QR-кодом, а самозанятые выдают электронные чеки из приложения «Мой налог» без применения ККТ.",
+   "pages": [
+    "ru-plumbing-estimate#rules[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "«самозанятые» выдают потребителям электронные чеки, сформированные в приложении «Мой налог» без применения ККТ.",
+     "note": "Source confirms 54-ФЗ obligation to issue paper/electronic receipts with QR-code and self-employed «Мой налог» receipts without ККТ."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "продавец обязан предоставить покупателю чек на бумажном носителе или в электронной форме по выбору покупателя.",
+     "note": "Self-employed e-receipts without KKT and QR code on KKT receipt are both stated in the source."
+    }
+   ],
+   "source_url": "https://www.nalog.gov.ru/rn25/ifns/r25_17/info/16592307/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "ae0b16e2a2630176bb0ac9ae024ac17270b739de086ee7549700f29d8d8991e0"
+  }
+ }
+}
