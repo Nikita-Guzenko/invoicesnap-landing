@@ -71,6 +71,69 @@ def check(folder):
 
         ga = [n for n in all_nodes if n['tag'] == 'script' and n['attrs'].get('src') == '/assets/ga.js']
         assert len(ga) == 1 and 'defer' in ga[0]['attrs'], f'{file}: analytics must defer once'
+        heads = [n for n in all_nodes if n['tag'] == 'head']
+        assert len(heads) == 1, f'{file}: expected exactly one <head>'
+        head_nodes = list(nodes(heads[0]))
+        head_ids = {id(n) for n in head_nodes}
+        titles = [n for n in head_nodes if n['tag'] == 'title']
+        assert len(titles) == 1 and text(titles[0]).strip(), f'{file}: non-empty <title> in <head> required'
+        page_title = text(titles[0]).strip()
+        canonical_links = [n for n in head_nodes if n['tag'] == 'link' and n['attrs'].get('rel') == 'canonical']
+        assert len(canonical_links) == 1, f'{file}: single canonical link in <head> required'
+        canonical_url = (canonical_links[0]['attrs'].get('href') or '').strip()
+        assert canonical_url, f'{file}: non-empty canonical href required'
+        outside_canonical = [
+            n for n in all_nodes
+            if id(n) not in head_ids and n['tag'] == 'link' and n['attrs'].get('rel') == 'canonical'
+        ]
+        assert not outside_canonical, f'{file}: canonical link outside <head>'
+        outside_social = [
+            n for n in all_nodes
+            if id(n) not in head_ids and n['tag'] == 'meta' and (
+                (n['attrs'].get('property') or '').startswith('og:')
+                or (n['attrs'].get('name') or '').startswith('twitter:')
+            )
+        ]
+        assert not outside_social, f'{file}: social meta tag outside <head>'
+        prop_counts = {}
+        prop_values = {}
+        name_counts = {}
+        name_values = {}
+        for m in (n for n in head_nodes if n['tag'] == 'meta'):
+            prop = (m['attrs'].get('property') or '').strip()
+            name = (m['attrs'].get('name') or '').strip()
+            assert not (prop and name), f'{file}: <meta> must not set both property={prop!r} and name={name!r}'
+            content = (m['attrs'].get('content') or '').strip()
+            if prop:
+                if prop != 'og:locale:alternate':
+                    prop_counts[prop] = prop_counts.get(prop, 0) + 1
+                    prop_values[prop] = content
+            elif name:
+                name_counts[name] = name_counts.get(name, 0) + 1
+                name_values[name] = content
+        dup_props = {k: v for k, v in prop_counts.items() if v > 1}
+        dup_names = {k: v for k, v in name_counts.items() if v > 1}
+        assert not dup_props, f'{file}: duplicate <meta property> tags {dup_props}'
+        assert not dup_names, f'{file}: duplicate <meta name> tags {dup_names}'
+        assert not any(k.startswith('og:') for k in name_counts), f'{file}: og:* tag must use property, not name'
+        assert not any(k.startswith('twitter:') for k in prop_counts), f'{file}: twitter:* tag must use name, not property'
+        for required_og in ('og:type', 'og:site_name', 'og:url', 'og:title', 'og:description'):
+            assert prop_values.get(required_og), f'{file}: missing non-empty <meta property="{required_og}">'
+        for required_tw in ('twitter:card', 'twitter:title', 'twitter:description'):
+            assert name_values.get(required_tw), f'{file}: missing non-empty <meta name="{required_tw}">'
+        assert prop_values['og:type'] == 'website', f'{file}: unexpected og:type {prop_values["og:type"]!r}'
+        assert prop_values['og:site_name'] == 'InvoiceSnap', f'{file}: unexpected og:site_name {prop_values["og:site_name"]!r}'
+        assert prop_values['og:url'] == canonical_url, f'{file}: og:url ({prop_values["og:url"]}) != canonical ({canonical_url})'
+        assert prop_values['og:title'] == page_title, f'{file}: og:title ({prop_values["og:title"]!r}) != <title> ({page_title!r})'
+        assert name_values['twitter:card'] == 'summary', f'{file}: unexpected twitter:card {name_values["twitter:card"]!r}'
+        assert name_values['twitter:title'] == page_title, f'{file}: twitter:title ({name_values["twitter:title"]!r}) != <title> ({page_title!r})'
+        assert name_values['twitter:description'] == prop_values['og:description'], (
+            f'{file}: twitter:description != og:description'
+        )
+        if file != folder / 'index.html':
+            assert prop_values['og:description'] == name_values.get('description', ''), (
+                f'{file}: og:description != meta[name="description"]'
+            )
         for img in (n for n in all_nodes if n['tag'] == 'img'):
             src = img['attrs'].get('src', '')
             assert not src.endswith('/assets/invoicesnap-icon.png'), (
@@ -149,7 +212,7 @@ def check(folder):
         'site.css base h1 must not set unconditional hyphens:auto (causes mid-word breaks on 390px/1440px Safari/Firefox)'
     )
     assert subpages >= 26, f'Expected at least 26 subpages, got {subpages}'
-    print(f'PASS {len(pages)} deferred analytics tags + lean icon checks; {subpages} semantic/schema breadcrumbs and Updated/dateModified pairs')
+    print(f'PASS {len(pages)} deferred analytics + social meta parity + lean icon checks; {subpages} semantic/schema breadcrumbs and Updated/dateModified pairs')
 
 
 if __name__ == '__main__':
