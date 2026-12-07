@@ -134,6 +134,20 @@ def check(folder):
         assert re.search(rf'{sel}\s*\{{[^}}]*min-height\s*:\s*44px', site_css), (
             f'site.css must set min-height:44px on {sel} (NIK-924)'
         )
+    mq374_h1 = re.search(
+        r'@media\s*\(\s*max-width\s*:\s*374px\s*\)\s*\{[^}]*h1\s*\{[^}]*font-size\s*:\s*clamp\(',
+        site_css,
+    )
+    assert mq374_h1, (
+        'site.css must scale h1 under @media(max-width:374px) so /de/ Kostenvoranschläge fits unbroken at 320-374px'
+    )
+    base_h1 = re.search(r'(?:^|[}\s])h1\s*\{([^}]*)\}', site_css[:mq374_h1.start()])
+    assert base_h1 and re.search(r'overflow-wrap\s*:\s*break-word', base_h1.group(1)), (
+        'site.css base h1 (before @media max-width:374px) must set overflow-wrap:break-word for narrow phones'
+    )
+    assert not re.search(r'hyphens\s*:\s*auto', base_h1.group(1)), (
+        'site.css base h1 must not set unconditional hyphens:auto (causes mid-word breaks on 390px/1440px Safari/Firefox)'
+    )
     assert subpages >= 26, f'Expected at least 26 subpages, got {subpages}'
     print(f'PASS {len(pages)} deferred analytics tags + lean icon checks; {subpages} semantic/schema breadcrumbs and Updated/dateModified pairs')
 
