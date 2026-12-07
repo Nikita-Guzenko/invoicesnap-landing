@@ -71,6 +71,16 @@ def check(folder):
 
         ga = [n for n in all_nodes if n['tag'] == 'script' and n['attrs'].get('src') == '/assets/ga.js']
         assert len(ga) == 1 and 'defer' in ga[0]['attrs'], f'{file}: analytics must defer once'
+        for img in (n for n in all_nodes if n['tag'] == 'img'):
+            src = img['attrs'].get('src', '')
+            assert not src.endswith('/assets/invoicesnap-icon.png'), (
+                f'{file}: <img> must use /assets/invoicesnap-icon-128.png (or -64.png), not 1.1 MB master ({src})'
+            )
+        for link in (n for n in all_nodes if n['tag'] == 'link' and 'icon' in (n['attrs'].get('rel') or '').split()):
+            href = link['attrs'].get('href', '')
+            assert not href.endswith('/assets/invoicesnap-icon.png'), (
+                f'{file}: <link rel="icon"> must use /assets/invoicesnap-icon-64.png, not 1.1 MB master ({href})'
+            )
         graph = [json.loads(text(n)) for n in all_nodes if n['tag'] == 'script' and n['attrs'].get('type') == 'application/ld+json']
         schema = [item for data in graph for item in data.get('@graph', [data])]
         breadcrumb = [n for n in schema if n.get('@type') == 'BreadcrumbList']
@@ -97,8 +107,12 @@ def check(folder):
         times = [n for n in nodes(updated[0]) if n['tag'] == 'time']
         assert len(times) == 1 and modified == [times[0]['attrs'].get('datetime')] and text(times[0]) == modified[0], f'{file}: Updated/dateModified mismatch'
         assert text(updated[0]).startswith(f'{expected_updated}: '), f'{file}: Updated label missing ({expected_updated})'
+    for icon_name in ('invoicesnap-icon-128.png', 'invoicesnap-icon-64.png'):
+        icon_file = folder / 'assets' / icon_name
+        assert icon_file.is_file(), f'missing {icon_file}'
+        assert icon_file.stat().st_size < 20_480, f'{icon_file} too large: {icon_file.stat().st_size} bytes'
     assert subpages >= 26, f'Expected at least 26 subpages, got {subpages}'
-    print(f'PASS {len(pages)} deferred analytics tags; {subpages} semantic/schema breadcrumbs and Updated/dateModified pairs')
+    print(f'PASS {len(pages)} deferred analytics tags + lean icon checks; {subpages} semantic/schema breadcrumbs and Updated/dateModified pairs')
 
 
 if __name__ == '__main__':
