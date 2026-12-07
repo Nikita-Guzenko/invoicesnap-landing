@@ -68,7 +68,7 @@ with sync_playwright() as p:
     c.close();print('PASS EU no requests before Accept/after Decline',flush=True)
     c=context();pg=c.new_page();req=[];pg.on('request',lambda r:req.append((r.url,r.post_data_buffer)))
     pg.goto('https://invoicesnap.work/invoice-generator/?internal=1&utm_source=google&utm_medium=cpc&utm_campaign=2026-11-invoice-tools&utm_term='+SECRET+'&utm_content='+SECRET+'%40private.example&email='+SECRET+'&token_hash='+SECRET,wait_until='networkidle')
-    pg.wait_for_function('window.posthog && posthog.__loaded')
+    pg.wait_for_function('() => Boolean(window.posthog && window.posthog.__loaded)')
     pg.locator('[data-f]').first.fill(SECRET)
     pg.mouse.click(5,5);pg.evaluate('window.scrollTo(0, document.documentElement.scrollHeight)');pg.wait_for_timeout(8000)
     pg.evaluate("s=>posthog.capture('privacy_regression_control', {utm_source:s, $initial_utm_source:s, $session_entry_utm_source:s, utm_term:s, $initial_utm_term:s, $session_entry_utm_term:s})", SECRET);pg.wait_for_timeout(6000)
@@ -97,18 +97,18 @@ with sync_playwright() as p:
     assert SECRET not in google, 'Private marker in GA URL/payload'
     print('PASS real GA/PostHog events and replay have no private URL/form marker',flush=True)
     pg.locator('[data-cookie-settings]').first.click();pg.locator('[data-consent=denied]').click()
-    assert pg.evaluate('posthog.has_opted_out_capturing()'), 'Decline ignored'
+    assert pg.evaluate('() => window.posthog.has_opted_out_capturing()'), 'Decline ignored'
     pg.locator('[data-cookie-settings]').first.click();pg.locator('[data-consent=granted]').click()
-    assert not pg.evaluate('posthog.has_opted_out_capturing()'), 'Regrant leaves PostHog opted out'
+    assert not pg.evaluate('() => window.posthog.has_opted_out_capturing()'), 'Regrant leaves PostHog opted out'
     pg.locator('[data-cookie-settings]').first.click();pg.locator('[data-consent=denied]').click()
     pg.reload(wait_until='networkidle');pg.locator('[data-cookie-settings]').first.click();pg.locator('[data-consent=granted]').click()
-    pg.wait_for_function('posthog.__loaded');assert not pg.evaluate('posthog.has_opted_out_capturing()'), 'Persisted SDK optout survives Accept'
+    pg.wait_for_function('() => Boolean(window.posthog && window.posthog.__loaded)');assert not pg.evaluate('() => window.posthog.has_opted_out_capturing()'), 'Persisted SDK optout survives Accept'
     c.close();print('PASS US decline/regrant and persisted optout recovery',flush=True)
     c=context('Europe/Berlin');pg=c.new_page();pg.route('https://us-assets.i.posthog.com/static/array.js',lambda r:r.continue_())
     pg.goto('https://invoicesnap.work/',wait_until='networkidle')
-    pg.evaluate("document.querySelector('[data-consent=granted]').click();document.querySelector('[data-cookie-settings]').click();document.querySelector('[data-consent=denied]').click()")
+    pg.evaluate("() => { document.querySelector('[data-consent=granted]').click(); document.querySelector('[data-cookie-settings]').click(); document.querySelector('[data-consent=denied]').click(); }")
     pg.wait_for_timeout(3000);pg.locator('[data-cookie-settings]').first.click();pg.locator('[data-consent=granted]').click()
-    pg.wait_for_function('window.posthog && posthog.__loaded');assert not pg.evaluate('posthog.has_opted_out_capturing()')
+    pg.wait_for_function('() => Boolean(window.posthog && window.posthog.__loaded)');assert not pg.evaluate('() => window.posthog.has_opted_out_capturing()')
     c.close();print('PASS Accept/Decline during script load then Accept recovery',flush=True)
     assert not violations, violations
     print("PASS zero CSP violations across consent, analytics and replay", flush=True)

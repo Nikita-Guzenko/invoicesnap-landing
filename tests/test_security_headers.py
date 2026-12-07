@@ -78,12 +78,12 @@ def main():
                 assert not page.evaluate('csp'), page.evaluate('csp')
                 # Negative control: the same delivered policy must block unapproved script execution.
                 page.evaluate("window.injected=false;const s=document.createElement('script');s.textContent='window.injected=true';document.body.append(s)")
-                page.wait_for_function("csp.includes('script-src-elem')")
+                page.wait_for_function("() => window.csp.includes('script-src-elem')")
                 assert not page.evaluate('window.injected')
                 browser.close()
             print('PASS homepage controls, five HTTP headers and CSP negative control', flush=True)
             subprocess.run([sys.executable, str(ROOT / 'tests/test_analytics_browser.py')], cwd=ROOT, check=True)
-            results = gate_browser.run('http://127.0.0.1:8740', ['/invoice-generator/', '/estimate-generator/'])
+            results = gate_browser.run('http://127.0.0.1:8740', ['/invoice-generator/', '/estimate-generator/', '/hi/invoice-generator/'])
             assert all(not errors for errors in results.values()), results
             print('PASS real PDF/Word/Excel/blank downloads, privacy and responsive gates:', results, flush=True)
         finally:
