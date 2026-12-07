@@ -1,0 +1,3352 @@
+{
+ "locale": "ja-JP",
+ "method": "Automated. Each checker model read the fetched source text on its own and did not see the other verdicts. No person reviewed these facts.",
+ "updated": "2026-12-05",
+ "checkers": [
+  "AGY/gemini-4-neon-high",
+  "Claude/claude-sonnet-5-5"
+ ],
+ "statements": {
+  "law-3297262d1aac": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "e_invoice: 適格請求書は、税務署長の登録を受けた適格請求書発行事業者だけが交付できます。登録番号は「T＋法人番号」または「T＋13桁の数字」の形式です。記載事項がそろっているかは、ご自身で確認してください。",
+   "pages": [
+    "data/law/ja-JP.json#e_invoice"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "（注5）登録番号の構成は、法人番号を有する課税事業者であれば「T＋法人番号」となり、それ以外の課税事業者であれば「T＋13桁の数字」となります。",
+     "note": "Source confirms issuer registration requirement and both registration number formats; final sentence is plain instruction."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "法人番号を有する課税事業者であれば「T＋法人番号」となり、それ以外の課税事業者であれば「T＋13桁の数字」となります。",
+     "note": "Both the issuer restriction and number formats match the source."
+    }
+   ],
+   "source_url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6498.htm",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "14bc3bf0ee82c15c741d296d4b8d2e3d884e313235b26ed7177861bb47487a02"
+  },
+  "law-426d4bfae063": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "tax_name: 消費税",
+   "pages": [
+    "data/law/ja-JP.json#tax_name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "対象税目 消費税",
+     "note": "Source explicitly names 消費税 as the target tax."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "対象税目 消費税",
+     "note": "The page covers 消費税 (consumption tax) as its subject tax."
+    }
+   ],
+   "source_url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6303.htm",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "25dedade5a8b0aa97fc2911cc54cad40d8f229af2449be38457ee3e36b82fb50"
+  },
+  "law-4ba96b5b7882": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "retention: 仕入税額控除のために保存する帳簿と請求書等は、原則として7年間保存します。",
+   "pages": [
+    "data/law/ja-JP.json#retention"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "その保存期間については、その閉鎖または受領した日の属する課税期間の末日の翌日から2か月を経過した日から7年間、事業者の納税地またはその事業に係る事務所等に保存しなければなりません（注）。",
+     "note": "Source states books and invoices for input tax credit must be retained for 7 years in principle."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "2か月を経過した日から7年間、事業者の納税地またはその事業に係る事務所等に保存しなければなりません",
+     "note": "7-year retention of books and invoices for the input tax credit is stated."
+    }
+   ],
+   "source_url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6625.htm",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "37ec58b18a26839b881419d60941a0822f303b8e15d0ebbe5728334c20232509"
+  },
+  "law-93b5d2886597": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "required_fields: 適格請求書には、発行者の氏名または名称と登録番号、取引年月日、取引内容、税率ごとに区分した対価の額と適用税率、消費税額等、交付を受ける事業者の氏名または名称を記載します。",
+   "pages": [
+    "data/law/ja-JP.json#required_fields"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "①書類作成者の氏名または名称および登録番号 ②取引年月日 ③取引内容（軽減税率の対象品目である旨） ④税率ごとに区分して合計した税込対価（又は税抜対価）の額及び適用税率 ⑤税率ごとに区分した消費税額等 ⑥書類の交付を受ける事業者の氏名または名称",
+     "note": "All six required qualified invoice fields match the source table."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "①書類作成者の氏名または名称および登録番号 ②取引年月日 ③取引内容（軽減税率の対象品目である旨） ④税率ごとに区分して合計した税込対価（又は税抜対価）の額及び適用税率 ⑤税率ごとに区分した消費税額等",
+     "note": "Same as the invoice-items statement: the items match the table row for invoices received from a counterparty."
+    }
+   ],
+   "source_url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6625.htm",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "37ec58b18a26839b881419d60941a0822f303b8e15d0ebbe5728334c20232509"
+  },
+  "law-969d6cf7f7db": {
+   "type": "advice",
+   "kind": "law",
+   "claim": "estimate_word_html: 見積書： 作業内容、金額、有効期限を示し、お客様の了承を得てから作業を始めます。",
+   "pages": [
+    "data/law/ja-JP.json#estimate_word_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction on presenting an estimate and getting approval."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "作業内容、金額、有効期限を示し、お客様の了承を得てから作業を始めます。",
+     "note": "Describes document purpose and instruction; no legal claim."
+    }
+   ]
+  },
+  "law-c5de17441216": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "tax_rate: 消費税の税率は、標準税率10パーセント、軽減税率8パーセントです。取引に合う税率を入力してください。",
+   "pages": [
+    "data/law/ja-JP.json#tax_rate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "消費者が負担する消費税は、消費税および地方消費税の合計額であり、標準税率10パーセントと軽減税率8パーセントの複数税率になっています。",
+     "note": "Source confirms 10% standard and 8% reduced consumption tax rates as of 2026-12-05; final sentence is user instruction."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "標準税率10パーセントと軽減税率8パーセントの複数税率になっています。",
+     "note": "Standard 10% and reduced 8% rates are confirmed; the instruction to enter the rate is not a fact."
+    }
+   ],
+   "source_url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6303.htm",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "25dedade5a8b0aa97fc2911cc54cad40d8f229af2449be38457ee3e36b82fb50"
+  },
+  "prose-01fc1c55333c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "合計",
+   "pages": [
+    "data/law/ja-JP.json#ui.total_small"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for total."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "合計",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-0231bd78c443": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "区分",
+   "pages": [
+    "data/law/ja-JP.json#ui.kind"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for item category."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "区分",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-0240148725bc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "請求日",
+   "pages": [
+    "data/law/ja-JP.json#ui.inv_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for invoice date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "請求日",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-04306227bd3a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "取引先",
+   "pages": [
+    "data/law/ja-JP.json#ui.fieldsets.client"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for client section."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "取引先",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-04a042ed7fbf": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "有効期限",
+   "pages": [
+    "data/law/ja-JP.json#ui.valid_until"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for expiration date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "有効期限",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-06ead6327035": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "水道工事の見積書テンプレート（記入式）",
+   "pages": [
+    "ja-plumbing-estimate#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page title describing the plumbing estimate template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "水道工事の見積書テンプレート（記入式）",
+     "note": "Title."
+    }
+   ]
+  },
+  "prose-0bf693ed9321": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "単価",
+   "pages": [
+    "data/law/ja-JP.json#ui.price"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for unit price."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "単価",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-0e2ae1f57695": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "作業内容と金額を入力して、着工前にお客様へ渡す見積書を作れます。",
+   "pages": [
+    "ja-estimate-generator#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes how the estimate form works."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "作業内容と金額を入力して、着工前にお客様へ渡す見積書を作れます。",
+     "note": "Describes what the tool does."
+    }
+   ]
+  },
+  "prose-0e49e71dbd91": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "国税庁",
+   "pages": [
+    "ja-estimate-generator#source.law-ja-JP-1.short",
+    "ja-plumbing-estimate#source.law-ja-JP-1.short",
+    "ja-plumbing-estimate#source.law-ja-JP-2.short",
+    "ja-plumbing-estimate#source.law-ja-JP-3.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source agency name stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "国税庁",
+     "note": "Source name."
+    }
+   ]
+  },
+  "prose-1043c035520f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "施工場所（住所と異なる場合）",
+   "pages": [
+    "data/law/ja-JP.json#ui.fields.siteAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for job site address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "施工場所（住所と異なる場合）",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-10863c723a1a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "見積番号",
+   "pages": [
+    "data/law/ja-JP.json#ui.est_no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for estimate number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "見積番号",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-11daf2ba2482": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "先に見積書を作る場合： 見積書作成ツール",
+   "pages": [
+    "ja-invoice-generator#body[7]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Navigation instruction to the estimate tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "先に見積書を作る場合： 見積書作成ツール",
+     "note": "Link text."
+    }
+   ]
+  },
+  "prose-11f4d9658db7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "見積書を無料で作成 | InvoiceSnap",
+   "pages": [
+    "ja-estimate-generator#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page title describing the free estimate tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "見積書を無料で作成 | InvoiceSnap",
+     "note": "Page title."
+    }
+   ]
+  },
+  "prose-14d88e516c99": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "登録している場合は、登録番号の欄に番号を入れてください。記載事項がそろっているかは、送る前にご自身で確認します。",
+   "pages": [
+    "ja-invoice-generator#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form-filling instruction and reminder to check entries before sending; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructs entering registration number and self-checking; no requirement stated as fact."
+    }
+   ]
+  },
+  "prose-16bb1d2b098c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "条件",
+   "pages": [
+    "data/law/ja-JP.json#ui.fieldsets.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for terms."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "条件",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-18e554f0d709": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "番号",
+   "pages": [
+    "data/law/ja-JP.json#ui.required.no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for document number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "番号",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-1c2653b7d7bf": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "作業の流れをお客様と一緒に確認します。対象の部屋、用意する設備、搬入や駐車の条件を書き出します。本体の工事とオプションを分けて書くと、お客様が選びやすくなります。解体するまで状態がわからない部分は、前提条件として書きます。わからない範囲に金額を約束しないためです。変更が出たときの見積り方も書いておきます。話し合った見積書は日付を付けて残し、あとで何がなぜ変わったかを説明できるようにします。",
+   "pages": [
+    "ja-estimate-generator#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions and explanations of why estimate details are useful."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "作業の流れをお客様と一緒に確認します。",
+     "note": "Instructions on writing the estimate; no rule or amount."
+    }
+   ]
+  },
+  "prose-206badc27cce": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "着手金（%）",
+   "pages": [
+    "data/law/ja-JP.json#ui.fields.depositPct"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for deposit percentage."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "着手金（%）",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-20f6cf551806": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "空白のPDF",
+   "pages": [
+    "data/law/ja-JP.json#ui.buttons.blank"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form button label for blank PDF."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "空白のPDF",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-214fa590cbd9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "宛先",
+   "pages": [
+    "data/law/ja-JP.json#ui.prepared_for"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for recipient."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "宛先",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-231cd17805b7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "InvoiceSnap export code",
+   "pages": [
+    "ja-estimate-generator#source.product-browser-exports-cjk.short",
+    "ja-invoice-generator#source.product-browser-exports-cjk.short",
+    "ja-plumbing-estimate#source.product-browser-exports-cjk.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source name stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "InvoiceSnap export code",
+     "note": "Source title."
+    }
+   ]
+  },
+  "prose-2431a37a646f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "自社情報",
+   "pages": [
+    "data/law/ja-JP.json#ui.fieldsets.business"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for your business info."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "自社情報",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-2989e1c55bc1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "未入力",
+   "pages": [
+    "data/law/ja-JP.json#ui.missing"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form status label for missing fields."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "未入力",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-2eeca5778806": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "お客様名",
+   "pages": [
+    "data/law/ja-JP.json#ui.required.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for customer name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "お客様名",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-335155c66e8b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "取引に合う税率を入力してください。作業費と材料費の両方に税率を適用するときは「すべて」を選びます。",
+   "pages": [
+    "data/law/ja-JP.json#ui.tax_hint"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label instructing how to enter a tax rate and pick an option."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label instructing how to choose tax rate field; no rule stated."
+    }
+   ]
+  },
+  "prose-33e60c230272": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "各金額の出典を確認してください。消費税、材料、作業の条件を確かめてから、ご自分の価格を決めます。",
+   "pages": [
+    "ja-plumbing-estimate#line_items.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions to check sources and set your own prices."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "各金額の出典を確認してください。",
+     "note": "Instruction to verify sources."
+    }
+   ]
+  },
+  "prose-363d3963b083": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "作業内容",
+   "pages": [
+    "data/law/ja-JP.json#ui.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for work scope."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "作業内容",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-3a016bf5780f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "事業者名",
+   "pages": [
+    "data/law/ja-JP.json#ui.your_biz"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for business name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "事業者名",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-3a79b5a5f40e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "案件名",
+   "pages": [
+    "data/law/ja-JP.json#ui.required.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for project name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "案件名",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-3ab66894179f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "主な項目は入力済みです。",
+   "pages": [
+    "data/law/ja-JP.json#ui.complete"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form status label indicating required fields are filled."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "主な項目は入力済みです。",
+     "note": "Form status message."
+    }
+   ]
+  },
+  "prose-3af2cd6a3d73": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "請求書番号",
+   "pages": [
+    "data/law/ja-JP.json#ui.inv_no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for invoice number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "請求書番号",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-3d1d1211fc3d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "お支払期限",
+   "pages": [
+    "data/law/ja-JP.json#ui.due_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for due date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "お支払期限",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-3da4f15a7f6c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "PDFをダウンロード",
+   "pages": [
+    "data/law/ja-JP.json#ui.buttons.pdf"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form button label to download PDF."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "PDFをダウンロード",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-425096ee89cf": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "見積書作成ツール",
+   "pages": [
+    "ja-estimate-generator#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Tool heading naming the estimate maker."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "見積書作成ツール",
+     "note": "Tool name."
+    }
+   ]
+  },
+  "prose-42c4db481f73": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "請求先",
+   "pages": [
+    "data/law/ja-JP.json#ui.bill_to"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for bill-to section."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "請求先",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-44cdf9af057d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "施工場所: 水漏れのある建物と場所を特定します。",
+   "pages": [
+    "ja-plumbing-estimate#must_show[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Field instruction for identifying the work location."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "施工場所: 水漏れのある建物と場所を特定します。",
+     "note": "Field explanation."
+    }
+   ]
+  },
+  "prose-45ded2d4934c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "材料費・諸経費",
+   "pages": [
+    "data/law/ja-JP.json#ui.parts_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for materials and expenses."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "材料費・諸経費",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-4bb92e652f32": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "合計金額",
+   "pages": [
+    "data/law/ja-JP.json#ui.gross"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for total amount."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "合計金額",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-4c99cf00f90a": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "登録番号（T＋法人番号または13桁の数字）",
+   "pages": [
+    "data/law/ja-JP.json#ui.fields.bizId"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "（注5）登録番号の構成は、法人番号を有する課税事業者であれば「T＋法人番号」となり、それ以外の課税事業者であれば「T＋13桁の数字」となります。",
+     "note": "Matches NTA note: T + corporate number for corporate-number holders, or T + 13 digits otherwise."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "登録番号の構成は、法人番号を有する課税事業者であれば「T＋法人番号」となり、それ以外の課税事業者であれば「T＋13桁の数字」となります。",
+     "note": "Source gives T+法人番号 for corporations with a number, T+13 digits for others; statement matches."
+    }
+   ],
+   "source_url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6498.htm",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "14bc3bf0ee82c15c741d296d4b8d2e3d884e313235b26ed7177861bb47487a02"
+  },
+  "prose-4df09b0da329": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "国税庁 No.6303 消費税および地方消費税の税率",
+   "pages": [
+    "ja-plumbing-estimate#source.law-ja-JP-3.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source title stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "国税庁 No.6303 消費税および地方消費税の税率",
+     "note": "Source title, no rule stated."
+    }
+   ]
+  },
+  "prose-4ff70da827d4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "見積日",
+   "pages": [
+    "data/law/ja-JP.json#ui.est_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for estimate date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "見積日",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-53fef51b9286": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "終わった作業と金額を入力して、お客様に送る請求書を作成しましょう。",
+   "pages": [
+    "ja-invoice-generator#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to enter completed work and amounts to create an invoice."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to create an invoice; no rule stated."
+    }
+   ]
+  },
+  "prose-5a54f0e4f493": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "この金額は、別の現場の計算を示すための例です。",
+   "pages": [
+    "ja-plumbing-estimate#example.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Explains that the displayed figures are calculation examples."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "この金額は、別の現場の計算を示すための例です。",
+     "note": "Says amount is only an example."
+    }
+   ]
+  },
+  "prose-5cd78bfa5de8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "電話番号またはメール",
+   "pages": [
+    "data/law/ja-JP.json#ui.fields.bizContact"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for phone or email."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "電話番号またはメール",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-5e29d121dda0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "数量",
+   "pages": [
+    "data/law/ja-JP.json#ui.qty"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for quantity."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "数量",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-5e854ba9511a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "作業内容と金額を入力して、着工前にお客様へ渡す見積書を作成しましょう。",
+   "pages": [
+    "ja-estimate-generator#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to enter work details and amounts to create a pre-work estimate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to create an estimate before starting work; no rule or amount stated."
+    }
+   ]
+  },
+  "prose-5e91722a3d13": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "見積書に書く範囲を決める",
+   "pages": [
+    "ja-estimate-generator#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructional heading about defining estimate scope."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "見積書に書く範囲を決める",
+     "note": "Instruction heading."
+    }
+   ]
+  },
+  "prose-65e71949ea9a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "明細の書き方",
+   "pages": [
+    "ja-invoice-generator#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructional heading on writing line items."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "明細の書き方",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-666097c38933": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "請求書",
+   "pages": [
+    "data/law/ja-JP.json#ui.title_invoice"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for invoice document title."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "請求書",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-666819e1782e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "日付",
+   "pages": [
+    "data/law/ja-JP.json#ui.fields.date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "日付",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-6946b5ac6893": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "着手金",
+   "pages": [
+    "data/law/ja-JP.json#ui.deposit_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for deposit."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "着手金",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-71018576815f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "着工予定日",
+   "pages": [
+    "data/law/ja-JP.json#ui.start_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for scheduled start date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "着工予定日",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-77dc29036510": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "課税対象",
+   "pages": [
+    "data/law/ja-JP.json#ui.fields.taxOn"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for taxable base."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "課税対象",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-79a8433c6f68": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "小計",
+   "pages": [
+    "data/law/ja-JP.json#ui.net"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for subtotal."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "小計",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-7a688306423b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "内容",
+   "pages": [
+    "data/law/ja-JP.json#ui.desc"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for description."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "内容",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-7d5b6c39f3de": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "お支払い方法",
+   "pages": [
+    "data/law/ja-JP.json#ui.pay_by"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for payment method."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "お支払い方法",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-80309c573b8b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "備考",
+   "pages": [
+    "data/law/ja-JP.json#ui.fields.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for notes."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "備考",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-877080eed255": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "有効期限と着手金: お客様に示す条件を書きます。",
+   "pages": [
+    "ja-plumbing-estimate#must_show[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Field instruction for validity period and deposit terms."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "有効期限と着手金: お客様に示す条件を書きます。",
+     "note": "Field instruction."
+    }
+   ]
+  },
+  "prose-87aa45f4ab19": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "リフォーム、設備の修理、個人で受けた仕事などは、材料と作業時間を分けて書きます。入力例の金額は計算の例です。ご自分の金額に置き換えてください。",
+   "pages": [
+    "ja-invoice-generator#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions on itemizing and replacing sample amounts."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "入力例の金額は計算の例です。ご自分の金額に置き換えてください。",
+     "note": "Instruction; sample amounts flagged as examples."
+    }
+   ]
+  },
+  "prose-88adbad44dd3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "この行を削除",
+   "pages": [
+    "data/law/ja-JP.json#ui.remove"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form button label to remove row."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "この行を削除",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-8e0126e6527c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "InvoiceSnap browser export implementation (Unicode/CJK PDF fonts)",
+   "pages": [
+    "ja-estimate-generator#source.product-browser-exports-cjk.name",
+    "ja-invoice-generator#source.product-browser-exports-cjk.name",
+    "ja-plumbing-estimate#source.product-browser-exports-cjk.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source title; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Source title line; states no rule."
+    }
+   ]
+  },
+  "prose-8f7ba016c6eb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "請求書作成ツール",
+   "pages": [
+    "ja-invoice-generator#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Tool heading naming the invoice maker."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "請求書作成ツール",
+     "note": "Tool name."
+    }
+   ]
+  },
+  "prose-8fc8d43ab489": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "含まれる作業、含まれない作業、有効期限、着手金の有無を書きます。内容を変える場合は、作業の前にお客様の了承を得ます。",
+   "pages": [
+    "ja-estimate-generator#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions on filling out an estimate and getting approval."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "含まれる作業、含まれない作業、有効期限、着手金の有無を書きます。",
+     "note": "Instruction on what to write; no legal claim."
+    }
+   ]
+  },
+  "prose-900a817410a3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "請求書の作成へ進む",
+   "pages": [
+    "ja-estimate-generator#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Navigation link to the invoice maker."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "請求書の作成へ進む",
+     "note": "Navigation link text."
+    }
+   ]
+  },
+  "prose-91dd285261d2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "追加しました",
+   "pages": [
+    "data/law/ja-JP.json#ui.added"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form UI status label."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "追加しました",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-92a41ba18ce2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "見積に含まないもの",
+   "pages": [
+    "data/law/ja-JP.json#ui.fields.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for exclusions."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "見積に含まないもの",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-98c1eb4ee934": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Word",
+   "pages": [
+    "data/law/ja-JP.json#ui.buttons.docx"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form button label for Word export."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Word",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-9a2c0e7cb102": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "作業内容、見積に含まないもの、着手金を書き込んで、水道工事の見積書を作りましょう。",
+   "pages": [
+    "ja-plumbing-estimate#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to enter fields to create a plumbing estimate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to fill in estimate fields; no rule or amount."
+    }
+   ]
+  },
+  "prose-9abb77b7274b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "行を追加",
+   "pages": [
+    "data/law/ja-JP.json#ui.buttons.add"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form button label to add a row."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "行を追加",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-9be8be229674": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "課税",
+   "pages": [
+    "data/law/ja-JP.json#ui.taxed"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for taxable column."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "課税",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-9dc07ff0c150": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "適格請求書を交付できるのは、税務署長の登録を受けた適格請求書発行事業者だけです。 国税庁 No.6498",
+   "pages": [
+    "ja-invoice-generator#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "なお、適格請求書は、税務署長の登録を受けた適格請求書発行事業者でなければ、交付することはできません。",
+     "note": "Source confirms only registered qualified invoice issuers may issue qualified invoices."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "適格請求書は、税務署長の登録を受けた適格請求書発行事業者でなければ、交付することはできません。",
+     "note": "Source says only registered issuers can issue qualified invoices."
+    }
+   ],
+   "source_url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6498.htm",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "14bc3bf0ee82c15c741d296d4b8d2e3d884e313235b26ed7177861bb47487a02"
+  },
+  "prose-a1b2ebe97b55": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "お支払済み額",
+   "pages": [
+    "data/law/ja-JP.json#ui.fields.paid"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for amount paid."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "お支払済み額",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-a2ffe8f44042": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "材料費のみ（作業費に課税しない場合）",
+   "pages": [
+    "data/law/ja-JP.json#ui.fields.taxOn_parts"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming a tax option without stating any legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming a field option; no requirement stated."
+    }
+   ]
+  },
+  "prose-a4c4d8796d08": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "数値を確認してください：{value}",
+   "pages": [
+    "data/law/ja-JP.json#ui.bad_number"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form validation prompt label."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "数値を確認してください：{value}",
+     "note": "Form message."
+    }
+   ]
+  },
+  "prose-a569b8a0badb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "案件名・注文番号",
+   "pages": [
+    "data/law/ja-JP.json#ui.fields.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for project or order number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "案件名・注文番号",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-a619c2899062": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "材料: 蛇口や部品をどちらが用意するかを書きます。",
+   "pages": [
+    "ja-plumbing-estimate#must_show[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Field instruction to note who supplies parts."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "材料: 蛇口や部品をどちらが用意するかを書きます。",
+     "note": "Field instruction."
+    }
+   ]
+  },
+  "prose-aa18c6f3ddbb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "料金の目安をそのまま自分の価格にしてよいですか？ いいえ。出典を確認し、現場までの距離、材料、作業の条件を確かめてから、ご自分の価格を決めてください。",
+   "pages": [
+    "ja-plumbing-estimate#faq[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Advice telling the reader to verify sources and job conditions before pricing."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructs to verify sources and decide own price; no factual claim."
+    }
+   ]
+  },
+  "prose-ad46bd8caa52": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "材料費と作業費",
+   "pages": [
+    "data/law/ja-JP.json#ui.fieldsets.lines"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for materials and labor."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "材料費と作業費",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-b3bf44429c27": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "作業中に追加の工事が必要になったら？ 追加する作業と金額を書き、お客様の了承を得てから追加の作業を始めます。",
+   "pages": [
+    "ja-plumbing-estimate#faq[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction on handling additional work during a job."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "追加する作業と金額を書き、お客様の了承を得てから追加の作業を始めます。",
+     "note": "Instruction; no rule stated."
+    }
+   ]
+  },
+  "prose-b55eb06d25e1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "すべて",
+   "pages": [
+    "data/law/ja-JP.json#ui.fields.taxOn_all"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form option label for all items."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "すべて",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-b66f7ea268d7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "お支払済み",
+   "pages": [
+    "data/law/ja-JP.json#ui.paid_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for amount already paid."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "お支払済み",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-bf24e7011ed3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "PDFでは次の文字を表示できません：{chars}。この文字はWordまたはExcelで使ってください。",
+   "pages": [
+    "data/law/ja-JP.json#ui.pdf_lost"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label warning about PDF character limitation."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "この文字はWordまたはExcelで使ってください。",
+     "note": "Form message about the tool's PDF limit; instruction."
+    }
+   ]
+  },
+  "prose-c01fe7c6d790": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "材料費",
+   "pages": [
+    "data/law/ja-JP.json#ui.parts_short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for material cost."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "材料費",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-c1d3f78c15dc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "お客様が、調査、修理、材料を区別できるように書きます。点検できた範囲と、別の見積りが必要になる作業も書きます。",
+   "pages": [
+    "ja-plumbing-estimate#must_show.intro"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions on structuring estimate items clearly."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "お客様が、調査、修理、材料を区別できるように書きます。",
+     "note": "Instruction on how to write."
+    }
+   ]
+  },
+  "prose-c2c1bfe05a33": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "単位",
+   "pages": [
+    "data/law/ja-JP.json#ui.unit"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for unit."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "単位",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-c91005f1c16f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "終わった作業と金額を明細にして、お客様に送る請求書を作れます。",
+   "pages": [
+    "ja-invoice-generator#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes what the invoice form creates."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "終わった作業と金額を明細にして、お客様に送る請求書を作れます。",
+     "note": "Describes the tool."
+    }
+   ]
+  },
+  "prose-ce607be0aced": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "お見積金額",
+   "pages": [
+    "data/law/ja-JP.json#ui.estimate_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for estimated total."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "お見積金額",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-cec0945fc5d0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "上記の内容で承諾します（氏名・署名）：______________________ 日付：____________",
+   "pages": [
+    "data/law/ja-JP.json#ui.accept_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for customer signature and date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "上記の内容で承諾します（氏名・署名）：",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-d10df84a1983": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "宛先の名前と住所、見積番号、見積日を見直してください。数量と単価を掛けた金額、小計、消費税、合計を確かめてください。材料の品番や色、作業する曜日や時間帯など、お客様と決めたことが書かれているかを確かめてください。有効期限を過ぎた見積書で作業を頼まれたら、材料の値段を調べ直して、新しい金額を示してください。",
+   "pages": [
+    "ja-estimate-generator#body[6]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Pure instructions on checking estimate fields and recalculating prices if a quote has expired."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "有効期限を過ぎた見積書で作業を頼まれたら、材料の値段を調べ直して、新しい金額を示してください。",
+     "note": "Only instructions to check the quote's details and recheck prices; it states no law, rule, amount or rate."
+    }
+   ]
+  },
+  "prose-d4b802dac6cb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "残額",
+   "pages": [
+    "data/law/ja-JP.json#ui.balance_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for balance due."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "残額",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-d58e72a559ec": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "PDF・Word・Excel",
+   "pages": [
+    "ja-invoice-generator#body[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes available page export formats."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "PDF・Word・Excel",
+     "note": "Format names."
+    }
+   ]
+  },
+  "prose-d5c08418d068": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "明細1行",
+   "pages": [
+    "data/law/ja-JP.json#ui.required.items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for one line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "明細1行",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-d61f6574c06a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "消費税",
+   "pages": [
+    "data/law/ja-JP.json#ui.taxLine"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for consumption tax."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "消費税",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-d62130b5ec77": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "お渡しする前の見直し",
+   "pages": [
+    "ja-estimate-generator#body[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Heading introducing pre-delivery review instructions; makes no factual or legal claims."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "お渡しする前の見直し",
+     "note": "Section heading only; states no law, rule, amount or authority requirement."
+    }
+   ]
+  },
+  "prose-d6a1c4a5c5b6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "meetsmore.com",
+   "pages": [
+    "ja-plumbing-estimate#source.prices-ja-JP.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source domain name stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "meetsmore.com",
+     "note": "Source name."
+    }
+   ]
+  },
+  "prose-d7018fbbd064": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "含まれる作業: 調査と修理を分けて書きます。",
+   "pages": [
+    "ja-plumbing-estimate#must_show[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Field instruction to separate inspection and repair."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "含まれる作業: 調査と修理を分けて書きます。",
+     "note": "Field instruction."
+    }
+   ]
+  },
+  "prose-d87d0499397e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "作業",
+   "pages": [
+    "data/law/ja-JP.json#ui.fieldsets.lines_plain"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for labor/work."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "作業",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-d895b83c3066": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "遅延損害金",
+   "pages": [
+    "data/law/ja-JP.json#ui.late_fee"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for late fee."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "遅延損害金",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-d91017c932b5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "追加",
+   "pages": [
+    "data/law/ja-JP.json#ui.buttons.add_item"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form button label to add."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "追加",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-d99bfe55c979": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "作業費",
+   "pages": [
+    "data/law/ja-JP.json#ui.labor_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for labor cost."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "作業費",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-dad858d36c28": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "有効期間（日数）",
+   "pages": [
+    "data/law/ja-JP.json#ui.fields.validDays"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for validity period in days."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "有効期間（日数）",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-dbb79ddf56d7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "水道工事の見積書テンプレート",
+   "pages": [
+    "ja-plumbing-estimate#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Heading naming the plumbing estimate template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "水道工事の見積書テンプレート",
+     "note": "Title."
+    }
+   ]
+  },
+  "prose-ddf1cb68aa8d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "金額",
+   "pages": [
+    "data/law/ja-JP.json#ui.amount"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for amount field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "金額",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-de3db106fb16": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "インボイス制度と登録番号",
+   "pages": [
+    "ja-invoice-generator#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading stating no legal rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "インボイス制度と登録番号",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-df0e4fe7caeb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "水漏れ、蛇口の修理・交換、つまりなどの作業を始める前に、金額をお客様に示せます。架空の現場の記入例と、別の現場の計算例を用意しました。",
+   "pages": [
+    "ja-plumbing-estimate#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes what the form enables and the fictional examples provided."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes page features and examples; no law or amount stated."
+    }
+   ]
+  },
+  "prose-df42d0d6e4e7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "水のトラブル修理の料金相場（ミツモア）",
+   "pages": [
+    "ja-plumbing-estimate#source.prices-ja-JP.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source title stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "水のトラブル修理の料金相場（ミツモア）",
+     "note": "Source title."
+    }
+   ]
+  },
+  "prose-e072df70d290": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "支払期限（日数）",
+   "pages": [
+    "data/law/ja-JP.json#ui.fields.dueDays"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for payment due days."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "支払期限（日数）",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-e1606951a980": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "国税庁 No.6625 適格請求書等の記載事項",
+   "pages": [
+    "ja-plumbing-estimate#source.law-ja-JP-2.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source title stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "国税庁 No.6625 適格請求書等の記載事項",
+     "note": "Source title."
+    }
+   ]
+  },
+  "prose-e222be8239c0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "お客様",
+   "pages": [
+    "data/law/ja-JP.json#ui.fieldsets.customer"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for customer."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "お客様",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-e2bb782a110b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "見積書",
+   "pages": [
+    "data/law/ja-JP.json#ui.title_estimate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for estimate document title."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "見積書",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-e57982bd3e13": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "フォームをクリア",
+   "pages": [
+    "data/law/ja-JP.json#ui.buttons.clear"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form button label to clear form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "フォームをクリア",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-e61a1fa2fc13": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "税率（%）",
+   "pages": [
+    "data/law/ja-JP.json#ui.fields.rate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for tax rate percentage."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "税率（%）",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-e693348ea8e5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "利用範囲",
+   "pages": [
+    "data/law/ja-JP.json#ui.rights"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for usage rights."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "利用範囲",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-ebc9a5bbb2f5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "請求書を無料で作成 | InvoiceSnap",
+   "pages": [
+    "ja-invoice-generator#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page title describing the free invoice tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "請求書を無料で作成 | InvoiceSnap",
+     "note": "Page title."
+    }
+   ]
+  },
+  "prose-ed5d760558b3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "お名前・会社名",
+   "pages": [
+    "data/law/ja-JP.json#ui.fields.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for name or company."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "お名前・会社名",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-eebebb68d2c4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "作業日",
+   "pages": [
+    "data/law/ja-JP.json#ui.service_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for service date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "作業日",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-ef1645c2fe03": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "伝わる見積書にするために",
+   "pages": [
+    "ja-estimate-generator#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading for estimate writing tips."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "伝わる見積書にするために",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-efb157370aa2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "国税庁 No.6498 適格請求書等保存方式（インボイス制度）",
+   "pages": [
+    "ja-estimate-generator#source.law-ja-JP-1.name",
+    "ja-plumbing-estimate#source.law-ja-JP-1.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source title stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "国税庁 No.6498 適格請求書等保存方式（インボイス制度）",
+     "note": "Source title."
+    }
+   ]
+  },
+  "prose-f3748a3243ee": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "記入例が入っています。ご自分の作業に合わせて書き換えてください。",
+   "pages": [
+    "data/law/ja-JP.json#ui.sample_hint"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label instructing user to edit sample text."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "記入例が入っています。ご自分の作業に合わせて書き換えてください。",
+     "note": "Instruction about sample text."
+    }
+   ]
+  },
+  "prose-f3b578461f19": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "入力内容はブラウザ内にとどまります。",
+   "pages": [
+    "ja-invoice-generator#body[6]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Source confirms no form data or typed values are sent over the network; inputs remain in the browser."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Source says no form data goes over the network, so typed input stays in the browser."
+    }
+   ],
+   "source_url": "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/bab668756ba428b05b2851f00bf944d1948f0a6e/src/static/assets/tool.js",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "14992f996378c6d31dc606cdb2ccd54a1d26f88a8bd826571c7720c9daf4d120"
+  },
+  "prose-f5343c2f57ca": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "書類のプレビュー",
+   "pages": [
+    "data/law/ja-JP.json#ui.preview"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for document preview."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "書類のプレビュー",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-f7107db329f6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "住所",
+   "pages": [
+    "data/law/ja-JP.json#ui.fields.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "住所",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-faba1e00af8e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Excel",
+   "pages": [
+    "data/law/ja-JP.json#ui.buttons.xlsx"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form button label for Excel export."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Excel",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-ff6b5aed4576": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "施工場所",
+   "pages": [
+    "data/law/ja-JP.json#ui.service_at"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for work site."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "施工場所",
+     "note": "Form label."
+    }
+   ]
+  },
+  "range-c7dda8bdf71b": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "排水管の水漏れ修理: JPY 10000-JPY 13200 per 件 (column: 円／件・日本・見積り料金の集計（税込か税抜かの記載なし）)",
+   "pages": [
+    "ja-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "水漏れ 水漏れしている箇所 料金相場 洗濯機 8,800～11,550円 トイレ 11,000～15,000円 排水管 10,000～13,200円",
+     "note": "Matches drain pipe leak repair estimate range 10,000-13,200 yen; source aggregates quotes without specifying tax inclusion."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "排水管 10,000～13,200円",
+     "note": "Drain pipe leak repair range matches the source."
+    }
+   ],
+   "source_url": "https://meetsmore.com/t/plumbing",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "8ae301dc865aede3a25c627f86258015e45ef7364a48327fa0e7b85c8cf039b8"
+  },
+  "range-d8113177a1a6": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "トイレの水漏れ修理: JPY 11000-JPY 15000 per 件 (column: 円／件・日本・見積り料金の集計（税込か税抜かの記載なし）)",
+   "pages": [
+    "ja-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "水漏れ 水漏れしている箇所 料金相場 洗濯機 8,800～11,550円 トイレ 11,000～15,000円",
+     "note": "Matches toilet leak repair estimate range 11,000-15,000 yen; source aggregates quotes without specifying tax inclusion."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "トイレ 11,000～15,000円",
+     "note": "Toilet leak repair range matches. The page does not say whether prices include tax."
+    }
+   ],
+   "source_url": "https://meetsmore.com/t/plumbing",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "8ae301dc865aede3a25c627f86258015e45ef7364a48327fa0e7b85c8cf039b8"
+  },
+  "range-f5b716e3cd04": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "水が流れにくいつまりの修理（中度）: JPY 8500-JPY 12400 per 件 (column: 円／件・日本・見積り料金の集計（税込か税抜かの記載なし）)",
+   "pages": [
+    "ja-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "つまり つまりの程度 料金相場 水は流れるが異臭がする（軽度） 6,600～8,800円 水が流れにくい（中度） 8,500～12,400円",
+     "note": "Matches moderate slow-drain clog repair estimate range 8,500-12,400 yen; source aggregates quotes without specifying tax inclusion."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "水が流れにくい（中度） 8,500～12,400円",
+     "note": "Moderate clog range matches the source."
+    }
+   ],
+   "source_url": "https://meetsmore.com/t/plumbing",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "8ae301dc865aede3a25c627f86258015e45ef7364a48327fa0e7b85c8cf039b8"
+  },
+  "range-fbe7ecbadd79": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "シングルレバー蛇口の水漏れ修理: JPY 8200-JPY 10500 per 件 (column: 円／件・日本・見積り料金の集計（税込か税抜かの記載なし）)",
+   "pages": [
+    "ja-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "水漏れ 水漏れしている箇所 料金相場 洗濯機 8,800～11,550円 トイレ 11,000～15,000円 排水管 10,000～13,200円 蛇口（シングルレバー） 8,200～10,500円",
+     "note": "Matches single-lever faucet leak repair estimate range 8,200-10,500 yen; source aggregates quotes without specifying tax inclusion."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "蛇口（シングルレバー） 8,200～10,500円",
+     "note": "Single-lever faucet leak repair range matches the source."
+    }
+   ],
+   "source_url": "https://meetsmore.com/t/plumbing",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "8ae301dc865aede3a25c627f86258015e45ef7364a48327fa0e7b85c8cf039b8"
+  },
+  "rule-a7b117065468": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "保存期間. 仕入税額控除のために保存する帳簿と請求書等は、原則として7年間保存します。",
+   "pages": [
+    "ja-plumbing-estimate#rules[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "その保存期間については、その閉鎖または受領した日の属する課税期間の末日の翌日から2か月を経過した日から7年間、事業者の納税地またはその事業に係る事務所等に保存しなければなりません（注）。",
+     "note": "Source states books and invoices for input tax credit must be retained for 7 years in principle."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "2か月を経過した日から7年間、事業者の納税地またはその事業に係る事務所等に保存しなければなりません",
+     "note": "7 years confirmed. The source adds details (start date, years 6-7 need only one of the two), but the general rule holds."
+    }
+   ],
+   "source_url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6625.htm",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "37ec58b18a26839b881419d60941a0822f303b8e15d0ebbe5728334c20232509"
+  },
+  "rule-ac9e6035d43f": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "記載事項. 適格請求書には、発行者の氏名または名称と登録番号、取引年月日、取引内容、税率ごとに区分した対価の額と適用税率、消費税額等、交付を受ける事業者の氏名または名称を記載します。",
+   "pages": [
+    "ja-plumbing-estimate#rules[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "①書類作成者の氏名または名称および登録番号 ②取引年月日 ③取引内容（軽減税率の対象品目である旨） ④税率ごとに区分して合計した税込対価（又は税抜対価）の額及び適用税率 ⑤税率ごとに区分した消費税額等 ⑥書類の交付を受ける事業者の氏名または名称",
+     "note": "All six required qualified invoice fields match the source table."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "①書類作成者の氏名または名称および登録番号 ②取引年月日 ③取引内容（軽減税率の対象品目である旨） ④税率ごとに区分して合計した税込対価（又は税抜対価）の額及び適用税率 ⑤税率ごとに区分した消費税額等",
+     "note": "The listed items match the invoice items issued by the counterparty, including the recipient's name (item ⑥)."
+    }
+   ],
+   "source_url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6625.htm",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "37ec58b18a26839b881419d60941a0822f303b8e15d0ebbe5728334c20232509"
+  },
+  "rule-e0a833f847a7": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "適格請求書の交付. 適格請求書を交付できるのは、税務署長の登録を受けた適格請求書発行事業者だけです。登録番号は「T＋法人番号」または「T＋13桁の数字」の形式です。",
+   "pages": [
+    "ja-plumbing-estimate#rules[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "（注5）登録番号の構成は、法人番号を有する課税事業者であれば「T＋法人番号」となり、それ以外の課税事業者であれば「T＋13桁の数字」となります。",
+     "note": "Source confirms only registered issuers may issue qualified invoices and both T+corporate number and T+13-digit registration number formats."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "登録番号の構成は、法人番号を有する課税事業者であれば「T＋法人番号」となり、それ以外の課税事業者であれば「T＋13桁の数字」となります。",
+     "note": "The source confirms both the issuer-only rule and the T+corporate number / T+13 digits formats."
+    }
+   ],
+   "source_url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6498.htm",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "14bc3bf0ee82c15c741d296d4b8d2e3d884e313235b26ed7177861bb47487a02"
+  }
+ }
+}

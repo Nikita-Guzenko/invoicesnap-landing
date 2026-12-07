@@ -1,0 +1,4557 @@
+{
+ "locale": "th-TH",
+ "method": "Automated. Each checker model read the fetched source text on its own and did not see the other verdicts. No person reviewed these facts.",
+ "updated": "2026-12-06",
+ "checkers": [
+  "AGY/gemini-4-neon-high",
+  "Claude/claude-sonnet-5-5"
+ ],
+ "statements": {
+  "law-3ca02c54e300": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "e_invoice: กรมสรรพากรมีรายการเมนูใบกำกับภาษีอิเล็กทรอนิกส์และใบรับอิเล็กทรอนิกส์ (e-Tax Invoice & e-Receipt) และระบบขอจัดทำใบกำกับภาษี โดยการประทับรับรองเวลา (Time Stamp) ซึ่งมีเมนูยื่นคำขออนุมัติและแบบคำขอ ก.อ.09",
+   "pages": [
+    "data/law/th-TH.json#e_invoice"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "ระบบขอจัดทำใบกำกับภาษี โดยการประทับรับรองเวลา(Time Stamp) รายการเมนู ยื่นคำขออนุมัติเข้าสู่ระบบคู่มือรายชื่อผู้ได้รับอนุมัติกฎหมายที่เกี่ยวข้องติดต่อเรา รายการแบบคำขอ ก.อ.09",
+     "note": "Source lists e-Tax Invoice & e-Receipt and Time Stamp menus, including approval request and form ก.อ.09."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "รายการเมนู ยื่นคำขออนุมัติ เข้าสู่ระบบ คู่มือ รายชื่อผู้ได้รับอนุมัติ กฎหมายที่เกี่ยวข้อง ติดต่อเรา รายการแบบคำขอ ก.อ.09",
+     "note": "Page lists the e-Tax Invoice & e-Receipt menu, the Time Stamp system, an approval-request menu and form ก.อ.09."
+    }
+   ],
+   "source_url": "https://www.rd.go.th/27659.html",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "bc4479aece3a9f6430c44f63ed65a26b40a23abadb7f2a5de49c8d23787bbb98"
+  },
+  "law-71450f6fb852": {
+   "type": "advice",
+   "kind": "law",
+   "claim": "estimate_word_html: ใบเสนอราคา: ระบุรายละเอียดงาน ราคา ระยะเวลาดำเนินการ และวันหมดอายุของราคาให้ชัดเจนเพื่อให้ลูกค้ายืนยันก่อนเริ่มงาน",
+   "pages": [
+    "data/law/th-TH.json#estimate_word_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on what details to include in a quotation for client confirmation."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Tells the reader what to put in a quotation; no law or amount stated."
+    }
+   ]
+  },
+  "law-91bf0830de3a": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "required_fields: ตามประมวลรัษฎากร มาตรา 86/4 ใบกำกับภาษีต้องมีรายการอย่างน้อย ได้แก่ คำว่า \"ใบกำกับภาษี\" ในที่ที่เห็นได้เด่นชัด ชื่อ ที่อยู่ และเลขประจำตัวผู้เสียภาษีอากรของผู้ประกอบการจดทะเบียน ชื่อ ที่อยู่ของผู้ซื้อสินค้าหรือผู้รับบริการ หมายเลขลำดับของใบกำกับภาษีและเล่ม (ถ้ามี) ชื่อ ชนิด ประเภท ปริมาณ และมูลค่าของสินค้าหรือบริการ จำนวนภาษีมูลค่าเพิ่มที่แยกออกจากมูลค่าสินค้าหรือบริการให้ชัดแจ้ง และวัน เดือน ปี ที่ออกใบกำกับภาษี",
+   "pages": [
+    "data/law/th-TH.json#required_fields"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "(6) จำนวนภาษีมูลค่าเพิ่มที่คำนวณจากมูลค่าของสินค้าหรือของบริการ โดยให้แยกออกจากมูลค่าของสินค้าและหรือของบริการให้ชัดแจ้ง (7) วัน เดือน ปี ที่ออกใบกำกับภาษี",
+     "note": "Section 86/4(1)-(7) matches all listed minimum required fields for a tax invoice."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "(4) หมายเลขลำดับของใบกำกับภาษี และหมายเลขลำดับของเล่มถ้ามี",
+     "note": "Matches 86/4 (1)-(7), including the optional book number and VAT separated from the value of goods or services."
+    }
+   ],
+   "source_url": "https://www.rd.go.th/5208.html",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "0d0b89b3d6df15988bd32c45d018bcd4b59a1b5e1d0cf3d6a54c6460555dbce5"
+  },
+  "law-926f00a5bc0e": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "tax_name: ภาษีมูลค่าเพิ่ม",
+   "pages": [
+    "data/law/th-TH.json#tax_name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "หมวด 4 ภาษีมูลค่าเพิ่ม",
+     "note": "Chapter 4 of the Revenue Code names the tax ภาษีมูลค่าเพิ่ม."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "หมวด 4 ภาษีมูลค่าเพิ่ม",
+     "note": "The source titles this chapter as value added tax (ภาษีมูลค่าเพิ่ม)."
+    }
+   ],
+   "source_url": "https://www.rd.go.th/5208.html",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "0d0b89b3d6df15988bd32c45d018bcd4b59a1b5e1d0cf3d6a54c6460555dbce5"
+  },
+  "law-cac2e3fcd846": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "retention: ตามประมวลรัษฎากร มาตรา 87/3 ผู้ประกอบการจดทะเบียนต้องเก็บและรักษารายงาน ใบกำกับภาษี สำเนาใบกำกับภาษี และเอกสารประกอบการลงรายงานไว้ ณ สถานประกอบการหรือสถานที่ที่อธิบดีกำหนดเป็นเวลาไม่น้อยกว่า 5 ปี นับแต่วันที่ได้ยื่นแบบแสดงรายการภาษีหรือวันทำรายงาน และอธิบดีอาจกำหนดให้เก็บเกิน 5 ปีได้แต่ต้องไม่เกิน 7 ปี",
+   "pages": [
+    "data/law/th-TH.json#retention"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "(3) ในกรณีที่เห็นสมควร อธิบดีจะกำหนดให้ผู้ประกอบการจดทะเบียนเก็บและรักษาไว้เกินห้าปีก็ได้ แต่ต้องไม่เกินเจ็ดปี",
+     "note": "Section 87/3 mandates keeping listed VAT records at least 5 years, extendable by Director-General up to 7 years."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "เป็นเวลาไม่น้อยกว่าห้าปี นับแต่วันที่ได้ยื่นแบบแสดงรายการภาษีหรือวันทำรายงาน แล้วแต่กรณี",
+     "note": "Matches 87/3: 5 years minimum from filing or report date; Director may extend, not beyond 7 years."
+    }
+   ],
+   "source_url": "https://www.rd.go.th/5209.html",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "f167c4d6f06ba7234667bbdcd2993d0aa05045fade9b83f0010e039609fa05cb"
+  },
+  "law-e2d48f60a67d": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "tax_rate: ประมวลรัษฎากร มาตรา 80 กำหนดอัตราภาษีมูลค่าเพิ่มไว้ที่ร้อยละ 10.0 โดยลดลงได้ด้วยพระราชกฤษฎีกา และกรมสรรพากรระบุอัตราภาษีมูลค่าเพิ่มทั่วไปที่ใช้อยู่ปัจจุบันที่ร้อยละ 7 กรุณากรอกอัตราภาษีที่ตรงกับรายการของคุณ",
+   "pages": [
+    "data/law/th-TH.json#tax_rate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "4.1 General Rate Currently, the rate is 7 percent.",
+     "note": "Section 80 sets 10.0% rate reducible by Royal Decree; RD states current general rate is 7%."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "มาตรา 80 ให้ใช้อัตราภาษีร้อยละ 10.0 ในการคำนวณภาษีมูลค่าเพิ่มสำหรับการประกอบกิจการดังต่อไปนี้",
+     "note": "Section 80 sets 10.0%, reducible by royal decree; English page says current general rate is 7 percent."
+    }
+   ],
+   "source_url": "https://www.rd.go.th/english/6043.html",
+   "also_sources": [
+    "https://www.rd.go.th/5206.html"
+   ],
+   "source_fetched": "2026-12-06",
+   "source_sha256": "18e65acc6c66e01e4505b4b327e97d8101090eb6d0e1adef0dfebfadb57f2736"
+  },
+  "prose-025cf58d5603": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "คิดภาษีจาก",
+   "pages": [
+    "data/law/th-TH.json#ui.fields.taxOn"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming tax calculation basis selector."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-06bac86beef1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "กรอกรายการงานและราคาในเบราว์เซอร์เพื่อสร้างใบเสนอราคาและดาวน์โหลดเป็น PDF, Word หรือ Excel ฟรีโดยไม่ต้องสร้างบัญชี",
+   "pages": [
+    "th-estimate-generator#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions and description of the browser quotation form and export feature."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes how the tool works; no legal or money claim."
+    }
+   ]
+  },
+  "prose-0778076b36c6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ประเภท",
+   "pages": [
+    "data/law/th-TH.json#ui.kind"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for item or document type."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-08cc69f85f36": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "กรมสรรพากร: ระบบขอจัดทำใบกำกับภาษี โดยการประทับรับรองเวลา (Time Stamp) และ e-Tax Invoice & e-Receipt",
+   "pages": [
+    "th-invoice-generator#source.law-th-TH-5.name",
+    "th-plumbing-estimate#source.law-th-TH-5.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title for the Revenue Department e-Tax system; no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only."
+    }
+   ]
+  },
+  "prose-09a9f708dfd1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ที่อยู่",
+   "pages": [
+    "data/law/th-TH.json#ui.fields.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming address field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-0c8989f1d1cd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ค่าแรงเดินสายไฟ ติดตั้งปลั๊กเพิ่ม",
+   "pages": [
+    "th-invoice-generator#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample text for electrical labor with no legal rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample text."
+    }
+   ]
+  },
+  "prose-0c8d7eef6fbf": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ใบแจ้งหนี้",
+   "pages": [
+    "data/law/th-TH.json#ui.title_invoice"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming an invoice document."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-0d553cd71961": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ซ่อมจุดท่อน้ำรั่วใต้ซิงค์ล้างจาน เปลี่ยนสายน้ำดี และทดสอบการรั่วซึมหลังงานเสร็จ",
+   "pages": [
+    "th-plumbing-estimate#form.sample.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample text describing a fictional repair scope."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample."
+    }
+   ]
+  },
+  "prose-0daf712434e3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "แยกค่าตรวจเช็กหน้างาน ค่าแรงซ่อม และค่าอะไหล่ออกจากกันให้ชัดเจน หากสงสัยว่าจุดรั่วซ่อนอยู่ในผนังหรือใต้พื้น ให้เขียนระบุว่างานสกัดและซ่อมผิวกระเบื้องจะประเมินแยกต่างหาก",
+   "pages": [
+    "th-plumbing-estimate#must_show.intro"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on separating inspection, labor, parts, and hidden-leak repair estimates."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on how to itemize and word scope."
+    }
+   ]
+  },
+  "prose-10f95155ffe3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ใช้ใบเสนอราคาเพื่อตกลงขอบเขตงานและราคาก่อนเริ่มงาน แล้วตรวจสอบข้อกำหนดด้านภาษีของคุณก่อนออกบิล",
+   "pages": [
+    "th-estimate-generator#body[7]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Imperative instructions to use a quote and check tax requirements; states no factual rule or law."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction; states no specific tax rule."
+    }
+   ]
+  },
+  "prose-11076ed5369a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ซ่อมท่อน้ำรั่ว ใต้ซิงค์ล้างจาน",
+   "pages": [
+    "th-plumbing-estimate#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample text for a fictional labor line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample."
+    }
+   ]
+  },
+  "prose-11390bc8bc54": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "เมื่อส่งมอบงานเสร็จแล้ว ให้สรุปรายการที่ดำเนินการ ยอดที่รับมัดจำไว้แล้ว ยอดค้างชำระ และกำหนดชำระเงินในใบแจ้งหนี้",
+   "pages": [
+    "th-invoice-generator#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on what details to summarize in an invoice after delivery."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on what to put in the invoice."
+    }
+   ]
+  },
+  "prose-12f50edd8372": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "วันที่ออกใบแจ้งหนี้",
+   "pages": [
+    "data/law/th-TH.json#ui.inv_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for invoice issue date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-1472c922c01d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "จำนวน",
+   "pages": [
+    "data/law/th-TH.json#ui.qty"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for quantity."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label only."
+    }
+   ]
+  },
+  "prose-174269114564": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "หมายเหตุและเงื่อนไข",
+   "pages": [
+    "data/law/th-TH.json#ui.fields.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming notes and terms field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-176cdf917c19": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "วัสดุและค่าใช้จ่าย",
+   "pages": [
+    "data/law/th-TH.json#ui.parts_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for materials and expenses."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-17a86676a195": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ที่อยู่สำหรับวางบิล",
+   "pages": [
+    "data/law/th-TH.json#ui.fields.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming billing address field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-17ade96cadb2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ล้างแบบฟอร์ม",
+   "pages": [
+    "data/law/th-TH.json#ui.buttons.clear"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label to 'Clear form'."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-180954802ec4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ช่างสมชาย งานประปา (ตัวอย่าง)",
+   "pages": [
+    "th-plumbing-estimate#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample text with a fictional business name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample."
+    }
+   ]
+  },
+  "prose-18110fc41732": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "F-Fix: ราคาช่างประปาเท่าไหร่ — ราคาอ้างอิงตลาดท่อรั่ว ท่อตัน สุขภัณฑ์",
+   "pages": [
+    "th-plumbing-estimate#source.prices-th-TH.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Title of a cited source stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title; states no rule."
+    }
+   ]
+  },
+  "prose-184147bf2b88": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "วิธีชำระเงิน",
+   "pages": [
+    "data/law/th-TH.json#ui.pay_by"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for payment method."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-18beb45914c9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "แบบฟอร์มใบเสนอราคางานประปา (กรอกออนไลน์)",
+   "pages": [
+    "th-plumbing-estimate#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Title describing the online plumbing quotation form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title."
+    }
+   ]
+  },
+  "prose-19717f7574a5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "งานสกัดปูนและเก็บงานกระเบื้อง: เขียนในช่องรายการที่ไม่รวมว่างานทุบ สกัดผนัง และปูกระเบื้องคืนรวมอยู่ในราคาหรือไม่",
+   "pages": [
+    "th-plumbing-estimate#must_show[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on what to write in the exclusions form field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on what to write in a field."
+    }
+   ]
+  },
+  "prose-1df2df17db49": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "เลขที่เอกสาร",
+   "pages": [
+    "data/law/th-TH.json#ui.required.no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming document number field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-1f063836a3b7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "แบบฟอร์มใบเสนอราคางานประปา",
+   "pages": [
+    "th-plumbing-estimate#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading describing the plumbing quotation form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form title."
+    }
+   ]
+  },
+  "prose-202a746007ac": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ค่าแรงปรับปรุงพื้น และทาสีห้อง",
+   "pages": [
+    "th-estimate-generator#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Invented form sample labor line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item."
+    }
+   ]
+  },
+  "prose-2158b7c3e461": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ใบเสนอราคากับใบกำกับภาษี",
+   "pages": [
+    "th-estimate-generator#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading comparing quotations and tax invoices without stating a rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading."
+    }
+   ]
+  },
+  "prose-231cd17805b7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "InvoiceSnap export code",
+   "pages": [
+    "th-estimate-generator#source.product-browser-exports.short",
+    "th-invoice-generator#source.product-browser-exports.short",
+    "th-plumbing-estimate#source.product-browser-exports.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source name only; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title."
+    }
+   ]
+  },
+  "prose-238be66f4a5e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ควรตั้งราคาตามช่วงราคาในตารางโดยตรงหรือไม่? ไม่จำเป็น ช่วงราคาดังกล่าวเป็นข้อมูลอ้างอิงจากแหล่งที่ระบุเท่านั้น ควรคำนวณค่าเดินทาง ค่าอะไหล่ และความยากของหน้างานจริงก่อนแจ้งราคากับลูกค้า",
+   "pages": [
+    "th-plumbing-estimate#faq[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes the page's reference table and advises how to calculate pricing."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Says ranges are reference only and tells reader to calculate real costs."
+    }
+   ]
+  },
+  "prose-23b4605c199c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "หากเปิดผนังหรือรื้อท่อแล้วพบปัญหาเพิ่มเติมต้องทำอย่างไร? หยุดงานชั่วคราว แจ้งสภาพที่พบให้ลูกค้าทราบ ทำใบเสนอราคาเพิ่มเติมสำหรับส่วนที่อยู่นอกขอบเขตเดิม และรอการยืนยันก่อนดำเนินการต่อ",
+   "pages": [
+    "th-plumbing-estimate#faq[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Step-by-step instructions on handling extra work discovered on site."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Only instructions on handling extra problems; no law or amount."
+    }
+   ]
+  },
+  "prose-240f7e0b100e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ชำระแล้ว",
+   "pages": [
+    "data/law/th-TH.json#ui.paid_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label indicating paid status or amount."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-24310a229f3e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "เพิ่มรายการ",
+   "pages": [
+    "data/law/th-TH.json#ui.buttons.add"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label to 'Add item'."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-24ab17ff1ed7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "52 ซอยรัชดาภิเษก 32 ห้องครัวชั้น 1 เขตจตุจักร กรุงเทพมหานคร",
+   "pages": [
+    "th-plumbing-estimate#form.sample.siteAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample text with a fictional job site location."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample."
+    }
+   ]
+  },
+  "prose-2ce4d75843d9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ชื่อธุรกิจหรือชื่อผู้รับจ้าง",
+   "pages": [
+    "data/law/th-TH.json#ui.fields.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming business or contractor name field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-2dc44c8719ca": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ผู้จัดหาอะไหล่และสุขภัณฑ์: ระบุชัดว่าช่างเป็นผู้จัดซื้อก๊อกน้ำ วาล์ว และท่อ หรือเจ้าของบ้านจัดเตรียมไว้ให้",
+   "pages": [
+    "th-plumbing-estimate#must_show[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to specify whether the plumber or homeowner supplies parts."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to state who supplies parts."
+    }
+   ]
+  },
+  "prose-2eca3e4a8bf0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "อัตราภาษี (%)",
+   "pages": [
+    "data/law/th-TH.json#ui.fields.rate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming tax rate percentage field with no rate stated."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-3107a31adc74": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ชื่อธุรกิจ",
+   "pages": [
+    "data/law/th-TH.json#ui.required.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for business name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label only."
+    }
+   ]
+  },
+  "prose-31aba9cd700b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ยอดรวมตามใบเสนอราคา",
+   "pages": [
+    "data/law/th-TH.json#ui.estimate_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for 'Estimate total'."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-329bf52db205": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ช่องทางรับชำระเงิน",
+   "pages": [
+    "data/law/th-TH.json#ui.fields.pay"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming payment method field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-33b3ac9502bc": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "สำหรับเอกสารอิเล็กทรอนิกส์ กรมสรรพากรมีระบบขอจัดทำใบกำกับภาษี โดยการประทับรับรองเวลา (Time Stamp) พร้อมเมนูยื่นคำขออนุมัติและแบบคำขอ ก.อ.09 และมีรายการเมนูใบกำกับภาษีอิเล็กทรอนิกส์และใบรับอิเล็กทรอนิกส์ (e-Tax Invoice & e-Receipt)",
+   "pages": [
+    "th-invoice-generator#body[6]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "ระบบขอจัดทำใบกำกับภาษี โดยการประทับรับรองเวลา(Time Stamp) รายการเมนู ยื่นคำขออนุมัติเข้าสู่ระบบคู่มือรายชื่อผู้ได้รับอนุมัติกฎหมายที่เกี่ยวข้องติดต่อเรา รายการแบบคำขอ ก.อ.09",
+     "note": "Source lists the Time Stamp system, approval menu, form ก.อ.09, and e-Tax Invoice & e-Receipt menu item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "ยื่นคำขออนุมัติ\tเข้าสู่ระบบ\tคู่มือ\tรายชื่อผู้ได้รับอนุมัติ\tกฎหมายที่เกี่ยวข้อง\tติดต่อเรา\nรายการแบบคำขอ ก.อ.09",
+     "note": "Page has the Time Stamp system, approval-request menu, form ก.อ.09 and the e-Tax Invoice & e-Receipt menu item."
+    }
+   ],
+   "source_url": "https://www.rd.go.th/27659.html",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "bc4479aece3a9f6430c44f63ed65a26b40a23abadb7f2a5de49c8d23787bbb98"
+  },
+  "prose-33fc45df3a43": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "เกณฑ์ภาษีมูลค่าเพิ่มและระบบอิเล็กทรอนิกส์",
+   "pages": [
+    "th-invoice-generator#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading naming VAT and electronic systems without stating any rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Topic heading, states no rule or amount."
+    }
+   ]
+  },
+  "prose-341f2fbb26ac": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "แบบฟอร์มนี้สร้างไฟล์ PDF, Word และ Excel จากข้อมูลในหน้าเว็บโดยไม่ส่งข้อมูลที่พิมพ์ออกทางเครือข่าย",
+   "pages": [
+    "th-estimate-generator#body[6]",
+    "th-invoice-generator#body[7]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "One document model feeds the live paper, PDF, Word and Excel. No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Generates PDF, Word, and Excel locally from page data without sending typed form values over the network."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Source says the PDF, Word and Excel are built in the browser by hand-written code, and typed values never go in requests."
+    }
+   ],
+   "source_url": "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/038183491b24aeffa19eb5b48fd891b5c0828610/src/static/assets/tool.js",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "5f9a8828f252f92369aea6099dded5b728bdc0272e81badc92a3da5f9fd2afda"
+  },
+  "prose-35d82d46488c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "กรมสรรพากร: VAT",
+   "pages": [
+    "th-invoice-generator#source.law-th-TH-1.short",
+    "th-plumbing-estimate#source.law-th-TH-1.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title only; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only."
+    }
+   ]
+  },
+  "prose-3ac3646f8e61": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "สีทาภายใน รองพื้น และอุปกรณ์ทาสี",
+   "pages": [
+    "th-estimate-generator#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Invented form sample material line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item."
+    }
+   ]
+  },
+  "prose-3debc2a6e7fb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "เงินมัดจำ",
+   "pages": [
+    "data/law/th-TH.json#ui.deposit_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for 'Deposit'."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-3e8c7609323b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "เลขประจำตัวผู้เสียภาษีอากร (ถ้ามี)",
+   "pages": [
+    "data/law/th-TH.json#ui.fields.bizId"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming optional tax ID field; states no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-3ef41da2ef43": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "เงื่อนไข",
+   "pages": [
+    "data/law/th-TH.json#ui.fieldsets.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for terms and conditions."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-402f740b314a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ผู้ว่าจ้าง",
+   "pages": [
+    "data/law/th-TH.json#ui.fieldsets.client"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for the hiring client."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-42d4bb6baf94": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "คุณวิภา ตัวอย่าง",
+   "pages": [
+    "th-plumbing-estimate#form.sample.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample text with a fictional customer name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample."
+    }
+   ]
+  },
+  "prose-47b855509286": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ชื่อโครงการหรือใบสั่งจ้าง",
+   "pages": [
+    "data/law/th-TH.json#ui.fields.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming project name or purchase order field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-484d34008a59": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "กำหนดเลขที่เอกสารเรียงลำดับต่อเนื่องกันเพื่อให้ง่ายต่อการติดตามบัญชี หากได้รับเงินมัดจำล่วงหน้าแล้ว ให้ใส่ตัวเลขในช่อง \"จำนวนที่รับชำระแล้ว\" เพื่อให้ตารางคำนวณยอดค้างชำระสุทธิอัตโนมัติ พร้อมระบุเลขบัญชีธนาคารหรือพร้อมเพย์และกำหนดวันชำระเงินให้ชัด",
+   "pages": [
+    "th-invoice-generator#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions for numbering invoices, entering deposits, and describing automatic form calculation."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions about numbering and form fields."
+    }
+   ]
+  },
+  "prose-4890dac0dc37": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "สร้างใบแจ้งหนี้ออนไลน์ (PDF, Word, Excel) | InvoiceSnap",
+   "pages": [
+    "th-invoice-generator#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title describing the online invoice tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title."
+    }
+   ]
+  },
+  "prose-4a1d0b1dd634": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "เกณฑ์ใบกำกับภาษี ภาษีมูลค่าเพิ่ม และการจัดเก็บเอกสาร",
+   "pages": [
+    "th-plumbing-estimate#rules.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section or topic heading naming tax subjects without stating any rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading; states no rule or figure."
+    }
+   ]
+  },
+  "prose-4afaf1e69001": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "จำนวนเงิน",
+   "pages": [
+    "data/law/th-TH.json#ui.amount"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for 'Amount'."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-4bd6cb30a631": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ยางกันซึมฐานชักโครก และน็อตยึดพื้น",
+   "pages": [
+    "th-plumbing-estimate#example.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample text for fictional toilet installation parts."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample."
+    }
+   ]
+  },
+  "prose-4cf38fc0f5e9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "สร้างใบเสนอราคาช่างประปาพร้อมขอบเขตงาน รายการที่ไม่รวม และเงินมัดจำ พร้อมช่วงราคาตลาดในไทยที่มีแหล่งอ้างอิง ดาวน์โหลด PDF, Word, Excel",
+   "pages": [
+    "th-plumbing-estimate#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page description summarizing the plumbing quote tool features and download formats."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes the page and its features, no figures stated."
+    }
+   ]
+  },
+  "prose-4cfd0e5f6c32": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ยอดสุทธิที่ต้องชำระ",
+   "pages": [
+    "data/law/th-TH.json#ui.gross"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for net amount due."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-4d8a008508ae": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "กรมสรรพากร: e-Tax",
+   "pages": [
+    "th-invoice-generator#source.law-th-TH-5.short",
+    "th-plumbing-estimate#source.law-th-TH-5.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title only; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only."
+    }
+   ]
+  },
+  "prose-53882f1bb72c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "หักเงินมัดจำและระบุช่องทางโอนเงิน",
+   "pages": [
+    "th-invoice-generator#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading instructing the reader to deduct deposits and add transfer details."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading, instruction only."
+    }
+   ]
+  },
+  "prose-56c79fb4d9fe": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ประมวลรัษฎากร ม.86/4",
+   "pages": [
+    "th-estimate-generator#source.law-th-TH-2.short",
+    "th-invoice-generator#source.law-th-TH-2.short",
+    "th-plumbing-estimate#source.law-th-TH-2.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source citation title only; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title."
+    }
+   ]
+  },
+  "prose-5775fa66adf1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "กรมสรรพากร: ประมวลรัษฎากร หมวด 4 ภาษีมูลค่าเพิ่ม มาตรา 80–82",
+   "pages": [
+    "th-plumbing-estimate#source.law-th-TH-4.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Title of cited Revenue Code sections; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title; states no rule itself."
+    }
+   ]
+  },
+  "prose-58516feb0751": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ตัวอย่าง: ค่าทำความสะอาดพื้นที่หลังเสร็จงาน",
+   "pages": [
+    "th-plumbing-estimate#line_items.items[8].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Sample line item suggestion for the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item label."
+    }
+   ]
+  },
+  "prose-58f49b1332c7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "เครื่องมือสร้างใบแจ้งหนี้ออนไลน์",
+   "pages": [
+    "th-invoice-generator#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading naming the online invoice tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Tool heading."
+    }
+   ]
+  },
+  "prose-5a9ec1c61f4f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "สร้างใบเสนอราคาออนไลน์ (PDF, Word, Excel) | InvoiceSnap",
+   "pages": [
+    "th-estimate-generator#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title describing the online quotation tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title."
+    }
+   ]
+  },
+  "prose-5b4c6e72823d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ข้อมูลธุรกิจของคุณ",
+   "pages": [
+    "data/law/th-TH.json#ui.fieldsets.business"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form section label for user's business information."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-5c608d690cfd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "เปิดดูแหล่งอ้างอิงท้ายแต่ละช่วงราคา ตรวจระยะทางเดินทาง ค่าอะไหล่ และสภาพหน้างานก่อนตั้งราคาจริงของคุณ",
+   "pages": [
+    "th-plumbing-estimate#line_items.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to check references, costs, and site conditions before pricing."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to check sources and site conditions before pricing."
+    }
+   ]
+  },
+  "prose-5d14fba7d48d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "45 ซอยอารีย์ เขตพญาไท กรุงเทพมหานคร 10400",
+   "pages": [
+    "th-estimate-generator#form.sample.custAddr",
+    "th-invoice-generator#form.sample.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Invented form sample street address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample address."
+    }
+   ]
+  },
+  "prose-5d9a4a1946e9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "รวม",
+   "pages": [
+    "data/law/th-TH.json#ui.total_small"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for total."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label only."
+    }
+   ]
+  },
+  "prose-5e910f3906d5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "รายละเอียด",
+   "pages": [
+    "data/law/th-TH.json#ui.desc"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for 'Description'."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-5e924a57581b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "เก็บสำเนาเอกสารไว้เป็นหลักฐาน",
+   "pages": [
+    "th-invoice-generator#body[8]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading instructing the reader to keep a copy as a record."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading telling reader to keep copies."
+    }
+   ]
+  },
+  "prose-5f45cf51d12b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "จำนวนที่รับชำระแล้ว",
+   "pages": [
+    "data/law/th-TH.json#ui.fields.paid"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming amount paid field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-5fc8d737819a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ข้อมูลลูกค้า",
+   "pages": [
+    "data/law/th-TH.json#ui.fieldsets.customer"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form section label for customer information."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-6307591dafd9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "โครงการ",
+   "pages": [
+    "data/law/th-TH.json#ui.required.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for project."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label only."
+    }
+   ]
+  },
+  "prose-631f3ec130b7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ค่าปรับชำระล่าช้า",
+   "pages": [
+    "data/law/th-TH.json#ui.late_fee"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming late payment fee field with no amount stated."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-63b5da10b4d6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ภาษีมูลค่าเพิ่ม",
+   "pages": [
+    "data/law/th-TH.json#ui.taxLine"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for value added tax."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label naming VAT; states no rule or rate."
+    }
+   ]
+  },
+  "prose-649917b986cf": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ดาวน์โหลด PDF",
+   "pages": [
+    "data/law/th-TH.json#ui.buttons.pdf"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "UI button label for 'Download PDF'."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-660c36311b2f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "วันที่เสนอราคา",
+   "pages": [
+    "data/law/th-TH.json#ui.est_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for 'Estimate date'."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-67095a61643e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "The Revenue Department (Thailand): Value Added Tax (VAT)",
+   "pages": [
+    "th-invoice-generator#source.law-th-TH-1.name",
+    "th-plumbing-estimate#source.law-th-TH-1.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title only; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only."
+    }
+   ]
+  },
+  "prose-6980dd803454": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "รื้อถอนและติดตั้ง โถชักโครกใหม่",
+   "pages": [
+    "th-plumbing-estimate#example.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample text for a fictional installation task."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample."
+    }
+   ]
+  },
+  "prose-69c12689146b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ทุกรายการ",
+   "pages": [
+    "data/law/th-TH.json#ui.fields.taxOn_all"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form option label for all items."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-69d944cf00eb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "เงินมัดจำ (%)",
+   "pages": [
+    "data/law/th-TH.json#ui.fields.depositPct"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming deposit percentage field with no rate stated."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-6bda0f660d81": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ประมวลรัษฎากร ม.87/3",
+   "pages": [
+    "th-invoice-generator#source.law-th-TH-3.short",
+    "th-plumbing-estimate#source.law-th-TH-3.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited statutory section title only; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only."
+    }
+   ]
+  },
+  "prose-6bde4b8e91d3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "เสนอราคาแก่",
+   "pages": [
+    "data/law/th-TH.json#ui.prepared_for"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for quotation recipient."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-6f1e68d81b8b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "123 ถนนสุขุมวิท เขตวัฒนา กรุงเทพมหานคร 10110",
+   "pages": [
+    "th-estimate-generator#form.sample.bizAddr",
+    "th-invoice-generator#form.sample.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Invented form sample street address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample address."
+    }
+   ]
+  },
+  "prose-6faeac65b417": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ชื่อธุรกิจของคุณ",
+   "pages": [
+    "data/law/th-TH.json#ui.your_biz"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for your business name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label only."
+    }
+   ]
+  },
+  "prose-72d580756604": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "อนุมัติสั่งจ้าง (ชื่อและลายเซ็น): ______________________ วันที่: ____________",
+   "pages": [
+    "data/law/th-TH.json#ui.accept_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form signature and date field label."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for a signature line."
+    }
+   ]
+  },
+  "prose-76693006f7c2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ใบเสนอราคา",
+   "pages": [
+    "data/law/th-TH.json#ui.title_estimate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a quotation document."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-7714c3d2f810": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ตัวอย่าง: ท่อพีวีซีและข้อต่อประปา",
+   "pages": [
+    "th-plumbing-estimate#line_items.items[5].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Sample item suggestion for the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item label."
+    }
+   ]
+  },
+  "prose-790fb41c7b68": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "88 ถนนลาดพร้าว เขตจตุจักร กรุงเทพมหานคร 10900",
+   "pages": [
+    "th-plumbing-estimate#form.sample.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample text with a fictional address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample."
+    }
+   ]
+  },
+  "prose-7aac1422d8ba": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "เพิ่ม",
+   "pages": [
+    "data/law/th-TH.json#ui.buttons.add_item"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label for 'Add'."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-7b2687ffec50": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ขอบเขตงานที่รวมอยู่",
+   "pages": [
+    "data/law/th-TH.json#ui.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming included scope of work field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-7c6c439beb81": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "วันครบกำหนดชำระ",
+   "pages": [
+    "data/law/th-TH.json#ui.due_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for 'Due date'."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-7cd2892a1592": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "ตามมาตรา 87/3 แห่งประมวลรัษฎากร กิจการจดทะเบียนภาษีมูลค่าเพิ่มมีหน้าที่เก็บรักษารายงานและสำเนาใบกำกับภาษีไว้ไม่น้อยกว่าห้าปี",
+   "pages": [
+    "th-invoice-generator#body[9]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "สำเนาใบกำกับภาษี พร้อมทั้งเอกสารประกอบการลงรายงานดังกล่าวหรือเอกสารอื่นที่อธิบดีกำหนดไว้ ณ สถานประกอบการที่จัดทำรายงานนั้นหรือสถานที่อื่นที่อธิบดีกำหนดเป็นเวลาไม่น้อยกว่าห้าปี",
+     "note": "Section 87/3 requires VAT-registered operators to keep reports and tax invoice copies for at least five years."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "เก็บและรักษารายงาน ใบกำกับภาษี สำเนาใบกำกับภาษี พร้อมทั้งเอกสารประกอบการลงรายงานดังกล่าวหรือเอกสารอื่นที่อธิบดีกำหนดไว้ ณ สถานประกอบการที่จัดทำรายงานนั้นหรือสถานที่อื่นที่อธิบดีกำหนดเป็นเวลาไม่น้อยกว่าห้าปี",
+     "note": "Section 87/3 requires registered operators to keep reports and tax invoice copies not less than five years."
+    }
+   ],
+   "source_url": "https://www.rd.go.th/5209.html",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "f167c4d6f06ba7234667bbdcd2993d0aa05045fade9b83f0010e039609fa05cb"
+  },
+  "prose-7e231e4d7afd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "กรอกช่องหลักครบแล้ว",
+   "pages": [
+    "data/law/th-TH.json#ui.complete"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form status label indicating main fields are filled."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-7eebd5842f57": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ตัวอย่าง: กาวทาท่อและเทปพันเกลียว",
+   "pages": [
+    "th-plumbing-estimate#line_items.items[7].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Sample item suggestion for the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item label."
+    }
+   ]
+  },
+  "prose-80c50b9b27bd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "เลขที่ใบแจ้งหนี้",
+   "pages": [
+    "data/law/th-TH.json#ui.inv_no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for invoice number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-8192272ae1a6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "เครื่องมือสร้างใบเสนอราคาออนไลน์",
+   "pages": [
+    "th-estimate-generator#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading naming the online quotation tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Tool heading."
+    }
+   ]
+  },
+  "prose-841048bd193f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "เลขที่ใบเสนอราคา",
+   "pages": [
+    "data/law/th-TH.json#ui.est_no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for 'Estimate number'."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-86d187de2c6c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "คิดภาษี",
+   "pages": [
+    "data/law/th-TH.json#ui.taxed"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label indicating whether tax applies."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label only."
+    }
+   ]
+  },
+  "prose-88029e734037": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ยอดรวมย่อย",
+   "pages": [
+    "data/law/th-TH.json#ui.net"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for subtotal."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-8c3b307a3577": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ตรวจสอบตัวเลขนี้: {value}",
+   "pages": [
+    "data/law/th-TH.json#ui.bad_number"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form validation prompt asking to check a number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label prompting a check of a number."
+    }
+   ]
+  },
+  "prose-8c63fa0312e0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "เมื่อทำงานเสร็จเรียบร้อย ให้ระบุชื่อผู้รับจ้าง ชื่อและที่อยู่ลูกค้า วันที่ปฏิบัติงาน และแจกแจงรายการค่าแรงกับค่าวัสดุให้ตรงกับใบเสนอราคาที่ตกลงไว้ หากมีการปรับเพิ่มหรือลดรายการหน้างาน ให้ระบุรายละเอียดแต่ละบรรทัดเพื่อให้ลูกค้าตรวจสอบยอดได้ทันที",
+   "pages": [
+    "th-invoice-generator#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on which contractor, customer, labor, and material details to include."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on what to write on the invoice."
+    }
+   ]
+  },
+  "prose-8eaa889cdae5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "สถานที่ปฏิบัติงาน",
+   "pages": [
+    "data/law/th-TH.json#ui.service_at"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for work location."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label only."
+    }
+   ]
+  },
+  "prose-8eb8753ed125": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "วันที่",
+   "pages": [
+    "data/law/th-TH.json#ui.fields.date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming date field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-91060873b42a": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "ประมวลรัษฎากร มาตรา 86/4 กำหนดให้ใบกำกับภาษีต้องระบุคำว่า \"ใบกำกับภาษี\" ข้อมูลผู้ประกอบการจดทะเบียน ข้อมูลผู้ซื้อ หมายเลขลำดับ รายการสินค้าหรือบริการ จำนวนภาษีมูลค่าเพิ่มที่แยกชัดแจ้ง และวันที่ออกเอกสาร",
+   "pages": [
+    "th-estimate-generator#body[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "มาตรา 86/4 ภายใต้บังคับมาตรา 86/5 และมาตรา 86/6 ใบกำกับภาษีต้องมีรายการอย่างน้อยดังต่อไปนี้ (1) คำว่า “ใบกำกับภาษี” ในที่ที่เห็นได้เด่นชัด",
+     "note": "Section 86/4(1)-(7) requires all seven tax invoice items summarized in the statement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "(1) คำว่า “ใบกำกับภาษี” ในที่ที่เห็นได้เด่นชัด",
+     "note": "Section 86/4 lists the word, seller info, buyer name/address, serial number, goods/services, separated VAT and date. Buyer 'ข้อมูล' = name and address."
+    }
+   ],
+   "source_url": "https://www.rd.go.th/5208.html",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "0d0b89b3d6df15988bd32c45d018bcd4b59a1b5e1d0cf3d6a54c6460555dbce5"
+  },
+  "prose-919aa42dd9fd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "แยกค่าแรงและค่าวัสดุเป็นรายบรรทัด ระบุระยะเวลายืนราคาและเงินมัดจำ แล้วส่งใบเสนอราคาที่ชัดเจนให้ลูกค้าก่อนเริ่มงาน",
+   "pages": [
+    "th-estimate-generator#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on structuring and sending a quotation."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to the reader."
+    }
+   ]
+  },
+  "prose-944283591559": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ตัวอย่าง: สายน้ำดีและวาล์วเปิด-ปิดน้ำ",
+   "pages": [
+    "th-plumbing-estimate#line_items.items[6].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Sample item suggestion for the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item label."
+    }
+   ]
+  },
+  "prose-9472c41e0065": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "02-11-2026",
+   "pages": [
+    "th-invoice-generator#source.law-th-TH-5.page_date",
+    "th-plumbing-estimate#source.law-th-TH-5.page_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Date entry marked as a cited source name; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source name, a date label."
+    }
+   ]
+  },
+  "prose-954337a69720": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "แจ้งราคาให้ชัดเจนก่อนเริ่มงานซ่อมท่อรั่ว แก้ท่อตัน เปลี่ยนก๊อกน้ำ หรือติดตั้งสุขภัณฑ์ ในแบบฟอร์มมีตัวอย่างงานสมมติหนึ่งงาน และด้านล่างมีตัวอย่างการคำนวณอีกงานหนึ่ง",
+   "pages": [
+    "th-plumbing-estimate#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to quote clearly plus description of sample jobs on the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction and description of the form."
+    }
+   ]
+  },
+  "prose-96148e98864e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "วัสดุและค่าแรง",
+   "pages": [
+    "data/law/th-TH.json#ui.fieldsets.lines"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form section label for materials and labor."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-96cd9d86bd38": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ส่งมอบงานเสร็จแล้วหรือยัง? สร้างใบแจ้งหนี้",
+   "pages": [
+    "th-estimate-generator#body[8]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Navigation prompt directing the user to create an invoice."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Call to action."
+    }
+   ]
+  },
+  "prose-96d67dad08d6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "งานรื้อโครงสร้างเดิม เฟอร์นิเจอร์บิวท์อิน และวัสดุพิเศษที่ลูกค้าเลือกซื้อเอง",
+   "pages": [
+    "th-estimate-generator#form.sample.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Invented form sample exclusion text."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample text."
+    }
+   ]
+  },
+  "prose-9887ee120e38": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ชื่อลูกค้า",
+   "pages": [
+    "data/law/th-TH.json#ui.required.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for customer name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label only."
+    }
+   ]
+  },
+  "prose-98c1eb4ee934": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Word",
+   "pages": [
+    "data/law/th-TH.json#ui.buttons.docx"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "UI format label for 'Word'."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-999bb7e2a351": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "กรมสรรพากร: ประมวลรัษฎากร หมวด 4 ภาษีมูลค่าเพิ่ม มาตรา 87–90",
+   "pages": [
+    "th-invoice-generator#source.law-th-TH-3.name",
+    "th-plumbing-estimate#source.law-th-TH-3.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited statutory source title only; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only."
+    }
+   ]
+  },
+  "prose-9a1bc461c721": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "กฎหมายตามมาตรา 86/13 ห้ามผู้ที่ไม่ได้จดทะเบียนภาษีมูลค่าเพิ่มออกใบกำกับภาษี ส่วนธุรกิจที่มีรายรับเกิน 1.8 ล้านบาทต่อปีอยู่ในเกณฑ์เสียภาษีมูลค่าเพิ่มในอัตราปัจจุบันร้อยละ 7 ตามข้อมูลกรมสรรพากร",
+   "pages": [
+    "th-invoice-generator#body[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "มาตรา 86/13 ห้ามมิให้บุคคลซึ่งมิใช่ผู้ประกอบการจดทะเบียนหรือมิใช่ผู้มีสิทธิออกใบกำกับภาษีได้ตามหมวดนี้ ออกใบกำกับภาษี ใบเพิ่มหนี้ หรือใบลดหนี้",
+     "note": "Matches Section 86/13 prohibition, 1.8 million baht annual turnover threshold, and 7 percent current general VAT rate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "ห้ามมิให้บุคคลซึ่งมิใช่ผู้ประกอบการจดทะเบียนหรือมิใช่ผู้มีสิทธิออกใบกำกับภาษีได้ตามหมวดนี้ ออกใบกำกับภาษี ใบเพิ่มหนี้ หรือใบลดหนี้",
+     "note": "Section 86/13 bars unregistered persons from issuing tax invoices. English page: turnover over 1.8M baht is subject to VAT; rate currently 7%."
+    }
+   ],
+   "source_url": "https://www.rd.go.th/english/6043.html",
+   "also_sources": [
+    "https://www.rd.go.th/5208.html"
+   ],
+   "source_fetched": "2026-12-06",
+   "source_sha256": "18e65acc6c66e01e4505b4b327e97d8101090eb6d0e1adef0dfebfadb57f2736"
+  },
+  "prose-9a364de57cc5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "งานสกัดกระเบื้องหรือผนังปูน การเปลี่ยนท่อเมนฝังใต้พื้น และตัวซิงค์ล้างจานใหม่",
+   "pages": [
+    "th-plumbing-estimate#form.sample.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample text listing fictional exclusions."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample."
+    }
+   ]
+  },
+  "prose-9ae7d05ca510": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "รายการบริการ",
+   "pages": [
+    "data/law/th-TH.json#ui.fieldsets.lines_plain"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form section label for service items."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-9b1bba3a0994": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ยังไม่เริ่มงานและต้องการเสนอราคาก่อน? สร้างใบเสนอราคา",
+   "pages": [
+    "th-invoice-generator#body[11]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Navigation prompt directing users to the quotation tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page navigation prompt to create a quote."
+    }
+   ]
+  },
+  "prose-a5228c6e9ce4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "วัสดุ",
+   "pages": [
+    "data/law/th-TH.json#ui.parts_short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for materials."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-a9ea114fa58b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "กรมสรรพากร: ประมวลรัษฎากร หมวด 4 ภาษีมูลค่าเพิ่ม มาตรา 85–86",
+   "pages": [
+    "th-estimate-generator#source.law-th-TH-2.name",
+    "th-invoice-generator#source.law-th-TH-2.name",
+    "th-plumbing-estimate#source.law-th-TH-2.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source citation title only; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title."
+    }
+   ]
+  },
+  "prose-aa53eb9a32c6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ค่าแรง",
+   "pages": [
+    "data/law/th-TH.json#ui.labor_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for labor cost."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-abbc2b201ad2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "กรกฎาคม 2026",
+   "pages": [
+    "th-plumbing-estimate#source.prices-th-TH.page_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source date label; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title (a date label); states no rule."
+    }
+   ]
+  },
+  "prose-ac579df9f3bf": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "สถานที่ปฏิบัติงาน (หากต่างจากที่อยู่)",
+   "pages": [
+    "data/law/th-TH.json#ui.fields.siteAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming work location field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-aca7e132f409": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ชำระเงินเมื่อซ่อมและทดสอบน้ำเสร็จสิ้น ผ่านโอนเงินหรือพร้อมเพย์",
+   "pages": [
+    "th-plumbing-estimate#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample text with fictional payment terms."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample."
+    }
+   ]
+  },
+  "prose-ae28dd3b65e1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ราคาต่อหน่วย",
+   "pages": [
+    "data/law/th-TH.json#ui.price"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for unit price."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-ae9b42a46760": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ลบรายการนี้",
+   "pages": [
+    "data/law/th-TH.json#ui.remove"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label to delete a line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Button label for deleting a row."
+    }
+   ]
+  },
+  "prose-b0f5184c7276": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "InvoiceSnap browser export implementation",
+   "pages": [
+    "th-estimate-generator#source.product-browser-exports.name",
+    "th-invoice-generator#source.product-browser-exports.name",
+    "th-plumbing-estimate#source.product-browser-exports.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source name only; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title."
+    }
+   ]
+  },
+  "prose-b105cbec2f98": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ขอบเขตงาน",
+   "pages": [
+    "data/law/th-TH.json#ui.required.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for scope of work."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label only."
+    }
+   ]
+  },
+  "prose-b3ca49004afb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ยังไม่ได้กรอก",
+   "pages": [
+    "data/law/th-TH.json#ui.missing"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "UI status label indicating a field is not yet filled."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-b45f9d2e0c47": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "รับมือเมื่อหน้างานมีรายการเพิ่ม",
+   "pages": [
+    "th-estimate-generator#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading for guidance on handling extra work items."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading."
+    }
+   ]
+  },
+  "prose-b7692b6f43fe": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "จุดปฏิบัติงานและชั้นของอาคาร: ระบุห้องน้ำ ห้องครัว ระเบียง หรือจุดปั๊มน้ำที่เข้าซ่อมให้ชัดเจน",
+   "pages": [
+    "th-plumbing-estimate#must_show[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to specify the exact repair location and building floor."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field explanation, instruction only."
+    }
+   ]
+  },
+  "prose-b863d2f593bd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ยืนราคาถึงวันที่",
+   "pages": [
+    "data/law/th-TH.json#ui.valid_until"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for quote validity date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label only."
+    }
+   ]
+  },
+  "prose-bac6e86fff5c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ยอดค้างชำระ",
+   "pages": [
+    "data/law/th-TH.json#ui.balance_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for 'Balance due'."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-c20fb88732bb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ตัวอย่างเอกสาร",
+   "pages": [
+    "data/law/th-TH.json#ui.preview"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "UI label for document preview."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-c2832c56b4d5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "เฉพาะค่าวัสดุ",
+   "pages": [
+    "data/law/th-TH.json#ui.fields.taxOn_parts"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form option label for materials only."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-c3b373905aaf": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "สิทธิ์การใช้งาน",
+   "pages": [
+    "data/law/th-TH.json#ui.rights"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming usage rights field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-c622852b5615": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "วางมัดจำ 30% ก่อนเริ่มงาน และชำระส่วนที่เหลือเมื่อตรวจรับงานเสร็จ",
+   "pages": [
+    "th-estimate-generator#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Invented form sample deposit and payment terms; states no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample payment terms; fictional."
+    }
+   ]
+  },
+  "prose-c6ee85b79ab6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "รายละเอียดที่ควรระบุในใบเสนอราคา",
+   "pages": [
+    "th-estimate-generator#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading introducing advice on quotation details."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading."
+    }
+   ]
+  },
+  "prose-c7a3ee0c750e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "โทรศัพท์หรืออีเมล",
+   "pages": [
+    "data/law/th-TH.json#ui.fields.bizContact"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming phone or email field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-c8511c64d6bb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "PDF แบบเปล่า",
+   "pages": [
+    "data/law/th-TH.json#ui.buttons.blank"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "UI label for 'Blank PDF'."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-c956a27869a4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ประมวลรัษฎากร ม.80",
+   "pages": [
+    "th-plumbing-estimate#source.law-th-TH-4.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Title of cited Revenue Code section; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title; states no rule itself."
+    }
+   ]
+  },
+  "prose-cbc5d870c0ee": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "เรียกเก็บเงินจาก",
+   "pages": [
+    "data/law/th-TH.json#ui.bill_to"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for 'Bill to'."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-ce7343a3d709": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "แยกค่าตรวจเช็กกับค่าซ่อม: แยกค่าเดินทางหรือค่าหาจุดรั่วออกจากค่าแรงซ่อมจริง หากลูกค้าตกลงทำต่อจะหักลดหรือไม่ให้เขียนไว้",
+   "pages": [
+    "th-plumbing-estimate#must_show[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to separate inspection fees from repair labor and state deduction terms."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to separate inspection and repair fees."
+    }
+   ]
+  },
+  "prose-d17a0f92d04c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "กรอกรายการงานและยอดเงินเพื่อจัดทำใบแจ้งหนี้ให้ลูกค้าในเบราว์เซอร์",
+   "pages": [
+    "th-invoice-generator#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction telling the user how to fill in the browser form to create an invoice."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction describing what the form does in the browser; states no law, rule, amount or rate."
+    }
+   ]
+  },
+  "prose-d488cf3d4663": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "วันยืนราคาและเงินมัดจำ: แจ้งจำนวนวันที่ราคานี้มีผลและสัดส่วนเงินมัดจำก่อนนัดวันเข้าซ่อม",
+   "pages": [
+    "th-plumbing-estimate#must_show[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on stating quote validity and deposit terms."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to state validity days and deposit share."
+    }
+   ]
+  },
+  "prose-d550a3a78fb8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "สรุปรายการเรียกเก็บเงินหลังส่งมอบงาน",
+   "pages": [
+    "th-invoice-generator#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading giving a general instruction to summarize billing items after delivery."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading, no claim."
+    }
+   ]
+  },
+  "prose-d5683c3146ab": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "สายน้ำดีสเตนเลส และเทปพันเกลียว",
+   "pages": [
+    "th-plumbing-estimate#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample text for fictional material items."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample."
+    }
+   ]
+  },
+  "prose-d7c796732fb5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "เพิ่มแล้ว",
+   "pages": [
+    "data/law/th-TH.json#ui.added"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "UI status label meaning 'Added'."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-dd3b505542c7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "สายไฟ ท่อร้อยสาย และเต้ารับพร้อมหน้ากาก",
+   "pages": [
+    "th-invoice-generator#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample text for electrical materials with no legal rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample text."
+    }
+   ]
+  },
+  "prose-e0e9c708717d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "หจก. ตัวอย่างงานช่างและตกแต่ง",
+   "pages": [
+    "th-estimate-generator#form.sample.bizName",
+    "th-invoice-generator#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Invented form sample company name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample text."
+    }
+   ]
+  },
+  "prose-e1b3647a17d1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ก่อนตกลงราคาเหมา ให้ตรวจสอบส่วนที่ยังไม่เห็นสภาพจริง เช่น ท่อฝังผนัง สายไฟใต้ฝ้า หรือพื้นเดิม แล้วเขียนข้อยกเว้นไว้ในช่องรายการที่ไม่รวม หากหน้างานต้องเพิ่มรายการ ให้ทำใบเสนอราคาส่วนเพิ่มเติมและให้ลูกค้ายืนยันเป็นลายลักษณ์อักษรก่อนเริ่มทำส่วนนั้น",
+   "pages": [
+    "th-estimate-generator#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Practical instructions for inspecting site conditions, listing exclusions, and confirming extras."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions only."
+    }
+   ]
+  },
+  "prose-e32086e70e77": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "บันทึกไฟล์ PDF หรือ Excel แยกตามเดือนและปีไว้ในเครื่องของคุณเพื่อความสะดวกในการตรวจสอบยอดรับชำระและจัดทำบัญชีประจำเดือน",
+   "pages": [
+    "th-invoice-generator#body[10]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to save PDF or Excel files locally for easier bookkeeping."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to save files by month and year."
+    }
+   ]
+  },
+  "prose-e37bcc1e9ce0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ชื่อลูกค้าหรือบริษัท",
+   "pages": [
+    "data/law/th-TH.json#ui.fields.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming client or company name field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-e4ed4db491ed": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "52 ซอยรัชดาภิเษก 32 เขตจตุจักร กรุงเทพมหานคร 10900",
+   "pages": [
+    "th-plumbing-estimate#form.sample.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample text with a fictional address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample."
+    }
+   ]
+  },
+  "prose-e4f7815cdae4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "แยกแต่ละขั้นตอนของงานเป็นบรรทัดชัดเจน พร้อมจำนวน หน่วย (วัน จุด ตารางเมตร หรือชุด) และราคาต่อหน่วย การแยกค่าแรงออกจากค่าวัสดุช่วยให้ลูกค้าตรวจสอบได้ว่าวัสดุรายการใดรวมอยู่ในราคาและรายการใดจัดซื้อเอง ระบุระยะเวลายืนราคาและสัดส่วนเงินมัดจำเพื่อยืนยันตารางเข้าหน้างาน",
+   "pages": [
+    "th-estimate-generator#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions for quotation fields and why separating labor and materials is useful."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on filling the quote, with a reason for separating labor and materials."
+    }
+   ]
+  },
+  "prose-e7cba0f56148": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "กรอกอัตราภาษีเฉพาะกรณีที่คุณต้องการคิดภาษีเพิ่มจากยอดรวมย่อย กรุณาตรวจสอบสถานะทางภาษีของคุณก่อนส่งเอกสาร",
+   "pages": [
+    "data/law/th-TH.json#ui.tax_hint"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label instructions explaining when to enter a tax rate and advising to verify tax status."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on when to fill tax rate; no rule or rate stated."
+    }
+   ]
+  },
+  "prose-e9142d1fb599": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "กำหนดชำระภายใน (วัน)",
+   "pages": [
+    "data/law/th-TH.json#ui.fields.dueDays"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming payment due days field with no deadline stated."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-e9622dea2b41": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "แบบฟอร์มนี้กรอกข้อมูลตัวอย่างไว้ให้แล้ว กรุณาแก้ไขให้ตรงกับงานของคุณ",
+   "pages": [
+    "data/law/th-TH.json#ui.sample_hint"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form instruction noting sample data should be edited."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Tells user the form has sample data to edit; instruction."
+    }
+   ]
+  },
+  "prose-ea71d9f160ee": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ไฟล์ PDF แสดงตัวอักษรเหล่านี้ไม่ได้: {chars} โปรดใช้ไฟล์ Word หรือ Excel สำหรับข้อความนี้",
+   "pages": [
+    "data/law/th-TH.json#ui.pdf_lost"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Tool UI message describing PDF character limitation and advising Word or Excel."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form message about PDF font limits; instruction to use Word or Excel, no law or rate."
+    }
+   ]
+  },
+  "prose-ee3cf3c08015": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "วันที่เริ่มงานโดยประมาณ",
+   "pages": [
+    "data/law/th-TH.json#ui.start_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming estimated start date field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-ee9c063d4410": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "วันที่ปฏิบัติงาน",
+   "pages": [
+    "data/law/th-TH.json#ui.service_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming service date field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-f286839a56ef": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "f-fix.com",
+   "pages": [
+    "th-plumbing-estimate#source.prices-th-TH.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source domain name; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only; states no rule."
+    }
+   ]
+  },
+  "prose-f3aab4d204d7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "รายการอย่างน้อย 1 แถว",
+   "pages": [
+    "data/law/th-TH.json#ui.required.items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form validation label requiring at least one line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form validation label; no law stated."
+    }
+   ]
+  },
+  "prose-f50c19fae802": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ตัวเลขสมมติเพื่อแสดงการคำนวณสำหรับงานสุขภัณฑ์อีกแบบหนึ่ง",
+   "pages": [
+    "th-plumbing-estimate#example.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes a hypothetical calculation example on the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Says the numbers are hypothetical demo figures."
+    }
+   ]
+  },
+  "prose-f51d38776087": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "หน่วย",
+   "pages": [
+    "data/law/th-TH.json#ui.unit"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for unit."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field label only."
+    }
+   ]
+  },
+  "prose-f791c2253284": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ภาษีมูลค่าเพิ่ม (VAT)",
+   "pages": [
+    "data/law/th-TH.json#ui.fieldsets.tax"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for VAT without stating any rule or rate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label naming VAT, no rule or rate stated."
+    }
+   ]
+  },
+  "prose-faba1e00af8e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Excel",
+   "pages": [
+    "data/law/th-TH.json#ui.buttons.xlsx"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "UI format label for 'Excel'."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-fc76e91c957d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ระยะเวลายืนราคา (วัน)",
+   "pages": [
+    "data/law/th-TH.json#ui.fields.validDays"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for quote validity period in days."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label, no rule stated."
+    }
+   ]
+  },
+  "prose-fda85872c404": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ตัวอย่างงานสมมติอีกหนึ่งงาน: เปลี่ยนโถชักโครกห้องน้ำชั้นบน",
+   "pages": [
+    "th-plumbing-estimate#example.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes another hypothetical example job on the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes a fictional example job."
+    }
+   ]
+  },
+  "prose-fe8713746452": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "รายการที่ไม่รวม",
+   "pages": [
+    "data/law/th-TH.json#ui.fields.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming excluded items field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "range-07e7a8998c97": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "แก้ท่อตันหรือท่อรั่วจุดเดียว: THB 500-THB 1500 per จุด (column: บาท (ราคาอ้างอิงตลาด ค่าแรงไม่รวมอะไหล่) · ไทย · แหล่งข้อมูลไม่ได้ระบุว่ารวม VAT หรือไม่)",
+   "pages": [
+    "th-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "แก้ท่อตันหรือท่อรั่วจุดเดียวอยู่ที่ 500–1,500 บาทต่อจุด",
+     "note": "Exact market reference range, unit, labor-only excluding parts, and no VAT mention match source."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "แก้ท่อตัน/ท่อรั่วจุดเดียว\t฿500–1,500 / จุด",
+     "note": "Range 500–1,500 baht per point matches the table."
+    }
+   ],
+   "source_url": "https://f-fix.com/th/%E0%B8%A3%E0%B8%B2%E0%B8%84%E0%B8%B2/%E0%B8%8A%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%9B%E0%B8%B2/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "bef4f915ef3f5603d46baaa8cee867c6c1f8c34ac4899b068ae9b7ce49b3ec9a"
+  },
+  "range-2af444a50484": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "ติดตั้งเครื่องทำน้ำอุ่นหรือก๊อกน้ำ: THB 400-THB 1200 per จุด (column: บาท (ราคาอ้างอิงตลาด ค่าแรงไม่รวมอะไหล่) · ไทย · แหล่งข้อมูลไม่ได้ระบุว่ารวม VAT หรือไม่)",
+   "pages": [
+    "th-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "ติดตั้งเครื่องทำน้ำอุ่น/ก๊อกน้ำ ฿400–1,200 / จุด",
+     "note": "Exact market reference range, unit, labor excluding parts, and no VAT mention match source."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "ติดตั้งเครื่องทำน้ำอุ่น/ก๊อกน้ำ\t฿400–1,200 / จุด",
+     "note": "Range 400–1,200 baht per point matches the table."
+    }
+   ],
+   "source_url": "https://f-fix.com/th/%E0%B8%A3%E0%B8%B2%E0%B8%84%E0%B8%B2/%E0%B8%8A%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%9B%E0%B8%B2/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "bef4f915ef3f5603d46baaa8cee867c6c1f8c34ac4899b068ae9b7ce49b3ec9a"
+  },
+  "range-7c7cc48e689b": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "เปลี่ยนสุขภัณฑ์ (ไม่รวมตัวสุขภัณฑ์): THB 1200-THB 3000 per ชุด (column: บาท (ราคาอ้างอิงตลาด ค่าแรงไม่รวมอะไหล่) · ไทย · แหล่งข้อมูลไม่ได้ระบุว่ารวม VAT หรือไม่)",
+   "pages": [
+    "th-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "เปลี่ยนสุขภัณฑ์ (ไม่รวมตัวสุขภัณฑ์) คิดที่ 1,200–3,000 บาทต่อชุด",
+     "note": "Exact market reference range, unit, fixture/parts exclusion, and no VAT mention match source."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "เปลี่ยนสุขภัณฑ์ (ไม่รวมสุขภัณฑ์)\t฿1,200–3,000 / ชุด",
+     "note": "Range 1,200–3,000 baht per set matches the table."
+    }
+   ],
+   "source_url": "https://f-fix.com/th/%E0%B8%A3%E0%B8%B2%E0%B8%84%E0%B8%B2/%E0%B8%8A%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%9B%E0%B8%B2/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "bef4f915ef3f5603d46baaa8cee867c6c1f8c34ac4899b068ae9b7ce49b3ec9a"
+  },
+  "range-8677b6fb7ad8": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "หาจุดรั่วและตรวจท่อรั่ว (ไม่รวมซ่อม): THB 250-THB 750 per ครั้ง (column: บาท (ราคาอ้างอิงตลาด ค่าแรงไม่รวมอะไหล่) · ไทย · แหล่งข้อมูลไม่ได้ระบุว่ารวม VAT หรือไม่)",
+   "pages": [
+    "th-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "หาจุดรั่ว/ตรวจท่อรั่ว (ไม่รวมซ่อม) ฿250–750 / ครั้ง",
+     "note": "Exact market reference range, unit, repair/parts exclusion, and no VAT mention match source."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "หาจุดรั่ว/ตรวจท่อรั่ว (ไม่รวมซ่อม)\t฿250–750 / ครั้ง",
+     "note": "Range 250–750 baht per visit matches the table."
+    }
+   ],
+   "source_url": "https://f-fix.com/th/%E0%B8%A3%E0%B8%B2%E0%B8%84%E0%B8%B2/%E0%B8%8A%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%9B%E0%B8%B2/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "bef4f915ef3f5603d46baaa8cee867c6c1f8c34ac4899b068ae9b7ce49b3ec9a"
+  },
+  "range-8e6626255f5c": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "เดินท่อประปาใหม่ (ค่าแรง): THB 35-THB 300 per เมตร (column: บาท (ราคาอ้างอิงตลาด ค่าแรงไม่รวมอะไหล่) · ไทย · แหล่งข้อมูลไม่ได้ระบุว่ารวม VAT หรือไม่)",
+   "pages": [
+    "th-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "เดินท่อประปาใหม่ (ค่าแรง) ฿35–300 / เมตร",
+     "note": "Exact market reference labor range, unit, parts exclusion, and no VAT mention match source."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "เดินท่อประปาใหม่ (ค่าแรง)\t฿35–300 / เมตร",
+     "note": "Range 35–300 baht per meter matches the table."
+    }
+   ],
+   "source_url": "https://f-fix.com/th/%E0%B8%A3%E0%B8%B2%E0%B8%84%E0%B8%B2/%E0%B8%8A%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%9B%E0%B8%B2/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "bef4f915ef3f5603d46baaa8cee867c6c1f8c34ac4899b068ae9b7ce49b3ec9a"
+  },
+  "rule-5afdbaafb5cc": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "รายการบังคับในใบกำกับภาษี (มาตรา 86/4). ตามประมวลรัษฎากร มาตรา 86/4 ใบกำกับภาษีต้องมีคำว่า \"ใบกำกับภาษี\" ในที่ที่เห็นได้เด่นชัด ชื่อ ที่อยู่ และเลขประจำตัวผู้เสียภาษีอากรของผู้ประกอบการจดทะเบียน ชื่อ ที่อยู่ของผู้ซื้อหรือผู้รับบริการ หมายเลขลำดับของใบกำกับภาษี ชื่อ ชนิด ประเภท ปริมาณ และมูลค่าของสินค้าหรือบริการ จำนวนภาษีมูลค่าเพิ่มที่แยกชัดแจ้ง และวัน เดือน ปี ที่ออกเอกสาร",
+   "pages": [
+    "th-plumbing-estimate#rules[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "ใบกำกับภาษีต้องมีรายการอย่างน้อยดังต่อไปนี้ (1) คำว่า “ใบกำกับภาษี” ในที่ที่เห็นได้เด่นชัด (2) ชื่อ ที่อยู่ และเลขประจำตัวผู้เสียภาษีอากรของผู้ประกอบการจดทะเบียนที่ออกใบกำกับภาษี",
+     "note": "Section 86/4(1)-(7) confirms every mandatory tax invoice item listed."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "(3) ชื่อ ที่อยู่ของผู้ซื้อสินค้าหรือผู้รับบริการ",
+     "note": "All listed items match 86/4 (1)-(7): word, seller name/address/tax ID, buyer, serial number, item details, separated VAT, date."
+    }
+   ],
+   "source_url": "https://www.rd.go.th/5208.html",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "0d0b89b3d6df15988bd32c45d018bcd4b59a1b5e1d0cf3d6a54c6460555dbce5"
+  },
+  "rule-7dab1a95d44d": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "อัตราภาษีมูลค่าเพิ่มและเกณฑ์การจดทะเบียน. กรมสรรพากรระบุว่าอัตราภาษีมูลค่าเพิ่มทั่วไปในปัจจุบันคือร้อยละ 7 และผู้ประกอบการที่มีมูลค่าฐานภาษีหรือรายรับจากการขายสินค้าหรือให้บริการเกิน 1.8 ล้านบาทต่อปีอยู่ในบังคับต้องจดทะเบียนภาษีมูลค่าเพิ่ม",
+   "pages": [
+    "th-plumbing-estimate#rules[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Any person or entity who regularly supplies goods or provides services in Thailand and has an annual turnover exceeding 1.8 million baht is subject to VAT in Thailand.",
+     "note": "Source confirms 7% general rate (4.1), 1.8 million baht annual turnover threshold (1), and VAT registration requirement (9)."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Currently, the rate is 7 percent.",
+     "note": "Source states 7% general rate and 1.8 million baht annual turnover threshold for VAT."
+    }
+   ],
+   "source_url": "https://www.rd.go.th/english/6043.html",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "18e65acc6c66e01e4505b4b327e97d8101090eb6d0e1adef0dfebfadb57f2736"
+  },
+  "rule-932bbb5cbcdd": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "ระยะเวลาเก็บรักษาเอกสาร (มาตรา 87/3). ผู้ประกอบการจดทะเบียนต้องเก็บและรักษารายงาน ใบกำกับภาษี สำเนาใบกำกับภาษี และเอกสารประกอบการลงรายงานไว้ ณ สถานประกอบการหรือสถานที่ที่อธิบดีกำหนดเป็นเวลาไม่น้อยกว่า 5 ปี นับแต่วันยื่นแบบหรือวันทำรายงาน และอธิบดีอาจกำหนดให้เก็บเกิน 5 ปีได้แต่ต้องไม่เกิน 7 ปี",
+   "pages": [
+    "th-plumbing-estimate#rules[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "(3) ในกรณีที่เห็นสมควร อธิบดีจะกำหนดให้ผู้ประกอบการจดทะเบียนเก็บและรักษาไว้เกินห้าปีก็ได้ แต่ต้องไม่เกินเจ็ดปี",
+     "note": "Section 87/3 mandates keeping listed VAT records at least 5 years; Director-General may extend up to 7 years."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "เป็นเวลาไม่น้อยกว่าห้าปี นับแต่วันที่ได้ยื่นแบบแสดงรายการภาษีหรือวันทำรายงาน แล้วแต่กรณี",
+     "note": "5-year minimum from filing or report date; the Director may extend it, up to 7 years (item 3), as stated."
+    }
+   ],
+   "source_url": "https://www.rd.go.th/5209.html",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "f167c4d6f06ba7234667bbdcd2993d0aa05045fade9b83f0010e039609fa05cb"
+  },
+  "rule-cbbb2ba99950": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "ระบบใบกำกับภาษีอิเล็กทรอนิกส์ของกรมสรรพากร. กรมสรรพากรมีระบบขอจัดทำใบกำกับภาษี โดยการประทับรับรองเวลา (Time Stamp) ที่มีเมนูยื่นคำขออนุมัติและแบบคำขอ ก.อ.09 และมีรายการเมนูใบกำกับภาษีอิเล็กทรอนิกส์และใบรับอิเล็กทรอนิกส์ (e-Tax Invoice & e-Receipt)",
+   "pages": [
+    "th-plumbing-estimate#rules[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "ระบบขอจัดทำใบกำกับภาษี โดยการประทับรับรองเวลา(Time Stamp) รายการเมนู ยื่นคำขออนุมัติเข้าสู่ระบบคู่มือรายชื่อผู้ได้รับอนุมัติกฎหมายที่เกี่ยวข้องติดต่อเรา รายการแบบคำขอ ก.อ.09",
+     "note": "Source confirms the Time Stamp system with approval menu, form ก.อ.09, and e-Tax Invoice & e-Receipt menu item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "ใบกำกับภาษีอิเล็กทรอนิกส์และใบรับอิเล็กทรอนิกส์ (e-Tax Invoice & e-Receipt)",
+     "note": "Page lists the Time Stamp system with an approval-request menu, form ก.อ.09, and the e-Tax menu item."
+    }
+   ],
+   "source_url": "https://www.rd.go.th/27659.html",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "bc4479aece3a9f6430c44f63ed65a26b40a23abadb7f2a5de49c8d23787bbb98"
+  }
+ }
+}

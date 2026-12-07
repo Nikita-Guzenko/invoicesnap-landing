@@ -1,0 +1,4487 @@
+{
+ "locale": "tr-TR",
+ "method": "Automated. Each checker model read the fetched source text on its own and did not see the other verdicts. No person reviewed these facts.",
+ "updated": "2026-12-06",
+ "checkers": [
+  "AGY/gemini-4-neon-high",
+  "Claude/claude-sonnet-5-5"
+ ],
+ "statements": {
+  "law-022d91b7315f": {
+   "type": "advice",
+   "kind": "law",
+   "claim": "estimate_word_html: Teklif: İşe başlamadan önce yapılacak işi, malzemeleri, fiyatı, geçerlilik süresini ve varsa kapora şartını yazılı olarak belirtin.",
+   "pages": [
+    "data/law/tr-TR.json#estimate_word_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction telling the reader what details to include in an estimate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to the reader on what to put in a quote; no law or amount stated."
+    }
+   ]
+  },
+  "law-077e53236e00": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "tax_rate: 7346 sayılı Cumhurbaşkanı Kararı ile 10/07/2023’ten itibaren ekli listeler hariç genel katma değer vergisi oranı %20, (I) sayılı listede %1, (II) sayılı listede %10’dur. Kendi işleminize ait oranı kontrol edin.",
+   "pages": [
+    "data/law/tr-TR.json#tax_rate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "a) Ekli listelerde yer alanlar hariç olmak üzere, vergiye tabi işlemler için, (7346 sayılı Cumhurbaşkanı Kararı ile\ndeğişen ibare. Yürürlük: 10/07/2023) % 20 (102)",
+     "note": "Article 1(1)(a)-(c) confirms 20% general rate, 1% for List I, and 10% for List II from 10/07/2023."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "c) Ekli (II) sayılı listede yer alan teslim ve hizmetler için,(7346 sayılı Cumhurbaşkanı Kararı ile değişen ibare.\nYürürlük: 10/07/2023) % 10",
+     "note": "General 20%, (I) list 1%, (II) list 10% all match; 7346 and 10/07/2023 confirmed. Check instruction ignored."
+    }
+   ],
+   "source_url": "https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv/yardim-kaynaklar/yararli-bilgiler/kdv-oranlari.pdf",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "8a458da333572b2615155c57adb6c16b1570873f2ab3349979725ce4b1db843c"
+  },
+  "law-718e32b1c976": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "tax_name: KDV (Katma Değer Vergisi)",
+   "pages": [
+    "data/law/tr-TR.json#tax_name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "GÜNCEL KDV ORANLARI\n\n                            MAL VE HİZMETLERE UYGULANACAK KATMA DEĞER VERGİSİ",
+     "note": "Source uses both KDV and Katma Değer Vergisi as the tax name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Katma değer vergisi oranları",
+     "note": "Source uses 'Katma değer vergisi' (KDV) as the tax name; title says 'GÜNCEL KDV ORANLARI'."
+    }
+   ],
+   "source_url": "https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv/yardim-kaynaklar/yararli-bilgiler/kdv-oranlari.pdf",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "8a458da333572b2615155c57adb6c16b1570873f2ab3349979725ce4b1db843c"
+  },
+  "law-c85f8c737825": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "required_fields: VUK 230: düzenlenme tarihi, seri ve sıra numarası; düzenleyenin adı, varsa ticaret unvanı, iş adresi, bağlı olduğu vergi dairesi ve hesap numarası; müşterinin adı, ticaret unvanı, adresi, varsa vergi dairesi ve hesap numarası; malın veya işin nev'i, miktarı, fiyatı ve tutarı; satılan malların teslim tarihi ve irsaliye numarası.",
+   "pages": [
+    "data/law/tr-TR.json#required_fields"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Madde 230 – (Değişik: 30/12/1980-2365/34 md.)\n        Faturada en az aşağıdaki bilgiler bulunur:\n        1. Faturanın düzenlenme tarihi seri ve sıra numarası;",
+     "note": "VUK Madde 230 lists all five required invoice fields verbatim in clauses 1-5."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "4. Malın veya işin nev'i, miktarı, fiyatı ve tutarı;",
+     "note": "Madde 230 items 1-5 match the listed fields, incl. delivery date and irsaliye number."
+    }
+   ],
+   "source_url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.4.213.pdf",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "9875111dbbf67c69f15cf70753e2c130c79b04b9804b36fccedf304d72b77843"
+  },
+  "law-ed57e27d06de": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "e_invoice: e-Arşiv Fatura uygulamasına kayıtlı mükellefler e-Fatura kayıtlı mükelleflere e-Fatura, diğer mükelleflere ve vergi mükellefi olmayanlara e-Arşiv Fatura düzenler; dahil olmayan basit usul ve işletme hesabı mükellefleri için 1/1/2025–31/12/2026 arasında vergiler dahil 3.000 TL’yi aşan faturalarda (1/1/2027’den itibaren tutar sınırlaması olmaksızın), diğer mükellefler için 1/1/2026’dan itibaren tutar sınırlaması olmaksızın e-Arşiv Fatura Portalı üzerinden düzenleme gerekir. Bu form PDF, Word ve Excel dosyalarını tarayıcınızda oluşturur ve girilen form verilerini ağ üzerinden göndermez; yasal e-Arşiv veya e-Fatura düzenlerken GİB portalını kullanın.",
+   "pages": [
+    "data/law/tr-TR.json#e_invoice"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "(1/1/2025 - 31/12/2026 Tarihleri Arasında)",
+     "note": "GİB e-Fatura/e-Arşiv rules, thresholds, dates, and browser-only PDF/Word/Excel export with no form data on network match sources."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Vergiler Dahil Toplam Tutarın 3.000 TL’yi Aşması Halinde",
+     "note": "Same facts as the first statement. Source matches; browser-only generation is stated in tool.js header."
+    }
+   ],
+   "source_url": "https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv/yardim-kaynaklar/infografikler/pdfs/e_arsiv_fatura.pdf",
+   "also_sources": [
+    "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/9a01ba53d5b39a5318341dc0e088a7a015fe789f/src/static/assets/tool.js"
+   ],
+   "source_fetched": "2026-12-06",
+   "source_sha256": "57331cdabe709c3abec04f22d0304a4f8377556751bcdba44c05d8f123f200b3"
+  },
+  "law-facd2e6e35b4": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "retention: VUK 253: defterleri ve vesikaları, takibeden takvim yılından itibaren beş yıl saklama zorunluluğu vardır.",
+   "pages": [
+    "data/law/tr-TR.json#retention"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "tuttukları\ndefterlerle üçüncü kısımda yazılı vesikaları, ilgili bulundukları yılı takibeden takvim yılından\nbaşlıyarak beş yıl süre ile muhafaza etmeye mecburdurlar.",
+     "note": "Madde 253 confirms books and documents must be kept for five years starting the following calendar year."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "ilgili bulundukları yılı takibeden takvim yılından başlıyarak beş yıl süre ile muhafaza etmeye mecburdurlar.",
+     "note": "Madde 253 matches: five-year retention from the following calendar year."
+    }
+   ],
+   "source_url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.4.213.pdf",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "9875111dbbf67c69f15cf70753e2c130c79b04b9804b36fccedf304d72b77843"
+  },
+  "prose-0196bce1d0ed": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tezgâh veya duvar kırma, fayans onarımı ve yeni batarya temini.",
+   "pages": [
+    "tr-plumbing-estimate#form.sample.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo exclusion text in a form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented exclusion text."
+    }
+   ]
+  },
+  "prose-0277305aaae4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Her aralığın yanındaki kaynağı açıp inceleyin. Kendi fiyatınızı vermeden önce aciliyet, ulaşım, parça bedeli ve KDV durumunu hesaba katın.",
+   "pages": [
+    "tr-plumbing-estimate#line_items.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions to check listed sources and consider cost factors before quoting."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to check sources and consider factors."
+    }
+   ]
+  },
+  "prose-0307b0ddea4e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "GİB (e-Arşiv / e-Fatura)",
+   "pages": [
+    "tr-estimate-generator#source.law-tr-TR-4.short",
+    "tr-invoice-generator#source.law-tr-TR-4.short",
+    "tr-plumbing-estimate#source.law-tr-TR-4.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title."
+    }
+   ]
+  },
+  "prose-03099a7520d7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Mutfak evye bataryası sökümü ve yeni batarya montajı",
+   "pages": [
+    "tr-plumbing-estimate#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo line item for faucet replacement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented line item."
+    }
+   ]
+  },
+  "prose-04703f236e04": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Açıklama",
+   "pages": [
+    "data/law/tr-TR.json#ui.desc"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for description."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for description field."
+    }
+   ]
+  },
+  "prose-06faece0b196": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Kalem Ekle",
+   "pages": [
+    "data/law/tr-TR.json#ui.buttons.add"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label to add a line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label."
+    }
+   ]
+  },
+  "prose-08fc606c99aa": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "FATURA EDİLEN",
+   "pages": [
+    "data/law/tr-TR.json#ui.bill_to"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for the billed party."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for billed-to field."
+    }
+   ]
+  },
+  "prose-0c48f32076d1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Örnek: Basınç testi ve çalışma alanı temizliği",
+   "pages": [
+    "tr-plumbing-estimate#line_items.items[7].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example closing task item for a quote."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example item heading; no claim."
+    }
+   ]
+  },
+  "prose-0cc9fcf973c8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "TEKLİF VERİLEN",
+   "pages": [
+    "data/law/tr-TR.json#ui.prepared_for"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for quote recipient section."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-0d553d73259e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Online Teklif Formu Oluştur (PDF, Word, Excel) | InvoiceSnap",
+   "pages": [
+    "tr-estimate-generator#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title describing the online quote form tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title."
+    }
+   ]
+  },
+  "prose-1047f71540ef": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Malzemeler ve işçilik",
+   "pages": [
+    "data/law/tr-TR.json#ui.fieldsets.lines"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming materials and labor option."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-11c4c5e1033a": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Bu form PDF, Word ve Excel dosyalarını tarayıcınızda oluşturur ve girilen form verilerini ağ üzerinden göndermez — iş bitiminde yapılan kalemleri, ön ödemeyi ve bakiyeyi burada özetleyin, resmi fatura için GİB e-Fatura veya e-Arşiv Fatura kullanın.",
+   "pages": [
+    "tr-invoice-generator#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "One document model feeds the live paper, PDF, Word and Excel. No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Client-side JS builds PDF, Word, and Excel without sending form data; remaining text is plain instruction."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Fact: browser-built files, no form data sent. The summary and GİB advice is an instruction, not judged."
+    }
+   ],
+   "source_url": "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/9a01ba53d5b39a5318341dc0e088a7a015fe789f/src/static/assets/tool.js",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "f9c612745e56bcb8b670da900a777f709fce066e728351a04dbfdd500638e78a"
+  },
+  "prose-11efecb1fbf6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Örnek Mah. 10. Sok. No:5, Kadıköy / İstanbul",
+   "pages": [
+    "tr-estimate-generator#form.sample.bizAddr",
+    "tr-invoice-generator#form.sample.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional address form sample with no legal claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample address."
+    }
+   ]
+  },
+  "prose-140983969f87": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Teklif onaylandı ve iş tamamlandı mı? Taslak fatura ve ödeme özeti hazırla",
+   "pages": [
+    "tr-estimate-generator#body[8]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Navigation prompt directing the reader to another form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Prompt/heading about drafting an invoice."
+    }
+   ]
+  },
+  "prose-147b603fd287": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "GİB (KDV Oranları)",
+   "pages": [
+    "tr-plumbing-estimate#source.law-tr-TR-1.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source name referencing GİB VAT rates without stating a rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title, no rule stated."
+    }
+   ]
+  },
+  "prose-153677342e21": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Örnek Mah. 12. Sok. No:8, Çankaya / Ankara",
+   "pages": [
+    "tr-plumbing-estimate#form.sample.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo street address in a form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented address."
+    }
+   ]
+  },
+  "prose-16f33f4b0347": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Eklendi",
+   "pages": [
+    "data/law/tr-TR.json#ui.added"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form UI label indicating an item was added."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label; no rule."
+    }
+   ]
+  },
+  "prose-195198ed6dbb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Temel alanlar dolduruldu.",
+   "pages": [
+    "data/law/tr-TR.json#ui.complete"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form status label indicating basic fields are filled."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form status label; no rule."
+    }
+   ]
+  },
+  "prose-19b6cb88b296": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Her iş kalemini kendi satırına miktar ve birimiyle yazın: adet, m², saat veya iş. İşçilik ile malzemeyi ayrı satırlarda göstermek, hangi parçayı kimin alacağını baştan netleştirir. Teklifin kaç gün geçerli olduğunu ve başlangıç için kapora isteyip istemediğinizi mutlaka belirtin.",
+   "pages": [
+    "tr-estimate-generator#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on filling line items and explaining why separating labor and materials helps."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on line items, validity and deposit; no rule stated."
+    }
+   ]
+  },
+  "prose-1a2d75f1600f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Hizmet tarihi",
+   "pages": [
+    "data/law/tr-TR.json#ui.service_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the service date field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-1adfc096e311": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Sıhhi tesisat iş kalemleri ve kaynak fiyat aralıkları",
+   "pages": [
+    "tr-plumbing-estimate#line_items.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading describing plumbing items and source price ranges."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading; states no amount or rule."
+    }
+   ]
+  },
+  "prose-1d9894046e75": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Belge No",
+   "pages": [
+    "data/law/tr-TR.json#ui.inv_no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for document number field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-1e681cb773a2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Proje veya sipariş no",
+   "pages": [
+    "data/law/tr-TR.json#ui.fields.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the project or order number field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-1e81747cb366": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ödeme iş tesliminde banka havalesi ile yapılır.",
+   "pages": [
+    "tr-invoice-generator#form.sample.terms",
+    "tr-plumbing-estimate#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample payment terms text stating no law, state, or authority requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample demo text; states no law or authority requirement."
+    }
+   ]
+  },
+  "prose-21d50dcb659c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Online teklif formu oluştur",
+   "pages": [
+    "tr-estimate-generator#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page heading describing the form action."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-221832f2955c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "İşletme adı",
+   "pages": [
+    "data/law/tr-TR.json#ui.fields.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the business name field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-231cd17805b7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "InvoiceSnap export code",
+   "pages": [
+    "tr-estimate-generator#source.product-browser-exports-wave3.short",
+    "tr-invoice-generator#source.product-browser-exports-wave3.short",
+    "tr-plumbing-estimate#source.product-browser-exports-wave3.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title."
+    }
+   ]
+  },
+  "prose-235810c871d5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Parça ve armatür: Batarya, fleks hortum veya vanayı kimin temin edeceğini belirtin.",
+   "pages": [
+    "tr-plumbing-estimate#must_show[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to specify who supplies parts and fixtures."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field instruction."
+    }
+   ]
+  },
+  "prose-23e8155872da": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "PDF şu karakterleri gösteremiyor: {chars}. Bu metin için Word veya Excel kullanın.",
+   "pages": [
+    "data/law/tr-TR.json#ui.pdf_lost"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form UI message describing PDF character limit and advising Word or Excel."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label message about PDF characters; no law or rule stated."
+    }
+   ]
+  },
+  "prose-251b027e744e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Lavabo altı körüklü sifon ve bağlantı contası",
+   "pages": [
+    "tr-plumbing-estimate#example.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo parts line item in a form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented line item."
+    }
+   ]
+  },
+  "prose-258d3eac7b08": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Bu sayfayı iş dökümünü ve kalan ödeme tutarını kontrol etmek için kullanın: taraflar, hizmet tarihi, kalem tutarları ve ödenen kapora.",
+   "pages": [
+    "tr-invoice-generator#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction describing how to use the page to verify work items and remaining balance."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on how to use the page."
+    }
+   ]
+  },
+  "prose-27e6ebde6493": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tesisat teklifinde neleri açıkça yazmalısınız",
+   "pages": [
+    "tr-plumbing-estimate#must_show.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading introducing guidance on writing a quote."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading telling reader what to write in a quote."
+    }
+   ]
+  },
+  "prose-29260bf7636d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Model Bulvarı No:40 Daire 6, Çankaya / Ankara",
+   "pages": [
+    "tr-plumbing-estimate#form.sample.siteAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo apartment address in a form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented address."
+    }
+   ]
+  },
+  "prose-29ce0ae18a6e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ustapazari.com",
+   "pages": [
+    "tr-plumbing-estimate#source.prices-tr-TR.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source name listing a website domain without stating any rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source name, no rule stated."
+    }
+   ]
+  },
+  "prose-29f1b0732283": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Düzenleme Tarihi",
+   "pages": [
+    "data/law/tr-TR.json#ui.inv_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the issue date field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-2a0479c1c483": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tablodaki fiyat aralıkları uygulamam gereken tarife midir? Hayır. Bağlantılı kaynağı kontrol edin; kendi fiyatınızı belirlerken ulaşım, aciliyet, yedek parça ve vergi durumunu ayrıca hesaplayın.",
+   "pages": [
+    "tr-plumbing-estimate#faq[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes the page table and gives instructions for calculating your own price."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Says the table is not a mandatory tariff; instructs reader to check sources."
+    }
+   ]
+  },
+  "prose-2bf8cb33c5b2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Taslak Fatura ve Ödeme Özeti | InvoiceSnap",
+   "pages": [
+    "tr-invoice-generator#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title describing the draft invoice tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title."
+    }
+   ]
+  },
+  "prose-2de72baf9279": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "İşçilik",
+   "pages": [
+    "data/law/tr-TR.json#ui.labor_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for labor category."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-3041a279a003": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Sıhhi tesisat teklifinizi işçilik, parça ve kapsam dışı maddelerle hazırlayın. Türkiye kaynaklı aralıklar, PDF, Word ve Excel.",
+   "pages": [
+    "tr-plumbing-estimate#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on preparing a quote and description of page features and formats."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page description; states no specific amount or rule."
+    }
+   ]
+  },
+  "prose-33ee070aa614": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Teklif tarihi",
+   "pages": [
+    "data/law/tr-TR.json#ui.est_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the quote date field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for quote date field."
+    }
+   ]
+  },
+  "prose-34d439ca411e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Taslak fatura ve ödeme özeti",
+   "pages": [
+    "tr-invoice-generator#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page heading describing the draft invoice form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-38be50a84380": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "İç cephe duvar hazırlığı ve iki kat boya işçiliği",
+   "pages": [
+    "tr-estimate-generator#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional line item form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item."
+    }
+   ]
+  },
+  "prose-3b3bffa0f2d7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tespit ve onarım: Kaçak tespitini kırma veya onarım işçiliğinden ayrı satırda gösterin.",
+   "pages": [
+    "tr-plumbing-estimate#must_show[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on listing leak detection separately from repair labor."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field instruction."
+    }
+   ]
+  },
+  "prose-3b8b82ea6559": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tarayıcıda taslak fatura veya ödeme özeti oluşturup PDF, Word veya Excel indirin.",
+   "pages": [
+    "tr-invoice-generator#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction describing how to create and download a draft invoice or payment summary in the browser."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to create a draft invoice in the browser and download it; no law, rule, amount or authority claim."
+    }
+   ]
+  },
+  "prose-3c37bd7be228": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Göndermeden önce kontrol edin",
+   "pages": [
+    "tr-invoice-generator#body[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Short checklist heading instructing the user to review before sending."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading telling the reader to check before sending."
+    }
+   ]
+  },
+  "prose-3ce6d554dcf5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Örnek Sıhhi Tesisat",
+   "pages": [
+    "tr-plumbing-estimate#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo business name in a form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented demo text."
+    }
+   ]
+  },
+  "prose-40a0b3771e80": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Notlar",
+   "pages": [
+    "data/law/tr-TR.json#ui.fields.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for notes field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-41baeba57078": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ara Toplam",
+   "pages": [
+    "data/law/tr-TR.json#ui.net"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for subtotal."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-41f18a793661": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Astar, iç cephe boyası ve koruyucu maskeleme malzemeleri",
+   "pages": [
+    "tr-estimate-generator#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional material line item form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item."
+    }
+   ]
+  },
+  "prose-423e565734ac": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ödenecek Bakiye",
+   "pages": [
+    "data/law/tr-TR.json#ui.balance_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for balance due."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for balance due."
+    }
+   ]
+  },
+  "prose-42b4265d2ab0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Model Cad. No:24, Beşiktaş / İstanbul",
+   "pages": [
+    "tr-estimate-generator#form.sample.custAddr",
+    "tr-invoice-generator#form.sample.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional address form sample with no legal claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample address."
+    }
+   ]
+  },
+  "prose-42d7ab2b3ca1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Belge önizlemesi",
+   "pages": [
+    "data/law/tr-TR.json#ui.preview"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for document preview area."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-43180961432a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Bu sayıyı kontrol edin: {value}",
+   "pages": [
+    "data/law/tr-TR.json#ui.bad_number"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form validation prompt asking the user to check a number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label prompting a check of a number."
+    }
+   ]
+  },
+  "prose-44b445e2766e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Kullanım hakları",
+   "pages": [
+    "data/law/tr-TR.json#ui.rights"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the usage rights field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-46b0ed4d215a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Bu tutarlar yalnızca ikinci bir işin hesaplama biçimini göstermek için kurgulanmıştır.",
+   "pages": [
+    "tr-plumbing-estimate#example.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page note clarifying that the second example uses fictional amounts for illustration."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Says the example amounts are fictional demo figures."
+    }
+   ]
+  },
+  "prose-470567e52445": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Bu teklif kapsamında yapılacak tadilat işlerini yazın.",
+   "pages": [
+    "tr-estimate-generator#form.sample.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample placeholder instructing what to type."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample instruction."
+    }
+   ]
+  },
+  "prose-4844ac5cd2f0": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "PDF, Word veya Excel dosyasını doğrudan bilgisayarınıza indirebilirsiniz. Formda yazdığınız değerler tarayıcınızdan dışarı çıkmaz.",
+   "pages": [
+    "tr-invoice-generator#body[8]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "One document model feeds the live paper, PDF, Word and Excel. No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Client-side tool downloads PDF, Word, and Excel directly; typed form values never appear in network requests."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Files are built in-browser and saved via blob download; typed values are not sent in any request."
+    }
+   ],
+   "source_url": "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/9a01ba53d5b39a5318341dc0e088a7a015fe789f/src/static/assets/tool.js",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "f9c612745e56bcb8b670da900a777f709fce066e728351a04dbfdd500638e78a"
+  },
+  "prose-49114a30ae4c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Miktar",
+   "pages": [
+    "data/law/tr-TR.json#ui.qty"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for quantity."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-493bda89fe03": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "PDF'yi indir",
+   "pages": [
+    "data/law/tr-TR.json#ui.buttons.pdf"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label to download PDF."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label."
+    }
+   ]
+  },
+  "prose-50c809b162c0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "numara",
+   "pages": [
+    "data/law/tr-TR.json#ui.required.no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the number field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-51db5982c236": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "İkinci kurgusal örnek: banyo gider tıkanıklığı",
+   "pages": [
+    "tr-plumbing-estimate#example.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading introducing a second fictional example on the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading introducing a fictional example."
+    }
+   ]
+  },
+  "prose-536c0fdf9191": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Gelir İdaresi Başkanlığı (GİB): e-Arşiv Fatura Uygulaması",
+   "pages": [
+    "tr-estimate-generator#source.law-tr-TR-4.name",
+    "tr-invoice-generator#source.law-tr-TR-4.name",
+    "tr-plumbing-estimate#source.law-tr-TR-4.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title, no rule stated."
+    }
+   ]
+  },
+  "prose-57e607ff9829": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Geçerlilik tarihi",
+   "pages": [
+    "data/law/tr-TR.json#ui.valid_until"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for expiration date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: 'Validity date'."
+    }
+   ]
+  },
+  "prose-581bf8265a2f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Örnek Yapı ve Tadilat",
+   "pages": [
+    "tr-estimate-generator#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional company name form sample with no legal claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample text."
+    }
+   ]
+  },
+  "prose-58904a6426f4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Kayıt için dosya biçimleri",
+   "pages": [
+    "tr-invoice-generator#body[7]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading describing export file formats available on the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading about file formats."
+    }
+   ]
+  },
+  "prose-592217521495": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "İşin yapılacağı yer: Daireyi ve arızanın bulunduğu bölümü (mutfak, banyo, kombi hattı) yazın.",
+   "pages": [
+    "tr-plumbing-estimate#must_show[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on what location details to enter in the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field instruction."
+    }
+   ]
+  },
+  "prose-59b16288e094": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Müşteri adresi",
+   "pages": [
+    "data/law/tr-TR.json#ui.fields.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the customer address field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-5a724aa2e743": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Kapora (%)",
+   "pages": [
+    "data/law/tr-TR.json#ui.fields.depositPct"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the deposit percentage field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-5b3ba3404c9b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Mutfak bataryası değişimi, ara musluk kontrolü ve işlem sonrası sızdırmazlık testi.",
+   "pages": [
+    "tr-plumbing-estimate#form.sample.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo scope of plumbing work in a form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented job description."
+    }
+   ]
+  },
+  "prose-5b8ea1ba11c7": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Bu form PDF, Word ve Excel dosyalarını tarayıcınızda oluşturur ve girilen form verilerini ağ üzerinden göndermez; indirdiğiniz teklifi fiyat önerisi olarak kullanın, resmi fatura, e-Fatura veya e-Arşiv Fatura yerine kullanmayın.",
+   "pages": [
+    "tr-estimate-generator#body[7]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "One document model feeds the live paper, PDF, Word and Excel. No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Client-side JS builds PDF, Word, and Excel without sending form data; remaining text is plain instruction."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Fact: browser-built files, no form data sent. The use-as-quote advice is an instruction, not judged."
+    }
+   ],
+   "source_url": "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/9a01ba53d5b39a5318341dc0e088a7a015fe789f/src/static/assets/tool.js",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "f9c612745e56bcb8b670da900a777f709fce066e728351a04dbfdd500638e78a"
+  },
+  "prose-5b8eb3c8df54": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Örnek Alıcı",
+   "pages": [
+    "tr-invoice-generator#form.sample.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional buyer name in a form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented demo text."
+    }
+   ]
+  },
+  "prose-5bc722f67630": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Örnek: Çelik örgülü fleks bağlantı hortumu",
+   "pages": [
+    "tr-plumbing-estimate#line_items.items[4].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example plumbing material item for a quote."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example item heading; no claim."
+    }
+   ]
+  },
+  "prose-5fd270dbc1b1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "e-Fatura / e-Arşiv, KDV ve belge saklama kuralları",
+   "pages": [
+    "tr-plumbing-estimate#rules.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading naming tax and document rules without stating any rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading naming a topic; states no specific rule."
+    }
+   ]
+  },
+  "prose-6020c796da1a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Sonradan anlaşmazlık çıkmaması için",
+   "pages": [
+    "tr-plumbing-estimate#must_show.why_label"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Explains why clear quote details are useful."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading giving a reason for an instruction; no rule stated."
+    }
+   ]
+  },
+  "prose-6103de7fa5f1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tesisat teklif formu hakkında sorular",
+   "pages": [
+    "tr-plumbing-estimate#faq_heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading introducing FAQ about the quote form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "FAQ section heading."
+    }
+   ]
+  },
+  "prose-623b00fffe09": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Geçerlilik süresi (gün)",
+   "pages": [
+    "data/law/tr-TR.json#ui.fields.validDays"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for validity period in days."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-62e8167eed56": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "müşteri adı",
+   "pages": [
+    "data/law/tr-TR.json#ui.required.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for customer name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field; no rule stated."
+    }
+   ]
+  },
+  "prose-637b64aeb5a0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Vergiye tabi",
+   "pages": [
+    "data/law/tr-TR.json#ui.taxed"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for taxable checkbox."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for taxable field."
+    }
+   ]
+  },
+  "prose-63b9c8b948c4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Yalnızca malzemeler",
+   "pages": [
+    "data/law/tr-TR.json#ui.fields.taxOn_parts"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a materials-only option."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-64a1e63da66d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Teklif onayı (ad, soyad ve imza): ______________________ Tarih: ____________",
+   "pages": [
+    "data/law/tr-TR.json#ui.accept_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for estimate approval signature and date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for signature line; no rule."
+    }
+   ]
+  },
+  "prose-64f1be9f7459": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Form örnek verilerle gelir. Kendi işinizin bilgileriyle değiştirin.",
+   "pages": [
+    "data/law/tr-TR.json#ui.sample_hint"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes form sample data and instructs user to replace it."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction that form has sample data to replace; no legal claim."
+    }
+   ]
+  },
+  "prose-652cdf71ae8b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Geçerlilik ve kapora: Fiyatın geçerli olduğu gün sayısını ve ön ödeme şartını ekleyin.",
+   "pages": [
+    "tr-plumbing-estimate#must_show[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to include quote validity period and deposit terms."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field instruction."
+    }
+   ]
+  },
+  "prose-65ff73ff6321": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "İşletmeniz",
+   "pages": [
+    "data/law/tr-TR.json#ui.your_biz"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for user business details."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-68a6964ce0a6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ekle",
+   "pages": [
+    "data/law/tr-TR.json#ui.buttons.add_item"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label for adding an entry."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label."
+    }
+   ]
+  },
+  "prose-68c3a1227387": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Örnek: Eski armatür ve bağlantı elemanlarının sökümü",
+   "pages": [
+    "tr-plumbing-estimate#line_items.items[6].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example labor item for removing old fixtures."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example item heading; no claim."
+    }
+   ]
+  },
+  "prose-69827bd1047d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Bu satırı kaldır",
+   "pages": [
+    "data/law/tr-TR.json#ui.remove"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label instructing how to remove a line."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for a button; instruction only."
+    }
+   ]
+  },
+  "prose-69e58aca6ff6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Vade Tarihi",
+   "pages": [
+    "data/law/tr-TR.json#ui.due_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for due date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for due date field."
+    }
+   ]
+  },
+  "prose-6c82426eb901": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Usta Pazarı: Sıhhi Tesisat Fiyatları 2026",
+   "pages": [
+    "tr-plumbing-estimate#source.prices-tr-TR.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title stating no rule or fact."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title, no rule stated."
+    }
+   ]
+  },
+  "prose-6ea7a355db6b": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "e-Arşiv Fatura uygulamasına dahil olmayan basit usul ve işletme hesabı esasına göre defter tutan mükellefler için 1/1/2025–31/12/2026 döneminde vergiler dahil toplam tutarın 3.000 TL’yi aşması halinde (1/1/2027’den itibaren tutar sınırlaması olmaksızın), diğer mükellefler için 1/1/2026’dan itibaren tutar sınırlaması olmaksızın faturaların e-Arşiv Fatura Portalı üzerinden e-Arşiv Fatura olarak düzenlenmesi gerekir.",
+   "pages": [
+    "tr-invoice-generator#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Vergiler Dahil Toplam Tutarın 3.000 TL’yi Aşması Halinde           Tutar Sınırlaması Olmaksızın",
+     "note": "Source confirms 3.000 TL limit (2025–2026, unlimited from 1/1/2027) and unlimited from 1/1/2026 for others via portal."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Vergiler Dahil Toplam Tutarın 3.000 TL’yi Aşması Halinde Tutar Sınırlaması Olmaksızın",
+     "note": "Source gives 3,000 TL limit for 1/1/2025–31/12/2026, no limit from 1/1/2027; others no limit from 1/1/2026; portal use stated."
+    }
+   ],
+   "source_url": "https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv/yardim-kaynaklar/infografikler/pdfs/e_arsiv_fatura.pdf",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "57331cdabe709c3abec04f22d0304a4f8377556751bcdba44c05d8f123f200b3"
+  },
+  "prose-74b5c03b7c78": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "işin kapsamı",
+   "pages": [
+    "data/law/tr-TR.json#ui.required.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for scope of work."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-75a7268793be": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Uygulama alanı",
+   "pages": [
+    "data/law/tr-TR.json#ui.fields.taxOn"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the application area field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-770cf56b258f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tesisatçı teklif formu şablonu",
+   "pages": [
+    "tr-plumbing-estimate#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading naming the plumber quote form template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page heading."
+    }
+   ]
+  },
+  "prose-77fc08d8534b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Formu temizle",
+   "pages": [
+    "data/law/tr-TR.json#ui.buttons.clear"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form action label to clear the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label."
+    }
+   ]
+  },
+  "prose-78ab147ab5d2": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "İş teklifinizi tarayıcıda hazırlayın; PDF, Word veya Excel olarak indirin. Yazdığınız bilgiler tarayıcınızda kalır.",
+   "pages": [
+    "tr-estimate-generator#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "One document model feeds the live paper, PDF, Word and Excel. No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Browser form exports PDF, Word, and Excel locally; typed values never leave the browser."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "One document model feeds the live paper, PDF, Word and Excel. No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Source says PDF/Word/Excel are built in browser and typed values never go on the network."
+    }
+   ],
+   "source_url": "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/9a01ba53d5b39a5318341dc0e088a7a015fe789f/src/static/assets/tool.js",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "f9c612745e56bcb8b670da900a777f709fce066e728351a04dbfdd500638e78a"
+  },
+  "prose-79c25e045a15": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Onaylanan teklifteki iş kalemlerini bire bir aktarın ve önceden aldığınız kaporayı „Ödenen tutar” alanına yazarak kalan bakiyenin doğru hesaplanmasını sağlayın. Ödeme yöntemini ve vade tarihini açıkça belirtin.",
+   "pages": [
+    "tr-invoice-generator#body[6]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on filling out form fields and describing how remaining balance is calculated."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form-filling instructions only."
+    }
+   ]
+  },
+  "prose-7aa93b326dc2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ödeme yöntemi",
+   "pages": [
+    "data/law/tr-TR.json#ui.pay_by"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the payment method field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-7b4e3408af0c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tür",
+   "pages": [
+    "data/law/tr-TR.json#ui.kind"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for type selector."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-7b82507098c0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Hizmetler",
+   "pages": [
+    "data/law/tr-TR.json#ui.fieldsets.lines_plain"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for services section."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-7d36c9086977": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "en az bir kalem",
+   "pages": [
+    "data/law/tr-TR.json#ui.required.items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form requirement label asking for at least one line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for a field requirement; no law or amount."
+    }
+   ]
+  },
+  "prose-7e7bbb790926": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Birim",
+   "pages": [
+    "data/law/tr-TR.json#ui.unit"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for unit."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: 'Unit'."
+    }
+   ]
+  },
+  "prose-7f7a95625316": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Duvar veya zemin açıldığında ek arıza çıkarsa ne yapmalıyım? İşi durdurun, bulduğunuz sorunu müşteriye gösterin ve ek kalemler için yeni bir teklif verin. Yalnızca müşteri onayladıktan sonra devam edin.",
+   "pages": [
+    "tr-plumbing-estimate#faq[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on stopping work and getting customer approval for extra repairs."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Practical instructions; no law or amount stated."
+    }
+   ]
+  },
+  "prose-80f00fe12e51": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ödeme planı ve iş teslim şartları müşteriyle kararlaştırıldığı gibidir.",
+   "pages": [
+    "tr-estimate-generator#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample demo terms stating no legal or authority requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample text."
+    }
+   ]
+  },
+  "prose-8543661d11e2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Henüz fiyat üzerinde anlaşmadınız mı? Teklif formu oluştur",
+   "pages": [
+    "tr-invoice-generator#body[9]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Navigation prompt directing the user to create a quote form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Navigation prompt to the quote form."
+    }
+   ]
+  },
+  "prose-8609931d7dda": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ad veya unvan",
+   "pages": [
+    "data/law/tr-TR.json#ui.fields.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the name or title field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-8694d2ac96bf": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Su yalıtımlı derz dolgu ve antibakteriyel silikon",
+   "pages": [
+    "tr-invoice-generator#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional material description in a form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented demo text."
+    }
+   ]
+  },
+  "prose-8778b0d00e39": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Hariç tutulanlar",
+   "pages": [
+    "data/law/tr-TR.json#ui.fields.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the exclusions field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-888710e4b5ac": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Resmi fatura düzenlemeden önce mükellefiyet türünüze göre geçerli GİB kurallarını kontrol edin.",
+   "pages": [
+    "tr-invoice-generator#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction advising the reader to check applicable GİB rules without stating any specific rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Tells the reader to check GİB rules; states no rule itself."
+    }
+   ]
+  },
+  "prose-8abfe0a79865": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "KDV oranı (%)",
+   "pages": [
+    "data/law/tr-TR.json#ui.fields.rate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the VAT rate field without stating a specific rate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-8f9b26458867": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Örnek: Teflon bant, keten ve sızdırmazlık contaları",
+   "pages": [
+    "tr-plumbing-estimate#line_items.items[5].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example consumable supplies item for a quote."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example item heading; no claim."
+    }
+   ]
+  },
+  "prose-8fe02e1079c7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Banyo lavabo sifonu sökümü ve gider hattı açma işçiliği",
+   "pages": [
+    "tr-plumbing-estimate#example.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo labor line item in a form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented line item."
+    }
+   ]
+  },
+  "prose-9190766decea": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Krom taharet ve ara musluk değişimi (malzeme)",
+   "pages": [
+    "tr-plumbing-estimate#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo material line item in a form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented line item."
+    }
+   ]
+  },
+  "prose-926d447dea58": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "T.C. Mevzuat Bilgi Sistemi: 213 sayılı Vergi Usul Kanunu (VUK)",
+   "pages": [
+    "tr-plumbing-estimate#source.law-tr-TR-2.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source name citing Tax Procedure Law 213 without stating a rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only; states no rule."
+    }
+   ]
+  },
+  "prose-93017c13cfa4": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "e-Arşiv Fatura, e-Fatura mükellefi olmayan vergi mükellefleri ve nihai tüketicilere mal teslimi veya hizmet ifası karşılığında elektronik ortamda oluşturulan, muhafaza, ibraz ve raporlanan faturadır.",
+   "pages": [
+    "tr-estimate-generator#body[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "e-Fatura mükellefi olmayan vergi mükellefleri ve nihai tüketicilere mal teslimi veya hizmet ifası karşılığında düzenlenen, oluşturulması, muhafazası, ibrazı ve raporlaması elektronik ortamda yapılan",
+     "note": "Source matches the exact definition of e-Arşiv Fatura for non-e-Fatura taxpayers and final consumers."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "düzenlenen, oluşturulması, muhafazası, ibrazı ve raporlaması elektronik ortamda yapılan faturadır.",
+     "note": "Source matches: invoice for non-e-Fatura taxpayers and final consumers, created, kept, presented and reported electronically."
+    }
+   ],
+   "source_url": "https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv/yardim-kaynaklar/infografikler/pdfs/e_arsiv_fatura.pdf",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "57331cdabe709c3abec04f22d0304a4f8377556751bcdba44c05d8f123f200b3"
+  },
+  "prose-94fb195895ad": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Örnek Müşteri",
+   "pages": [
+    "tr-estimate-generator#form.sample.custName",
+    "tr-plumbing-estimate#form.sample.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional customer name form sample with no legal claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample name."
+    }
+   ]
+  },
+  "prose-9525c5de7a2a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tutar",
+   "pages": [
+    "data/law/tr-TR.json#ui.amount"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for amount."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for amount field."
+    }
+   ]
+  },
+  "prose-98bc94ce1f48": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "İşin yapılacağı adres (farklıysa)",
+   "pages": [
+    "data/law/tr-TR.json#ui.fields.siteAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the work site address field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-98c1eb4ee934": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Word",
+   "pages": [
+    "data/law/tr-TR.json#ui.buttons.docx"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form export format label for Word."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label."
+    }
+   ]
+  },
+  "prose-9a04f3697069": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "İşin yapılacağı adres",
+   "pages": [
+    "data/law/tr-TR.json#ui.service_at"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for job site address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the job address field."
+    }
+   ]
+  },
+  "prose-9b27e2a4527a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "TASLAK FATURA",
+   "pages": [
+    "data/law/tr-TR.json#ui.title_invoice"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for draft invoice heading."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-9c9ab3bf3ede": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "İş sırasında kapsam değişirse",
+   "pages": [
+    "tr-estimate-generator#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading introducing scope-change instructions."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-a00bea543a70": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Adres",
+   "pages": [
+    "data/law/tr-TR.json#ui.fields.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the address field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-a0325ad2222c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Planlanan başlangıç",
+   "pages": [
+    "data/law/tr-TR.json#ui.start_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the planned start field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-a17187c568ca": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tümü",
+   "pages": [
+    "data/law/tr-TR.json#ui.fields.taxOn_all"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a filter option."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-a35872544716": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "İşin kapsamı",
+   "pages": [
+    "data/law/tr-TR.json#ui.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the scope of work field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-a55e44daef36": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Anahtarı elinize almadan önce fiyatı yazılı verin: musluk onarımı, tıkanıklık açma, gizli kaçak tespiti veya tesisat çekimi. Formda bir örnek iş, aşağıda ise ikinci farklı bir hesaplama örneği yer alır.",
+   "pages": [
+    "tr-plumbing-estimate#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to provide written pricing plus description of examples on the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to give a written price; describes the form."
+    }
+   ]
+  },
+  "prose-a611898a4b44": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Müşteri",
+   "pages": [
+    "data/law/tr-TR.json#ui.fieldsets.customer"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for customer section."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-a6fc04c0bf51": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Yalnızca ara toplam üzerine ayrıca vergi ekliyorsanız oranı girin. İşleminiz için geçerli vergi oranını kendi durumunuza göre kontrol edin.",
+   "pages": [
+    "data/law/tr-TR.json#ui.tax_hint"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form instruction on entering tax rate and checking own rate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to enter tax rate and check own rate; states no specific rule."
+    }
+   ]
+  },
+  "prose-b0b9cc703446": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Malzemeler ve giderler",
+   "pages": [
+    "data/law/tr-TR.json#ui.parts_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for materials and expenses section."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-b0f5184c7276": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "InvoiceSnap browser export implementation",
+   "pages": [
+    "tr-estimate-generator#source.product-browser-exports-wave3.name",
+    "tr-invoice-generator#source.product-browser-exports-wave3.name",
+    "tr-plumbing-estimate#source.product-browser-exports-wave3.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title."
+    }
+   ]
+  },
+  "prose-b2ff87774d2b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Müşterinin teklifte görmesi gereken ayrıntılar",
+   "pages": [
+    "tr-estimate-generator#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading introducing recommended quote details."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-b4cc4a0d68dc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Teklif",
+   "pages": [
+    "data/law/tr-TR.json#ui.fieldsets.document_estimate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a quote document type."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-b552cb43f0a7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Malzeme / gider",
+   "pages": [
+    "data/law/tr-TR.json#ui.material"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for material or expense field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-b719a14b5393": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Gelir İdaresi Başkanlığı (GİB): Güncel KDV Oranları",
+   "pages": [
+    "tr-plumbing-estimate#source.law-tr-TR-1.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source name citing GİB VAT rates page without stating a rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title, no rule stated."
+    }
+   ]
+  },
+  "prose-b762de9d28c9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Vergi dairesi ve VKN / TCKN",
+   "pages": [
+    "data/law/tr-TR.json#ui.fields.bizId"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the tax office and tax ID field without stating a requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-bbff3cc44852": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Toplam",
+   "pages": [
+    "data/law/tr-TR.json#ui.total_small"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for total amount."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: 'Total'."
+    }
+   ]
+  },
+  "prose-bdfd79975edc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ödeme süresi (gün)",
+   "pages": [
+    "data/law/tr-TR.json#ui.fields.dueDays"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the payment term in days field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-be5b39ab519e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Teklif No",
+   "pages": [
+    "data/law/tr-TR.json#ui.est_no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the quote number field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for quote number field."
+    }
+   ]
+  },
+  "prose-c11e735d7485": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Mevzuat.gov.tr (VUK 213)",
+   "pages": [
+    "tr-plumbing-estimate#source.law-tr-TR-2.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source name citing Mevzuat.gov.tr VUK 213 without stating a rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only; states no rule."
+    }
+   ]
+  },
+  "prose-c4c3ca9be8fb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "malzemeler",
+   "pages": [
+    "data/law/tr-TR.json#ui.parts_short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming materials."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-c4c6be8190e6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Arıza tespiti, işçilik ve yedek parça bedelini ayrı satırlarda gösterin. Kırmadan görülemeyen tesisat arızalarının ayrı teklife tabi olduğunu baştan not edin.",
+   "pages": [
+    "tr-plumbing-estimate#must_show.intro"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on separating line items and adding a quote condition for hidden faults."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on how to itemize the quote."
+    }
+   ]
+  },
+  "prose-c615a5c42472": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Gecikme bedeli",
+   "pages": [
+    "data/law/tr-TR.json#ui.late_fee"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the late fee field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-c98f8794ce36": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Müşterinin temin edeceği malzemeler veya kapsam dışı işleri belirtin.",
+   "pages": [
+    "tr-estimate-generator#form.sample.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample placeholder instructing what to specify."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample instruction."
+    }
+   ]
+  },
+  "prose-cebbae9549f5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Teklif formu ve GİB e-Fatura / e-Arşiv Fatura",
+   "pages": [
+    "tr-estimate-generator#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading naming a topic without stating any rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading, no claim."
+    }
+   ]
+  },
+  "prose-d21faa61a1b1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tahmini Toplam",
+   "pages": [
+    "data/law/tr-TR.json#ui.estimate_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the estimated total field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for estimated total field."
+    }
+   ]
+  },
+  "prose-d2c3d6ec035a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Banyo seramik derz yenileme ve silikon uygulaması",
+   "pages": [
+    "tr-invoice-generator#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional service line item in a form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented demo text."
+    }
+   ]
+  },
+  "prose-d340bcd489eb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "T.C. Mevzuat Bilgi Sistemi: 6102 sayılı Türk Ticaret Kanunu (TTK)",
+   "pages": [
+    "tr-plumbing-estimate#source.law-tr-TR-3.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source name citing Turkish Commercial Code 6102 without stating a rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only; states no rule."
+    }
+   ]
+  },
+  "prose-d47987c14638": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Eksik alan",
+   "pages": [
+    "data/law/tr-TR.json#ui.missing"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label indicating a missing field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-d4982d40a142": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Örnek Teknik Servis",
+   "pages": [
+    "tr-invoice-generator#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional company name in a form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented demo text."
+    }
+   ]
+  },
+  "prose-d5d6b34ec24d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "proje",
+   "pages": [
+    "data/law/tr-TR.json#ui.required.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming project."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-d5ebfef29d4e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Havale / EFT",
+   "pages": [
+    "tr-invoice-generator#form.sample.pay"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Sample payment method entry in a form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented demo text."
+    }
+   ]
+  },
+  "prose-dcbf4b427741": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Bu form PDF, Word ve Excel dosyalarını tarayıcınızda oluşturur ve girilen form verilerini ağ üzerinden göndermez; yasal e-Fatura veya e-Arşiv Fatura düzenlerken GİB portalını veya yetkili yazılımınızı kullanın.",
+   "pages": [
+    "tr-invoice-generator#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "One document model feeds the live paper, PDF, Word and Excel. No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Client-side JS builds PDF, Word, and Excel without sending form data; remaining text is plain instruction."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Fact: browser-built files, no form data sent. The GİB portal advice is an instruction, not judged."
+    }
+   ],
+   "source_url": "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/9a01ba53d5b39a5318341dc0e088a7a015fe789f/src/static/assets/tool.js",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "f9c612745e56bcb8b670da900a777f709fce066e728351a04dbfdd500638e78a"
+  },
+  "prose-e3968d92ded5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "işletme adı",
+   "pages": [
+    "data/law/tr-TR.json#ui.required.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for business name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-e5b59351a6c7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ödenen tutar",
+   "pages": [
+    "data/law/tr-TR.json#ui.paid_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the amount paid field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-e842ba4bec3c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Taslak ödeme özeti ile GİB e-Arşiv / e-Fatura farkı",
+   "pages": [
+    "tr-invoice-generator#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading describing the comparison topic without stating any rule or claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading, states no rule."
+    }
+   ]
+  },
+  "prose-ea8a3b2c6902": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Birim Fiyat",
+   "pages": [
+    "data/law/tr-TR.json#ui.price"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for unit price column."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-ebee44488388": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Model Bulvarı No:40, Çankaya / Ankara",
+   "pages": [
+    "tr-plumbing-estimate#form.sample.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo address in a form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented address."
+    }
+   ]
+  },
+  "prose-ecbc05b45e3d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "TEKLİF",
+   "pages": [
+    "data/law/tr-TR.json#ui.title_estimate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form document heading label meaning quote."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label: 'QUOTE' heading."
+    }
+   ]
+  },
+  "prose-efecfffe1dc1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Başlangıç kaporası",
+   "pages": [
+    "data/law/tr-TR.json#ui.deposit_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for initial deposit."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for deposit field."
+    }
+   ]
+  },
+  "prose-f03c57a15882": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Mevzuat.gov.tr (TTK 6102)",
+   "pages": [
+    "tr-plumbing-estimate#source.law-tr-TR-3.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source name citing Mevzuat.gov.tr TTK 6102 without stating a rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only; states no rule."
+    }
+   ]
+  },
+  "prose-f1ef116f6b27": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Telefon veya e-posta",
+   "pages": [
+    "data/law/tr-TR.json#ui.fields.bizContact"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the phone or email field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-f2ddc09f53b0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ödenecek Toplam",
+   "pages": [
+    "data/law/tr-TR.json#ui.gross"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for total amount due field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-f36ca1bb28cc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tesisatçı Teklif Formu Şablonu (Doldurulabilir)",
+   "pages": [
+    "tr-plumbing-estimate#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title describing the fillable plumber quote template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title."
+    }
+   ]
+  },
+  "prose-f5e5e7065167": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Fiyatı kesinleştirmeden önce duvar veya zemin açılmadan görülemeyen tesisat, sıva ya da şap gibi unsurları kapsam dışı alanına yazın. Ek bir iş çıkarsa devam etmeden önce ilave kalemler için ayrı bir yazılı teklif hazırlayıp onay alın.",
+   "pages": [
+    "tr-estimate-generator#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Pure instructions on listing exclusions and quoting extra work."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on scope exclusions and written approval."
+    }
+   ]
+  },
+  "prose-f6ccd485b6ad": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "KDV",
+   "pages": [
+    "data/law/tr-TR.json#ui.taxLine"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the VAT field without stating a rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field (VAT), no rule stated."
+    }
+   ]
+  },
+  "prose-fa01f719f120": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Yapılacak işleri, malzemeleri ve kendi birim fiyatlarınızı kalem kalem yazın; işe başlamadan önce müşteriye açık bir yazılı teklif sunun.",
+   "pages": [
+    "tr-estimate-generator#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Pure instruction telling the reader how to prepare a written quote."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to list items and give a written quote."
+    }
+   ]
+  },
+  "prose-faba1e00af8e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Excel",
+   "pages": [
+    "data/law/tr-TR.json#ui.buttons.xlsx"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form export format label for Excel."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label."
+    }
+   ]
+  },
+  "prose-fbf8bc813a52": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Bu formda hazırladığınız PDF, Word ve Excel dosyaları yalnızca tarayıcınızda oluşturulur; yazdığınız veriler hiçbir sunucuya veya GİB sistemine gönderilmez.",
+   "pages": [
+    "tr-estimate-generator#body[6]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "One document model feeds the live paper, PDF, Word and Excel. No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "PDF, Word, and Excel are generated locally in the browser; no form data is sent on the network."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Code header says form data never goes on the network; PDF, Word, Excel are built in-browser."
+    }
+   ],
+   "source_url": "https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv/yardim-kaynaklar/infografikler/pdfs/e_arsiv_fatura.pdf",
+   "also_sources": [
+    "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/9a01ba53d5b39a5318341dc0e088a7a015fe789f/src/static/assets/tool.js"
+   ],
+   "source_fetched": "2026-12-06",
+   "source_sha256": "57331cdabe709c3abec04f22d0304a4f8377556751bcdba44c05d8f123f200b3"
+  },
+  "prose-fc4b24fd8ba3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Boş PDF",
+   "pages": [
+    "data/law/tr-TR.json#ui.buttons.blank"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form action label for a blank PDF."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label."
+    }
+   ]
+  },
+  "prose-fefd8c7b6f2d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Koşullar",
+   "pages": [
+    "data/law/tr-TR.json#ui.fieldsets.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for terms field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "range-3a85bb676598": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Orta ölçekli tesisat işi (batarya/tıkanıklık, planlı/randevulu): TRY 1500-TRY 3500 per iş (column: TRY / iş (yalnızca işçilik, parça hariç) · Türkiye · kaynak KDV durumunu belirtmiyor)",
+   "pages": [
+    "tr-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Randevulu çağrıda batarya değişimi ya da tıkanıklık açma gibi orta ölçekli bir tesisat işi 1.500–3.500 ₺",
+     "note": "Matches 1,500–3,500 TRY planned mid-size job labor range; parts excluded, KDV unstated."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Orta (batarya/tıkanıklık)\t1.500 ₺ – 3.500 ₺",
+     "note": "Planned medium job range matches 1,500–3,500; parts excluded."
+    }
+   ],
+   "source_url": "https://ustapazari.com/fiyat-hesaplama/sihhi-tesisat",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "0374965951c58cedcc2476231466495f1f750f9f3ec3804e3d46ed90fe21f791"
+  },
+  "range-6ae1201ec252": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Basit sıhhi tesisat onarımı (conta/musluk, planlı/randevulu): TRY 750-TRY 1800 per iş (column: TRY / iş (yalnızca işçilik, parça hariç) · Türkiye · kaynak KDV durumunu belirtmiyor)",
+   "pages": [
+    "tr-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Sayfadaki hesaplayıcıya göre randevulu çağrıda conta ya da musluk gibi basit bir iş 750–1.800 ₺",
+     "note": "Matches 750–1,800 TRY planned basic job labor range; parts excluded, KDV unstated."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Basit (conta/musluk)\t750 ₺ – 1.800 ₺",
+     "note": "Planned simple job range matches 750–1,800; table says parts excluded; VAT not stated."
+    }
+   ],
+   "source_url": "https://ustapazari.com/fiyat-hesaplama/sihhi-tesisat",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "0374965951c58cedcc2476231466495f1f750f9f3ec3804e3d46ed90fe21f791"
+  },
+  "range-7cf8c3bfc0f1": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Gizli kaçak tespiti (planlı/randevulu): TRY 2400-TRY 5600 per iş (column: TRY / iş (yalnızca işçilik, parça hariç) · Türkiye · kaynak KDV durumunu belirtmiyor)",
+   "pages": [
+    "tr-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Randevulu çağrıda batarya değişimi ya da tıkanıklık açma gibi orta ölçekli bir tesisat işi 1.500–3.500 ₺, gizli su kaçağı tespiti 2.400–5.600 ₺ tutar.",
+     "note": "Matches 2,400–5,600 TRY planned hidden leak detection range; parts excluded, KDV unstated."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Gizli kaçak tespiti\t2.400 ₺ – 5.600 ₺",
+     "note": "Planned leak detection range matches 2,400–5,600."
+    }
+   ],
+   "source_url": "https://ustapazari.com/fiyat-hesaplama/sihhi-tesisat",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "0374965951c58cedcc2476231466495f1f750f9f3ec3804e3d46ed90fe21f791"
+  },
+  "range-df2cfc8799a2": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Kombi/tesisat çekimi (planlı/randevulu): TRY 3300-TRY 7700 per iş (column: TRY / iş (yalnızca işçilik, parça hariç) · Türkiye · kaynak KDV durumunu belirtmiyor)",
+   "pages": [
+    "tr-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Kombi/tesisat çekimi\t3.300–7.700 ₺\t4.000–9.200 ₺\t5.000–11.600 ₺",
+     "note": "First column under PLANLI (RANDEVULU) confirms 3,300–7,700 TRY; parts excluded, KDV unstated."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Kombi/tesisat çekimi\t3.300 ₺ – 7.700 ₺",
+     "note": "Planned boiler/installation range matches 3,300–7,700."
+    }
+   ],
+   "source_url": "https://ustapazari.com/fiyat-hesaplama/sihhi-tesisat",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "0374965951c58cedcc2476231466495f1f750f9f3ec3804e3d46ed90fe21f791"
+  },
+  "rule-643bcc83f5c4": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "GİB e-Fatura ve e-Arşiv Fatura zorunluluğu. e-Arşiv Fatura uygulamasına kayıtlı mükellefler e-Fatura kayıtlı mükelleflere e-Fatura, diğer mükelleflere ve vergi mükellefi olmayanlara e-Arşiv Fatura düzenler; dahil olmayan basit usul ve işletme hesabı mükellefleri için 1/1/2025–31/12/2026 döneminde vergiler dahil 3.000 TL’yi aşan faturalarda (1/1/2027’den itibaren tutar sınırlaması olmaksızın), diğer mükellefler için 1/1/2026’dan itibaren tutar sınırlaması olmaksızın e-Arşiv Fatura Portalı üzerinden düzenleme gerekir. Bu form PDF, Word ve Excel dosyalarını tarayıcınızda oluşturur ve girilen form verilerini ağ üzerinden göndermez; yasal e-Arşiv veya e-Fatura için GİB portalını kullanın.",
+   "pages": [
+    "tr-plumbing-estimate#rules[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "(1/1/2025 - 31/12/2026 Tarihleri Arasında)",
+     "note": "GİB e-Fatura/e-Arşiv rules, thresholds, dates, and browser-only PDF/Word/Excel export with no form data on network match sources."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Vergiler Dahil Toplam Tutarın 3.000 TL’yi Aşması Halinde",
+     "note": "Source matches the e-Arşiv rules and dates. tool.js generates PDF, Word and Excel in-browser with no form data on the network."
+    }
+   ],
+   "source_url": "https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv/yardim-kaynaklar/infografikler/pdfs/e_arsiv_fatura.pdf",
+   "also_sources": [
+    "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/9a01ba53d5b39a5318341dc0e088a7a015fe789f/src/static/assets/tool.js"
+   ],
+   "source_fetched": "2026-12-06",
+   "source_sha256": "57331cdabe709c3abec04f22d0304a4f8377556751bcdba44c05d8f123f200b3"
+  },
+  "rule-c62c2c1d2216": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "VUK 253 saklama. VUK 253: defterleri ve vesikaları, takibeden takvim yılından itibaren beş yıl saklama zorunluluğu vardır.",
+   "pages": [
+    "tr-plumbing-estimate#rules[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "tuttukları\ndefterlerle üçüncü kısımda yazılı vesikaları, ilgili bulundukları yılı takibeden takvim yılından\nbaşlıyarak beş yıl süre ile muhafaza etmeye mecburdurlar.",
+     "note": "Madde 253 confirms books and documents must be kept for five years starting the following calendar year."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "ilgili bulundukları yılı takibeden takvim yılından başlıyarak beş yıl süre ile muhafaza etmeye mecburdurlar.",
+     "note": "Madde 253: books and documents kept five years from the calendar year following the relevant year."
+    }
+   ],
+   "source_url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.4.213.pdf",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "9875111dbbf67c69f15cf70753e2c130c79b04b9804b36fccedf304d72b77843"
+  },
+  "rule-cbe190a882ac": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Türk Ticaret Kanunu ticari belge saklama süresi (TTK 82). TTK Madde 82 (5): tacirlerin birinci fıkranın (a) ilâ (d) bentlerinde öngörülen belgeleri on yıl saklanır.",
+   "pages": [
+    "tr-plumbing-estimate#rules[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "(5) Birinci fıkranın (a) ilâ (d) bentlerinde öngörülen belgeler on yıl saklanır.",
+     "note": "TTK Madde 82(1) covers merchants' (a)-(d) documents and Madde 82(5) requires retaining them for ten years."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "(5) Birinci fıkranın (a) ilâ (d) bentlerinde öngörülen belgeler on yıl saklanır.",
+     "note": "MADDE 82(5) states the (a)–(d) documents are kept ten years; statement's \"tacirlerin\" is a paraphrase of the article's scope."
+    }
+   ],
+   "source_url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6102.pdf",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "ac24376f5a25be5c8821f8534c3099870beb9fbabf4a084358d0018006507740"
+  },
+  "rule-e962b4fc5860": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Genel ve indirimli KDV oranları. 7346 sayılı Cumhurbaşkanı Kararı ile 10/07/2023’ten itibaren ekli listeler hariç vergiye tabi işlemler için genel katma değer vergisi oranı %20, (I) sayılı listede %1 ve (II) sayılı listede %10’dur.",
+   "pages": [
+    "tr-plumbing-estimate#rules[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "a) Ekli listelerde yer alanlar hariç olmak üzere, vergiye tabi işlemler için, (7346 sayılı Cumhurbaşkanı Kararı ile\ndeğişen ibare. Yürürlük: 10/07/2023) % 20 (102)",
+     "note": "Article 1(1) confirms 20% general rate (Decree 7346, 10/07/2023), 1% for List I, and 10% for List II."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Ekli listelerde yer alanlar hariç olmak üzere, vergiye tabi işlemler için, (7346 sayılı Cumhurbaşkanı Kararı ile\ndeğişen ibare. Yürürlük: 10/07/2023) % 20",
+     "note": "Source gives 20% general rate effective 10/07/2023 (7346). (I) list 1% and (II) list 10% also stated in separate lines."
+    }
+   ],
+   "source_url": "https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv/yardim-kaynaklar/yararli-bilgiler/kdv-oranlari.pdf",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "8a458da333572b2615155c57adb6c16b1570873f2ab3349979725ce4b1db843c"
+  }
+ }
+}

@@ -1,0 +1,529 @@
+{
+ "_note": "NIK-867, 6 Dec 2026: Wave 4 script fixture pages and law records for tests/test_tool_gate.py (hi-IN, th-TH, el-GR, ru-RU, uk-UA, vi-VN, sk-SK, hr-HR). Throwaway text; never live.",
+ "pages": {
+  "hi": {
+   "law": "hi-IN",
+   "font": "NotoSansDeva-PDF",
+   "shape": true,
+   "slug": "quotation/plumber",
+   "title": "प्लंबर कोटेशन और बिल परीक्षण",
+   "h1": "प्लंबर कोटेशन और इनवॉइस",
+   "crumb": "प्लंबर कोटेशन",
+   "pool": "परीक्षण नमूना विवरण वाक्य",
+   "rate": "18",
+   "law_def": {
+    "locale": "hi-IN",
+    "country": "IN",
+    "currency": "INR",
+    "dateFmt": "D/M/Y",
+    "fmt": {"symbol": "₹", "after": false, "thousands": ",", "decimal": ".", "decimals": 2, "group_secondary": 2},
+    "tax_name": "जीएसटी",
+    "ui_overrides": {
+     "title_invoice": "कर बीजक",
+     "title_estimate": "प्लंबर कोटेशन",
+     "bill_to": "बिल प्राप्तकर्ता",
+     "desc": "विवरण",
+     "qty": "मात्रा",
+     "unit": "इकाई",
+     "price": "दर",
+     "amount": "राशि",
+     "net": "उप-योग",
+     "taxLine": "जीएसटी",
+     "gross": "कुल राशि",
+     "inv_no": "बीजक संख्या",
+     "inv_date": "बीजक दिनांक",
+     "service_date": "सेवा दिनांक",
+     "due_date": "देय तिथि",
+     "labor": "श्रम",
+     "material": "सामग्री",
+     "labor_total": "श्रम योग",
+     "parts_total": "सामग्री योग"
+    }
+   },
+   "root": [
+    "इनवॉइस परीक्षण मुखपृष्ठ",
+    "यह मुखपृष्ठ हिंदी इनवॉइस और प्लंबर कोटेशन फॉर्म की जांच के लिए बनाया गया है। नीचे दिए गए उदाहरण को खोलें, कार्य का विवरण और ग्राहक की जानकारी भरें तथा पूर्वावलोकन में राशि जांचें। उदाहरण के नाम और आंकड़े केवल गणना की जांच के लिए हैं। जांच पूरी होने पर दस्तावेज़ को पीडीएफ, वर्ड या एक्सेल में सहेजें।"
+   ],
+   "sample": {
+    "bizName": "नमूना प्लंबिंग सेवाएं",
+    "bizAddr": "14 उद्योग मार्ग, जयपुर 302001",
+    "bizId": "08ABCDE1234F1Z5",
+    "bizContact": "+91 141 000 0142",
+    "pay": "यूपीआई या बैंक ट्रांसफर",
+    "custName": "शर्मा गृह निर्माण",
+    "custAddr": "28 आदर्श नगर, जयपुर 302004",
+    "no": "HI-2026-0147",
+    "items": [
+     {"d": "प्लंबर कोटेशन और पाइप फिटिंग", "q": 2, "u": "घंटे", "r": 1500, "k": "L"},
+     {"d": "वॉटर हीटर इंस्टॉलेशन", "q": 1, "u": "यूनिट", "r": 1231567.89, "k": "M"}
+    ]
+   },
+   "example": [
+    {"d": "रसोई सिंक ड्रेन सफाई", "q": 1, "u": "कार्य", "r": 850, "k": "L"},
+    {"d": "पीवीसी कपलर सेट", "q": 2, "u": "नग", "r": 120, "k": "M"}
+   ],
+   "typed": {
+    "custName": "राकेश कुमार वर्मा",
+    "line": "पाइप फिटिंग और वॉटर हीटर इंस्टॉलेशन",
+    "price": "1234567.89"
+   }
+  },
+  "th": {
+   "law": "th-TH",
+   "font": "NotoSansThai-PDF",
+   "shape": true,
+   "slug": "quotation/prapa",
+   "title": "ใบเสนอราคา งานประปา ทดสอบ",
+   "h1": "ใบเสนอราคา งานประปา",
+   "crumb": "งานประปา",
+   "pool": "ข้อความตัวอย่างสำหรับทดสอบระบบ",
+   "rate": "7",
+   "law_def": {
+    "locale": "th-TH",
+    "country": "TH",
+    "currency": "THB",
+    "dateFmt": "D/M/Y",
+    "fmt": {"symbol": "฿", "after": false, "thousands": ",", "decimal": ".", "decimals": 2},
+    "tax_name": "ภาษีมูลค่าเพิ่ม",
+    "ui_overrides": {
+     "title_invoice": "ใบแจ้งหนี้",
+     "title_estimate": "ใบเสนอราคา",
+     "bill_to": "เรียกเก็บเงินจาก",
+     "desc": "รายการ",
+     "qty": "จำนวน",
+     "unit": "หน่วย",
+     "price": "ราคาต่อหน่วย",
+     "amount": "จำนวนเงิน",
+     "net": "รวมเป็นเงิน",
+     "taxLine": "ภาษีมูลค่าเพิ่ม",
+     "gross": "ยอดรวมทั้งหมด",
+     "inv_no": "เลขที่เอกสาร",
+     "inv_date": "วันที่ออกเอกสาร",
+     "service_date": "วันที่ให้บริการ",
+     "due_date": "วันครบกำหนด",
+     "labor": "ค่าแรง",
+     "material": "ค่าวัสดุ",
+     "labor_total": "รวมค่าแรง",
+     "parts_total": "รวมค่าวัสดุ"
+    }
+   },
+   "root": [
+    "หน้าแรกทดสอบใบเสนอราคา",
+    "หน้านี้ใช้สำหรับทดสอบแบบฟอร์มใบเสนอราคาและใบแจ้งหนี้งานประปา เปิดตัวอย่างด้านล่างเพื่อกรอกรายละเอียดงานและข้อมูลลูกค้า แล้วตรวจสอบยอดเงินในตัวอย่างเอกสาร ชื่อและตัวเลขทั้งหมดเป็นข้อมูลสมมติเพื่อใช้ตรวจสอบการคำนวณเท่านั้น เมื่อตรวจสอบครบถ้วนแล้วสามารถบันทึกเป็นไฟล์เอกสารได้ทันที"
+   ],
+   "sample": {
+    "bizName": "ห้างหุ้นส่วนจำกัด ประปาตัวอย่าง",
+    "bizAddr": "99 ถนนสุขุมวิท กรุงเทพมหานคร 10110",
+    "bizId": "0105560000147",
+    "bizContact": "02-000-0142",
+    "pay": "โอนเงินผ่านธนาคารหรือพร้อมเพย์",
+    "custName": "คุณสมชาย ใจดี",
+    "custAddr": "45 ซอยอารีย์ พญาไท กรุงเทพมหานคร",
+    "no": "TH-2026-0147",
+    "items": [
+     {"d": "ติดตั้งเครื่องทำน้ำอุ่น", "q": 2, "u": "จุด", "r": 2500, "k": "L"},
+     {"d": "ซ่อมท่อน้ำรั่วและเปลี่ยนก๊อกน้ำ", "q": 1, "u": "งาน", "r": 1850, "k": "M"},
+     {"d": "ตรวจเช็คระบบปั๊มน้ำและวาล์วกันกลับทั้งหมดในบ้านพักอาศัยพร้อมทดสอบแรงดันน้ำและอุปกรณ์เสริมครบชุด", "q": 1, "u": "ชุด", "r": 950, "k": "M"}
+    ]
+   },
+   "example": [
+    {"d": "ล้างถังเก็บน้ำบนดิน", "q": 1, "u": "ถัง", "r": 1200, "k": "L"},
+    {"d": "วาล์วทองเหลืองขนาดครึ่งนิ้ว", "q": 2, "u": "ตัว", "r": 240, "k": "M"}
+   ],
+   "typed": {
+    "custName": "บริษัท ก่อสร้างตัวอย่าง จำกัด",
+    "line": "ติดตั้งเครื่องทำน้ำอุ่นและตรวจสอบระบบท่อประปาทั้งหมดในบ้านพักอาศัยพร้อมทดสอบแรงดันน้ำและอุปกรณ์เสริมครบชุด"
+   }
+  },
+  "el": {
+   "law": "el-GR",
+   "font": "NotoSansLGC-PDF",
+   "shape": false,
+   "slug": "prosfora/ydravlikos",
+   "title": "Προσφορά υδραυλικού: δοκιμή",
+   "h1": "Προσφορά υδραυλικού",
+   "crumb": "Υδραυλικός",
+   "pool": "Δοκιμαστικό κείμενο ελέγχου εγγράφου",
+   "rate": "24",
+   "law_def": {
+    "locale": "el-GR",
+    "country": "GR",
+    "currency": "EUR",
+    "dateFmt": "D/M/Y",
+    "fmt": {"symbol": "€", "after": true, "thousands": ".", "decimal": ",", "decimals": 2},
+    "tax_name": "ΦΠΑ",
+    "ui_overrides": {
+     "title_invoice": "ΤΙΜΟΛΟΓΙΟ",
+     "bill_to": "ΠΕΛΑΤΗΣ",
+     "desc": "Περιγραφή",
+     "qty": "Ποσότητα",
+     "unit": "Μονάδα",
+     "price": "Τιμή μονάδας",
+     "amount": "Ποσό",
+     "net": "Καθαρή αξία",
+     "taxLine": "ΦΠΑ",
+     "gross": "Σύνολο",
+     "inv_no": "Αριθμός",
+     "inv_date": "Ημερομηνία",
+     "service_date": "Ημερομηνία εργασίας",
+     "due_date": "Λήξη πληρωμής",
+     "labor": "Εργασία",
+     "material": "Υλικά",
+     "labor_total": "Σύνολο εργασίας",
+     "parts_total": "Σύνολο υλικών"
+    }
+   },
+   "root": [
+    "Δοκιμαστική αρχική σελίδα τιμολογίων",
+    "Αυτή η σελίδα χρησιμοποιείται για τον έλεγχο της φόρμας τιμολογίου και προσφοράς υδραυλικού. Ανοίξτε το παράδειγμα παρακάτω, συμπληρώστε τις εργασίες και τα στοιχεία του πελάτη και ελέγξτε την προεπισκόπηση. Τα ονόματα και τα ποσά είναι ενδεικτικά μόνο για έλεγχο υπολογισμών."
+   ],
+   "sample": {
+    "bizName": "Υδραυλικές Εργασίες Δείγμα ΑΕ",
+    "bizAddr": "Οδός Παραδείγματος 12, Αθήνα 10557",
+    "bizId": "EL090000147",
+    "bizContact": "210 000 0142",
+    "pay": "Τραπεζική μεταφορά IBAN",
+    "custName": "Οικογένεια Παπαδοπούλου",
+    "custAddr": "Λεωφόρος Δοκιμής 4, Πειραιάς",
+    "no": "EL-2026-0147",
+    "items": [
+     {"d": "Επισκευή σωλήνα ύδρευσης", "q": 3, "u": "ώρα", "r": 45, "k": "L"},
+     {"d": "Ηλεκτρικός θερμοσίφωνας 80L", "q": 1, "u": "τεμ.", "r": 290, "k": "M"}
+    ]
+   },
+   "example": [
+    {"d": "Αντικατάσταση σιφωνιού κουζίνας", "q": 1, "u": "εργασία", "r": 65, "k": "L"},
+    {"d": "Βαλβίδα ασφαλείας μισής ίντσας", "q": 2, "u": "τεμ.", "r": 14, "k": "M"}
+   ],
+   "typed": {
+    "custName": "Νίκος Γεωργίου",
+    "line": "Προσφορά υδραυλικού και επισκευή σωλήνα"
+   }
+  },
+  "ru": {
+   "law": "ru-RU",
+   "font": "NotoSansLGC-PDF",
+   "shape": false,
+   "slug": "schet/santehnik",
+   "title": "Счёт на услуги сантехника: тест",
+   "h1": "Счёт на услуги сантехника",
+   "crumb": "Сантехника",
+   "pool": "Тестовый абзац проверки формы",
+   "rate": "20",
+   "law_def": {
+    "locale": "ru-RU",
+    "country": "RU",
+    "currency": "RUB",
+    "dateFmt": "D.M.Y",
+    "fmt": {"symbol": "₽", "after": true, "thousands": " ", "decimal": ",", "decimals": 2},
+    "tax_name": "НДС",
+    "ui_overrides": {
+     "title_invoice": "СЧЁТ НА ОПЛАТУ",
+     "bill_to": "ПЛАТЕЛЬЩИК",
+     "desc": "Наименование",
+     "qty": "Кол-во",
+     "unit": "Ед.",
+     "price": "Цена",
+     "amount": "Сумма",
+     "net": "Итого без НДС",
+     "taxLine": "НДС",
+     "gross": "Всего к оплате",
+     "inv_no": "Номер счёта",
+     "inv_date": "Дата счёта",
+     "service_date": "Дата работ",
+     "due_date": "Срок оплаты",
+     "labor": "Работа",
+     "material": "Материалы",
+     "labor_total": "Итого работы",
+     "parts_total": "Итого материалы"
+    }
+   },
+   "root": [
+    "Тестовая главная страница счетов",
+    "Эта страница предназначена для проверки формы счёта на сантехнические работы. Откройте пример ниже, заполните список работ и реквизиты заказчика, затем проверьте предпросмотр. Все имена и суммы в примере вымышленные и служат только для проверки расчёта и выгрузки документов."
+   ],
+   "sample": {
+    "bizName": "ООО Пример Сантехсервис",
+    "bizAddr": "ул. Тестовая, д. 10, Москва",
+    "bizId": "ИНН 7700000147",
+    "bizContact": "+7 495 000-01-42",
+    "pay": "Безналичный расчёт № 40702",
+    "custName": "Иван Петрович Смирнов",
+    "custAddr": "пр. Образцовый, д. 5, Москва",
+    "no": "RU-2026-0147",
+    "items": [
+     {"d": "Замена смесителя и гибкой подводки", "q": 2, "u": "час", "r": 1800, "k": "L"},
+     {"d": "Монтаж проточного водонагревателя", "q": 1, "u": "шт.", "r": 12400, "k": "M"}
+    ]
+   },
+   "example": [
+    {"d": "Прочистка сифона раковины", "q": 1, "u": "усл.", "r": 1500, "k": "L"},
+    {"d": "Шаровой кран латунный", "q": 2, "u": "шт.", "r": 650, "k": "M"}
+   ],
+   "typed": {
+    "custName": "ООО СтройМонтаж Пример",
+    "line": "Диагностика труб и замена прокладок"
+   }
+  },
+  "uk": {
+   "law": "uk-UA",
+   "font": "NotoSansLGC-PDF",
+   "shape": false,
+   "slug": "rahunok/santehnik",
+   "title": "Рахунок на послуги сантехніка: тест",
+   "h1": "Рахунок на послуги сантехніка",
+   "crumb": "Сантехнік",
+   "pool": "Тестовий текст перевірки сторінки",
+   "rate": "20",
+   "law_def": {
+    "locale": "uk-UA",
+    "country": "UA",
+    "currency": "UAH",
+    "dateFmt": "D.M.Y",
+    "fmt": {"symbol": "грн", "after": true, "thousands": " ", "decimal": ",", "decimals": 2},
+    "tax_name": "ПДВ",
+    "ui_overrides": {
+     "title_invoice": "РАХУНОК",
+     "bill_to": "ЗАМОВНИК",
+     "desc": "Найменування",
+     "qty": "Кіл-сть",
+     "unit": "Од.",
+     "price": "Ціна",
+     "amount": "Сума",
+     "net": "Разом без ПДВ",
+     "taxLine": "ПДВ",
+     "gross": "Усього до сплати",
+     "inv_no": "Номер рахунку",
+     "inv_date": "Дата рахунку",
+     "service_date": "Дата робіт",
+     "due_date": "Термін оплати",
+     "labor": "Робота",
+     "material": "Матеріали",
+     "labor_total": "Разом робота",
+     "parts_total": "Разом матеріали"
+    }
+   },
+   "root": [
+    "Тестова головна сторінка рахунків",
+    "Ця сторінка призначена для перевірки форми рахунку на сантехнічні послуги. Відкрийте приклад нижче, заповніть перелік робіт та дані замовника і перевірте попередній перегляд. Усі назви та суми є умовними лише для перевірки обчислень та завантаження файлів."
+   ],
+   "sample": {
+    "bizName": "ФОП Зразок Сантехмайстер",
+    "bizAddr": "вул. Прикладна 8, Київ",
+    "bizId": "ЄДРПОУ 00000147",
+    "bizContact": "+380 44 000 01 42",
+    "pay": "Переказ на рахунок IBAN",
+    "custName": "Олександр Коваленко",
+    "custAddr": "вул. Тестова 3, Київ",
+    "no": "UK-2026-0147",
+    "items": [
+     {"d": "Ремонт труби водопостачання", "q": 2, "u": "год", "r": 950, "k": "L"},
+     {"d": "Встановлення бойлера та фільтра", "q": 1, "u": "шт.", "r": 6400, "k": "M"}
+    ]
+   },
+   "example": [
+    {"d": "Заміна зливного сифона", "q": 1, "u": "посл.", "r": 700, "k": "L"},
+    {"d": "Клапан зворотного ходу", "q": 2, "u": "шт.", "r": 280, "k": "M"}
+   ],
+   "typed": {
+    "custName": "ТОВ Київський Будівельник",
+    "line": "Заміна радіатора та кранів опалення"
+   }
+  },
+  "vi": {
+   "law": "vi-VN",
+   "font": "NotoSansLGC-PDF",
+   "shape": false,
+   "slug": "bao-gia/ong-nuoc",
+   "title": "Báo giá sửa chữa ống nước: trang thử",
+   "h1": "Báo giá sửa chữa ống nước",
+   "crumb": "Ống nước",
+   "pool": "Đoạn văn bản mẫu kiểm thử biểu mẫu",
+   "rate": "10",
+   "law_def": {
+    "locale": "vi-VN",
+    "country": "VN",
+    "currency": "VND",
+    "dateFmt": "D/M/Y",
+    "fmt": {"symbol": "₫", "after": true, "thousands": ".", "decimal": ",", "decimals": 0},
+    "tax_name": "Thuế GTGT",
+    "ui_overrides": {
+     "title_invoice": "HÓA ĐƠN",
+     "bill_to": "KHÁCH HÀNG",
+     "desc": "Mô tả",
+     "qty": "Số lượng",
+     "unit": "Đơn vị",
+     "price": "Đơn giá",
+     "amount": "Thành tiền",
+     "net": "Tạm tính",
+     "taxLine": "Thuế GTGT",
+     "gross": "Tổng cộng",
+     "inv_no": "Số hóa đơn",
+     "inv_date": "Ngày lập",
+     "service_date": "Ngày thi công",
+     "due_date": "Hạn thanh toán",
+     "labor": "Nhân công",
+     "material": "Vật tư",
+     "labor_total": "Tiền nhân công",
+     "parts_total": "Tiền vật tư"
+    }
+   },
+   "root": [
+    "Trang chủ thử nghiệm báo giá",
+    "Trang này dùng để kiểm tra biểu mẫu báo giá và hóa đơn sửa chữa ống nước. Hãy mở ví dụ bên dưới, nhập hạng mục thi công và thông tin khách hàng rồi kiểm tra bản xem trước. Mọi tên gọi và số tiền trong ví dụ chỉ là dữ liệu giả định để kiểm thử phép tính và xuất tệp."
+   ],
+   "sample": {
+    "bizName": "Công ty Điện Nước Mẫu Việt",
+    "bizAddr": "12 Đường Ví Dụ, Quận 1, TP. Hồ Chí Minh",
+    "bizId": "MST 0300000147",
+    "bizContact": "028 0000 0142",
+    "pay": "Chuyển khoản ngân hàng",
+    "custName": "Nguyễn Minh Quân",
+    "custAddr": "45 Đường Thử Nghiệm, Quận 3",
+    "no": "VI-2026-0147",
+    "items": [
+     {"d": "Báo giá sửa chữa ống nước rò rỉ", "q": 3, "u": "giờ", "r": 250000, "k": "L"},
+     {"d": "Lắp đặt bình nóng lạnh điện tử", "q": 1, "u": "bộ", "r": 3450000, "k": "M"}
+    ]
+   },
+   "example": [
+    {"d": "Thông tắc bồn rửa chén", "q": 1, "u": "lần", "r": 350000, "k": "L"},
+    {"d": "Van khóa đồng chịu nhiệt", "q": 2, "u": "cái", "r": 125000, "k": "M"}
+   ],
+   "typed": {
+    "custName": "Trần Thị Ngọc Ánh",
+    "line": "Sửa chữa đường ống nước và thay vòi sen"
+   }
+  },
+  "sk": {
+   "law": "sk-SK",
+   "font": "NotoSansLGC-PDF",
+   "shape": false,
+   "slug": "faktura/instalater",
+   "title": "Faktúra pre inštalatéra: test",
+   "h1": "Faktúra pre inštalatéra",
+   "crumb": "Inštalatér",
+   "pool": "Testovací odsek pre kontrolu formulára",
+   "rate": "20",
+   "law_def": {
+    "locale": "sk-SK",
+    "country": "SK",
+    "currency": "EUR",
+    "dateFmt": "D.M.Y",
+    "fmt": {"symbol": "€", "after": true, "thousands": " ", "decimal": ",", "decimals": 2},
+    "tax_name": "DPH",
+    "ui_overrides": {
+     "title_invoice": "FAKTÚRA",
+     "bill_to": "ODBERATEĽ",
+     "desc": "Popis",
+     "qty": "Množstvo",
+     "unit": "Jednotka",
+     "price": "Jednotková cena",
+     "amount": "Suma",
+     "net": "Základ dane",
+     "taxLine": "DPH",
+     "gross": "Celkom na úhradu",
+     "inv_no": "Číslo faktúry",
+     "inv_date": "Dátum vystavenia",
+     "service_date": "Dátum dodania",
+     "due_date": "Dátum splatnosti",
+     "labor": "Práca",
+     "material": "Materiál",
+     "labor_total": "Práca celkom",
+     "parts_total": "Materiál celkom"
+    }
+   },
+   "root": [
+    "Testovacia úvodná stránka faktúr",
+    "Táto stránka slúži na overenie formulára faktúry pre vodoinštalačné práce. Otvorte príklad nižšie, doplňte položky a údaje odberateľa a skontrolujte náhľad dokumentu. Všetky mená a sumy sú vymyslené len na overenie výpočtu a stiahnutia súborov."
+   ],
+   "sample": {
+    "bizName": "Vzorové Vodoinštalácie s.r.o.",
+    "bizAddr": "Školská 14, 811 01 Bratislava",
+    "bizId": "IČO 00000147",
+    "bizContact": "+421 2 0000 0142",
+    "pay": "Bankový prevod IBAN",
+    "custName": "Ľudovít Ťažký",
+    "custAddr": "Železničná 7, Žilina",
+    "no": "SK-2026-0147",
+    "items": [
+     {"d": "Čistenie odtoku, ďalej výmena šróbenia a žľabu", "q": 2, "u": "hod.", "r": 55, "k": "L"},
+     {"d": "Kľúčová údržba, ťahanie rúr a tesnenie vaňovej batérie", "q": 1, "u": "ks", "r": 180, "k": "M"}
+    ]
+   },
+   "example": [
+    {"d": "Výmena kuchynského sifónu", "q": 1, "u": "úkon", "r": 48, "k": "L"},
+    {"d": "Mosadzný guľový ventil", "q": 2, "u": "ks", "r": 16, "k": "M"}
+   ],
+   "typed": {
+    "custName": "Štefan Ďurčo a Ľubica Ňaňková",
+    "line": "Montáž čerpadla, ďalej tesnenie šróbenia a ťahanie žľabu"
+   }
+  },
+  "hr": {
+   "law": "hr-HR",
+   "font": "NotoSansLGC-PDF",
+   "shape": false,
+   "slug": "racun/vodoinstalater",
+   "title": "Račun za vodoinstalatera: test",
+   "h1": "Račun za vodoinstalatera",
+   "crumb": "Vodoinstalater",
+   "pool": "Probni odlomak za provjeru obrasca",
+   "rate": "25",
+   "law_def": {
+    "locale": "hr-HR",
+    "country": "HR",
+    "currency": "EUR",
+    "dateFmt": "D.M.Y.",
+    "fmt": {"symbol": "€", "after": true, "thousands": ".", "decimal": ",", "decimals": 2},
+    "tax_name": "PDV",
+    "ui_overrides": {
+     "title_invoice": "RAČUN",
+     "bill_to": "KUPAC",
+     "desc": "Opis",
+     "qty": "Količina",
+     "unit": "Jedinica",
+     "price": "Jedinična cijena",
+     "amount": "Iznos",
+     "net": "Osnovica",
+     "taxLine": "PDV",
+     "gross": "Ukupno za plaćanje",
+     "inv_no": "Broj računa",
+     "inv_date": "Datum računa",
+     "service_date": "Datum usluge",
+     "due_date": "Datum dospijeća",
+     "labor": "Rad",
+     "material": "Materijal",
+     "labor_total": "Ukupno rad",
+     "parts_total": "Ukupno materijal"
+    }
+   },
+   "root": [
+    "Probna početna stranica računa",
+    "Ova stranica služi za provjeru obrasca računa za vodoinstalaterske radove. Otvorite primjer u nastavku, unesite stavke i podatke kupca te provjerite pretpregled dokumenta. Sva imena i iznosi izmišljeni su isključivo radi provjere izračuna i preuzimanja datoteka."
+   ],
+   "sample": {
+    "bizName": "Primjer Vodoinstalacije d.o.o.",
+    "bizAddr": "Đurđevačka 11, 10000 Zagreb",
+    "bizId": "OIB 00000000147",
+    "bizContact": "+385 1 0000 142",
+    "pay": "Transakcijski račun IBAN",
+    "custName": "Đuro Kovačić",
+    "custAddr": "Šenoina 9, Osijek",
+    "no": "HR-2026-0147",
+    "items": [
+     {"d": "Čišćenje odvoda i ugradnja grijača", "q": 2, "u": "sat", "r": 50, "k": "L"},
+     {"d": "Zamjena kućišta, uređaja i žičane brtve", "q": 1, "u": "kom.", "r": 165, "k": "M"}
+    ]
+   },
+   "example": [
+    {"d": "Popravak vodokotlića u kupaonici", "q": 1, "u": "usl.", "r": 45, "k": "L"},
+    {"d": "Fleksibilno crijevo za slavinu", "q": 2, "u": "kom.", "r": 12, "k": "M"}
+   ],
+   "typed": {
+    "custName": "Željko Đurić i Ćiril Šimić",
+    "line": "Čišćenje cijevi, zamjena kućišta i uređaja za odvodnju"
+   }
+  }
+ }
+}

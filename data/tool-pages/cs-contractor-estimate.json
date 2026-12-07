@@ -1,0 +1,261 @@
+{
+  "id": "cs-contractor-estimate",
+  "checked": "2026-12-06",
+  "locale": "cs",
+  "law": "cs-CZ",
+  "type": "trade_estimate",
+  "slug": "estimate-template/contractor",
+  "title": "Šablona cenové nabídky pro stavbu a řemesla",
+  "description": "Šablona cenové nabídky pro stavební a řemeslné práce v Kč s rozpisem položek, výlukami a zálohou. Stáhněte v PDF, Wordu nebo Excelu.",
+  "h1": "Šablona cenové nabídky pro stavební a řemeslné práce",
+  "crumb": "Nabídka stavba a řemesla",
+  "link_text": "Cenová nabídka pro stavbu a řemesla",
+  "lede_html": "Pro rekonstrukce, elektroinstalace, instalatérství, obklady i malování: vyplňte rozpočet po profesích, výluky a zálohu. Níže najdete dva různé vzorové příklady a orientační cenová rozpětí ze zdroje.",
+  "demand": [
+    "cs-CZ:cenová nabídka elektroinstalace",
+    "cs-CZ:instalatér cena",
+    "cs-CZ:cenová nabídka malířské práce"
+  ],
+  "parent": null,
+  "related": [
+    "cs-estimate-generator",
+    "cs-invoice-generator",
+    "cs-freelancer-invoice"
+  ],
+  "form": {
+    "kind": "estimate",
+    "sample": {
+      "bizName": "Ukázkové řemeslo s.r.o.",
+      "bizAddr": "Řemeslná 22, 602 00 Brno",
+      "bizId": "IČO 00000000",
+      "bizContact": "nabidky@example.com",
+      "custName": "Karel Ukázkový",
+      "custAddr": "Lipová 19, 602 00 Brno",
+      "siteAddr": "Lipová 19, byt 4, 602 00 Brno",
+      "no": "CN-2026-104",
+      "date": "2026-12-06",
+      "validDays": "21",
+      "start": "2027-01-18",
+      "depositPct": "30",
+      "rate": "21",
+      "taxOn": "all",
+      "scope": "Výměna bytových rozvodů elektřiny v chodbě a kuchyni, osazení zásuvek a kompletní výmalba stěn.",
+      "exclusions": "Dodávka svítidel, kuchyňských spotřebičů a opravy skrytých statických poruch zdiva.",
+      "terms": "Záloha 30 % před zahájením prací; vícepráce pouze po písemném odsouhlasení.",
+      "items": [
+        {
+          "d": "Nové kabelové trasy a zásuvkové okruhy v kuchyni",
+          "q": 1,
+          "u": "zakázka",
+          "r": 14500,
+          "k": "L"
+        },
+        {
+          "d": "Penetrace a dvouvrstvá bílá výmalba chodby a kuchyně",
+          "q": 48,
+          "u": "m²",
+          "r": 110,
+          "k": "L"
+        },
+        {
+          "d": "Instalační krabice, kabely CYKY a základní jističe",
+          "q": 1,
+          "u": "komplet",
+          "r": 6200,
+          "k": "M"
+        }
+      ]
+    },
+    "labels": {
+      "bizId": "IČO a případně DIČ",
+      "terms": "Podmínky záloh a víceprací"
+    }
+  },
+  "must_show": {
+    "heading": "Co uvést v rozpočtu pro stavbu a řemesla",
+    "intro_html": "Rozepište jednotlivé profese, oddělte práci od dodávky materiálu a jasně pojmenujte výluky i podmínky změn.",
+    "why_label": "Proč tuto položku vypsat",
+    "rows": [
+      [
+        "Místo provedení prací",
+        "Uveďte přesnou adresu objektu, patro nebo místnost, které se nabídka týká."
+      ],
+      [
+        "Rozpis profesí",
+        "Rozdělte bourání, instalace, obklady i malování na samostatné řádky."
+      ],
+      [
+        "Materiál a dodávky",
+        "Napište, který materiál dodává zhotovitel a co nakupuje objednatel."
+      ],
+      [
+        "Výluky ze zakázky",
+        "Vypište skryté závady pod omítkou, sanitu nebo odvoz odpadu, pokud v ceně nejsou."
+      ],
+      [
+        "Platnost a záloha",
+        "Stanovte počet dní platnosti ceny a výši zálohy na rezervaci termínu či materiálu."
+      ]
+    ]
+  },
+  "example": {
+    "heading": "Druhý smyšlený příklad: částečná obnova koupelny",
+    "intro_html": "Vymyšlené částky pouze pro ukázku jiného typu řemeslného rozpočtu.",
+    "items": [
+      {
+        "d": "Demontáž staré vany a odvoz stavební suti",
+        "q": 1,
+        "u": "zakázka",
+        "r": 9500,
+        "k": "L"
+      },
+      {
+        "d": "Stěrková hydroizolace sprchového koutu s těsnicí páskou",
+        "q": 1,
+        "u": "zakázka",
+        "r": 7200,
+        "k": "L"
+      },
+      {
+        "d": "Pokládka keramických obkladů a spárování stěn",
+        "q": 18,
+        "u": "m²",
+        "r": 1250,
+        "k": "L"
+      }
+    ],
+    "total_label": "Mezisoučet bez DPH"
+  },
+  "line_items": {
+    "heading": "Běžné řemeslné položky do nabídky",
+    "intro_html": "Kliknutím na <strong>Přidat</strong> vložíte řádek do formuláře. Nejsou to závazné ceny — před odesláním nabídky je upravte podle své sazby a podmínek zakázky.",
+    "range_label": "Kč za zakázku (koupelna 5–6 m², materiál i práce) · Česko · DPH zdroj neuvádí",
+    "items": [
+      {
+        "name": "Vodoinstalace (rozvody teplé/studené, odpad)",
+        "unit": "zakázka",
+        "range_unit": "zakázka (5–6 m²)",
+        "kind": "L",
+        "low": 20000,
+        "high": 35000,
+        "sample": 27500,
+        "src": "prices-cs-CZ-contractor",
+        "plus": false
+      },
+      {
+        "name": "Elektroinstalace (zásuvky, osvětlení, ventilátor)",
+        "unit": "zakázka",
+        "range_unit": "zakázka (5–6 m²)",
+        "kind": "L",
+        "low": 8000,
+        "high": 15000,
+        "sample": 11500,
+        "src": "prices-cs-CZ-contractor",
+        "plus": false
+      },
+      {
+        "name": "Obklady a dlažba (materiál + pokládka)",
+        "unit": "zakázka",
+        "range_unit": "zakázka (5–6 m²)",
+        "kind": "L",
+        "low": 50000,
+        "high": 90000,
+        "sample": 70000,
+        "src": "prices-cs-CZ-contractor",
+        "plus": false
+      },
+      {
+        "name": "Hydroizolace (stěrková + pásová)",
+        "unit": "zakázka",
+        "range_unit": "zakázka (5–6 m²)",
+        "kind": "L",
+        "low": 5000,
+        "high": 10000,
+        "sample": 7500,
+        "src": "prices-cs-CZ-contractor",
+        "plus": false
+      },
+      {
+        "name": "Bourání a odvoz suti",
+        "unit": "zakázka",
+        "range_unit": "zakázka (5–6 m²)",
+        "kind": "L",
+        "low": 8000,
+        "high": 15000,
+        "sample": 11500,
+        "src": "prices-cs-CZ-contractor",
+        "plus": false
+      },
+      {
+        "name": "Stropní podhled, malování",
+        "unit": "zakázka",
+        "range_unit": "zakázka (5–6 m²)",
+        "kind": "L",
+        "low": 5000,
+        "high": 10000,
+        "sample": 7500,
+        "src": "prices-cs-CZ-contractor",
+        "plus": false
+      },
+      {
+        "name": "Příklad: Doprava a přesun hmot na stavbu",
+        "unit": "jízda",
+        "kind": "M"
+      },
+      {
+        "name": "Příklad: Odvoz a likvidace starých zařizovacích předmětů",
+        "unit": "zakázka",
+        "kind": "L"
+      },
+      {
+        "name": "Příklad: Zakrytí podlah a závěrečný úklid pracoviště",
+        "unit": "zakázka",
+        "kind": "L"
+      }
+    ]
+  },
+  "rules": {
+    "heading": "Kontrolní body před vystavením faktury",
+    "items": [
+      {
+        "title": "Sazby DPH v České republice",
+        "html": "Základní sazba daně z přidané hodnoty činí 21 % a snížená sazba činí 12 %. Před vystavením nabídky a následného dokladu ověřte, která sazba se vztahuje na vaši stavební zakázku.",
+        "src": "law-cs-CZ-2"
+      },
+      {
+        "title": "Desetiletá archivace daňových dokladů",
+        "html": "Daňové doklady se uchovávají po dobu 10 let od konce zdaňovacího období, ve kterém se plnění uskutečnilo.",
+        "src": "law-cs-CZ-1"
+      },
+      {
+        "title": "Elektronická fakturace v Česku",
+        "html": "V Česku neplatí povinnost elektronické fakturace pro transakce B2B ani B2C; veřejní zadavatelé přijímají elektronické faktury podle evropské normy EN 16931.",
+        "src": "law-cs-CZ-3"
+      }
+    ]
+  },
+  "faq_heading": "Otázky k cenové nabídce na stavbu a řemesla",
+  "faq": [
+    {
+      "q": "Jak postupovat, když při bourání narazím na skrytou závadu?",
+      "a": "Práce na dotčeném místě pozastavte, ukažte objednateli skutečný stav a připravte samostatnou doplňkovou nabídku na vícepráce. Pokračujte až po písemném schválení."
+    },
+    {
+      "q": "Jsou rozpětí v tabulce závazným ceníkem?",
+      "a": "Ne. Použijte tabulku jen jako osnovu a vždy spočítejte cenu podle vlastních nákladů, materiálu a dopravy."
+    },
+    {
+      "q": "Kdy rozdělit materiál a práci do samostatných řádků?",
+      "a": "Kdykoli chcete, aby objednatel viděl cenu za provedení zvlášť a cenu dodaných dílů zvlášť, nebo když si část zařizovacích předmětů nakupuje přímo klient."
+    }
+  ],
+  "source_ids": [
+    "prices-cs-CZ-contractor",
+    "law-cs-CZ-1",
+    "law-cs-CZ-2",
+    "law-cs-CZ-3",
+    "product-browser-exports-wave3"
+  ],
+  "translation_group": "contractor-estimate",
+  "body_html": ""
+}

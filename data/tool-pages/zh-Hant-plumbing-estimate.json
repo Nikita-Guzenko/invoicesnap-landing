@@ -1,0 +1,215 @@
+{
+  "id": "zh-Hant-plumbing-estimate",
+  "checked": "2026-12-05",
+  "locale": "zh-Hant",
+  "law": "zh-TW",
+  "type": "trade_estimate",
+  "slug": "estimate-template/plumbing",
+  "title": "水電報價單範本，線上填寫",
+  "description": "用這份水電估價單範本寫清楚施工項目、不包含的工程和訂金，參考所附的台灣水管維修行情，再下載成 PDF、Word 或 Excel 檔案。",
+  "h1": "水電報價單範本",
+  "crumb": "水電報價單範本",
+  "link_text": "水電報價單範本",
+  "lede_html": "抓漏、換止水閥、通水管，開工前都先給業主一張報價單。表單裡是一個虛構案場，下方另有一個不同的範例，方便您寫自己的估價單。",
+  "demand": [
+    "zh-TW:水電 報價單 範本"
+  ],
+  "parent": null,
+  "related": [
+    "zh-Hant-invoice-generator",
+    "zh-Hant-estimate-generator"
+  ],
+  "form": {
+    "kind": "estimate",
+    "sample": {
+      "bizName": "範例水電行",
+      "bizAddr": "範例市範例區樣板路12號",
+      "bizId": "",
+      "bizContact": "contact@example.com",
+      "custName": "範例客戶",
+      "custAddr": "範例市範例區模板街8號5樓",
+      "siteAddr": "範例市範例區模板街8號5樓",
+      "date": "2026-12-05",
+      "rate": "",
+      "taxOn": "all",
+      "no": "Q-2001",
+      "validDays": "14",
+      "start": "2026-12-12",
+      "depositPct": "",
+      "scope": "更換浴室洗手台下方兩個止水閥，調整馬桶水箱進水器，完工後試水。",
+      "exclusions": "不含牆內水管修繕與磁磚修補。",
+      "terms": "付款條件依雙方約定。",
+      "items": [
+        {
+          "d": "更換浴室洗手台下方的止水閥",
+          "q": 2,
+          "u": "個",
+          "r": 450,
+          "k": "L"
+        },
+        {
+          "d": "檢查並調整馬桶水箱進水器",
+          "q": 1,
+          "u": "次",
+          "r": 900,
+          "k": "L"
+        }
+      ]
+    }
+  },
+  "source_ids": [
+    "prices-zh-TW",
+    "law-zh-TW-1",
+    "law-zh-TW-2",
+    "law-zh-TW-3",
+    "product-browser-exports-cjk"
+  ],
+  "translation_group": "plumbing-estimate",
+  "must_show": {
+    "heading": "維修內容要寫清楚",
+    "intro_html": "業主要分得出哪些是檢測、哪些是修繕、哪些是材料。也註明哪些地方現場就能處理，哪些要另外估價。",
+    "why_label": "為什麼要寫",
+    "rows": [
+      [
+        "施工地址",
+        "寫明發生漏水或故障的房屋地址。"
+      ],
+      [
+        "施作項目",
+        "檢測與修繕分開列。"
+      ],
+      [
+        "材料",
+        "註明水龍頭或零件由誰採購。"
+      ],
+      [
+        "有效期限與訂金",
+        "寫明您提供給業主的條件。"
+      ]
+    ]
+  },
+  "example": {
+    "heading": "另一個虛構案場：廚房水槽排水",
+    "intro_html": "以下金額只用來示範第二個案場的計算。",
+    "items": [
+      {
+        "d": "拆開廚房水槽 S 管並清除堵塞",
+        "q": 1,
+        "u": "次",
+        "r": 1600,
+        "k": "L"
+      },
+      {
+        "d": "更換水槽排水軟管與墊圈",
+        "q": 1,
+        "u": "組",
+        "r": 350,
+        "k": "M"
+      }
+    ],
+    "total_label": "小計"
+  },
+  "line_items": {
+    "heading": "水管維修項目與行情",
+    "intro_html": "每個金額都能點進來源查看。報價前，請確認材料、稅金與現場狀況。",
+    "range_label": "新台幣（TWD）· 台灣 · 每次或每口 · 來源標示料錢另計，未說明是否含稅",
+    "items": [
+      {
+        "name": "水管問題檢測",
+        "unit": "次",
+        "range_unit": "次",
+        "kind": "L",
+        "low": 500,
+        "high": 800,
+        "sample": 650.0,
+        "src": "prices-zh-TW",
+        "plus": false
+      },
+      {
+        "name": "水管漏水處理",
+        "unit": "口",
+        "range_unit": "口",
+        "kind": "L",
+        "low": 600,
+        "high": 700,
+        "sample": 650.0,
+        "src": "prices-zh-TW",
+        "plus": false
+      },
+      {
+        "name": "馬桶漏水處理",
+        "unit": "次",
+        "range_unit": "次",
+        "kind": "L",
+        "low": 800,
+        "high": 2000,
+        "sample": 1400.0,
+        "src": "prices-zh-TW",
+        "plus": false
+      },
+      {
+        "name": "廚房水槽堵塞處理",
+        "unit": "次",
+        "range_unit": "次",
+        "kind": "L",
+        "low": 1500,
+        "high": 2000,
+        "sample": 1750.0,
+        "src": "prices-zh-TW",
+        "plus": false
+      },
+      {
+        "name": "範例：不鏽鋼編織進水管",
+        "unit": "條",
+        "kind": "M"
+      },
+      {
+        "name": "範例：止洩帶與接頭墊片",
+        "unit": "組",
+        "kind": "M"
+      },
+      {
+        "name": "範例：拆除舊零件",
+        "unit": "式",
+        "kind": "L"
+      },
+      {
+        "name": "範例：施工區域保護與清潔",
+        "unit": "式",
+        "kind": "L"
+      }
+    ]
+  },
+  "rules": {
+    "heading": "完工之後：發票、稅率與保存",
+    "items": [
+      {
+        "title": "統一發票",
+        "html": "營業人銷售貨物或勞務，應依規定之時限開立統一發票交付買受人；但營業性質特殊之營業人及小規模營業人，得掣發普通收據，免用統一發票。",
+        "src": "law-zh-TW-1"
+      },
+      {
+        "title": "營業稅稅率",
+        "html": "一般稅額計算的營業稅稅率為5%；經查定課徵的小規模營業人為1%。",
+        "src": "law-zh-TW-3"
+      },
+      {
+        "title": "帳簿與憑證保存",
+        "html": "營利事業設置之帳簿，除有關未結會計事項者外，應於會計年度決算程序辦理終了後，至少保存十年；各項會計憑證，除應永久保存或有關未結會計事項者外，至少保存五年。",
+        "src": "law-zh-TW-2"
+      }
+    ]
+  },
+  "faq_heading": "水電報價單常見問題",
+  "faq": [
+    {
+      "q": "抓漏後發現要追加工程，怎麼處理？",
+      "a": "寫明追加的施工範圍和價格，業主同意後再施作。"
+    },
+    {
+      "q": "行情價就是我的報價嗎？",
+      "a": "不是。請先看所附來源，再依交通、材料、地區與現場狀況訂出您的價格。"
+    }
+  ],
+  "body_html": ""
+}

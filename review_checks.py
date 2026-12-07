@@ -11,7 +11,10 @@ Steps (cache in ~/.cache/invoicesnap-facts; /tmp is RAM on this machine):
 Results: results/<checker>/<packet>.json = [{"id", "verdict": "confirmed|refuted|not_found|advice", "quote", "note"}]. Any checker that
 writes this format counts (a Claude subagent does). Input to a checker is the packet only: a checker never sees another checker's verdict.
 
-data/law/en-US.fact-sources.json maps a statement with no link in its text to its source id, or to "advice".
+Select a country with --law de-DE. Non-US runs use isolated cache subdirectories;
+--cache DIR selects an explicit cache. The en-US default keeps its original cache.
+
+data/law/<locale>.fact-sources.json maps a statement with no link in its text to its source id, or to "advice".
 Gotchas:
 - A "confirmed" verdict whose quote is not in the fetched source text becomes "not_found" at merge: free models can invent quotes.
 - Each pi run has no tools, so a checker can read only its packet.
@@ -28,6 +31,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import unicodedata
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -40,11 +44,19 @@ CACHE = Path.home() / ".cache/invoicesnap-facts"
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
 MAX_SOURCE = 60000  # Characters of source text in one packet. Longer sources keep only the windows around words of the claims.
 ADVICE = "advice"
-# OpenCode free models answered "Free usage limit reached" on 9 Nov 2026, so the second checker runs through pi on a paid plan that Nikita already holds.
-# Do not add a pay-per-use provider here: this work is $0 (Nikita, 8 Nov 2026).
-# Codex and Kimi logins through pi had expired that day. The other checker is a Claude subagent that writes results/claude/.
-MODELS = {"gemini": ("gemini-sub", "gemini-3.8-flash-high")}
-WORKERS = 4
+# OpenCode free models answered "Free usage limit reached" on 9 Nov 2026, so the second checker runs on a paid plan
+# that Nikita already holds ($0 marginal cost, Nikita 8 Nov 2026). Do not add a pay-per-use provider here.
+# NIK-866 (6 Dec 2026): pi gemini-sub/gemini-3.8-flash-high returned 404 in Wave 1/2; switch the default gemini checker
+# to AGY/gemini-4-neon-high (same Gemini route Wave 1/2 used, 0 Codex calls). Format: (runner, checker_prefix, model).
+MODELS = {
+    "gemini": ("agy", "AGY", "gemini-4-neon-high"),
+    "gemini-carbon": ("agy", "AGY", "gemini-4-carbon-high"),
+    "agy": ("agy", "AGY", "gemini-4-neon-high"),
+    "claude": ("claude", "Claude", "claude-sonnet-5-5"),
+}
+WORKERS = 2
+# Linux MAX_ARG_STRLEN is 128 KB; stdin piping avoids ARG_MAX, and MAX_PACKET_BYTES remains for CLI safety.
+MAX_PACKET_BYTES = 90000
 
 
 def load(law_id: str = "en-US"):
@@ -56,7 +68,10 @@ def load(law_id: str = "en-US"):
     pages = [json.loads(f.read_text("utf-8")) for f in sorted((data / "tool-pages").glob("*.json"))]
     seen: dict[str, dict] = {}
     for page in pages:
-        for st in fr.page_statements(page, sources):
+        # 2026-12-05: foreign pages must never enter a country's independent review packet.
+        if page.get("law", "en-US") != law_id:
+            continue
+        for st in fr.page_statements(page, sources, law.get("currency", "USD")):
             seen.setdefault(st["id"], {**st, "pages": []})["pages"].append(f"{page['id']}#{st['place']}")
     for st in fr.law_statements(law):
         seen[st["id"]] = {**st, "pages": [f"data/law/{law_id}.json#{st['place']}"]}
@@ -68,9 +83,9 @@ def load(law_id: str = "en-US"):
     return sources, seen, mapping
 
 
-def fetch(only: set[str]) -> int:
+def fetch(only: set[str], law_id: str = "en-US") -> int:
     from playwright.sync_api import sync_playwright
-    sources, _, _ = load()
+    sources, _, _ = load(law_id)
     out = CACHE / "src"
     out.mkdir(parents=True, exist_ok=True)
     bad = 0
@@ -85,12 +100,13 @@ def fetch(only: set[str]) -> int:
                 continue
             url, text, why = source["url"], "", ""
             try:
-                if url.lower().split("?")[0].endswith(".pdf"):
+                if url.lower().split("?")[0].endswith(".pdf") or url.lower().endswith(".pdf"):
                     req = urllib.request.Request(url, headers={"User-Agent": UA})
                     with tempfile.NamedTemporaryFile(suffix=".pdf", dir=CACHE) as f:
                         f.write(urllib.request.urlopen(req, timeout=60).read())
                         f.flush()
-                        text = subprocess.run(["pdftotext", "-layout", f.name, "-"], capture_output=True, text=True).stdout
+                        # Reading-order pdftotext avoids interleaving multi-column brochures (matches verify_sources.py).
+                        text = subprocess.run(["pdftotext", f.name, "-"], capture_output=True, text=True).stdout
                 else:
                     r = page.goto(url, timeout=45000, wait_until="domcontentloaded")
                     page.wait_for_timeout(1500)
@@ -101,8 +117,10 @@ def fetch(only: set[str]) -> int:
                     if r is None or r.status != 200:
                         why = f"HTTP {r.status if r else 'none'}"
                     # textContent too: Kirkland keeps the permit types in closed accordion steps, which innerText leaves out (9 Nov 2026).
+                    # Separate block/table cells with spaces so adjacent numeric columns never fuse.
                     text = page.evaluate("(() => { const c = document.body.cloneNode(true); c.querySelectorAll('script,style,noscript').forEach(n => n.remove()); "
-                                         "return document.body.innerText + ' ' + [...document.querySelectorAll('table')].map(t=>t.textContent).join(' ') + ' ' + c.textContent.replace(/\\s+/g, ' '); })()")
+                                         "c.querySelectorAll('td,th,tr,li,p,div').forEach(n => n.append(' ')); "
+                                         "return document.body.innerText + ' ' + [...document.querySelectorAll('table')].map(t=>t.innerText).join(' ') + ' ' + c.textContent.replace(/\\s+/g, ' '); })()")
             except Exception as e:  # A failed look stays a failed look: no text file, so no statement can pass on this source.
                 why = str(e).split("\n")[0][:120]
             if why or len(text) < 200:
@@ -117,20 +135,64 @@ def fetch(only: set[str]) -> int:
     return 1 if bad else 0
 
 
+# 2026-12-06 NIK-866: strip optional Arabic/Hebrew vowel marks (excluding Hebrew Maqaf U+05BE), tatweel, and Poppler/Unicode bidi controls.
+ARAB_HEB_MARKS = re.compile(r"[\u0591-\u05BD\u05BF-\u05C7\u0640\u064B-\u065F\u0670\u200E\u200F\u061C\u202A-\u202E\u2066-\u2069]")
+
+
+def _keep_char(ch: str) -> str:
+    """Keep letters, digits, $, %, and Unicode combining marks (Devanagari/Thai/Vietnamese Mn/Mc) so words stay whole."""
+    if ch in "$%" or (ch.isalnum() and ch != "_") or unicodedata.category(ch) in ("Mn", "Mc"):
+        return ch
+    return " "
+
+
 def norm_q(s: str) -> str:
-    return re.sub(r"[^a-z0-9$%]+", " ", s.casefold()).strip()
+    # 2026-12-05 NIK-865 / NIK-866 / NIK-867: keep letters + Devanagari/Thai/Vietnamese combining marks (Mn/Mc),
+    # while stripping optional Arabic/Hebrew vowel marks, tatweel, and Poppler bidi controls.
+    cleaned = ARAB_HEB_MARKS.sub("", unicodedata.normalize("NFKC", s)).casefold()
+    # Poppler RTL PDFs drop the space after list numbers like "( )2\u202cהמלה"; separate ASCII digits [0-9] from Arabic/Hebrew letters (not Arabic-Indic digits U+0660..U+066D).
+    cleaned = re.sub(r"(?<=[0-9])(?=[\u0590-\u05FF\u0600-\u065F\u066E-\u06FF])|(?<=[\u0590-\u05FF\u0600-\u065F\u066E-\u06FF])(?=[0-9])", " ", cleaned)
+    out = " ".join("".join(_keep_char(ch) for ch in cleaned).split())
+    # Sources break lines inside CJK/Thai sentences and CJK/Thai have no word spaces,
+    # so a gap between two CJK/Thai characters carries no meaning: drop it on both sides of the comparison.
+    return re.sub(rf"(?<=[{NO_SPACE}]) (?=[{NO_SPACE}])", "", out)
 
 
-def trim_source(text: str, claims: list[str]) -> str:
-    if len(text) <= MAX_SOURCE:
+CJK = "぀-ヿ㐀-鿿가-힯豈-﫿"
+NO_SPACE = CJK + "\u0E00-\u0E7F"  # CJK + Thai (scripts without inter-word spaces)
+
+
+def trim_source(text: str, claims: list[str], limit: int = MAX_SOURCE) -> str:
+    if len(text) <= limit:
         return text
-    # Only long PDFs (EY tracker, statutes) reach this. Windows around numbers and rare words of the claims.
-    words = {w for c in claims for w in re.findall(r"[A-Za-z$0-9][\w,.$-]{4,}", c)}
-    keep: list[tuple[int, int]] = []
+    # Only long PDFs (EY tracker, statutes) reach this. Windows around section refs, numbers and rare words of the claims.
+    # 2026-12-06 NIK-866: match Unicode words + statutory section refs (§ 29, 78. §) and rank by rarity in `text`
+    # so common words early in a 1 MB statute never crowd out § 26 / § 29 / § 35 / 78. § later in the file.
+    words = {w for c in claims for w in re.findall(r"§\s*\d+|\b\d+\.\s*§|[^\W_][\w,.$-]{3,}", c)}
+    # CJK and Thai have no word spaces: use 4-character pieces of each run instead (NIK-865, NIK-867).
+    for c in claims:
+        for run in re.findall(rf"[{NO_SPACE}]{{4,}}", c):
+            words |= {run[i:i + 4] for i in range(0, len(run) - 3, 2)}
     low = text.casefold()
+    ranked: list[tuple[int, int, list[tuple[int, int]]]] = []
     for w in words:
-        for m in list(re.finditer(re.escape(w.casefold()), low))[:8]:
-            keep.append((max(0, m.start() - 500), m.end() + 500))
+        pat = (r"(?<!\d)" if w[0].isdigit() else "") + re.escape(w.casefold())
+        matches = list(re.finditer(pat, low))
+        if matches:
+            ranked.append((0 if "§" in w else 1, len(matches), [(max(0, m.start() - 900), min(len(text), m.end() + 900)) for m in matches[:8]]))
+    ranked.sort(key=lambda item: (item[0], item[1]))
+    if not ranked:
+        return text[:limit]
+    keep: list[tuple[int, int]] = [(0, min(2500, len(text)))]
+    budget = keep[0][1] - keep[0][0]
+    for _, _, spans in ranked:
+        for a, b in spans:
+            if budget >= limit:
+                break
+            keep.append((a, b))
+            budget += b - a
+        if budget >= limit:
+            break
     keep.sort()
     merged: list[list[int]] = []
     for a, b in keep:
@@ -138,7 +200,9 @@ def trim_source(text: str, claims: list[str]) -> str:
             merged[-1][1] = max(b, merged[-1][1])
         else:
             merged.append([a, b])
-    return "\n[...]\n".join(text[a:b] for a, b in merged)[:MAX_SOURCE]
+    out = "\n[...]\n".join(text[a:b] for a, b in merged)[:limit]
+    # No claim word in the source (foreign-language claims vs English tool.js): keep the start of the source instead of nothing.
+    return out if len(out) >= 2000 else (out + "\n[...]\n" + text[:max(0, limit - len(out) - 7)])[:limit] if out else text[:limit]
 
 
 PROMPT = """You check facts for a website. Work only from the SOURCE TEXT below. Do not use memory. Do not open any other file or page.
@@ -146,7 +210,7 @@ Today is {today}. For each STATEMENT decide:
 - "confirmed": the source text states this, and every number, state and condition in the statement matches. A statement may have plain instructions ("Check your state") beside the fact: judge the fact only.
 - "refuted": the source text says something different. Say what it says.
 - "not_found": the source text does not cover this, or covers only part of it.
-"quote" must be a short exact copy (under 200 characters) from the SOURCE TEXT that decides the verdict. For a range, the quote holds both numbers. Empty quote when not_found.
+"quote" must be one single contiguous verbatim copy (no "..." ellipsis, do not skip words or lines in the middle, keep spaces between table columns, under 200 characters) from the SOURCE TEXT that decides the verdict. For a range, the quote holds both numbers. Empty quote when not_found. A "tax_name: X" statement is confirmed when the source uses X as the name of the tax.
 Be strict: an extra condition in the statement that the source does not hold is "not_found".
 
 Answer with only a JSON array, no other text: [{{"id": "...", "verdict": "confirmed", "quote": "...", "note": "max 20 words"}}]
@@ -181,8 +245,8 @@ def form_mark(st: dict) -> str:
     return " [form label]" if "#form.labels." in place or "#ui." in place else " [form sample]" if "#form.sample." in place or "#example.items" in place else ""
 
 
-def packets(retry: str = "") -> int:
-    sources, seen, _ = load()
+def packets(retry: str = "", law_id: str = "en-US") -> int:
+    sources, seen, _ = load(law_id)
     out = CACHE / "packets"
     out.mkdir(parents=True, exist_ok=True)
     for old in out.glob("*"):
@@ -191,7 +255,7 @@ def packets(retry: str = "") -> int:
     groups: dict[str, list[dict]] = {}
     orphans = []
     # A rerun packet (name~rN) holds only what still fails or changed: earlier verdicts of the other statements stay valid.
-    record_file = ROOT / "data/law/en-US.review.json"
+    record_file = ROOT / "data/law" / f"{law_id}.review.json"
     fails_file = CACHE / "fails.json"
     todo = None
     if retry:
@@ -226,11 +290,42 @@ def packets(retry: str = "") -> int:
         if missing:
             print(f"NO SOURCE TEXT {missing}: {len(sts)} statements cannot pass")
             continue
-        text = "\n\n=== NEXT SOURCE ===\n\n".join(trim_source((CACHE / "src" / f"{k}.txt").read_text("utf-8"), [s["claim"] for s in sts]) for k in parts)
+        part_limit = MAX_SOURCE // max(1, len(parts))
+        text = "\n\n=== NEXT SOURCE ===\n\n".join(trim_source((CACHE / "src" / f"{k}.txt").read_text("utf-8"), [s["claim"] for s in sts], part_limit) for k in parts).replace("\t", " ")
         (out / f"{key}{suffix}.txt").write_text(PROMPT.format(today=today, name=" and ".join(sources[k]["name"] for k in parts), url=" ".join(sources[k]["url"] for k in parts), statements=lines, text=text), "utf-8")
         n += 1
     print(f"{n} packets, {len(seen)} statements, {len(orphans)} with no source")
     return 1 if orphans else 0
+
+
+def quote_numbers(quote: str) -> set[float]:
+    """Parse numbers in a quote across US (1,500.50), Indian (1,00,000), European dot/space (1.500,50 / 1 500,50) and Arabic-Indic spellings."""
+    q = quote.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩٫٬", "0123456789.,")).replace("\u00a0", " ").replace("\u202f", " ").replace("\u2009", " ")
+    out: set[float] = set()
+    # Match each grouping convention cleanly so ','/'.' never fuses with an adjacent space-separated table column
+    # and a dash-bounded table cell pair like "45–75 100–300" never fuses "75 100" into 75100.
+    pat = re.compile(
+        r"\d{1,2}(?:,\d{2})+,\d{3}(?:\.\d+)?"
+        r"|\d{1,3}(?:,\d{3})+(?:\.\d+)?"
+        r"|\d{1,3}(?:\.\d{3})+(?:,\d+)?"
+        r"|(?<![–—-])\d{1,3}(?: \d{3})+(?:,\d+)?"
+        r"|\d{1,3}(?: \d{3})+(?:,\d+)?(?![–—-])"
+        r"|\d+(?:[.,]\d+)?"
+    )
+    for m in pat.finditer(q):
+        raw = m.group(0)
+        s = raw.replace(" ", "")
+        if "." in s and "," in s:
+            s = s.replace(".", "").replace(",", ".") if s.rfind(",") > s.rfind(".") else s.replace(",", "")
+        elif "," in s:
+            s = s.replace(",", "") if re.fullmatch(r"\d{1,3}(?:,\d{3})+|\d{1,2}(?:,\d{2})+,\d{3}", s) else s.replace(",", ".")
+        elif "." in s and re.fullmatch(r"\d{1,3}(?:\.\d{3})+", s):
+            out.add(float(s.replace(".", "")))
+        try:
+            out.add(float(s))
+        except ValueError:
+            pass
+    return out
 
 
 def quote_ok(quote: str, source_norm: str, claim: str = "", kind: str = "") -> bool:
@@ -238,11 +333,17 @@ def quote_ok(quote: str, source_norm: str, claim: str = "", kind: str = "") -> b
     q = norm_q(quote)
     if not q or q not in source_norm:
         return False
+    # Review round 1 (5 Dec 2026) / NIK-867: a short quote confirms nothing. Need 8 CJK/Thai characters, or 3 words in other scripts.
+    # Exceptions: a range (both numbers are checked below), and a short name claim ("tax_name: 消費税", "tax_name: Btw") whose quote holds that name.
+    no_space = len(re.findall(f"[{NO_SPACE}]", q))
+    value = norm_q(claim.split(": ", 1)[1]) if kind == "law" and ": " in claim else ""
+    if kind != "range" and (no_space < 8 if no_space else len(q.split()) < 3) and not (value and value in q):
+        return False
     if kind == "range":
-        low_high = re.match(r".*?: \$([\d.]+)-\$([\d.]+)", claim)
+        low_high = re.match(r".*?: (?:\$|[A-Z]{3} )([\d.]+)-(?:\$|[A-Z]{3} )([\d.]+)", claim)
         if low_high and float(low_high.group(1)) >= 1:
-            # As numbers, not text: the page says $1.5 where a source says $1.50.
-            found = {float(n) for n in re.findall(r"\d+(?:\.\d+)?", quote.replace(",", ""))}
+            # As numbers, not text: supports US (1,500), Indian (1,00,000), European (1 500 / 1.500 / 150,50) and Arabic-Indic digits.
+            found = quote_numbers(quote)
             return all(float(n) in found for n in low_high.groups())
     return True
 
@@ -254,6 +355,15 @@ def parse_json(text: str) -> list[dict] | None:
     try:
         return json.loads(match.group(0))
     except json.JSONDecodeError:
+        # If a model emitted a draft array followed by a corrected final array, take the last valid list of dicts.
+        dec = json.JSONDecoder()
+        for m in reversed(list(re.finditer(r"\[\s*\{", text))):
+            try:
+                val, _ = dec.raw_decode(text, m.start())
+                if isinstance(val, list) and val and all(isinstance(x, dict) for x in val):
+                    return val
+            except json.JSONDecodeError:
+                continue
         return None
 
 
@@ -277,12 +387,50 @@ def pi_once(provider: str, model: str, packet: Path, out_file: Path) -> list[dic
             proc.wait()
 
 
+def agy_once(model: str, packet: Path, out_file: Path, work_dir: Path) -> list[dict] | None:
+    """One AGY print run from an isolated empty directory, piping the prompt on stdin to avoid ARG_MAX."""
+    env = {**os.environ, "PATH": f"{os.environ['HOME']}/.npm-global/bin:{os.environ['HOME']}/.local/bin:{os.environ['PATH']}"}
+    prompt = packet.read_text("utf-8")
+    iso = work_dir / f"iso-{packet.stem}"
+    iso.mkdir(parents=True, exist_ok=True)
+    cmd = ["agy", "-p", "--model", model, "--disable-slash-commands", "--output-format", "stream-json"]
+    try:
+        res = subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=240, env=env, cwd=iso)
+        out_file.write_text(res.stdout + ("\n--- STDERR ---\n" + res.stderr if res.stderr else ""), "utf-8")
+        texts = []
+        for ln in res.stdout.splitlines():
+            try:
+                ev = json.loads(ln)
+            except json.JSONDecodeError:
+                continue
+            if ev.get("type") == "text" and isinstance(ev.get("text"), str):
+                texts.append(ev["text"])
+        return parse_json("".join(texts) or res.stdout)
+    except (subprocess.TimeoutExpired, OSError):
+        return None
+
+
+def claude_once(model: str, packet: Path, out_file: Path, work_dir: Path) -> list[dict] | None:
+    """One Claude CLI print run from an isolated directory with tools disabled."""
+    env = {**os.environ, "PATH": f"{os.environ['HOME']}/.local/bin:{os.environ['PATH']}"}
+    prompt = packet.read_text("utf-8")
+    iso = work_dir / f"iso-{packet.stem}"
+    iso.mkdir(parents=True, exist_ok=True)
+    cmd = ["claude", "-p", "--model", model, "--tools", "", "--no-session-persistence", "--output-format", "text"]
+    try:
+        res = subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=240, env=env, cwd=iso)
+        out_file.write_text(res.stdout + ("\n--- STDERR ---\n" + res.stderr if res.stderr else ""), "utf-8")
+        return parse_json(res.stdout)
+    except (subprocess.TimeoutExpired, OSError):
+        return None
+
+
 def run_model(checker: str, only: set[str]) -> int:
-    provider, model = MODELS[checker]
+    runner, provider, model = MODELS[checker]
     results = CACHE / "results" / checker
     results.mkdir(parents=True, exist_ok=True)
     (results / "CHECKER").write_text(f"{provider}/{model}\n")
-    work = CACHE / "pi-work"
+    work = CACHE / f"{runner}-work"
     work.mkdir(exist_ok=True)
 
     def one(packet: Path) -> bool:
@@ -290,13 +438,19 @@ def run_model(checker: str, only: set[str]) -> int:
         if target.exists() or (only and packet.stem not in only):
             return True
         for attempt in range(3):
-            parsed = pi_once(provider, model, packet, work / f"{checker}-{packet.stem}.out")
+            out_file = work / f"{checker}-{packet.stem}.out"
+            if runner == "agy":
+                parsed = agy_once(model, packet, out_file, work)
+            elif runner == "claude":
+                parsed = claude_once(model, packet, out_file, work)
+            else:
+                parsed = pi_once(provider, model, packet, out_file)
             if parsed is not None:
                 target.write_text(json.dumps(parsed, indent=1, ensure_ascii=False), "utf-8")
                 print(f"ok {checker} {packet.stem} {len(parsed)}", flush=True)
                 return True
             print(f"retry {checker} {packet.stem} attempt {attempt}", flush=True)
-            time.sleep(20)
+            time.sleep(15)
         return False
 
     with ThreadPoolExecutor(WORKERS) as pool:
@@ -371,20 +525,28 @@ def merge(law_id: str = "en-US", write: bool = True) -> int:
 
 
 def main() -> int:
+    global CACHE
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("step", choices=["fetch", "packets", "run", "merge"])
     ap.add_argument("checker", nargs="?", choices=list(MODELS))
     ap.add_argument("--retry", default="", help="with packets: rerun name, for example r2. Packets hold only failed or changed statements")
     ap.add_argument("--only", default="", help="comma-separated source ids or packet names")
+    ap.add_argument("--law", default="en-US", help="law record id; packets and results stay isolated by locale")
+    ap.add_argument("--cache", type=Path, help="explicit packet/source/result cache directory")
     args = ap.parse_args()
+    if args.cache:
+        CACHE = args.cache.expanduser().resolve()
+    elif args.law != "en-US":
+        CACHE = CACHE / args.law
+    CACHE.mkdir(parents=True, exist_ok=True)
     only = set(filter(None, args.only.split(",")))
     if args.step == "fetch":
-        return fetch(only)
+        return fetch(only, args.law)
     if args.step == "packets":
-        return packets(args.retry)
+        return packets(args.retry, args.law)
     if args.step == "run":
         return run_model(args.checker, only)
-    return merge()
+    return merge(args.law)
 
 
 if __name__ == "__main__":

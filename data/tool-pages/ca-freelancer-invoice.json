@@ -1,0 +1,260 @@
+{
+  "id": "ca-freelancer-invoice",
+  "checked": "2026-12-06",
+  "locale": "ca",
+  "law": "ca-ES",
+  "type": "freelancer_invoice",
+  "slug": "invoice-template/freelancer",
+  "title": "Plantilla de factura per a autònoms | InvoiceSnap",
+  "description": "Factura feines de traducció, coaching o consultoria en euros al navegador. Sense registre. Drets d'ús, demora, PDF, Word, Excel i intervals citats.",
+  "h1": "Plantilla de factura per a autònoms",
+  "crumb": "Factura per a autònoms",
+  "link_text": "Plantilla de factura per a autònoms",
+  "lede_html": "Utilitza aquest formulari per a traducció, coaching, fotografia, consultoria o qualsevol servei independent, i descarrega el fitxer en PDF, Word o Excel sense obrir cap compte. Substitueix els dos exemples ficticis pel teu encàrrec.",
+  "demand": [
+    "ca-ES:factura traductor",
+    "ca-ES:factura coach"
+  ],
+  "parent": null,
+  "related": [
+    "ca-invoice-generator",
+    "ca-estimate-generator",
+    "ca-electrical-estimate"
+  ],
+  "form": {
+    "kind": "freelance",
+    "split": false,
+    "sample": {
+      "bizName": "Laia Ferrer Traduccions",
+      "bizAddr": "Carrer d'Enric Granados 52, 08008 Barcelona",
+      "bizId": "",
+      "bizContact": "laia@exemple.cat",
+      "pay": "Transferència bancària a compte IBAN",
+      "custName": "Editorial Mediterrània SL",
+      "custAddr": "Plaça de Catalunya 18, 08002 Barcelona",
+      "no": "LF-2026-041",
+      "date": "2026-12-06",
+      "project": "Traducció català-anglès del catàleg anual, encàrrec 14/11",
+      "dueDays": "30",
+      "paid": "150",
+      "rate": "",
+      "rights": "Els drets de publicació de la traducció final passen al client en rebre el pagament íntegre.",
+      "lateFee": "S'aplica l'interès de demora pactat al contracte un cop superat el venciment.",
+      "terms": "Bestreta de 150 € rebuda per transferència el 18/11/2026.",
+      "items": [
+        {
+          "d": "Traducció especialitzada i jurada de memòria corporativa (8 pàgines)",
+          "q": 8,
+          "u": "pàgina",
+          "r": 65,
+          "k": "L"
+        },
+        {
+          "d": "Maquetació bilingüe (DTP) del document final en format d'impremta",
+          "q": 8,
+          "u": "pàgina",
+          "r": 12,
+          "k": "L"
+        }
+      ]
+    },
+    "labels": {
+      "bizId": "NIF de l'autònom",
+      "project": "Projecte o comanda",
+      "rights": "Drets d'ús o propietat intel·lectual",
+      "custName": "Nom o raó social del client",
+      "pay": "Com paga el client",
+      "paid": "Bestreta ja cobrada"
+    }
+  },
+  "must_show": {
+    "heading": "Què ha de reflectir una factura de serveis professionals",
+    "intro_html": "Deixa clar qui emet el document, quins lliurables o sessions s'han completat, quina bestreta s'ha cobrat, quin saldo resta pendent i en quines condicions es cedeixen els drets d'ús.",
+    "why_label": "Per què ajuda quan treballes pel teu compte",
+    "rows": [
+      [
+        "Nom fiscal i NIF",
+        "Posa les mateixes dades d'alta fiscal perquè comptabilitat pugui associar el pagament."
+      ],
+      [
+        "Lliurables concrets",
+        "Detalla pàgines, sessions, hores o fites en lloc d'escriure només «serveis»."
+      ],
+      [
+        "Bestreta i saldo pendent",
+        "Resta l'import ja cobrat perquè el total pendent quedi visible d'un cop d'ull."
+      ],
+      [
+        "Drets d'ús",
+        "Aclareix quins fitxers finals es cedeixen i en quin moment es transfereixen."
+      ],
+      [
+        "Recàrrec per demora",
+        "Anota únicament les condicions de retard pactades prèviament al contracte."
+      ],
+      [
+        "Idioma de la factura",
+        "Si el client opera en castellà, adapta els conceptes de les línies abans d'exportar."
+      ]
+    ]
+  },
+  "example": {
+    "heading": "Segon exemple: programa de coaching individual en línia",
+    "intro_html": "Un altre servei independent amb imports ficticis per mostrar el càlcul; posa sempre les teves tarifes.",
+    "items": [
+      {
+        "d": "Pack de 4 sessions individuals de coaching professional per videoconferència",
+        "q": 1,
+        "u": "bo",
+        "r": 220,
+        "k": "L"
+      },
+      {
+        "d": "Sessió addicional de preparació d'entrevistes directives",
+        "q": 1,
+        "u": "sessió",
+        "r": 60,
+        "k": "L"
+      }
+    ],
+    "total_label": "Subtotal"
+  },
+  "line_items": {
+    "heading": "Conceptes d'autònoms per afegir",
+    "intro_html": "Prem <b>Afegeix</b> per inserir una línia al formulari. Cada interval surt de la guia indicada a la mateixa fila i inclou un valor d'exemple dins la forquilla. Pren-lo només com a referència i fixa el preu segons els teus costos.",
+    "range_label": "EUR · Espanya i Barcelona · IVA indicat per fila",
+    "items": [
+      {
+        "name": "Traducció professional a Barcelona per pàgina (habitualment sense IVA segons la font)",
+        "unit": "pàgina",
+        "range_unit": "pàgina",
+        "kind": "L",
+        "low": 35,
+        "high": 120,
+        "sample": 70,
+        "src": "prices-ca-ES-freelance",
+        "plus": false
+      },
+      {
+        "name": "Encàrrec mínim recomanat de traducció general a Espanya (habitualment sense IVA segons la font)",
+        "unit": "encàrrec",
+        "range_unit": "encàrrec",
+        "kind": "L",
+        "low": 20,
+        "high": 35,
+        "sample": 25,
+        "src": "prices-ca-ES-freelance",
+        "plus": false
+      },
+      {
+        "name": "Maquetació (DTP) de traducció a Espanya (habitualment sense IVA segons la font)",
+        "unit": "pàgina",
+        "range_unit": "pàgina",
+        "kind": "L",
+        "low": 5,
+        "high": 20,
+        "sample": 12,
+        "src": "prices-ca-ES-freelance",
+        "plus": false
+      },
+      {
+        "name": "Sessió de coaching a Barcelona (IVA no especificat a la taula de la font)",
+        "unit": "sessió",
+        "range_unit": "sessió",
+        "kind": "L",
+        "low": 39,
+        "high": 400,
+        "sample": 90,
+        "src": "prices-ca-ES-freelance-2",
+        "plus": false
+      },
+      {
+        "name": "Sessió individual de coaching en línia a Espanya (IVA no especificat a la taula de la font)",
+        "unit": "sessió",
+        "range_unit": "sessió",
+        "kind": "L",
+        "low": 20,
+        "high": 65,
+        "sample": 45,
+        "src": "prices-ca-ES-freelance-2",
+        "plus": false
+      },
+      {
+        "name": "Pack de 4 sessions individuals de coaching a Espanya (IVA no especificat a la taula de la font)",
+        "unit": "bo",
+        "range_unit": "bo",
+        "kind": "L",
+        "low": 150,
+        "high": 280,
+        "sample": 220,
+        "src": "prices-ca-ES-freelance-2",
+        "plus": false
+      },
+      {
+        "name": "Exemple: Revisió lingüística i correcció d'estil",
+        "unit": "hora",
+        "kind": "L"
+      },
+      {
+        "name": "Exemple: Sessió de seguiment i revisió d'objectius",
+        "unit": "sessió",
+        "kind": "L"
+      },
+      {
+        "name": "Exemple: Recàrrec per lliurament urgent en 24 hores",
+        "unit": "encàrrec",
+        "kind": "L"
+      },
+      {
+        "name": "Exemple: Preparació de glossari terminològic del projecte",
+        "unit": "projecte",
+        "kind": "L"
+      }
+    ]
+  },
+  "rules": {
+    "heading": "Normes fiscals que afecten la factura d'autònom",
+    "items": [
+      {
+        "title": "Requisits de la factura completa i data d'operació",
+        "html": "Per a una factura completa, l'AEAT exigeix indicar la data d'operació o de cobrament anticipat quan difereixi de la data d'expedició, a més de sèries específiques per a factures rectificatives i les mencions d'operació exempta o inversió del subjecte passiu si escauen.",
+        "src": "law-ca-ES-3"
+      },
+      {
+        "title": "Conservació accessible en paper o format electrònic",
+        "html": "Les còpies de factures emeses i les factures rebudes es poden arxivar en paper o per mitjans electrònics garantint-ne l'autenticitat d'origen, la integritat del contingut, la llegibilitat i l'accés sense demora per part de l'Administració tributària.",
+        "src": "law-ca-ES-2"
+      },
+      {
+        "title": "Registre de facturació i codi QR del reglament SIF",
+        "html": "El Reial Decret 1007/2023 exigeix que els sistemes informàtics de facturació generin un registre de facturació i afegeixin un codi QR a la factura expedida. Els fitxers PDF d'aquest formulari es creen localment al navegador sense connexió amb l'AEAT.",
+        "src": "law-ca-ES-1"
+      }
+    ]
+  },
+  "faq_heading": "Dubtes freqüents en factures d'autònom",
+  "faq": [
+    {
+      "q": "Com reflecteixo una bestreta que el client ja ha abonat?",
+      "a": "Introdueix l'import rebut al camp de bestreta ja cobrada. El document mostrarà el total, la quantitat pagada i el saldo pendent."
+    },
+    {
+      "q": "Com puc afegir línies addicionals al document?",
+      "a": "Fes clic al botó per afegir files al formulari, o descarrega el fitxer en Word o Excel si vols afegir-hi apartats o càlculs personalitzats abans d'enviar-lo."
+    },
+    {
+      "q": "Quan convé emplenar el camp de drets d'ús?",
+      "a": "Escriu-hi sempre què es cedeix i quan té efecte la cessió, especialment en traduccions, textos, dissenys o materials formatius."
+    }
+  ],
+  "source_ids": [
+    "prices-ca-ES-freelance",
+    "prices-ca-ES-freelance-2",
+    "law-ca-ES-1",
+    "law-ca-ES-2",
+    "law-ca-ES-3",
+    "product-browser-exports"
+  ],
+  "translation_group": "freelancer-invoice",
+  "body_html": ""
+}

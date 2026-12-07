@@ -1,0 +1,215 @@
+{
+  "id": "pt-BR-plumbing-estimate",
+  "checked": "2026-12-05",
+  "locale": "pt-BR",
+  "law": "pt-BR",
+  "type": "trade_estimate",
+  "slug": "estimate-template/plumbing",
+  "title": "Modelo de orçamento de encanador para preencher",
+  "description": "Monte o orçamento de encanador com serviços, itens não inclusos e sinal. Faixas de preço do Brasil com fonte, PDF, Word e Excel.",
+  "h1": "Modelo de orçamento de encanador para preencher",
+  "crumb": "Orçamento de encanador",
+  "link_text": "Modelo de orçamento de encanador",
+  "lede_html": "Passe o preço antes de pegar na chave: troca de torneira, pia entupida, caixa de descarga ou vazamento na parede. O formulário traz um serviço fictício e, mais abaixo, um segundo exemplo diferente.",
+  "demand": [
+    "pt-BR:orçamento encanador"
+  ],
+  "parent": null,
+  "related": [
+    "pt-BR-invoice-generator",
+    "pt-BR-estimate-generator"
+  ],
+  "form": {
+    "kind": "estimate",
+    "sample": {
+      "bizName": "Empresa Exemplo",
+      "bizAddr": "Rua Exemplo, 100 – São Paulo/SP",
+      "bizId": "",
+      "bizContact": "contato@example.com",
+      "custName": "Cliente Exemplo",
+      "custAddr": "Avenida Modelo, 200 – São Paulo/SP",
+      "siteAddr": "Avenida Modelo, 200, apto. 31 – São Paulo/SP",
+      "no": "ORC-2001",
+      "date": "2026-12-05",
+      "validDays": "7",
+      "start": "2027-01-11",
+      "depositPct": "",
+      "rate": "",
+      "taxOn": "all",
+      "scope": "Reparo da descarga do banheiro social, com teste de vazamento no final.",
+      "exclusions": "Quebra de piso ou parede e troca do vaso sanitário.",
+      "terms": "Pagamento no fim do serviço, por Pix.",
+      "items": [
+        {
+          "d": "Trocar o reparo da válvula de descarga do banheiro social",
+          "q": 1,
+          "u": "serviço",
+          "r": 180,
+          "k": "L"
+        },
+        {
+          "d": "Vedar a saída do vaso com anel de vedação novo",
+          "q": 1,
+          "u": "serviço",
+          "r": 70,
+          "k": "L"
+        }
+      ]
+    }
+  },
+  "source_ids": [
+    "prices-pt-BR",
+    "law-pt-BR-3",
+    "law-pt-BR-1",
+    "law-pt-BR-2",
+    "product-browser-exports"
+  ],
+  "translation_group": "plumbing-estimate",
+  "must_show": {
+    "heading": "O que deixar claro no orçamento de encanamento",
+    "intro_html": "O cliente precisa saber o que é visita, o que é conserto e o que é peça. Se o problema pode estar dentro da parede, escreva que essa parte depende de outro orçamento.",
+    "why_label": "Para não dar discussão depois",
+    "rows": [
+      [
+        "Endereço do serviço",
+        "Indique o imóvel e o cômodo onde está o problema."
+      ],
+      [
+        "Serviço incluso",
+        "Separe a visita para achar o defeito do conserto em si."
+      ],
+      [
+        "Peças",
+        "Diga se você compra a torneira ou o reparo, ou se o cliente compra."
+      ],
+      [
+        "Validade e sinal",
+        "Informe por quantos dias o preço vale e se pede adiantamento."
+      ]
+    ]
+  },
+  "example": {
+    "heading": "Outro serviço fictício: pia da cozinha entupida",
+    "intro_html": "Valores inventados, só para mostrar a conta de um segundo serviço.",
+    "items": [
+      {
+        "d": "Desmontar o sifão da pia e limpar o cano de saída",
+        "q": 1,
+        "u": "serviço",
+        "r": 120,
+        "k": "L"
+      },
+      {
+        "d": "Válvula de escoamento da cuba da cozinha",
+        "q": 1,
+        "u": "peça",
+        "r": 45,
+        "k": "M"
+      }
+    ],
+    "total_label": "Subtotal"
+  },
+  "line_items": {
+    "heading": "Serviços de encanador e faixas de preço da fonte",
+    "intro_html": "Abra a fonte indicada em cada faixa. Confira deslocamento, peças e acesso ao local antes de definir o seu preço.",
+    "range_label": "R$ por serviço, só mão de obra · Brasil · impostos não informados pela fonte",
+    "items": [
+      {
+        "name": "Troca de torneira (cozinha ou lavatório)",
+        "unit": "serviço",
+        "range_unit": "serviço",
+        "kind": "L",
+        "low": 80,
+        "high": 250,
+        "sample": 160.0,
+        "src": "prices-pt-BR",
+        "plus": false
+      },
+      {
+        "name": "Desentupimento de pia ou ralo",
+        "unit": "serviço",
+        "range_unit": "serviço",
+        "kind": "L",
+        "low": 100,
+        "high": 250,
+        "sample": 170.0,
+        "src": "prices-pt-BR",
+        "plus": false
+      },
+      {
+        "name": "Reparo em caixa de descarga",
+        "unit": "serviço",
+        "range_unit": "serviço",
+        "kind": "L",
+        "low": 80,
+        "high": 200,
+        "sample": 140.0,
+        "src": "prices-pt-BR",
+        "plus": false
+      },
+      {
+        "name": "Conserto de vazamento em parede",
+        "unit": "serviço",
+        "range_unit": "serviço",
+        "kind": "L",
+        "low": 200,
+        "high": 500,
+        "sample": 350.0,
+        "src": "prices-pt-BR",
+        "plus": false
+      },
+      {
+        "name": "Exemplo: Engate flexível para torneira",
+        "unit": "peça",
+        "kind": "M"
+      },
+      {
+        "name": "Exemplo: Fita veda-rosca e vedações",
+        "unit": "verba",
+        "kind": "M"
+      },
+      {
+        "name": "Exemplo: Retirada da peça antiga",
+        "unit": "serviço",
+        "kind": "L"
+      },
+      {
+        "name": "Exemplo: Limpeza do local depois do serviço",
+        "unit": "serviço",
+        "kind": "L"
+      }
+    ]
+  },
+  "rules": {
+    "heading": "Nota fiscal e guarda de documentos depois do serviço",
+    "items": [
+      {
+        "title": "Guarda dos comprovantes",
+        "html": "Os livros obrigatórios de escrituração comercial e fiscal e os comprovantes dos lançamentos neles efetuados devem ser conservados até que ocorra a prescrição dos créditos tributários decorrentes das operações a que se refiram.",
+        "src": "law-pt-BR-3"
+      },
+      {
+        "title": "Nota fiscal de serviço",
+        "html": "A NFS-e é um documento de existência digital, gerado e armazenado eletronicamente em Ambiente Nacional pela Receita Federal do Brasil ou pela prefeitura municipal. Este PDF não é uma NFS-e.",
+        "src": "law-pt-BR-1"
+      },
+      {
+        "title": "MEI e padrão nacional",
+        "html": "Uma resolução do Comitê Gestor do Simples Nacional estabelece a obrigatoriedade de emissão de nota fiscal de serviços pelo MEI no padrão nacional (NFS-e).",
+        "src": "law-pt-BR-2"
+      }
+    ]
+  },
+  "faq_heading": "Dúvidas sobre o orçamento de encanador",
+  "faq": [
+    {
+      "q": "E se, ao abrir a parede, o vazamento for maior do que parecia?",
+      "a": "Pare, explique ao cliente o que encontrou e passe um orçamento novo para a parte extra. Só continue depois que ele aprovar."
+    },
+    {
+      "q": "As faixas da tabela são o preço que devo cobrar?",
+      "a": "Não. Elas mostram o que uma fonte publicou. Some o seu deslocamento, as peças e a dificuldade do local antes de fechar o seu valor."
+    }
+  ],
+  "body_html": ""
+}

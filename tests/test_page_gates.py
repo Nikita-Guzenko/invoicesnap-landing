@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""NIK-862: verify rendered core metadata on the real 30-page build.
+"""NIK-862 / NIK-870: verify rendered core metadata across every built page (all locales).
 
 Usage: python3 build.py --check && python3 tests/test_page_gates.py [dist]
 """
 import json
+import re
 from html.parser import HTMLParser
 from pathlib import Path
 import sys
@@ -47,12 +48,27 @@ def text(node):
 
 
 def check(folder):
-    pages = list(folder.rglob('index.html'))
-    assert len(pages) == 30, f'Expected 30 pages, got {len(pages)}'
+    locales = json.loads((ROOT / 'data/locales.json').read_text())
+    pages = sorted(folder.rglob('index.html'))
+    sitemap_files = sorted(folder.glob('sitemap-*.xml')) or [folder / 'sitemap.xml']
+    sitemap_urls = [
+        url
+        for sm in sitemap_files
+        for url in re.findall(r'<loc>(https://invoicesnap\.work[^<]*)</loc>', sm.read_text())
+    ]
+    assert len(pages) >= 30, f'Expected at least 30 pages, got {len(pages)}'
+    assert len(pages) == len(sitemap_urls), f'Built pages ({len(pages)}) != sitemap URLs ({len(sitemap_urls)})'
     subpages = 0
     for file in pages:
-        tree = Page(file.read_text()).root
+        raw = file.read_text()
+        tree = Page(raw).root
         all_nodes = list(nodes(tree))
+        html_tag = next((n for n in all_nodes if n['tag'] == 'html'), None)
+        lang = (html_tag['attrs'].get('lang') if html_tag else None) or 'en'
+        ui = locales.get(lang, {}).get('ui') or {}
+        expected_breadcrumb = ui.get('breadcrumb', 'Breadcrumb')
+        expected_updated = ui.get('updated', 'Updated')
+
         ga = [n for n in all_nodes if n['tag'] == 'script' and n['attrs'].get('src') == '/assets/ga.js']
         assert len(ga) == 1 and 'defer' in ga[0]['attrs'], f'{file}: analytics must defer once'
         graph = [json.loads(text(n)) for n in all_nodes if n['tag'] == 'script' and n['attrs'].get('type') == 'application/ld+json']
@@ -61,8 +77,8 @@ def check(folder):
         if not breadcrumb:
             continue
         subpages += 1
-        nav = [n for n in all_nodes if n['tag'] == 'nav' and n['attrs'].get('aria-label') == 'Breadcrumb']
-        assert len(nav) == 1 and {'breadcrumb', 'crumbs'} <= set(nav[0]['attrs'].get('class', '').split()), f'{file}: semantic breadcrumb nav missing'
+        nav = [n for n in all_nodes if n['tag'] == 'nav' and n['attrs'].get('aria-label') == expected_breadcrumb]
+        assert len(nav) == 1 and {'breadcrumb', 'crumbs'} <= set(nav[0]['attrs'].get('class', '').split()), f'{file}: semantic breadcrumb nav missing ({expected_breadcrumb})'
         ol = [n for n in nav[0]['children'] if isinstance(n, dict) and n['tag'] == 'ol']
         assert len(ol) == 1, f'{file}: breadcrumb must contain ol'
         items = [n for n in ol[0]['children'] if isinstance(n, dict) and n['tag'] == 'li' and n['attrs'].get('aria-hidden') != 'true']
@@ -80,9 +96,9 @@ def check(folder):
         assert len(updated) == 1, f'{file}: Updated metadata missing'
         times = [n for n in nodes(updated[0]) if n['tag'] == 'time']
         assert len(times) == 1 and modified == [times[0]['attrs'].get('datetime')] and text(times[0]) == modified[0], f'{file}: Updated/dateModified mismatch'
-        assert text(updated[0]).startswith('Updated: '), f'{file}: Updated label missing'
-    assert subpages == 26, f'Expected 26 subpages, got {subpages}'
-    print('PASS 30 deferred analytics tags; 26 semantic/schema breadcrumbs and Updated/dateModified pairs')
+        assert text(updated[0]).startswith(f'{expected_updated}: '), f'{file}: Updated label missing ({expected_updated})'
+    assert subpages >= 26, f'Expected at least 26 subpages, got {subpages}'
+    print(f'PASS {len(pages)} deferred analytics tags; {subpages} semantic/schema breadcrumbs and Updated/dateModified pairs')
 
 
 if __name__ == '__main__':

@@ -54,11 +54,14 @@ def main():
         assert gate.norm(answer) in visible, (slug, 'answer missing from visible HTML')
         assert not gate.FORBIDDEN_TEXT.search(answer), (slug, 'forbidden claim')
         print(f'PASS {slug}: {heading} ({count} words)')
+    locales = json.loads((ROOT / 'data/locales.json').read_text())
     claims = json.loads((ROOT / 'data/claims.json').read_text())
     texts = {}
-    for path in (ROOT / 'data/tool-pages').glob('*.json'):
+    for path in sorted((ROOT / 'data/tool-pages').glob('*.json')):
         record = json.loads(path.read_text())
-        raw = (ROOT / 'dist' / record['slug'] / 'index.html').read_text()
+        prefix = locales[record.get('locale', 'en')]['prefix']
+        rel = '/'.join(part for part in (prefix, record['slug'].strip('/')) if part)
+        raw = (ROOT / 'dist' / rel / 'index.html').read_text()
         assert not gate.html_problems(record, raw, claims), (record['id'], gate.html_problems(record, raw, claims))
         texts[record['id']] = ' '.join(gate.parse(raw).unique)
     assert not gate.overlap_problems(texts), gate.overlap_problems(texts)

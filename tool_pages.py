@@ -33,14 +33,65 @@ def d(value) -> Decimal:
         return Decimal(0)
 
 
-def cents(value: Decimal) -> Decimal:
-    return value.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+def decimals(law: dict | None) -> int:
+    """Minor unit of the law currency: fmt.decimals (0 for JPY, KRW; NIK-865, 5 Dec 2026), else 2. tool.js reads the same key."""
+    return int(((law or {}).get("fmt") or {}).get("decimals", 2))
 
 
-def money(value, law: dict) -> str:
-    f = law["fmt"]
-    text = f"{cents(d(value)):,.2f}".replace(",", "\0").replace(".", f["decimal"]).replace("\0", f["thousands"])
-    return f"{text} {f['symbol']}" if f["after"] else f"{f['symbol']}{text}"
+def cents(value: Decimal, law: dict | None = None) -> Decimal:
+    """Round half up to the currency minor unit (cents, or whole yen and won), like cents() in tool.js."""
+    return value.quantize(Decimal(1).scaleb(-decimals(law)), rounding=ROUND_HALF_UP)
+
+
+def group(digits: str, law: dict) -> str:
+    """Thousands groups as Intl prints them. fmt.group_min 2 = no separator in a 4-digit number (Intl es-ES, it-IT, pt-PT: 1234,50 €).
+    fmt.group_secondary 2 = Indian lakhs/crores grouping after the final 3 digits (Intl hi-IN: ₹12,34,567.89)."""
+    if len(digits) < 3 + int(law["fmt"].get("group_min", 1)):
+        return digits
+    sep = law["fmt"]["thousands"]
+    sec = int(law["fmt"].get("group_secondary", 3))
+    if sec != 3 and len(digits) > 3:
+        rest, tail = digits[:-3], digits[-3:]
+        head = len(rest) % sec or sec
+        parts = [rest[:head]] + [rest[i:i + sec] for i in range(head, len(rest), sec)] + [tail]
+        return sep.join(parts)
+    head = len(digits) % 3 or 3
+    return sep.join([digits[:head]] + [digits[i:i + 3] for i in range(head, len(digits), 3)])
+
+
+ARAB_DIGITS = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
+
+
+def local_number(value: Decimal, law: dict) -> str:
+    sign, text = ("-", f"{-value:f}") if value < 0 else ("", f"{value:f}")
+    whole, _, frac = text.partition(".")
+    out = sign + group(whole, law) + (law["fmt"]["decimal"] + frac if frac else "")
+    return out.translate(ARAB_DIGITS) if law["fmt"].get("digits") == "arab" else out
+
+
+def money(value, law: dict, unit: bool = False) -> str:
+    """The text of Intl.NumberFormat(locale, currency) in tool.js fm()/fu(), so the server paper equals the live paper.
+    unit=True is fu(): at least the minor unit, up to 4 decimals (0.875 a word stays 0.875). fmt keys: symbol, after, thousands,
+    decimal, decimals, group_min, digits ('arab' for Arabic-Indic digits), space (a space between a leading symbol and the number:
+    Intl nl-NL "€ 60,00", pt-BR "R$ 60,00"). gate_browser.py compares this with the browser's Intl for each page, so a wrong key fails the gate."""
+    f, dec = law["fmt"], decimals(law)
+    v = d(value)
+    if unit:
+        v = v.quantize(Decimal("0.0001"), rounding=ROUND_HALF_UP).normalize()
+        if -v.as_tuple().exponent < dec:
+            v = v.quantize(Decimal(1).scaleb(-dec))
+    else:
+        v = cents(v, law)
+    text = local_number(v, law)
+    if f["after"]:
+        return f"{text} {f['symbol']}"
+    sign, text = ("-", text[1:]) if text.startswith("-") else ("", text)
+    return f"{sign}{f['symbol']}{' ' if f.get('space') else ''}{text}"
+
+
+def pct(value, law: dict) -> str:
+    """A percent in a totals line, as pct() in tool.js: the number as typed, with the law's decimal mark ("14,975%" in fr-CA)."""
+    return f"{d(value).normalize():f}".replace(".", law["fmt"]["decimal"])
 
 
 def number(value) -> str:
@@ -48,9 +99,9 @@ def number(value) -> str:
 
 
 def thousands(value, law: dict) -> str:
-    v = d(value).quantize(Decimal("0.01")).normalize()
-    text = f"{v:,f}"
-    return text.replace(",", "\0").replace(".", law["fmt"]["decimal"]).replace("\0", law["fmt"]["thousands"])
+    """A quantity as tool.js num.format() prints it: up to 2 decimals, the country's marks."""
+    v = d(value).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP).normalize()
+    return local_number(v.quantize(Decimal(1)) if v == v.to_integral() else v, law)
 
 
 def date(value: str, law: dict) -> str:
@@ -69,15 +120,15 @@ def add_days(value: str, days) -> str:
 def totals(s: dict, cfg: dict, law: dict) -> dict:
     t = {"net": Decimal(0), "labor": Decimal(0), "mat": Decimal(0)}
     for item in s["items"]:
-        amount = cents(d(item["q"]) * d(item["r"]))
+        amount = cents(d(item["q"]) * d(item["r"]), law)
         t["net"] += amount
         t["labor" if item.get("k") == "L" else "mat"] += amount
     base = t["mat"] if cfg["taxBase"] and s.get("taxOn") == "parts" else t["net"]
-    t["tax"] = cents(base * d(s.get("rate")) / 100)
+    t["tax"] = cents(base * d(s.get("rate")) / 100, law)
     t["gross"] = t["net"] + t["tax"]
-    t["paid"] = cents(d(s.get("paid")))
+    t["paid"] = cents(d(s.get("paid")), law)
     t["balance"] = t["gross"] - t["paid"]
-    t["deposit"] = cents(t["gross"] * d(s.get("depositPct")) / 100)
+    t["deposit"] = cents(t["gross"] * d(s.get("depositPct")) / 100, law)
     return t
 
 
@@ -92,12 +143,12 @@ def paper_html(s: dict, cfg: dict, law: dict) -> str:
     tot.append((u["net"], fm(t["net"]), 0))
     if d(s.get("rate")):
         part = f" ({u['parts_short']})" if cfg["taxBase"] and s.get("taxOn") == "parts" else ""
-        tot.append((f"{u['taxLine']} {s['rate']}%{part}", fm(t["tax"]), 0))
+        tot.append((f"{u['taxLine']} {pct(s['rate'], law)}%{part}", fm(t["tax"]), 0))
     tot.append((u["estimate_total"] if kind == "estimate" else u["gross"], fm(t["gross"]), 1))
     sections, due = [], ""
     if kind == "estimate":
         if d(s.get("depositPct")):
-            tot.append((f"{u['deposit_line']} {s['depositPct']}%", fm(t["deposit"]), 0))
+            tot.append((f"{u['deposit_line']} {pct(s['depositPct'], law)}%", fm(t["deposit"]), 0))
         meta = [(u["est_no"], s.get("no")), (u["est_date"], fd(s.get("date"))),
                 (u["valid_until"], fd(add_days(s.get("date"), s.get("validDays")))), (u["start_date"], fd(s.get("start")))]
         sections += [(u["scope"], s.get("scope")), (u["exclusions"], s.get("exclusions"))]
@@ -120,7 +171,7 @@ def paper_html(s: dict, cfg: dict, law: dict) -> str:
     out += '</div><table class="p-meta">' + "".join(f"<tr><th>{e(a)}</th><td>{e(b)}</td></tr>" for a, b in meta if b) + "</table></div>"
     out += f'<table class="p-items"><thead><tr><th>{e(u["desc"])}</th><th class="n">{e(u["qty"])}</th><th>{e(u["unit"])}</th><th class="n">{e(u["price"])}</th><th class="n">{e(u["amount"])}</th></tr></thead><tbody>'
     for i in s["items"]:
-        out += f'<tr><td>{e(i["d"])}</td><td class="n">{thousands(i["q"], law)}</td><td>{e(i.get("u"))}</td><td class="n">{fm(i["r"])}</td><td class="n">{fm(cents(d(i["q"]) * d(i["r"])))}</td></tr>'
+        out += f'<tr><td>{e(i["d"])}</td><td class="n">{thousands(i["q"], law)}</td><td>{e(i.get("u"))}</td><td class="n">{money(i["r"], law, unit=True)}</td><td class="n">{fm(cents(d(i["q"]) * d(i["r"]), law))}</td></tr>'
     out += '</tbody></table><table class="p-tot">' + "".join(f'<tr{" class=\"b\"" if b else ""}><th>{e(a)}</th><td>{e(c)}</td></tr>' for a, c, b in tot) + "</table>"
     out += "".join(f'<p class="p-note"><b>{e(a)}:</b> {e(b)}</p>' for a, b in sections if b)
     if s.get("terms"):
@@ -234,17 +285,19 @@ def src_link(ctx, src_id: str, text: str | None = None) -> str:
 
 
 def crumbs(page: dict, ctx) -> tuple[str, list[tuple[str, str]]]:
-    trail = [("Home", "/")]
+    ui = ctx.ui(page)
+    prefix = ctx.locales[page.get("locale", "en")]["prefix"]
+    trail = [(ui.get("home", "Home"), f"/{prefix}/" if prefix else "/")]
     parent = page.get("parent")
     if parent and parent in ctx.pages_by_id and parent not in ctx.blocked:
         p = ctx.pages_by_id[parent]
-        trail.append((p["crumb"], f"/{p['slug']}/"))
+        trail.append((p["crumb"], ctx.url_path(p)))
     trail.append((page["crumb"], ""))
     # 2026-12-05: Origin UI breadcrumb (#440) keeps the existing slash trail and schema order.
     links = ' <li role="presentation" aria-hidden="true">/</li> '.join(
         f'<li><a href="{e(h)}">{e(n)}</a></li>' if h else f'<li><span aria-current="page">{e(n)}</span></li>'
         for n, h in trail)
-    return f'<nav class="breadcrumb crumbs" aria-label="Breadcrumb" data-shared><ol>{links}</ol></nav>', trail
+    return f'<nav class="breadcrumb crumbs" aria-label="{e(ui.get("breadcrumb", "Breadcrumb"))}" data-shared><ol>{links}</ol></nav>', trail
 
 
 def table_html(headers: list[str], rows: list[list[str]], cls: str = "") -> str:
@@ -258,24 +311,24 @@ def example_html(page: dict, law: dict) -> str:
     total = Decimal(0)
     rows = []
     for it in ex["items"]:
-        amount = cents(d(it["q"]) * d(it["r"]))
+        amount = cents(d(it["q"]) * d(it["r"]), law)
         total += amount
         rows.append([e(it["d"]), thousands(it["q"], law), e(it.get("u")), money(it["r"], law), money(amount, law)])
-    rows.append([f"<b>{e(ex.get('total_label', 'Total before tax'))}</b>", "", "", "", f"<b>{money(total, law)}</b>"])
+    rows.append([f"<b>{e(ex.get('total_label', law['ui']['net']))}</b>", "", "", "", f"<b>{money(total, law)}</b>"])
     return (f'<section id="example"><h2>{e(ex["heading"])}</h2><div class="prose"><p>{ex["intro_html"]}</p></div>'
-            + table_html(["Description", "Qty", "Unit", "Unit price", "Amount"], rows)
+            + table_html([law["ui"][k] for k in ("desc", "qty", "unit", "price", "amount")], rows)
             + (f'<div class="prose"><p>{ex["after_html"]}</p></div>' if ex.get("after_html") else "") + "</section>")
 
 
 def range_text(it: dict, law: dict) -> str:
     if it.get("low") is None:
-        return "Your price"
+        return law["ui"]["price"]
     def m(v):
-        if d(v) != cents(d(v)):  # EFA gives 87.5 cents a word. Rounding to $0.88 would print a number that the source does not hold.
+        if d(v) != cents(d(v), law):  # EFA gives 87.5 cents a word. Rounding to $0.88 would print a number that the source does not hold.
             return f"{law['fmt']['symbol']}{d(v).normalize():f}"
         text = money(v, law)
         return text[:-3] if text.endswith(".00") else text
-    unit = f" per {it['range_unit']}" if it.get("range_unit") else ""
+    unit = f" / {it['range_unit']}" if it.get("range_unit") else ""
     return f"{m(it['low'])}–{m(it['high'])}{'+' if it.get('plus') else ''}{unit}"
 
 
@@ -286,20 +339,22 @@ def line_items_html(page: dict, ctx, law: dict) -> str:
     rows = []
     for it in block["items"]:
         payload = json.dumps([it["name"], 1, it["unit"], it.get("sample", ""), it.get("kind", "L") if split else "L"], ensure_ascii=False)
-        source = src_link(ctx, it["src"], ctx.sources.get(it["src"], {}).get("short")) if it.get("src") else "No source: use your own price"
+        source = src_link(ctx, it["src"], ctx.sources.get(it["src"], {}).get("short")) if it.get("src") else e(ctx.ui(page).get("own_price", law["ui"]["price"]))
         rows.append([e(it["name"]), range_text(it, law), source, f'<button type="button" class="btn sm" aria-label="{e(add)}: {e(it["name"])}" data-add="{e(payload)}">{e(add)}</button>'])
     return (f'<section id="line-items"><h2>{e(block["heading"])}</h2><div class="prose"><p>{block["intro_html"]}</p></div>'
-            + table_html(["Line item", block.get("range_label", "Typical range (US)"), "Source", ""], rows)
+            + table_html([law["ui"]["desc"], block.get("range_label", law["ui"]["price"]), ctx.ui(page).get("source", "Source"), ""], rows)
             + (f'<div class="prose"><p>{block["after_html"]}</p></div>' if block.get("after_html") else "") + "</section>")
 
 
 def app_note(ctx, page: dict) -> str:
     claims = gate.app_note_text(ctx.claims, page)
-    return (f'<section id="app" class="prose" data-shared><h2>When a form is not enough</h2><p>{e(claims)}</p>'
-            f'<ul class="links"><li><a href="{WEB_APP}">Open the web app</a></li><li><a href="{APP_STORE}">App Store</a></li></ul></section>')
+    return (f'<section id="app" class="prose" data-shared><h2>{e(ctx.ui(page).get("app_heading", "When a form is not enough"))}</h2><p>{e(claims)}</p>'
+            f'<ul class="links"><li><a href="{WEB_APP}">{e(ctx.ui(page).get("open_web_app", "Open the web app"))}</a></li><li><a href="{APP_STORE}">App Store</a></li></ul></section>')
 
 
-def privacy_line() -> str:
+def privacy_line(page: dict, ctx) -> str:
+    if ctx.ui(page).get("privacy_note"):
+        return f'<p class="note-law" data-shared>{e(ctx.ui(page)["privacy_note"])}</p>'
     return ('<p class="note-law" data-shared>What you type stays in your browser. The form runs in your browser and makes the files on your device. '
             'It does not send form values to us. We count page visits and downloads with Google Analytics. If you close the page, the form data is gone. '
             'The files are PDF, Word and Excel, not an e-invoice format.</p>')
@@ -311,8 +366,8 @@ def related_html(page: dict, ctx) -> str:
     for rid in ids:
         if rid in ctx.pages_by_id and rid not in ctx.blocked:
             r = ctx.pages_by_id[rid]
-            links.append(f'<li><a href="/{r["slug"]}/">{e(r.get("link_text") or r["h1"])}</a></li>')
-    return f'<section id="related" class="prose" data-shared><h2>Related pages</h2><ul class="links">{"".join(links)}</ul></section>'
+            links.append(f'<li><a href="{ctx.url_path(r)}">{e(r.get("link_text") or r["h1"])}</a></li>')
+    return f'<section id="related" class="prose" data-shared><h2>{e(ctx.ui(page).get("related_pages", "Related pages"))}</h2><ul class="links">{"".join(links)}</ul></section>'
 
 
 def sources_html(page: dict, ctx, law: dict) -> str:
@@ -320,12 +375,18 @@ def sources_html(page: dict, ctx, law: dict) -> str:
     # Every source that a range or a rule cites stands in the list, also when the page data forgot it.
     cited = [i.get("src") for i in (page.get("line_items") or {}).get("items", [])] + [r.get("src") for r in (page.get("rules") or {}).get("items", [])]
     used = [i for i in dict.fromkeys(page.get("source_ids", []) + cited) if i in ctx.sources]
-    items = "".join(f'<li>{src_link(ctx, i)}{(", " + e(ctx.sources[i]["page_date"])) if ctx.sources[i].get("page_date") else ""}. Checked {e(date(ctx.sources[i]["checked"], law))}.</li>' for i in used)
+    ui = ctx.ui(page)
+    items = "".join(f'<li>{src_link(ctx, i)}{(", " + e(ctx.sources[i]["page_date"])) if ctx.sources[i].get("page_date") else ""}. {e(ui.get("checked", "Checked"))} {e(date(ctx.sources[i]["checked"], law))}.</li>' for i in used)
     checked = date(page["checked"], law)
-    # Nikita's order, 9 Nov 2026: never a human name, and an honest word on how the page was checked. gate.py enforces both.
-    return (f'<section id="sources" class="prose"><h2>Sources and how this page was checked</h2><p data-shared>Published by 731labs, the maker of InvoiceSnap. Last checked {e(checked)}. '
-            f'An AI tool helped draft this page. An automated check compared the legal facts and price ranges with their sources, using two AI models. No person reviewed this page. '
-            f'The sources are listed below. This page is general information. It is not tax or legal advice.</p><ul class="src">{items}</ul></section>')
+    # Canonical translated disclosures are checked by gate.py, never inferred from locale names (NIK-864, 2026-12-05).
+    canonical = ctx.claims.get("locales", {}).get(page.get("locale", "en"), {})
+    note = ui.get("review_note", "Published by 731labs, the maker of InvoiceSnap. An AI tool helped draft this page. An automated check compared the legal facts and price ranges with their sources, using two AI models.")
+    honest = canonical.get("honest_line", "No person reviewed this page.")
+    advice = canonical.get("not_advice", "This page is general information. It is not tax or legal advice.")
+    return (f'<section id="sources" class="prose"><h2>{e(ui.get("sources_heading", "Sources and how this page was checked"))}</h2>'
+            f'<p data-shared>{e(note)} {e(honest)} {e(advice)} {e(ui.get("checked", "Last checked"))} {e(checked)}.</p>'
+            f'<ul class="src">{items}</ul></section>')
+
 
 
 def rules_html(page: dict, ctx) -> str:
@@ -343,10 +404,12 @@ def faq_html(page: dict) -> str:
 def must_show_html(page: dict, law: dict) -> str:
     block = page["must_show"]
     rows = [[e(a), b] for a, b in block["rows"]]
+    # 2026-12-05 NIK-864: required is a field-validation map; reuse reviewed native scalar copy for the column heading.
+    field_label = block.get("field_label") or ("Field" if law["locale"] == "en-US" else block["heading"])
     # Blueprint: an estimate page states the local word and its legal meaning. The words differ per country, so the law record holds them.
     word = f'<p data-shared>{law["estimate_word_html"]}</p>' if page["type"] == "trade_estimate" and law.get("estimate_word_html") else ""
     return (f'<section id="must-include" class="prose"><h2>{e(block["heading"])}</h2><p>{block["intro_html"]}</p>'
-            + table_html(["Field", block.get("why_label", "Why it matters")], rows) + word + "</section>")
+            + table_html([e(field_label), block.get("why_label", "Why it matters")], rows) + word + "</section>")
 
 
 def bar_html(law: dict) -> str:
@@ -363,7 +426,7 @@ def render_body(page: dict, ctx, law: dict) -> tuple[str, str, list[tuple[str, s
     if typ in FORM_TYPES:
         block, cfg = tool_block(page, law)
         out.append(block)
-        out.append(privacy_line())
+        out.append(privacy_line(page, ctx))
         cfg_json = json.dumps(cfg, ensure_ascii=False).replace("<", "\\u003c")
         after = bar_html(law) + f'<script type="application/json" id="tool-cfg">{cfg_json}</script><script src="/assets/tool.js" defer></script>'
     if typ in ("trade_invoice", "trade_estimate", "freelancer_invoice"):
@@ -377,7 +440,7 @@ def render_body(page: dict, ctx, law: dict) -> tuple[str, str, list[tuple[str, s
         for row in page["rows"]:
             target = ctx.pages_by_id.get(row["page"])
             if target and row["page"] not in ctx.blocked:
-                rows.append([f'<a href="/{target["slug"]}/">{e(target.get("link_text") or target["h1"])}</a>', row["html"]])
+                rows.append([f'<a href="{ctx.url_path(target)}">{e(target.get("link_text") or target["h1"])}</a>', row["html"]])
         out.append('<section id="pages">' + f'<h2>{e(page["table_heading"])}</h2>' + table_html(page["table_headers"], rows, "hub") + "</section>")
         out.append(f'<section class="prose">{page["body_html"]}</section>')
         out += [related_html(page, ctx), sources_html(page, ctx, law)]
@@ -402,6 +465,7 @@ def schema_graph(page: dict, url: str, origin: str, trail: list[tuple[str, str]]
 class Context:
     def __init__(self, data_dir: Path) -> None:
         self.dir = data_dir / "tool-pages"
+        self.locales = json.loads((data_dir / "locales.json").read_text(encoding="utf-8"))
         self.sources = json.loads((data_dir / "sources.json").read_text(encoding="utf-8")) if (data_dir / "sources.json").exists() else {}
         # verify_sources.py writes the status and the real date that it looked at each source. Gate 4 reads both.
         check_file = data_dir / "source-check.json"
@@ -417,3 +481,20 @@ class Context:
         self.pages = [json.loads(f.read_text(encoding="utf-8")) for f in sorted(self.dir.glob("*.json"))] if self.dir.exists() else []
         self.pages_by_id = {p["id"]: p for p in self.pages}
         self.blocked: dict[str, list[str]] = {}
+
+
+    def url_path(self, page: dict) -> str:
+        """2026-12-05 NIK-864: tool slugs are local; prefixes come only from the locale registry."""
+        prefix = self.locales[page.get("locale", "en")]["prefix"]
+        return "/" + "/".join(p for p in (prefix, page["slug"].strip("/")) if p) + "/"
+
+    def ui(self, page: dict) -> dict:
+        return {**self.locales["en"].get("ui", {}), **self.locales[page.get("locale", "en")].get("ui", {})}
+
+    def target_path(self, page: dict, english_id: str) -> str:
+        tag = page.get("locale", "en")
+        for candidate in self.pages:
+            if candidate.get("translation_group", candidate["id"]) == english_id and candidate.get("locale", "en") == tag and candidate["id"] not in self.blocked:
+                return self.url_path(candidate)
+        default = self.pages_by_id.get(english_id)
+        return self.url_path(default) if default and default["id"] not in self.blocked else "/"

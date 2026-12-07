@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""NIK-862: real HTTP/Chrome checks for local-day fresh dates and retained edits.
+"""NIK-862 / NIK-870: real HTTP/Chrome checks for local-day fresh dates and retained edits.
 
 Run python3 build.py, then heavy python3 tests/test_fresh_dates.py.
 Uses the built pages; serves only loopback, without contacting analytics providers.
 """
-import contextlib
 import http.server
 import json
 import threading
@@ -14,6 +13,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
+SAMPLE_NON_EN_LOCALES = ('de', 'ar', 'ja', 'ru')
 
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
@@ -22,12 +22,26 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
 
 
 def main():
-    forms = []
-    for path in (ROOT / 'data/tool-pages').glob('*.json'):
+    locales = json.loads((ROOT / 'data/locales.json').read_text())
+    all_forms = []
+    en_forms = []
+    sampled_localized = {}
+    for path in sorted((ROOT / 'data/tool-pages').glob('*.json')):
         record = json.loads(path.read_text())
-        if record.get('form'):
-            forms.append(record['slug'])
-    assert len(forms) == 18, f'Expected 18 form pages, got {len(forms)}'
+        if not record.get('form'):
+            continue
+        loc = record.get('locale', 'en')
+        prefix = locales[loc]['prefix']
+        url_path = '/'.join(part for part in (prefix, record['slug'].strip('/')) if part)
+        all_forms.append((loc, url_path))
+        if loc == 'en':
+            en_forms.append(url_path)
+        elif loc in SAMPLE_NON_EN_LOCALES and loc not in sampled_localized:
+            sampled_localized[loc] = url_path
+    assert len(en_forms) == 18, f'Expected 18 English form pages, got {len(en_forms)}'
+    assert len(all_forms) >= len(en_forms), f'Unexpected total form count: {len(all_forms)}'
+    checked_paths = en_forms + [sampled_localized[loc] for loc in SAMPLE_NON_EN_LOCALES if loc in sampled_localized]
+
     server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietHandler, directory=ROOT / 'dist'))
     threading.Thread(target=server.serve_forever, daemon=True).start()
     base = f'http://127.0.0.1:{server.server_port}'
@@ -44,31 +58,34 @@ def main():
                 ctx.route('**/*', lambda route: route.continue_() if route.request.url.startswith(base) else route.abort())
                 page = ctx.new_page()
                 page.clock.install(time=instant)
-                for slug in forms:
-                    page.goto(f'{base}/{slug}/')
+                for url_path in checked_paths:
+                    page.goto(f'{base}/{url_path}/')
                     page.wait_for_function('window.__invoice !== undefined')
                     keys = page.locator('input[type=date]').evaluate_all('(els)=>els.map(e=>e.dataset.f)')
-                    assert keys, f'{slug}: no date controls'
+                    assert keys, f'{url_path}: no date controls'
                     for key in keys:
                         field = page.locator(f'[data-f="{key}"]')
-                        assert field.input_value() == expected, (slug, zone, key, field.input_value(), expected)
+                        assert field.input_value() == expected, (url_path, zone, key, field.input_value(), expected)
                         field.fill('2025-03-04')
                     page.locator('[data-f="date"]').fill('')
                     # A second edit re-renders the document; it must preserve dates, including intentional blanks.
                     page.locator('[data-f="no"]').fill('edited-draft')
                     state = page.evaluate('window.__invoice.state()')
-                    assert state['date'] == '', (slug, 'blank date replaced')
+                    assert state['date'] == '', (url_path, 'blank date replaced')
                     for key in keys:
                         if key != 'date':
-                            assert state[key] == '2025-03-04', (slug, 'edited date replaced', key)
+                            assert state[key] == '2025-03-04', (url_path, 'edited date replaced', key)
                     # A history-state restore does not start a fresh document.
                     page.evaluate("history.pushState({draft:1}, '', '#draft'); history.back()")
                     page.wait_for_timeout(20)
-                    assert page.evaluate('window.__invoice.state()') == state, (slug, 'restored draft changed')
+                    assert page.evaluate('window.__invoice.state()') == state, (url_path, 'restored draft changed')
                     page.locator('#clear').click()
-                    assert all(page.locator(f'[data-f="{key}"]').input_value() == '' for key in keys), (slug, 'clear refilled dates')
+                    assert all(page.locator(f'[data-f="{key}"]').input_value() == '' for key in keys), (url_path, 'clear refilled dates')
                 ctx.close()
-                print(f'PASS {len(forms)} fresh forms: {zone} → {expected}; edits, blanks, history and clear retained', flush=True)
+                print(
+                    f'PASS {len(checked_paths)}/{len(all_forms)} fresh forms (18 en + {len(checked_paths) - len(en_forms)} localized): {zone} → {expected}; edits, blanks, history and clear retained',
+                    flush=True,
+                )
             browser.close()
     finally:
         server.shutdown()

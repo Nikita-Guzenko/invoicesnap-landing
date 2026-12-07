@@ -42,6 +42,15 @@ SITE_HOST, APP_HOST = 'invoicesnap.work', 'app.invoicesnap.work'
 FUNNEL_SINCE = dt.date(2026, 11, 12)
 SHEET_ID = '1G1ijIEeZqvGLY3CUa4qd65HD7-d2dfXdD1qiAgvdY1Y'
 DASHBOARD = 'https://lookerstudio.google.com/reporting/80fe415d-f48f-449d-ab52-9b3ffb5516dc'
+REPORT_LOCALES = ('en', 'de', 'fr', 'es', 'it', 'nl', 'en-GB', 'en-AU', 'en-CA',
+                  'pt-BR', 'es-MX', 'fr-CA', 'ja', 'ko', 'zh-Hans', 'zh-Hant', 'pt-PT',  # Wave 2: NIK-865, 5 Dec 2026
+                  'pl', 'tr', 'ar', 'he', 'sv', 'nb', 'da', 'fi', 'cs', 'hu', 'ro',      # Wave 3: NIK-866, 6 Dec 2026
+                  'hi', 'id', 'ms', 'th', 'vi', 'el', 'ru', 'uk', 'sk', 'hr', 'ca')      # Wave 4: NIK-867, 6 Dec 2026
+_LOCALES = json.loads((Path(__file__).resolve().parents[1] / 'data/locales.json').read_text())
+LOCALE_PREFIXES = {value['prefix'] for value in _LOCALES.values() if value['prefix']}
+# Live URLs use the registry prefix (/en-gb/, /zh-hant/), not the locale key (en-GB). Matching keys counted no regional
+# traffic at all (NIK-865, 5 Dec 2026). Exact case: GitHub Pages paths are case-sensitive, so /en-GB/ is not a live page.
+PREFIX_TO_LOCALE = {_LOCALES[key]['prefix']: key for key in REPORT_LOCALES[1:]}
 
 
 def post(url, data, token=None):
@@ -215,7 +224,7 @@ def web_observability(start, end, offline):
     # https://posthog.com/docs/sql . Hosts are fixed; never send invoice content to this query.
     key, project = os.environ.get('POSTHOG_READ_KEY'), os.environ.get('POSTHOG_PROJECT_ID', '')
     if not key or not project.isdigit():
-        out['posthog_events']['reason'] = 'read failed: configure POSTHOG_READ_KEY (project query read) and POSTHOG_PROJECT_ID in vault'
+        out['posthog_events']['reason'] = 'not configured: set POSTHOG_READ_KEY (project query read) and POSTHOG_PROJECT_ID in vault'
     else:
         try:
             # Project-local date literals shift the UTC week; always give the absolute timezone.
@@ -239,7 +248,7 @@ def web_observability(start, end, offline):
     token = os.environ.get('SENTRY_READ_TOKEN')
     org, project = os.environ.get('SENTRY_ORG', ''), os.environ.get('SENTRY_PROJECT_ID', '')
     if not token or not re.fullmatch(r'[A-Za-z0-9_-]+', org) or not project.isdigit():
-        out['sentry_web_errors']['reason'] = 'read failed: configure SENTRY_READ_TOKEN (event:read), SENTRY_ORG and SENTRY_PROJECT_ID in vault'
+        out['sentry_web_errors']['reason'] = 'not configured: set SENTRY_READ_TOKEN (event:read), SENTRY_ORG and SENTRY_PROJECT_ID in vault'
     else:
         try:
             params = urllib.parse.urlencode({'project': project, 'dataset': 'errors', 'field': 'count()',
@@ -290,6 +299,124 @@ def search(start, end, offline):
                     clicks=clicks, impressions=impressions, note=note)
     except Exception as error:
         return dict(result, reason='read failed: ' + type(error).__name__)
+
+
+def locale_for_path(value):
+    """Use complete path segments; later waves must never inflate English (NIK-864, 5 Dec 2026)."""
+    parsed = urllib.parse.urlsplit(value)
+    if parsed.netloc and parsed.hostname != SITE_HOST:
+        return None
+    first = urllib.parse.unquote(parsed.path).strip('/').split('/')[0]
+    if first in PREFIX_TO_LOCALE:
+        return PREFIX_TO_LOCALE[first]
+    if first in LOCALE_PREFIXES or re.fullmatch(r'[a-z]{2}(?:-[A-Za-z]{2,4})?', first):
+        return None
+    return 'en'
+
+
+def per_locale(start, end, offline):
+    """Weekly native acquisition and downloads; absent delivery remains unknown, not zero."""
+    sources = {
+        'tool_used': f'GA4 {GA_PROPERTY}; {SITE_HOST}; pagePath/eventName; internal traffic excluded',
+        'tool_download': f'GA4 {GA_PROPERTY}; {SITE_HOST}; pagePath/eventName; internal traffic excluded',
+        'search': f'Search Console sc-domain:{SITE_HOST}; {SITE_HOST} page prefixes; web search',
+    }
+    out = {locale: {key: {'status': 'unknown', 'source': source}
+                    for key, source in sources.items()} for locale in REPORT_LOCALES}
+    if offline:
+        return {locale: {key: dict(metric, reason='offline check') for key, metric in metrics.items()}
+                for locale, metrics in out.items()}
+
+    def event_rows(since):
+        data = ga_report({
+            'dateRanges': [{'startDate': str(since), 'endDate': str(end)}],
+            'dimensions': [{'name': 'pagePath'}, {'name': 'eventName'}],
+            'metrics': [{'name': 'eventCount'}], 'limit': 250000,
+            'dimensionFilter': {'andGroup': {'expressions': [
+                {'filter': {'fieldName': 'hostName', 'stringFilter': {
+                    'matchType': 'EXACT', 'value': SITE_HOST}}},
+                {'filter': {'fieldName': 'eventName', 'inListFilter': {
+                    'values': ['tool_used', 'tool_download']}}}]}}})
+        rows = data.get('rows', [])
+        if not isinstance(data.get('metadata'), dict) or data.get('rowCount', len(rows)) > len(rows):
+            raise ValueError('missing metadata or truncated report')
+        counts = {}
+        for row in rows:
+            path, event = [value['value'] for value in row['dimensionValues']]
+            count = int(row['metricValues'][0]['value'])
+            if count < 0 or event not in ('tool_used', 'tool_download'):
+                raise ValueError('invalid event row')
+            locale = locale_for_path(path)
+            if locale is not None:
+                counts[locale, event] = counts.get((locale, event), 0) + count
+        return counts, data['metadata'].get('timeZone', 'property timezone')
+
+    try:
+        if end < FUNNEL_SINCE:
+            for metrics in out.values():
+                for event in ('tool_used', 'tool_download'):
+                    metrics[event]['reason'] = f'event not sent before {FUNNEL_SINCE}'
+        else:
+            counts, timezone = event_rows(start)
+            coverage, _ = event_rows(FUNNEL_SINCE) if start > FUNNEL_SINCE else (counts, timezone)
+            for locale, metrics in out.items():
+                for event in ('tool_used', 'tool_download'):
+                    if (locale, event) in counts or coverage.get((locale, event), 0) > 0:
+                        value = counts.get((locale, event), 0)
+                        metrics[event].update(status='measured', value=value, count=value,
+                                              timezone=timezone, preliminary=True)
+                    else:
+                        metrics[event]['reason'] = f'no {locale} {event} hit since {FUNNEL_SINCE}; delivery unverified'
+    except Exception as error:
+        for metrics in out.values():
+            for event in ('tool_used', 'tool_download'):
+                metrics[event].update(reason='read failed: ' + type(error).__name__)
+
+    try:
+        site = 'sc-domain:' + SITE_HOST
+        data = post('https://www.googleapis.com/webmasters/v3/sites/' + urllib.parse.quote(site, safe='')
+                    + '/searchAnalytics/query',
+                    {'startDate': str(start), 'endDate': str(end), 'dimensions': ['page'],
+                     'type': 'web', 'dataState': 'all', 'rowLimit': 25000},
+                    google_token('GOOGLE_SEARCH_CONSOLE_'))
+        rows = data.get('rows', [])
+        if not isinstance(rows, list) or len(rows) >= 25000:
+            raise ValueError('invalid or truncated page report')
+        counts = {}
+        for row in rows:
+            locale = locale_for_path(row['keys'][0])
+            clicks, impressions = int(row['clicks']), int(row['impressions'])
+            if min(clicks, impressions) < 0:
+                raise ValueError('negative search count')
+            if locale is not None:
+                old = counts.setdefault(locale, [0, 0])
+                old[0] += clicks
+                old[1] += impressions
+        for locale, metrics in out.items():
+            if locale in counts:
+                clicks, impressions = counts[locale]
+                metrics['search'].update(status='measured', value=f'{clicks} clicks, {impressions} impressions',
+                                         clicks=clicks, impressions=impressions, preliminary=True)
+            else:
+                metrics['search']['reason'] = 'no locale page rows yet; indexing or Search Console data lag'
+    except Exception as error:
+        for metrics in out.values():
+            metrics['search']['reason'] = 'read failed: ' + type(error).__name__
+    return out
+
+
+def locale_lines(locales):
+    lines = ['\nPer-locale acquisition (GSC clicks/impressions; GA4 tool_used/tool_download):']
+    for locale, metrics in locales.items():
+        values = []
+        for key in ('search', 'tool_used', 'tool_download'):
+            metric = metrics[key]
+            values.append(key + ': ' + (str(metric['value']) if metric['status'] == 'measured'
+                                        else 'unknown (' + metric['reason'] + ')'))
+        lines.append(locale + ' — ' + '; '.join(values) + '.')
+    lines.append('Source: GSC page prefixes on invoicesnap.work; GA4 host invoicesnap.work, '
+                 'marked internal traffic excluded; GSC/GA4 values remain preliminary.')
+    return lines
 
 
 def run_json(command, timeout=240):
@@ -541,6 +668,7 @@ def main():
         'money': money(start, end, args.offline),
         'web_purchases': web_purchases(start, end, args.offline),
     }
+    locales = per_locale(start, end, args.offline)
     lines = []
     for label, key in [('Visits', 'visits'), ('Web app visits', 'app_visits'), ('Free tool use', 'tool_used'),
                        ('Web sign-ups', 'web_signups'), ('Paywall views', 'paywall_views'),
@@ -576,12 +704,14 @@ def main():
         f'{DASHBOARD} (funnel, weekly trend, top pages, search queries, App Store and RevenueCat); ')
     lines.append(f'Dashboard: {dashboard}data sheet https://docs.google.com/spreadsheets/d/{SHEET_ID}'
                  + (f' — this week NOT written ({sheet_error})' if sheet_error else '') + '.')
+    lines.extend(locale_lines(locales))
     report = '\n'.join(lines) + '\n'
     args.output.mkdir(parents=True, exist_ok=True)
     path = args.output / (week + ('.offline' if args.offline else ''))
     path.with_suffix('.offline.md' if args.offline else '.md').write_text(report)
     path.with_suffix('.offline.json' if args.offline else '.json').write_text(json.dumps({
-        'week': week, 'window': window, 'generated': generated, 'metrics': metrics}, indent=2) + '\n')
+        'week': week, 'window': window, 'generated': generated, 'metrics': metrics,
+        'locales': locales}, indent=2) + '\n')
     print(report, end='')
     if args.post:
         # Leave a marker only after Linear accepts the comment. Failed delivery retries next run.
@@ -594,8 +724,11 @@ def main():
     # still says unknown, then exit 3 marks the systemd unit failed. The unit sets
     # RestartPreventExitStatus=3, so a dead source does not repeat 27 URL inspections every 5 minutes.
     failed = [key for key, metric in metrics.items() if metric.get('reason', '').startswith('read failed')]
-    if failed or sheet_error:
+    locale_failed = [f'{locale}.{key}' for locale, values in locales.items() for key, metric in values.items()
+                     if metric.get('reason', '').startswith('read failed')]
+    if failed or locale_failed or sheet_error:
         print('SOURCE UNREACHABLE: ' + ', '.join(f'{key} ({metrics[key]["reason"]})' for key in failed)
+              + (f' locales ({", ".join(locale_failed)})' if locale_failed else '')
               + (f' sheet write ({sheet_error})' if sheet_error else '')
               + '. Fix: check the vault credentials, `asc auth status`, `revenuecat-axi`, `gws auth status`'
               ' and index-gate.py; web observability needs POSTHOG_READ_KEY/POSTHOG_PROJECT_ID and'

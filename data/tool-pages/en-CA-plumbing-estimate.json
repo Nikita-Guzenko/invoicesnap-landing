@@ -1,0 +1,214 @@
+{
+  "id": "en-CA-plumbing-estimate",
+  "checked": "2026-12-05",
+  "locale": "en-CA",
+  "law": "en-CA",
+  "type": "trade_estimate",
+  "slug": "estimate-template/plumbing",
+  "title": "Canadian plumbing estimate template",
+  "description": "Prepare a plumbing estimate in CAD on Letter paper. Toronto and Oakville source ranges note labour limits and fixture exclusions, with tax unspecified.",
+  "h1": "Canadian plumbing estimate template",
+  "crumb": "Canadian plumbing estimate template",
+  "link_text": "Canadian plumbing estimate template",
+  "lede_html": "Describe the planned plumbing repair and the assumptions behind the estimate. A laundry connection and a separate kitchen repair demonstrate two fictional jobs with editable prices.",
+  "demand": [
+    "en-CA:plumbing estimate"
+  ],
+  "parent": null,
+  "related": [
+    "en-CA-invoice-generator",
+    "en-CA-estimate-generator"
+  ],
+  "form": {
+    "kind": "estimate",
+    "sample": {
+      "bizName": "Example Project Services",
+      "bizAddr": "12 Example Street, Toronto ON M5V 2T6",
+      "bizId": "",
+      "bizContact": "contact@example.com",
+      "custName": "Example Customer",
+      "custAddr": "8 Sample Avenue, Toronto ON M5V 3A8",
+      "siteAddr": "8 Sample Avenue, Toronto ON M5V 3A8",
+      "no": "E-1001",
+      "date": "2026-12-05",
+      "validDays": "30",
+      "start": "2027-01-11",
+      "depositPct": "10",
+      "rate": "",
+      "taxOn": "all",
+      "scope": "Describe the work covered by this project estimate.",
+      "exclusions": "List supplies and work excluded from the estimate.",
+      "terms": "Payment terms under the project agreement.",
+      "items": [
+        {
+          "d": "Connect laundry sink to existing rough-in fittings",
+          "q": 1,
+          "u": "item",
+          "r": 120,
+          "k": "L"
+        },
+        {
+          "d": "Secure laundry supply valves and test connections",
+          "q": 1,
+          "u": "item",
+          "r": 35,
+          "k": "L"
+        }
+      ]
+    }
+  },
+  "source_ids": [
+    "prices-en-CA",
+    "law-en-CA-2",
+    "law-en-CA-1",
+    "product-browser-exports"
+  ],
+  "translation_group": "plumbing-estimate",
+  "must_show": {
+    "heading": "Document the assumptions behind the estimate",
+    "intro_html": "Record the property, fixture and access conditions. Explain whether a fixture is supplied by the homeowner and whether opening walls, permits or finishing work is outside your estimate.",
+    "why_label": "What the homeowner can compare",
+    "rows": [
+      [
+        "Property and province",
+        "Identify the work location before considering tax."
+      ],
+      [
+        "Fixture supply",
+        "Separate a new faucet from installation labour."
+      ],
+      [
+        "Access and permits",
+        "State whether unusual access or permit costs are included."
+      ],
+      [
+        "Estimate period",
+        "Give a date for the proposed price and terms."
+      ]
+    ]
+  },
+  "example": {
+    "heading": "Second project example: kitchen drain connection",
+    "intro_html": "These are fictional CAD amounts for a different project, not Toronto provider prices.",
+    "items": [
+      {
+        "d": "Replace kitchen basket strainer connection",
+        "q": 1,
+        "u": "item",
+        "r": 95,
+        "k": "L"
+      },
+      {
+        "d": "Adjust drain trap alignment and test discharge",
+        "q": 1,
+        "u": "item",
+        "r": 25,
+        "k": "L"
+      }
+    ],
+    "total_label": "Subtotal"
+  },
+  "line_items": {
+    "heading": "Toronto and Oakville provider ranges",
+    "intro_html": "ANTA Plumbing lists these Toronto and Oakville ranges. Installation and replacement figures are labour only and exclude the new fixture. Check tax, materials and other exclusions with the provider before agreeing your price.",
+    "range_label": "CAD · Toronto/Oakville · tax unspecified; verify exclusions",
+    "items": [
+      {
+        "name": "Toilet repair (flapper, fill valve or seal)",
+        "unit": "fixture",
+        "kind": "L",
+        "low": 120,
+        "high": 280,
+        "sample": 200.0,
+        "src": "prices-en-CA",
+        "plus": false,
+        "range_unit": "fixture"
+      },
+      {
+        "name": "Toilet installation (labour only; toilet excluded)",
+        "unit": "fixture",
+        "kind": "L",
+        "low": 200,
+        "high": 450,
+        "sample": 325.0,
+        "src": "prices-en-CA",
+        "plus": false,
+        "range_unit": "fixture"
+      },
+      {
+        "name": "Faucet repair (dripping, loose or low pressure)",
+        "unit": "fixture",
+        "kind": "L",
+        "low": 100,
+        "high": 250,
+        "sample": 175.0,
+        "src": "prices-en-CA",
+        "plus": false,
+        "range_unit": "fixture"
+      },
+      {
+        "name": "Faucet replacement (labour only; faucet excluded)",
+        "unit": "fixture",
+        "kind": "L",
+        "low": 150,
+        "high": 400,
+        "sample": 275.0,
+        "src": "prices-en-CA",
+        "plus": false,
+        "range_unit": "fixture"
+      },
+      {
+        "name": "Example: Supply connector for the laundry installation",
+        "unit": "item",
+        "kind": "M"
+      },
+      {
+        "name": "Example: Replacement compression fitting",
+        "unit": "item",
+        "kind": "M"
+      },
+      {
+        "name": "Example: Removal of damaged connection pieces",
+        "unit": "item",
+        "kind": "L"
+      },
+      {
+        "name": "Example: Protection of the finished floor",
+        "unit": "item",
+        "kind": "L"
+      }
+    ]
+  },
+  "rules": {
+    "heading": "Canadian invoice and GST/HST documentation",
+    "items": [
+      {
+        "title": "Record retention",
+        "html": "Usually keep GST/HST records for six years from the end of the year concerned; the CRA may require a longer period.",
+        "src": "law-en-CA-2"
+      },
+      {
+        "title": "Electronic records",
+        "html": "CRA guidance requires adequate business and GST/HST records. This browser PDF is not a structured e-invoicing service.",
+        "src": "law-en-CA-1"
+      },
+      {
+        "title": "Supporting records",
+        "html": "Sales and purchase invoices form part of the records that support GST/HST returns and claims.",
+        "src": "law-en-CA-2"
+      }
+    ]
+  },
+  "faq_heading": "Questions about a Canadian plumbing estimate",
+  "faq": [
+    {
+      "q": "Does the replacement faucet range include the faucet?",
+      "a": "No. The provider identifies it as labour only. List the fixture separately if you supply it and explain other exclusions in your estimate."
+    },
+    {
+      "q": "Can I use a Toronto price in another province?",
+      "a": "Compare the linked regional source with your project. Check access, travel and supplies, then document your own price."
+    }
+  ],
+  "body_html": ""
+}

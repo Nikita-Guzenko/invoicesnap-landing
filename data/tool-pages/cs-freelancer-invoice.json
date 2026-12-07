@@ -1,0 +1,253 @@
+{
+  "id": "cs-freelancer-invoice",
+  "checked": "2026-12-06",
+  "locale": "cs",
+  "law": "cs-CZ",
+  "type": "freelancer_invoice",
+  "slug": "invoice-template/freelancer",
+  "title": "Šablona faktury pro freelancery a OSVČ | InvoiceSnap",
+  "description": "Šablona faktury pro OSVČ a freelancery v Kč s poli pro projekt, zálohu, licenci a splatnost. Stáhněte v PDF, Wordu nebo Excelu.",
+  "h1": "Šablona faktury pro freelancery a OSVČ",
+  "crumb": "Faktura OSVČ",
+  "link_text": "Faktura pro freelancery a OSVČ",
+  "lede_html": "Pro grafiku, programování, konzultace, fotografii, překlady i marketing na volné noze. Formulář nabízí pole pro projekt, zálohu a práva k dílu; ukázkové položky nahraďte vlastní zakázkou.",
+  "demand": [
+    "cs-CZ:faktura designer",
+    "cs-CZ:faktura fotograf"
+  ],
+  "parent": null,
+  "related": [
+    "cs-invoice-generator",
+    "cs-estimate-generator",
+    "cs-contractor-estimate"
+  ],
+  "form": {
+    "kind": "freelance",
+    "split": false,
+    "sample": {
+      "bizName": "Jana Nováková — grafický design",
+      "bizAddr": "Křižíkova 41, 186 00 Praha 8",
+      "bizId": "IČO 00000000 (neplátce DPH)",
+      "bizContact": "jana@example.com",
+      "pay": "Převodem na účet 000000-0000000000/0100, VS 2026042",
+      "custName": "Ukázkové studio s.r.o.",
+      "custAddr": "Dlouhá 15, 110 00 Praha 1",
+      "no": "2026042",
+      "date": "2026-12-06",
+      "project": "Vizuální identita a návrh webu",
+      "dueDays": "14",
+      "paid": "8000",
+      "rate": "",
+      "rights": "Nevýhradní licence k finálním výstupům přechází na klienta po úplném uhrazení faktury.",
+      "lateFee": "Při prodlení se uplatňuje smluvní ujednání podle objednávky.",
+      "terms": "Záloha 8 000 Kč uhrazena před zahájením prací. Neplátce DPH.",
+      "items": [
+        {
+          "d": "Návrh logotypu a základního vizuálního manuálu",
+          "q": 1,
+          "u": "projekt",
+          "r": 16000,
+          "k": "L"
+        },
+        {
+          "d": "Návrh podstránek firemní prezentace ve Figmě",
+          "q": 14,
+          "u": "hod",
+          "r": 950,
+          "k": "L"
+        },
+        {
+          "d": "Příprava tiskových podkladů pro vizitky a letáky",
+          "q": 3,
+          "u": "hod",
+          "r": 800,
+          "k": "L"
+        }
+      ]
+    },
+    "labels": {
+      "bizId": "IČO / DIČ (nebo poznámka neplátce DPH)",
+      "project": "Projekt nebo číslo objednávky",
+      "rights": "Licence a autorská práva",
+      "custName": "Název nebo jméno klienta",
+      "pay": "Bankovní účet a variabilní symbol",
+      "paid": "Už přijatá záloha"
+    }
+  },
+  "must_show": {
+    "heading": "Co nezapomenout na faktuře na volné noze",
+    "intro_html": "Uveďte přesné údaje o dodavateli, konkrétní odevzdané výstupy, odečtenou zálohu i rozsah práv k dodanému dílu.",
+    "why_label": "K čemu údaj na faktuře slouží",
+    "rows": [
+      [
+        "Identifikace dodavatele",
+        "Uveďte své jméno nebo název, adresu a identifikační údaje pro spárování platby."
+      ],
+      [
+        "Konkrétní výstupy",
+        "Místo obecného popisu služeb pojmenujte odevzdané soubory, konzultace nebo odpracované hodiny."
+      ],
+      [
+        "Přijatá záloha a doplatek",
+        "Odečtěte zaplacenou zálohu přímo v souhrnu, aby byla zřejmá čistá částka k úhradě."
+      ],
+      [
+        "Splatnost a účet",
+        "Napište číslo účtu, variabilní symbol a dohodnuté datum splatnosti."
+      ],
+      [
+        "Rozsah odevzdání",
+        "Přidejte krátký popis odevzdaných výstupů a odkaz na ujednání ve smlouvě."
+      ]
+    ]
+  },
+  "example": {
+    "heading": "Druhý smyšlený příklad: odborný překlad a UX konzultace",
+    "intro_html": "Fiktivní čísla pro ukázku vyúčtování hodinové a projektové práce OSVČ.",
+    "items": [
+      {
+        "d": "UX revize nákupního košíku a písemná doporučení",
+        "q": 6,
+        "u": "hod",
+        "r": 1600,
+        "k": "L"
+      },
+      {
+        "d": "Překlad produktové dokumentace z angličtiny do češtiny",
+        "q": 10,
+        "u": "hod",
+        "r": 550,
+        "k": "L"
+      },
+      {
+        "d": "Závěrečná korektura textů před spuštěním webu",
+        "q": 2,
+        "u": "hod",
+        "r": 500,
+        "k": "L"
+      }
+    ],
+    "total_label": "Celkem"
+  },
+  "line_items": {
+    "heading": "Běžné položky pro fakturu na volné noze",
+    "intro_html": "Tlačítkem <strong>Přidat</strong> vložíte řádek rovnou do formuláře. Nejsou to doporučené ceny — svou hodinovou sazbu přizpůsobte vlastním nákladům a zkušenostem.",
+    "range_label": "Kč za hodinu (freelancer / OSVČ) · Česko · DPH zdroj neuvádí",
+    "items": [
+      {
+        "name": "Grafický design, copywriting, marketing",
+        "unit": "hod",
+        "range_unit": "hod",
+        "kind": "L",
+        "low": 600,
+        "high": 1200,
+        "sample": 900,
+        "src": "prices-cs-CZ-freelancer",
+        "plus": false
+      },
+      {
+        "name": "IT vývoj, UX design, datová analytika",
+        "unit": "hod",
+        "range_unit": "hod",
+        "kind": "L",
+        "low": 1000,
+        "high": 2500,
+        "sample": 1750,
+        "src": "prices-cs-CZ-freelancer",
+        "plus": false
+      },
+      {
+        "name": "Konzultace a školení",
+        "unit": "hod",
+        "range_unit": "hod",
+        "kind": "L",
+        "low": 1000,
+        "high": 3000,
+        "sample": 2000,
+        "src": "prices-cs-CZ-freelancer",
+        "plus": false
+      },
+      {
+        "name": "Překlady a korektury",
+        "unit": "hod",
+        "range_unit": "hod",
+        "kind": "L",
+        "low": 300,
+        "high": 800,
+        "sample": 550,
+        "src": "prices-cs-CZ-freelancer",
+        "plus": false
+      },
+      {
+        "name": "Virtuální asistence, podpora",
+        "unit": "hod",
+        "range_unit": "hod",
+        "kind": "L",
+        "low": 300,
+        "high": 600,
+        "sample": 450,
+        "src": "prices-cs-CZ-freelancer",
+        "plus": false
+      },
+      {
+        "name": "Příklad: Fixní cena za ucelený projekt",
+        "unit": "projekt",
+        "kind": "L"
+      },
+      {
+        "name": "Příklad: Expresní zpracování v krátkém termínu",
+        "unit": "zakázka",
+        "kind": "L"
+      },
+      {
+        "name": "Příklad: Další kolo úprav nad rámec zadání",
+        "unit": "hod",
+        "kind": "L"
+      }
+    ]
+  },
+  "rules": {
+    "heading": "Kontrolní body k faktuře",
+    "items": [
+      {
+        "title": "Povinné údaje daňového dokladu (§ 29 odst. 1)",
+        "html": "Daňový doklad musí mimo jiné obsahovat označení a daňové identifikační číslo poskytovatele plnění, evidenční číslo dokladu, rozsah a předmět plnění, den vystavení, jednotkovou cenu bez daně, základ daně, sazbu daně a výši daně uvedenou v české měně.",
+        "src": "law-cs-CZ-1"
+      },
+      {
+        "title": "Souhlas odběratele s elektronickým dokladem (§ 26 odst. 3)",
+        "html": "Daňový doklad má elektronickou podobu, pokud je vystaven a obdržen elektronicky, a s jeho použitím v elektronické podobě musí souhlasit osoba, pro kterou se plnění uskutečňuje.",
+        "src": "law-cs-CZ-1"
+      },
+      {
+        "title": "Strojově čitelné formáty pro veřejné zakázky",
+        "html": "Pro transakce B2B ani B2C v Česku neplatí povinnost elektronické fakturace; formáty jako UBL 2.1, národní standard ISDOC a EDIFACT zajišťují strojovou čitelnost a přijetí na platformách pro veřejné zakázky, například v Národním elektronickém nástroji (NEN).",
+        "src": "law-cs-CZ-3"
+      }
+    ]
+  },
+  "faq_heading": "Otázky k faktuře pro freelancery a OSVČ",
+  "faq": [
+    {
+      "q": "Jak na faktuře odečtu dříve zaplacenou zálohu?",
+      "a": "Zadejte přijatou částku do pole Už přijatá záloha. Formulář automaticky zobrazí celkovou cenu, zaplacenou zálohu i čistou částku zbývající k úhradě."
+    },
+    {
+      "q": "Co vyplnit, když nechci na faktuře účtovat DPH?",
+      "a": "Pole Sazba DPH nechte prázdné a do poznámky přidejte vlastní označení podle svého daňového režimu."
+    },
+    {
+      "q": "Co napsat do poznámky k odevzdanému dílu?",
+      "a": "Přidejte stručný odkaz na smlouvu nebo objednávku a uveďte, které soubory či milníky faktura pokrývá."
+    }
+  ],
+  "source_ids": [
+    "prices-cs-CZ-freelancer",
+    "law-cs-CZ-1",
+    "law-cs-CZ-2",
+    "law-cs-CZ-3",
+    "product-browser-exports-wave3"
+  ],
+  "translation_group": "freelancer-invoice",
+  "body_html": ""
+}

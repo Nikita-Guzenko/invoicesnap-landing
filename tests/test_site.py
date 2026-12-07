@@ -45,6 +45,21 @@ def expect(name: str, ok: bool, detail: str = "") -> None:
 def make_data(folder: Path) -> Path:
     data = folder / "data"
     shutil.copytree(ROOT / "data", data)
+    # NIK-864, 2026-12-05: fixture controls its locales; production launch gates validate every real page separately.
+    for tool_file in (data / "tool-pages").glob("*.json"):
+        if json.loads(tool_file.read_text(encoding="utf-8")).get("locale", "en") != "en":
+            tool_file.unlink()
+    for page_file in (data / "pages").glob("*.json"):
+        value = json.loads(page_file.read_text(encoding="utf-8"))
+        value["locales"] = {"en": value["locales"]["en"]}
+        page_file.write_text(json.dumps(value, ensure_ascii=False), encoding="utf-8")
+    # One translated root proves both local-home routing and fallback for the other 37 guide locales.
+    home_file = data / "pages" / "home.json"
+    home = json.loads(home_file.read_text(encoding="utf-8"))
+    home["locales"]["de"] = {
+        "slug": "", "title": "Fixture German home", "description": "The fixture German homepage.",
+        "h1": "Fixture German home", "body_html": "<p>" + "German homepage fixture content. " * 12 + "</p>"}
+    home_file.write_text(json.dumps(home, ensure_ascii=False), encoding="utf-8")
     locales = json.loads((data / "locales.json").read_text(encoding="utf-8"))
     ui = locales["en"]["ui"]
     for value in locales.values():
@@ -141,7 +156,7 @@ def main() -> int:
         started = time.time()
         result = crawl(data, out)
         expect("fixture crawl is clean", result.returncode == 0, result.stdout[-1500:])
-        total = PAGES * LOCALES + 4 + len(list((data / "tool-pages").glob("*.json")))
+        total = PAGES * LOCALES + 5 + len(list((data / "tool-pages").glob("*.json")))
         expect(f"crawl saw {total} pages in {LOCALES} language sitemaps", f"checked {total} pages in {LOCALES} language sitemaps" in result.stdout, result.stdout[-300:])
         print(f"     build {built:.1f} s, crawl {time.time() - started:.1f} s")
         index = (out / "sitemap.xml").read_text(encoding="utf-8")
@@ -150,6 +165,13 @@ def main() -> int:
         expect("Arabic page is right to left", '<html lang="ar" dir="rtl">' in arabic, arabic[:200])
         expect("page text is escaped", "Fixture 0 &lt;ar&gt;" in arabic and "&amp; more" in arabic, "")
         expect("home has its hreflang", 'hreflang="x-default" href="https://invoicesnap.work/"' in (out / "index.html").read_text(encoding="utf-8"), "")
+
+        german = (out / "de/fixture-0/index.html").read_text(encoding="utf-8")
+        french = (out / "fr/fixture-0/index.html").read_text(encoding="utf-8")
+        expect("translated guide links its existing local home", 'class="brand" href="/de/"' in german)
+        expect("guide without a local home links the existing default root", 'class="brand" href="/"' in french)
+        root_languages = re.findall(r'<li><a lang="([^"]+)"', (out / "index.html").read_text(encoding="utf-8"))
+        expect("root switcher exposes only existing root translations", root_languages == ["en", "de"], str(root_languages))
 
         # 2. lastmod
         first = lastmods(out)
@@ -215,6 +237,18 @@ def main() -> int:
         expect("real data: build --check passes", result.returncode == 0, result.stderr)
         result = run(str(ROOT / "check_site.py"), "--dir", str(real_out))
         expect("real data: crawl is clean", result.returncode == 0, result.stdout[-800:])
+        # 2026-12-05 NIK-864: verify exact raw-data routes; a count alone can hide skipped regional forms.
+        registry = json.loads((ROOT / "data/locales.json").read_text(encoding="utf-8"))
+        expected_forms = set()
+        for page_file in (ROOT / "data/tool-pages").glob("*.json"):
+            page = json.loads(page_file.read_text(encoding="utf-8"))
+            if page["type"] in {"trade_invoice", "trade_estimate", "freelancer_invoice", "tool"}:
+                prefix = registry[page.get("locale", "en")]["prefix"]
+                expected_forms.add("/" + "/".join(part for part in (prefix, page["slug"].strip("/")) if part) + "/")
+        paths_line = next((line for line in result.stdout.splitlines() if line.startswith("gate 2, 3: browser paths ")), "")
+        actual_forms = json.loads(paths_line.removeprefix("gate 2, 3: browser paths ")) if paths_line else []
+        expect("real data: browser covers every current form route", set(actual_forms) == expected_forms and len(actual_forms) == len(expected_forms),
+               f"missing {sorted(expected_forms - set(actual_forms))}; unexpected {sorted(set(actual_forms) - expected_forms)}")
     print(f"{len(failures)} failure(s)")
     return 1 if failures else 0
 

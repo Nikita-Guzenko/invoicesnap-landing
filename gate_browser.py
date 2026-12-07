@@ -11,8 +11,11 @@ blank PDF, then open the real files:
 - on one page of each document kind, LibreOffice opens the Word and Excel files, if it is on the machine: see soffice();
 - openpyxl must open the Excel file, and its cached total must equal the page total;
 - no network request may hold a typed marker: this proves the "stays in your browser" line on the page;
-- the live paper must match the server paper on load, and the phone layout must not scroll sideways.
-A tool that cannot run is a failure, not a pass.
+- the live paper must match the server paper on load, and the phone layout must not scroll sideways;
+- the law fmt block must print money as the browser's Intl does (tool_pages.money vs Intl.NumberFormat), decimals included;
+- a page whose text is all Latin-1 (WinAnsi) must load no PDF font from /assets/fonts/ (NIK-865, 5 Dec 2026).
+Amounts are compared in the currency's minor unit: law fmt.decimals (0 for JPY, KRW), else 2.
+A tool that cannot run is a failure, not a pass. PDF downloads may wait for a font fetch: each download waits up to 20 s.
 """
 from __future__ import annotations
 
@@ -25,15 +28,105 @@ import sys
 import tempfile
 import xml.etree.ElementTree as ET
 import zipfile
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
+
+import tool_pages
 
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 CUSTOMER, NUMBER = "Gate Customer Mx7731", "GT-77313"
 OFFICE_PATHS: set[str] = set()  # Filled in run(): one page per document kind opens in LibreOffice. Each open takes about 10 s.
 
 
+WINANSI_EXTRA = set("€–—•„“”‘’…™ŠšŒœŽžŸ")
+
+
+def winansi(text: str) -> bool:
+    """True when base Helvetica + WinAnsi shows every letter, as winAnsi() in tool.js; NBSP, NNBSP and thin space print as spaces."""
+    return all(ord(c) <= 255 or c in WINANSI_EXTRA or c in "\u202f\u2009" for c in text)
+
+
+def round_to(value, law: dict) -> Decimal:
+    return Decimal(str(value)).quantize(Decimal(1).scaleb(-tool_pages.decimals(law)), rounding=ROUND_HALF_UP)
+
+
+def amount_texts(value, law: dict) -> set[str]:
+    """How an amount can appear in a file: the country's marks (tool_pages.local_number), US marks, and the old swapped marks."""
+    v = round_to(value, law)
+    us = f"{v:,f}"
+    return {tool_pages.local_number(v, law), us, us.replace(",", "X").replace(".", ",").replace("X", ".")}
+
+
+BIDI_MARKS = re.compile(r"[\u200e\u200f\u061c\u202a-\u202e\u2066-\u2069]")
+# NIK-866 (6 Dec 2026): Arabic Lam-Alef PDF ligature glyphs map to single-codepoint Presentation Forms U+FEF5..U+FEFC
+# so Poppler's RTL reversal never flips the pair to "ال"; decompose only those 8 ligatures here (never full NFKC, which alters JPY ￥).
+LAM_ALEF = str.maketrans({0xFEF5: "لآ", 0xFEF6: "لآ", 0xFEF7: "لأ", 0xFEF8: "لأ", 0xFEF9: "لإ", 0xFEFA: "لإ", 0xFEFB: "لا", 0xFEFC: "لا"})
+
+
+def has_amount(text: str, value, law: dict) -> bool:
+    return any(a in flat(text) for a in amount_texts(value, law))
+
+
+def flat(text: str) -> str:
+    return " ".join(BIDI_MARKS.sub("", text).replace("\u00a0", " ").replace("\u202f", " ").replace("\u2009", " ").split())
+
+
+def has_money(text: str, value, law: dict) -> bool:
+    """The full money text in the country's form, symbol included ("￥8", "8,42 $"). Review round 1 (5 Dec 2026): a bare "8"
+    is in every yen PDF ("8.25%", dates), and the US form let a fr-CA PDF print "110.42", so both checks could never fail."""
+    # Review round 2 (6 Dec 2026): whole amounts only. A plain substring let the deposit "￥11" match inside the total "￥110".
+    # NIK-866 (6 Dec 2026): Poppler pdftotext emits RTL currency either before or after digits (and may drop the space next to Arabic letters).
+    v = round_to(value, law)
+    hay = flat(text)
+    raw_money = flat(tool_pages.money(v, law))
+    want = re.escape(raw_money)
+    if re.search(rf"(?<![\d.,٫٬]){want}(?![\d.,٫٬])", hay) is not None:
+        return True
+    # NIK-867: Poppler pdftotext -layout coalesces a space between two 1-char tokens ("8 ₫" -> "8₫").
+    if " " in raw_money:
+        parts = raw_money.split(" ")
+        if len(parts) == 2 and len(parts[0]) == 1 and len(parts[1]) == 1:
+            joined = re.escape(parts[0]) + r"\s*" + re.escape(parts[1])
+            if re.search(rf"(?<![\d.,٫٬]){joined}(?![\d.,٫٬])", hay) is not None:
+                return True
+    if law.get("dir") == "rtl":
+        num = re.escape(flat(tool_pages.local_number(v, law)))
+        sym = re.escape(flat(law["fmt"]["symbol"]))
+        return (re.search(rf"(?<![\d.,٫٬]){num}\s*{sym}", hay) is not None
+                or re.search(rf"{sym}\s*{num}(?![\d.,٫٬%])", hay) is not None)
+    return False
+
+
+def has_number(text: str, value, law: dict) -> bool:
+    """A plain number as Excel shows it (no symbol): the country's form or the US form, as before NIK-865."""
+    v = round_to(value, law)
+    return any(a in flat(text) for a in (tool_pages.local_number(v, law), f"{v:,f}"))
+
+
+def fmt_problems(page, law: dict, path: str) -> list[str]:
+    """The server paper prints money with the law fmt block, the live paper with Intl: they must agree, or the paper jumps on load."""
+    probe = [1234.5, 1234567.891, 60, 0.5]
+    got = page.evaluate("""([loc,cur,dec,vals])=>{const m=new Intl.NumberFormat(loc,{style:'currency',currency:cur,minimumFractionDigits:dec,maximumFractionDigits:dec}),
+      u=new Intl.NumberFormat(loc,{style:'currency',currency:cur,minimumFractionDigits:dec,maximumFractionDigits:Math.max(dec,4)}),n=new Intl.NumberFormat(loc,{maximumFractionDigits:2});
+      return {minor:new Intl.NumberFormat('en',{style:'currency',currency:cur}).resolvedOptions().maximumFractionDigits,
+        money:vals.map(v=>m.format(v)),unit:vals.map(v=>u.format(v)),num:vals.map(v=>n.format(v))}}""", [law["locale"], law["currency"], tool_pages.decimals(law), probe])
+    out = []
+    # More decimals than the currency has (JPY with 2) is wrong; fewer is a choice (TWD prices are whole dollars: decimals 0).
+    if tool_pages.decimals(law) > got["minor"]:
+        out.append(f"gate 2: {law['currency']} has {got['minor']} decimals, the law fmt says {tool_pages.decimals(law)}: set fmt.decimals in data/law/{law['locale']}.json")
+    want = {"money": [tool_pages.money(v, law) for v in probe], "unit": [tool_pages.money(v, law, unit=True) for v in probe],
+            "num": [tool_pages.thousands(v, law) for v in probe]}
+    for kind, values in want.items():
+        for server, browser in zip(values, got[kind]):
+            if flat(server) != flat(browser):
+                out.append(f"gate 2: law fmt prints {server!r}, the browser prints {browser!r}: fix fmt (symbol, after, space, thousands, decimal, "
+                           f"group_min) in data/law/{law['locale']}.json")
+                return out
+    return out
+
+
 def pdf_text(path: Path) -> str:
-    return subprocess.run(["pdftotext", "-layout", str(path), "-"], capture_output=True, text=True, timeout=60, check=True).stdout
+    return BIDI_MARKS.sub("", subprocess.run(["pdftotext", "-layout", str(path), "-"], capture_output=True, text=True, timeout=60, check=True).stdout).translate(LAM_ALEF)
 
 
 def docx_text(path: Path) -> str:
@@ -91,22 +184,26 @@ def fixed_case(page, cfg: dict, base_problems: list[str], out: Path, office: boo
         second.locator('[data-i="k"]').select_option("L")
         page.locator('[data-f="taxOn"][value="parts"]').check()
     page.fill('[data-f="rate"]', "8.25%")
-    net = 152 if split else 102
-    want = {"tax": "8.42", "gross": f"{net + 8.42:,.2f}"}
+    # NIK-865, 5 Dec 2026: the minor unit comes from the law (0 for yen and won), so 8.415 is 8.42, or 8 in yen.
+    law = cfg["law"]
+    net = Decimal(152 if split else 102)
+    tax = round_to(Decimal(102) * Decimal("8.25") / 100, law)
+    want = {"tax": tax, "gross": net + tax}
     if cfg["kind"] == "estimate":
         page.fill('[data-f="depositPct"]', "10")
-        want["deposit"] = {152: "16.04", 102: "11.04"}[net]
+        want["deposit"] = round_to((net + tax) / 10, law)
     else:
         page.fill('[data-f="paid"]', "10")
-        want["balance"] = f"{net + 8.42 - 10:,.2f}"
+        want["balance"] = net + tax - 10
     with page.expect_download(timeout=20000) as info:
         page.click("#dl-pdf")
     pdf = out / "fixed.pdf"
     info.value.save_as(pdf)
     text = pdf_text(pdf)
+    # 5 Dec 2026: known arithmetic stays independent; PDF punctuation follows the country, not this machine's locale.
     for name, value in want.items():
-        if value not in text:
-            base_problems.append(f"gate 2: fixed case: PDF lacks {name} {value}")
+        if not has_money(text, value, law):
+            base_problems.append(f"gate 2: fixed case: PDF lacks {name} {tool_pages.money(round_to(value, law), law)}")
     with page.expect_download(timeout=20000) as info:
         page.click("#dl-xlsx")
     book = out / "fixed.xlsx"
@@ -114,8 +211,8 @@ def fixed_case(page, cfg: dict, base_problems: list[str], out: Path, office: boo
     if office:
         opened = office_text(strip_cache(book, out), out)
         for name, value in want.items():
-            if value not in opened:
-                base_problems.append(f"gate 2: fixed case: Excel formulas give no {name} {value}: {squash(opened)[-200:]}")
+            if not has_number(opened, value, law):
+                base_problems.append(f"gate 2: fixed case: Excel formulas give no {name} {round_to(value, law)}: {squash(opened)[-200:]}")
     # Two lines of 3 x 0.335: each rounds to 1.01, so the total is 2.02. Without ROUND per line the sum is 2.01, while the PDF says 2.02.
     if office:
         page.fill('[data-f="rate"]', "0")
@@ -127,9 +224,10 @@ def fixed_case(page, cfg: dict, base_problems: list[str], out: Path, office: boo
         with page.expect_download(timeout=20000) as info:
             page.click("#dl-xlsx")
         info.value.save_as(out / "round.xlsx")
-        total = f"{net + 2.02:,.2f}"
-        if total not in office_text(strip_cache(out / "round.xlsx", out), out):
-            base_problems.append(f"gate 2: fixed case: Excel line rounding gives no total {total}")
+        total = net + 2 * round_to(Decimal("1.005"), law)
+        opened = office_text(strip_cache(out / "round.xlsx", out), out)
+        if not has_number(opened, total, law):
+            base_problems.append(f"gate 2: fixed case: Excel line rounding gives no total {round_to(total, law)}")
     # A long note must reach the PDF in full, over more pages. The end word proves that nothing fell off the page.
     if page.locator('[data-f="terms"]').count():
         page.fill('[data-f="terms"]', " ".join(f"w{i}" for i in range(2500)) + " LongNoteEnd")
@@ -149,7 +247,7 @@ def office_text(path: Path, out: Path) -> str:
 
 
 def squash(text: str) -> str:
-    return re.sub(r"\s+", " ", text.replace(" ", " ").replace(" ", " ")).strip()
+    return re.sub(r"\s+", " ", BIDI_MARKS.sub("", text).replace(" ", " ").replace(" ", " ")).strip()
 
 
 def check_page(ctx, base: str, path: str, out: Path, shots: Path | None) -> list[str]:
@@ -163,20 +261,31 @@ def check_page(ctx, base: str, path: str, out: Path, shots: Path | None) -> list
     page.on("console", lambda msg: errors.append(msg.text) if 'Content Security Policy' in msg.text else None)
     try:
         page.goto(base + path, wait_until="domcontentloaded", timeout=60000)
-        server_paper = squash(page.evaluate("document.getElementById('paper').textContent"))
         page.wait_for_function("window.__invoice!==undefined", timeout=20000)
     except Exception as err:  # A page that cannot load must fail the gate, whatever the reason.
         page.close()
         return [f"gate 2: page did not load: {str(err)[:200]}"]
     live_paper = squash(page.evaluate("document.getElementById('paper').textContent"))
-    if server_paper and server_paper != live_paper:
-        # The server text comes from the HTML before the script ran only if the script was slow; compare with a fresh fetch.
-        raw = page.evaluate("fetch(location.href).then(r=>r.text())")
-        doc = page.evaluate("t=>{const d=new DOMParser().parseFromString(t,'text/html');return d.getElementById('paper').textContent}", raw)
-        if squash(doc) != live_paper:
-            problems.append(f"server paper differs from live paper: {squash(doc)[:160]!r} / {live_paper[:160]!r}")
+    # Always compare with the HTML as served. A deferred script runs before DOMContentLoaded, so the paper read above is
+    # usually the live one already, and comparing it with itself proved nothing (found 5 Dec 2026, NIK-865).
+    raw = page.evaluate("fetch(location.href).then(r=>r.text())")
+    doc = squash(page.evaluate("t=>{const d=new DOMParser().parseFromString(t,'text/html');return d.getElementById('paper').textContent}", raw))
+    # Dates differ by design: tool.js sets a fresh document to the reader's local day (NIK-862). Mask every date in the law's order.
+    # tool_pages.paper_html renders the "rate" tax type only; a "modes" record (tests/fixtures/de-DE.law.json) gets its tax lines
+    # and notes from tool.js, so its server paper is a shorter draft. No live record uses modes (5 Dec 2026).
+    law_cfg = json.loads(page.evaluate("document.getElementById('tool-cfg').textContent"))["law"]
+    fmt = law_cfg["dateFmt"]
+    day = re.compile("".join({"Y": r"\d{4}", "M": r"\d{2}", "D": r"\d{2}"}.get(c, re.escape(c)) for c in fmt))
+    doc, live = day.sub("<date>", doc), day.sub("<date>", live_paper)
+    if doc != live and law_cfg["tax"]["type"] == "rate":
+        at = next((i for i, (a, b) in enumerate(zip(doc, live)) if a != b), min(len(doc), len(live)))
+        problems.append(f"server paper differs from live paper: {doc[max(0, at - 40):at + 80]!r} / {live[max(0, at - 40):at + 80]!r}")
     cfg = json.loads(page.evaluate("document.getElementById('tool-cfg').textContent"))
-    sample_text = " ".join(str(v) for k, v in cfg["sample"].items() if isinstance(v, str) and k not in ("date", "svc", "start"))
+    law = cfg["law"]
+    problems += fmt_problems(page, law, path)
+    # Form controls (choices, day counts, rates) never print as text: "all" from taxOn made a CJK page "lose" the letter l (NIK-865, 5 Dec 2026).
+    controls = ("date", "svc", "start", "taxOn", "mode", "kind", "dueDays", "validDays", "rate", "depositPct", "paid")
+    sample_text = " ".join(str(v) for k, v in cfg["sample"].items() if isinstance(v, str) and k not in controls)
     sample_text += " " + " ".join(str(i["d"]) for i in cfg["sample"]["items"])
     with page.expect_download(timeout=20000) as sample_dl:
         page.click("#dl-pdf")
@@ -212,8 +321,8 @@ def check_page(ctx, base: str, path: str, out: Path, shots: Path | None) -> list
     state = page.evaluate("window.__invoice.totals()")
     total = state["gross"]
     shown = squash(page.locator("[data-total]").first.text_content() or "")
-    total_text = f"{total:,.2f}"
-    if total_text not in shown.replace(" ", " ") and f"{total:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".") not in shown:
+    total_text = tool_pages.local_number(round_to(total, law), law)
+    if not has_amount(shown, total, law):
         problems.append(f"gate 2: the page shows total {shown}, expected {total_text}")
     files = {}
     for kind, button in (("pdf", "#dl-pdf"), ("docx", "#dl-docx"), ("xlsx", "#dl-xlsx"), ("blank", "#dl-blank")):
@@ -221,19 +330,18 @@ def check_page(ctx, base: str, path: str, out: Path, shots: Path | None) -> list
             page.click(button)
         files[kind] = out / f"{kind}-{info.value.suggested_filename}"
         info.value.save_as(files[kind])
-    alt = f"{total:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
     text = pdf_text(files["pdf"])
     for needle in (CUSTOMER, NUMBER):
         if needle not in text:
             problems.append(f"gate 2: PDF lacks {needle!r}")
-    if total_text not in text and alt not in text:
+    if not has_amount(text, total, law):
         problems.append(f"gate 2: PDF lacks the total {total_text}")
     try:
         word = docx_text(files["docx"])
         for needle in (CUSTOMER, NUMBER):
             if needle not in word:
                 problems.append(f"gate 2: Word file lacks {needle!r}")
-        if total_text not in word and alt not in word:
+        if not has_amount(word, total, law):
             problems.append(f"gate 2: Word file lacks the total {total_text}")
     except Exception as err:
         problems.append(f"gate 2: Word file does not open: {err}")
@@ -252,7 +360,7 @@ def check_page(ctx, base: str, path: str, out: Path, shots: Path | None) -> list
                 for needle in (CUSTOMER, NUMBER):
                     if needle not in opened:
                         problems.append(f"gate 2: {kind} opened in LibreOffice, but lacks {needle!r}")
-                if total_text not in opened and alt not in opened:
+                if not has_amount(opened, total, law):
                     problems.append(f"gate 2: {kind} opened in LibreOffice, but lacks the total {total_text}")
             except Exception as err:
                 problems.append(f"gate 2: LibreOffice could not open the {kind} file: {str(err)[:160]}")
@@ -262,7 +370,7 @@ def check_page(ctx, base: str, path: str, out: Path, shots: Path | None) -> list
     labels = cfg["law"]["ui"]
     if labels["est_no"] not in blank and labels["inv_no"] not in blank:
         problems.append("gate 2: the blank PDF has no number label, so it cannot be filled in")
-    if "0.00" in blank or "0,00" in blank:
+    if "0.00" in blank or "0,00" in blank or "٠٫٠٠" in blank:
         problems.append("gate 2: the blank PDF prints zero amounts")
     office = bool(soffice()) and path in OFFICE_PATHS
     if path in OFFICE_PATHS and not soffice():
@@ -271,6 +379,12 @@ def check_page(ctx, base: str, path: str, out: Path, shots: Path | None) -> list
         fixed_case(page, cfg, problems, out, office)
     except Exception as err:
         problems.append(f"gate 2: fixed case did not run: {str(err)[:200]}")
+    # NIK-865: a Latin-1 page must not pay for a CJK font. Only text outside WinAnsi may fetch one (tool.js FONTS).
+    words = [v for v in cfg["sample"].values() if isinstance(v, str)] + [str(i.get(k, "")) for i in cfg["sample"]["items"] for k in ("d", "u")]
+    words += [v for v in law["ui"].values() if isinstance(v, str)] + [money_text for money_text in (tool_pages.money(1234.5, law),)]
+    fonts = [r for r in requests if "/assets/fonts/" in r]
+    if winansi(" ".join(words)) and fonts:
+        problems.append(f"gate 2: a Latin-1 page loaded a PDF font: {fonts[0][:120]}")
     markers = (CUSTOMER, NUMBER, "Gate Business", "Gate work line", "Gate scope text", "Fixed Case", "LongNoteEnd")
     leaks = [r[:120] for r in requests if any(m in r or m.replace(" ", "+") in r or m.replace(" ", "%20") in r for m in markers)]
     if leaks:

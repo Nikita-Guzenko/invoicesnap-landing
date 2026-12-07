@@ -119,6 +119,9 @@ class ReportingTests(unittest.TestCase):
             data = report.web_observability(START, END, False)
         self.assertIn('POSTHOG_READ_KEY', data['posthog_events']['reason'])
         self.assertIn('SENTRY_READ_TOKEN', data['sentry_web_errors']['reason'])
+        # NIK-686: unconfigured optional providers stay unknown without triggering systemd exit-3 read-failed alerts.
+        self.assertFalse(data['posthog_events']['reason'].startswith('read failed'))
+        self.assertFalse(data['sentry_web_errors']['reason'].startswith('read failed'))
         self.assertFalse(any('posthog.com' in r.full_url or 'sentry.io' in r.full_url for r in self.requests))
 
     def test_historical_and_offline_do_not_query(self):
@@ -136,6 +139,9 @@ class ReportingTests(unittest.TestCase):
             self.assertIn('GA4 INP samples: unknown (offline check)', run.stdout)
             artifact = json.loads(next(Path(tmp).glob('*.json')).read_text())
             self.assertEqual(artifact['metrics']['ga4_lcp_samples']['status'], 'unknown')
+            self.assertEqual(tuple(artifact['locales']), report.REPORT_LOCALES)
+            self.assertEqual(artifact['locales']['en-GB']['tool_download']['reason'], 'offline check')
+            self.assertIn('Per-locale acquisition', run.stdout)
 
     def test_old_sheet_columns_stable_and_upsert_keeps_snapshot(self):
         names = [name for name, _ in report.SHEET_COLUMNS]
@@ -157,6 +163,66 @@ class ReportingTests(unittest.TestCase):
         self.assertEqual(payload[20:], ['', '', '', '', ''])
         self.assertIn('posthog_events: not ready', payload[18])
         self.assertEqual(json.loads(last[last.index('--params') + 1])['range'], 'weekly!A2')
+
+    def test_locale_prefixes_and_provider_rows(self):
+        # Real live prefixes from data/locales.json (lowercase), NIK-865: the old test used /en-GB/, which is not a live URL.
+        self.assertEqual(report.locale_for_path('/en-gb/invoice-generator/'), 'en-GB')
+        self.assertEqual(report.locale_for_path('https://invoicesnap.work/pt-br/estimate-generator/'), 'pt-BR')
+        self.assertEqual(report.locale_for_path('/zh-hant/estimate-template/plumbing/'), 'zh-Hant')
+        self.assertEqual(report.locale_for_path('/ja/'), 'ja')
+        for loc in ('pl', 'tr', 'ar', 'he', 'sv', 'nb', 'da', 'fi', 'cs', 'hu', 'ro',
+                    'hi', 'id', 'ms', 'th', 'vi', 'el', 'ru', 'uk', 'sk', 'hr', 'ca'):
+            self.assertEqual(report.locale_for_path(f'/{loc}/'), loc)
+            self.assertEqual(report.locale_for_path(f'/{loc}/estimate-generator/'), loc)
+        self.assertEqual(report.locale_for_path('/de/'), 'de')
+        self.assertEqual(report.locale_for_path('/invoice-generator/'), 'en')
+        for path in ('/fr-CA/outils/', '/en-GB/quote/', 'https://app.invoicesnap.work/de/', '/zz/'):
+            self.assertIsNone(report.locale_for_path(path))
+        def boundary(request, timeout):
+            body = json.loads(request.data) if 'oauth2' not in request.full_url else {}
+            if 'oauth2' in request.full_url:
+                data = {'access_token': 'test-access'}
+            elif 'analyticsdata' in request.full_url:
+                filters = body['dimensionFilter']['andGroup']['expressions']
+                self.assertEqual(filters[0]['filter']['stringFilter']['value'], report.SITE_HOST)
+                self.assertIn('notExpression', filters[-1])
+                historic = body['dateRanges'][0]['startDate'] == str(report.FUNNEL_SINCE)
+                rows = [('/en-gb/quote/', 'tool_used', '3'), ('/fr-CA/outils/', 'tool_used', '90')]
+                if historic:
+                    rows += [('/en-gb/quote/', 'tool_download', '1')]
+                data = {'metadata': {'timeZone': 'UTC'}, 'rowCount': len(rows), 'rows': [
+                    {'dimensionValues': [{'value': path}, {'value': event}],
+                     'metricValues': [{'value': value}]} for path, event, value in rows]}
+            else:
+                self.assertEqual(body['dimensions'], ['page'])
+                data = {'rows': [{'keys': ['https://invoicesnap.work/en-gb/quote/'], 'clicks': 2, 'impressions': 9},
+                                 {'keys': ['https://app.invoicesnap.work/'], 'clicks': 100, 'impressions': 100}]}
+            return contextlib.closing(io.BytesIO(json.dumps(data).encode()))
+        locale_env = dict(ENV, GOOGLE_SEARCH_CONSOLE_CLIENT_ID='test',
+                          GOOGLE_SEARCH_CONSOLE_CLIENT_SECRET='test', GOOGLE_SEARCH_CONSOLE_REFRESH_TOKEN='test')
+        with patch.dict(os.environ, locale_env, clear=True), patch('urllib.request.urlopen', boundary):
+            values = report.per_locale(dt.date(2026, 11, 23), dt.date(2026, 11, 29), False)
+        self.assertEqual(len(values), 39)
+        self.assertEqual(values['en-GB']['tool_used']['count'], 3)
+        self.assertEqual(values['en-GB']['tool_download']['count'], 0)  # Actual historical delivery proved.
+        self.assertEqual(values['en-GB']['search']['impressions'], 9)
+        for metric in values['en'].values():
+            self.assertEqual(metric['status'], 'unknown')
+            self.assertNotIn('count', metric)
+        self.assertIn('en-GB — search: 2 clicks, 9 impressions', '\n'.join(report.locale_lines(values)))
+
+    def test_locale_source_failure_and_offline_never_become_zero(self):
+        with patch.dict(os.environ, {}, clear=True), patch('urllib.request.urlopen', side_effect=OSError('secret-test')):
+            values = report.per_locale(START, END, False)
+        for metrics in values.values():
+            for metric in metrics.values():
+                self.assertEqual(metric['status'], 'unknown')
+                self.assertTrue(metric['reason'].startswith('read failed:'))
+                self.assertNotIn('count', metric)
+                self.assertNotIn('secret-test', metric['reason'])
+        with patch('urllib.request.urlopen', side_effect=AssertionError('unexpected network')):
+            values = report.per_locale(START, END, True)
+        self.assertEqual(values['de']['search']['reason'], 'offline check')
 
 
 if __name__ == '__main__':

@@ -1,0 +1,6057 @@
+{
+ "locale": "hr-HR",
+ "method": "Automated. Each checker model read the fetched source text on its own and did not see the other verdicts. No person reviewed these facts.",
+ "updated": "2026-12-06",
+ "checkers": [
+  "AGY/gemini-4-neon-high",
+  "Claude/claude-sonnet-5-5"
+ ],
+ "statements": {
+  "law-500ed04e7b9b": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "required_fields: Prema uputi Porezne uprave, račun temeljem kojeg porezni obveznik ostvaruje pravo na odbitak pretporeza treba sadržavati podatke propisane člankom 79. Zakona o PDV-u. Provjerite podatke koji vrijede za vaš račun.",
+   "pages": [
+    "data/law/hr-HR.json#required_fields"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Napominjemo da račun temeljem kojeg porezni obveznik ostvaruje pravo na odbitak pretporeza treba sadržavati podatke propisane člankom 79. Zakona o PDV-u.",
+     "note": "Source confirms invoices for input VAT deduction must contain Article 79 VAT Act data."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "račun temeljem kojeg porezni obveznik ostvaruje pravo na odbitak pretporeza treba sadržavati podatke propisane člankom 79. Zakona o PDV-u",
+     "note": "Fact matches; 'Provjerite podatke' is a plain instruction, not judged."
+    }
+   ],
+   "source_url": "https://porezna-uprava.gov.hr/hr/obveza-izdavanja-i-zaprimanja-eracuna/8327",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "67c5d8e824147d8175206d8a4f0363c6e96f74111bc17ccbaf8fe31f3eddb30b"
+  },
+  "law-5b608e804d43": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "e_invoice: Prema Vodiču kroz Fiskalizaciju 2.0 Porezne uprave, eRačun je elektronički račun u strukturiranom obliku, nije PDF i ne može se poslati mailom; prva faza počinje 1. siječnja 2026. obvezom izdavanja i zaprimanja za obveznike u sustavu PDV-a i zaprimanja za obveznike izvan sustava PDV-a, a u drugoj fazi od 1. siječnja 2027. obveznici koji tijekom 2026. samo zaprimaju eRačune započinju ih i izdavati.",
+   "pages": [
+    "data/law/hr-HR.json#e_invoice"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "eRačun je elektronički račun u strukturiranom obliku, koji omogućuje automatsku obradu podataka. eRačun nije PDF i ne može se poslati mailom.",
+     "note": "Source confirms structured eRačun definition, no PDF/email rule, and both phases (1 Jan 2026 and 1 Jan 2027)."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Prva faza počinje 1. siječnja 2026. godine obvezom izdavanja i zaprimanja eRačuna za sve porezne obveznike u sustavu PDV-a i obvezom zaprimanja eRačuna za porezne obveznike koji nisu u sustavu PDV-a.",
+     "note": "Source matches all parts: structured form, not PDF, no email, phase 1 and phase 2 (from 1 Jan 2027) as stated."
+    }
+   ],
+   "source_url": "https://porezna-uprava.gov.hr/hr/vodic-kroz-fiskalizaciju-2-0/8149",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "02809fb91835f6023d57d70f601482f50e2ec6783140682d0226fc397922728c"
+  },
+  "law-65570589c444": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "retention: Prema članku 10. Zakona o računovodstvu (NN 85/24), isprave na temelju kojih su podaci uneseni u dnevnik, glavnu knjigu ili pomoćne knjige čuvaju se najmanje 11 godina.",
+   "pages": [
+    "data/law/hr-HR.json#retention"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "3. isprave na temelju kojih su podaci uneseni u dnevnik i glavnu knjigu – najmanje 11 godina 4. isprave na temelju kojih su podaci uneseni u pomoćne knjige – najmanje 11 godina.",
+     "note": "Article 10(2) requires keeping journal, general ledger, and subsidiary ledger source documents for at least 11 years."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "isprave na temelju kojih su podaci uneseni u dnevnik i glavnu knjigu – najmanje 11 godina 4. isprave na temelju kojih su podaci uneseni u pomoćne knjige – najmanje 11 godina",
+     "note": "Article 10(2) points 3 and 4 set 11 years minimum for journal, ledger and auxiliary books documents."
+    }
+   ],
+   "source_url": "https://narodne-novine.nn.hr/clanci/sluzbeni/full/2024_07_85_1474.html",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "574bf23a43a60823ffdc09e1f5b5cc21b5a37ef2a6830b6e1461e725ead610ba"
+  },
+  "law-b00319ea3590": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "tax_name: PDV",
+   "pages": [
+    "data/law/hr-HR.json#tax_name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Porez na dodanu vrijednost (PDV)",
+     "note": "Source confirms PDV as the Croatian tax name for Porez na dodanu vrijednost."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Porez na dodanu vrijednost",
+     "note": "The tax is called Porez na dodanu vrijednost (PDV) in the source."
+    }
+   ],
+   "source_url": "https://porezna-uprava.gov.hr/hr/pdv-3938/3938",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "8a98a13d51c2925db0998f43cad0555f99d1b4ad46ecccebe0f34950f7ce1340"
+  },
+  "law-de6d29b5b7e2": {
+   "type": "advice",
+   "kind": "law",
+   "claim": "estimate_word_html: Ponuda: opišite radove, količine, cijene, rok valjanosti i eventualni predujam prije početka posla.",
+   "pages": [
+    "data/law/hr-HR.json#estimate_word_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction telling the reader what details to include in a quote."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on what to write in the quote; no legal claim."
+    }
+   ]
+  },
+  "law-f426ee09f6d6": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "tax_rate: Prema podacima Porezne uprave, stope PDV-a u Hrvatskoj su 0%, 5%, 13% i 25%. Unesite stopu koja se odnosi na vašu isporuku.",
+   "pages": [
+    "data/law/hr-HR.json#tax_rate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "STOPA/IZNOS 0%, 5%, 13% i 25%",
+     "note": "Source confirms Croatian PDV rates are 0%, 5%, 13%, and 25%."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "STOPA/IZNOS 0%, 5%, 13% i 25%",
+     "note": "Rates match; the instruction to enter the applicable rate is plain advice, not a fact to judge."
+    }
+   ],
+   "source_url": "https://porezna-uprava.gov.hr/hr/pdv-3938/3938",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "8a98a13d51c2925db0998f43cad0555f99d1b4ad46ecccebe0f34950f7ce1340"
+  },
+  "prose-00686888c536": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Ono što upišete u ovaj obrazac ostaje u vašem pregledniku.",
+   "pages": [
+    "hr-estimate-generator#body[6]",
+    "hr-invoice-generator#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Form runs locally with no form data on the network; typed values never appear in requests."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Source says typed form values never go over the network, so data stays in the browser."
+    }
+   ],
+   "source_url": "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/038183491b24aeffa19eb5b48fd891b5c0828610/src/static/assets/tool.js",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "5f9a8828f252f92369aea6099dded5b728bdc0272e81badc92a3da5f9fd2afda"
+  },
+  "prose-00ae942de649": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Prava korištenja: Zapišite kada klijent dobiva pravo korištenja završnih materijala i jesu li radne datoteke uključene.",
+   "pages": [
+    "hr-freelancer-invoice#must_show[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to specify usage rights and whether working files are included."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on what to record."
+    }
+   ]
+  },
+  "prose-010ce5a5a6c8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Uplata na IBAN obrta",
+   "pages": [
+    "hr-freelancer-invoice#form.sample.pay"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional payment note in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample payment note."
+    }
+   ]
+  },
+  "prose-0147b50d49a0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "eMajstor.hr",
+   "pages": [
+    "hr-plumbing-estimate#source.prices-hr-HR.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Name of a cited source, states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source name only."
+    }
+   ]
+  },
+  "prose-01eca86b3568": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "OIB ili PDV ID broj",
+   "pages": [
+    "data/law/hr-HR.json#ui.fields.bizId"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a tax identifier input field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-022230d9df13": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Zatezne kamate obračunavaju se prema ugovorenim uvjetima.",
+   "pages": [
+    "hr-freelancer-invoice#form.sample.lateFee"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo late-interest note referring to agreed terms, not law."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample; defers to contract terms, states no rate."
+    }
+   ]
+  },
+  "prose-02409480087f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ponuda za vodoinstalacije",
+   "pages": [
+    "hr-plumbing-estimate#crumb"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page or document heading for a plumbing quote."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Title only."
+    }
+   ]
+  },
+  "prose-071a74939d94": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Već uplaćeno",
+   "pages": [
+    "data/law/hr-HR.json#ui.paid_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the amount already paid field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-08c89ad1f3fa": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Predujam u %",
+   "pages": [
+    "data/law/hr-HR.json#ui.fields.depositPct"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the deposit percentage field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-08d450196b26": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Suglasnost kupca (ime i potpis): ______________________ Datum: ____________",
+   "pages": [
+    "data/law/hr-HR.json#ui.accept_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for customer signature and date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-092994f043dd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Izrada ponude i predračuna u eurima | InvoiceSnap",
+   "pages": [
+    "hr-estimate-generator#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title describing the quote and proforma invoice tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title; no rule or amount stated."
+    }
+   ]
+  },
+  "prose-098edc3a1c46": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Jedinična cijena",
+   "pages": [
+    "data/law/hr-HR.json#ui.price"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for unit price."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-0a410a7b22d4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Izradite ponudu ili predračun u pregledniku i preuzmite PDF, Word ili Excel.",
+   "pages": [
+    "hr-estimate-generator#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction describing how to create and download a quote or proforma in the browser."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to create a quote and download a file."
+    }
+   ]
+  },
+  "prose-0c3b424a6071": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Instalacijski kabeli i razvodne kutije",
+   "pages": [
+    "hr-invoice-generator#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Invented demo material line item in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item; demo text."
+    }
+   ]
+  },
+  "prose-0d99b122220d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Primjer: Pisani neovjereni prijevod",
+   "pages": [
+    "hr-freelancer-invoice#line_items.items[5].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example label for a translation line item, states no rate or rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example item label; no rule or amount."
+    }
+   ]
+  },
+  "prose-0e276a26d695": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Preuzmi PDF",
+   "pages": [
+    "data/law/hr-HR.json#ui.buttons.pdf"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label to download PDF."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-1294516a581c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Porezna uprava: Porez na dodanu vrijednost (PDV)",
+   "pages": [
+    "hr-freelancer-invoice#source.law-hr-HR-3.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited Tax Administration VAT source title, states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only."
+    }
+   ]
+  },
+  "prose-138a80b29e39": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Zašto je korisno kod samostalnog rada",
+   "pages": [
+    "hr-freelancer-invoice#must_show.why_label"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading introducing why a feature or field is useful for freelancers."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading explaining why a field is useful; no rule stated."
+    }
+   ]
+  },
+  "prose-14b62b288c38": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "materijal",
+   "pages": [
+    "data/law/hr-HR.json#ui.parts_short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for material."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-14cd8b680c1a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Prije nego što podatke prenesete u svoj program za fiskalizaciju ili eRačun, složite stavke, obračunske jedinice i prava korištenja na jednom mjestu.",
+   "pages": [
+    "hr-freelancer-invoice#must_show.intro"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on organizing invoice details before entering them into software."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to organize items before transfer; no law stated."
+    }
+   ]
+  },
+  "prose-1595431c31cc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Primijeni na",
+   "pages": [
+    "data/law/hr-HR.json#ui.fields.taxOn"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the apply-to selector."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-16042cbc302e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Razlika između ponude i fiskaliziranog računa",
+   "pages": [
+    "hr-estimate-generator#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading naming a comparison topic without stating a rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-1722e0297946": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Pretpregled dokumenta",
+   "pages": [
+    "data/law/hr-HR.json#ui.preview"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form UI label for document preview."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a page section."
+    }
+   ]
+  },
+  "prose-176c1f072e89": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Kliknite Dodaj za dodavanje retka u obrazac. Otvorite izvor naveden uz svaki raspon i odredite vlastitu cijenu prema opsegu i roku.",
+   "pages": [
+    "hr-freelancer-invoice#line_items.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions for adding a row and setting your own price."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on using the form and sources."
+    }
+   ]
+  },
+  "prose-1955061da09a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Adresa",
+   "pages": [
+    "data/law/hr-HR.json#ui.fields.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the address field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-1c166e42b8ea": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Narodne novine: Zakon o računovodstvu (NN 85/24)",
+   "pages": [
+    "hr-freelancer-invoice#source.law-hr-HR-4.name",
+    "hr-plumbing-estimate#source.law-hr-HR-4.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited Official Gazette Accounting Act source title, states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only."
+    }
+   ]
+  },
+  "prose-1cd04dc051fe": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Drugi izmišljeni primjer: vodokotlić i začepljen odvod",
+   "pages": [
+    "hr-plumbing-estimate#example.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading introducing a second fictional example on the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading for a fictional example."
+    }
+   ]
+  },
+  "prose-1e09062a4332": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "projekt",
+   "pages": [
+    "data/law/hr-HR.json#ui.required.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Simple form field label meaning project."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-1eea0e018b41": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Sve stavke",
+   "pages": [
+    "data/law/hr-HR.json#ui.fields.taxOn_all"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the all-items option."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-1f6f7d2bc3d5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Priprema završnih datoteka za tisak i digitalnu objavu",
+   "pages": [
+    "hr-freelancer-invoice#form.sample.items[2].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional line item description in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item."
+    }
+   ]
+  },
+  "prose-20232b5dc8f7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Preostalo za uplatu",
+   "pages": [
+    "data/law/hr-HR.json#ui.balance_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for remaining balance."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-205e7f315409": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Fiskalizacija, eRačun i čuvanje isprava u Hrvatskoj",
+   "pages": [
+    "hr-plumbing-estimate#rules.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading describing page topics, states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading naming a topic; states no rule."
+    }
+   ]
+  },
+  "prose-20d73bd91a6a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Izraditi nacrt računa",
+   "pages": [
+    "hr-invoice-generator#link_text"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Call-to-action label to create an invoice draft."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Call-to-action button text."
+    }
+   ]
+  },
+  "prose-2109ae99035a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Porezna uprava: Vodič kroz Fiskalizaciju 2.0",
+   "pages": [
+    "hr-estimate-generator#source.law-hr-HR-1.name",
+    "hr-freelancer-invoice#source.law-hr-HR-1.name",
+    "hr-invoice-generator#source.law-hr-HR-1.name",
+    "hr-plumbing-estimate#source.law-hr-HR-1.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title stating no rule itself."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title, no rule stated."
+    }
+   ]
+  },
+  "prose-2124f8527fd6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Iznos",
+   "pages": [
+    "data/law/hr-HR.json#ui.amount"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for amount."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-21b937257721": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Nedostaje",
+   "pages": [
+    "data/law/hr-HR.json#ui.missing"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form UI label indicating missing item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-23000a3a9efc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Broj ponude",
+   "pages": [
+    "data/law/hr-HR.json#ui.est_no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the quote number field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-231cd17805b7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "InvoiceSnap export code",
+   "pages": [
+    "hr-estimate-generator#source.product-browser-exports.short",
+    "hr-freelancer-invoice#source.product-browser-exports.short",
+    "hr-invoice-generator#source.product-browser-exports.short",
+    "hr-plumbing-estimate#source.product-browser-exports.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title naming export code."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title, no rule stated."
+    }
+   ]
+  },
+  "prose-243472ea0022": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Kliknite Dodaj za unos stavke u obrazac. Provjerite navedeni izvor, vlastiti trošak dolaska, pristup cijevima i materijal prije slanja svoje cijene.",
+   "pages": [
+    "hr-plumbing-estimate#line_items.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on using the form and checking own costs."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on using the form and checking before sending."
+    }
+   ]
+  },
+  "prose-2520e16ea1cb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Pitanja o nacrtu računa za slobodne djelatnosti",
+   "pages": [
+    "hr-freelancer-invoice#faq_heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "FAQ section heading describing the page content."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading for questions; states no rule."
+    }
+   ]
+  },
+  "prose-28c6a982f8bd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Pekarnica Žitni Klas d.o.o.",
+   "pages": [
+    "hr-freelancer-invoice#form.sample.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional client name in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional client."
+    }
+   ]
+  },
+  "prose-299c0e291612": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Prije potvrde cijene zabilježite pretpostavke o pristupu gradilištu i skrivenim dijelovima konstrukcije koje ne možete pregledati bez otvaranja zida ili poda. U polje isključenja upišite stavke koje ovise o naknadnom pregledu. Ako kupac zatraži dodatni zahvat, izradite novu ponudu za razliku i zatražite pisanu potvrdu prije nastavka.",
+   "pages": [
+    "hr-estimate-generator#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Practical instructions on documenting assumptions, exclusions, and change-order quotes."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on recording assumptions, exclusions and new quotes for extra work."
+    }
+   ]
+  },
+  "prose-2a18a3840687": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Zašto u tablici stoje cijene iz navedenog izvora? Rasponi služe samo kao primjer s navedenim izvorom. Upišite vlastitu satnicu ili cijenu po kartici i projektu.",
+   "pages": [
+    "hr-freelancer-invoice#faq[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Explains that table ranges are examples and instructs users to enter rates."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Explains table ranges are examples; instructs own pricing."
+    }
+   ]
+  },
+  "prose-2af6a2c080ca": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Valjanost cijene i termin: Odredite koliko dana ponuda vrijedi, planirani dan početka i eventualni predujam za nabavu dijelova.",
+   "pages": [
+    "hr-plumbing-estimate#must_show[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on setting quote validity, start date, and deposit."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to specify validity, start date and advance payment."
+    }
+   ]
+  },
+  "prose-2dbddd064cea": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Primjer: Odvoz stare sanitarije i ambalaže",
+   "pages": [
+    "hr-plumbing-estimate#line_items.items[8].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item for filling out the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example heading, no rule or amount."
+    }
+   ]
+  },
+  "prose-2fd6385d5e97": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Što jasno navesti u obrtničkoj i vodoinstalaterskoj ponudi",
+   "pages": [
+    "hr-plumbing-estimate#must_show.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading introducing guidance on quote contents."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading."
+    }
+   ]
+  },
+  "prose-33d7734b9e16": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Posao je završen i trebate predložak za evidenciju? Izraditi nacrt računa",
+   "pages": [
+    "hr-estimate-generator#body[8]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Navigation prompt linking to another template on the site."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Call to action for a template."
+    }
+   ]
+  },
+  "prose-340612589f26": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Skriveni kvarovi u zidu: Zapišite da razbijanje pločica ili zamjena cijevi u zidu zahtijeva zasebnu dodatnu ponudu.",
+   "pages": [
+    "hr-plumbing-estimate#must_show[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction telling the user what to note on a quote."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to write a note about hidden defects; no rule stated."
+    }
+   ]
+  },
+  "prose-345de003cba1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Uključeni radovi",
+   "pages": [
+    "data/law/hr-HR.json#ui.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the included works field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-347cdb8447bd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Adresa za naplatu",
+   "pages": [
+    "data/law/hr-HR.json#ui.fields.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the billing address field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-3585073aa622": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Pripremite pregled stavki, rokova plaćanja i prava korištenja za grafički dizajn, prijevode, uređivanje teksta ili digitalni marketing te preuzmite PDF, Word ili Excel.",
+   "pages": [
+    "hr-freelancer-invoice#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction describing how to prepare and download a document for creative services."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to prepare an overview and download; no legal claim."
+    }
+   ]
+  },
+  "prose-3737abb5db08": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Predujam od 150,00 € zaprimljen po prihvaćenoj ponudi.",
+   "pages": [
+    "hr-freelancer-invoice#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional deposit amount and note in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample with fictional amount."
+    }
+   ]
+  },
+  "prose-39905017baa8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Pripremite pisanu ponudu za zamjenu slavine, popravak vodokotlića, odčepljivanje odvoda ili popravak curenja cijevi prije dolaska s alatom. Obrazac donosi jedan izmišljeni primjer, a niže je drugi zasebni izračun.",
+   "pages": [
+    "hr-plumbing-estimate#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to prepare a written quote and description of page examples."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to prepare a quote; describes the form and example."
+    }
+   ]
+  },
+  "prose-3a92b8cb677d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Drugi izmišljeni primjer: prijevod tehničkog priručnika",
+   "pages": [
+    "hr-freelancer-invoice#example.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading introducing a fictional translation invoice example on the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading introducing an invented example."
+    }
+   ]
+  },
+  "prose-3b1f5dedcda4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Prava korištenja i isporuke",
+   "pages": [
+    "hr-freelancer-invoice#form.labels.rights"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for usage rights and deliverables, states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-3e7e14e206e5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Vrsta",
+   "pages": [
+    "data/law/hr-HR.json#ui.kind"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for type."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-4111e524a9ac": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Kako prikazati već uplaćeni predujam? Upišite primljeni iznos u polje za uplaćeni predujam. Dokument automatski prikazuje ukupni iznos, uplaćeni dio i preostali saldo.",
+   "pages": [
+    "hr-freelancer-invoice#faq[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on entering a deposit and description of form calculation behavior."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Explains how the form shows an advance."
+    }
+   ]
+  },
+  "prose-41fb526c3208": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Elektroinstalacije Kovačić j.d.o.o.",
+   "pages": [
+    "hr-invoice-generator#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Invented demo company name in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional company name."
+    }
+   ]
+  },
+  "prose-43bb66b2b693": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Česte vodoinstalaterske stavke i rasponi cijena iz izvora",
+   "pages": [
+    "hr-plumbing-estimate#line_items.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading describing the page's table of sourced price ranges."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading naming a table; the price ranges come from a cited source."
+    }
+   ]
+  },
+  "prose-44c44584f548": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Procijenjeni ukupni iznos",
+   "pages": [
+    "data/law/hr-HR.json#ui.estimate_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the estimated total amount field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-45a632612e18": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Predujam i ostatak: Upišite već uplaćeni iznos kako bi saldo za uplatu bio jasan objema stranama.",
+   "pages": [
+    "hr-freelancer-invoice#must_show[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to enter a deposit, explaining why it clarifies the balance."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction with reason for a field; no rule."
+    }
+   ]
+  },
+  "prose-4e048eddcba2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Studio Štefančić – grafički dizajn",
+   "pages": [
+    "hr-freelancer-invoice#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional sender name in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional name."
+    }
+   ]
+  },
+  "prose-50304fb52d24": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Upotrijebite ponudu za jasan dogovor opsega i cijene prije početka radova.",
+   "pages": [
+    "hr-estimate-generator#body[7]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction explaining why to use a quote before starting work."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on using a quote; states no rule."
+    }
+   ]
+  },
+  "prose-5279cbbf1db1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Izradite nacrt računa za dizajn, prijevode ili autorski rad u eurima i preuzmite PDF, Word ili Excel.",
+   "pages": [
+    "hr-freelancer-invoice#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction describing how to draft an invoice and download formats."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes what the tool does; no rule or amount."
+    }
+   ]
+  },
+  "prose-539034eee50f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Što provjeriti na nacrtu računa za dizajn ili prijevode",
+   "pages": [
+    "hr-freelancer-invoice#must_show.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading introducing checklist instructions for draft invoices."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading about what to check on a draft; states no rule."
+    }
+   ]
+  },
+  "prose-53c5de5c53f7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Popravak mehanizma nadzidnog vodokotlića u kupaonici",
+   "pages": [
+    "hr-plumbing-estimate#example.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample repair line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample job title."
+    }
+   ]
+  },
+  "prose-5474c023a1f0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Završne vektorske i tiskarske datoteke prelaze na klijenta nakon potpune uplate. Radne datoteke ostaju kod dizajnera.",
+   "pages": [
+    "hr-freelancer-invoice#form.sample.rights"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo usage-rights terms in form sample; cites no law."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample contract text; no stated law."
+    }
+   ]
+  },
+  "prose-557f5f0ba232": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Predložak ponude za vodoinstalaterske radove",
+   "pages": [
+    "hr-plumbing-estimate#title",
+    "hr-plumbing-estimate#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Title describing the plumbing quote template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title for a template."
+    }
+   ]
+  },
+  "prose-568505e4a7aa": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Osnovica",
+   "pages": [
+    "data/law/hr-HR.json#ui.net"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for subtotal or tax base."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-5976de8bd7d4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ilica 118, 10000 Zagreb",
+   "pages": [
+    "hr-freelancer-invoice#form.sample.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional client address in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional address."
+    }
+   ]
+  },
+  "prose-5983d2b2d304": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Porezna uprava: Obveza izdavanja i zaprimanja eRačuna",
+   "pages": [
+    "hr-freelancer-invoice#source.law-hr-HR-5.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Title of a cited tax authority source; does not state a specific rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only; states no rule by itself."
+    }
+   ]
+  },
+  "prose-59d6c5d2d701": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Porezna uprava (PDV)",
+   "pages": [
+    "hr-freelancer-invoice#source.law-hr-HR-3.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Short cited Tax Administration VAT source title, states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only."
+    }
+   ]
+  },
+  "prose-5c0eb4758876": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ulica braće Radića 12, stan 4, 51000 Rijeka",
+   "pages": [
+    "hr-plumbing-estimate#form.sample.siteAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample site address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample address."
+    }
+   ]
+  },
+  "prose-5ff30cd28352": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Rad i materijal odvojeno: Navedite ugradnju u jednoj stavci, a ventile, sifone ili brtve u drugoj kako kupac vidi što plaća.",
+   "pages": [
+    "hr-plumbing-estimate#must_show[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to separate labor and materials and explains why it helps."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on how to itemize labor and materials; no law or amount."
+    }
+   ]
+  },
+  "prose-618aae9870fd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "naziv izdavatelja",
+   "pages": [
+    "data/law/hr-HR.json#ui.required.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Simple form field label for issuer name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-61f95c566d20": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Pisani prijevod tehničke dokumentacije s engleskog na hrvatski",
+   "pages": [
+    "hr-freelancer-invoice#example.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample line item description, states no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented demo text."
+    }
+   ]
+  },
+  "prose-621872fa4107": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Vaša tvrtka ili obrt",
+   "pages": [
+    "data/law/hr-HR.json#ui.your_biz"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for user's company or sole proprietorship."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-62444e1c3718": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Rok plaćanja",
+   "pages": [
+    "data/law/hr-HR.json#ui.due_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for payment due date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-63e87fecc5c0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "PONUDA",
+   "pages": [
+    "data/law/hr-HR.json#ui.title_estimate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for quote document title."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a document type."
+    }
+   ]
+  },
+  "prose-652218b7aaf5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Primjer: Vođenje kampanje na društvenim mrežama",
+   "pages": [
+    "hr-freelancer-invoice#line_items.items[7].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example label for social media campaign management, states no fact."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example item label; no rule or amount."
+    }
+   ]
+  },
+  "prose-66c630e24fd9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Porezna uprava (Članak 79. Zakona o PDV-u)",
+   "pages": [
+    "hr-freelancer-invoice#source.law-hr-HR-5.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Title of a cited source referencing a VAT Act article without stating a rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only; cites an article but states no rule."
+    }
+   ]
+  },
+  "prose-67c20d8bb12a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Zaseban ogledni izračun za prevoditeljsku uslugu po autorskoj kartici teksta.",
+   "pages": [
+    "hr-freelancer-invoice#example.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes a separate sample calculation available on the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes a sample calculation on the page."
+    }
+   ]
+  },
+  "prose-6953d06a5749": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "naziv kupca",
+   "pages": [
+    "data/law/hr-HR.json#ui.required.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Simple form field label for buyer name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-6b305f79a873": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "PDF ne može prikazati ove znakove: {chars}. Za taj tekst upotrijebite Word ili Excel.",
+   "pages": [
+    "data/law/hr-HR.json#ui.pdf_lost"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Tool UI notice describing PDF character limitation and advising Word or Excel."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form message about PDF characters; instructs reader, states no law."
+    }
+   ]
+  },
+  "prose-6c7c75e466c1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Upotrijebite ovaj obrazac za interni pregled stavki ili provjeru obračuna prije izdavanja službenog računa.",
+   "pages": [
+    "hr-invoice-generator#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction explaining how to use the form for internal review."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on using the form; no legal claim."
+    }
+   ]
+  },
+  "prose-6db7bfebacb0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "UREDNIK d.o.o. – cjenik grafičkih i tekstualnih usluga (Zagreb)",
+   "pages": [
+    "hr-freelancer-invoice#source.prices-hr-HR-freelance.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title for a price list, states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only."
+    }
+   ]
+  },
+  "prose-70d39d94aca6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Porezna uprava: Sadržaj računa (fiskalizacija B2C i eRačun)",
+   "pages": [
+    "hr-freelancer-invoice#source.law-hr-HR-2.name",
+    "hr-invoice-generator#source.law-hr-HR-2.name",
+    "hr-plumbing-estimate#source.law-hr-HR-2.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited Tax Administration source title, states no specific rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only."
+    }
+   ]
+  },
+  "prose-7264ab205ca3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ulica Đure Basaričeka 14, 10000 Zagreb",
+   "pages": [
+    "hr-estimate-generator#form.sample.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample fictional street address stating no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample address."
+    }
+   ]
+  },
+  "prose-740f0dcbb238": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Uvjeti",
+   "pages": [
+    "data/law/hr-HR.json#ui.fieldsets.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for terms."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-7417bf10f57f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Građevinski obrt Šimunović",
+   "pages": [
+    "hr-estimate-generator#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample fictional business name stating no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample name."
+    }
+   ]
+  },
+  "prose-743f8816f325": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ukupno za uplatu",
+   "pages": [
+    "data/law/hr-HR.json#ui.gross"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for total amount due."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-751c16530cd4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Uvjeti plaćanja i rok početka prema dogovoru s kupcem.",
+   "pages": [
+    "hr-estimate-generator#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample demo payment terms text stating no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample text; no legal requirement stated."
+    }
+   ]
+  },
+  "prose-757766b3ca4c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Mjesto izvođenja",
+   "pages": [
+    "data/law/hr-HR.json#ui.service_at"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Simple form field label for place of performance."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-75ce35e875d3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Kako upravljati izmjenama tijekom gradnje",
+   "pages": [
+    "hr-estimate-generator#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading introducing instructions on handling construction changes."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-75e32914d297": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Porezna uprava (Sadržaj računa)",
+   "pages": [
+    "hr-freelancer-invoice#source.law-hr-HR-2.short",
+    "hr-invoice-generator#source.law-hr-HR-2.short",
+    "hr-plumbing-estimate#source.law-hr-HR-2.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited Tax Administration source title, states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title only."
+    }
+   ]
+  },
+  "prose-767d4cd93e95": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Primjer s proizvoljnim iznosima za brzi pregled obračuna manjeg servisa u kupaonici.",
+   "pages": [
+    "hr-plumbing-estimate#example.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes a demo example with arbitrary amounts on the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes a sample with arbitrary amounts; no real claim."
+    }
+   ]
+  },
+  "prose-7731e6eefb59": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "urednik.hr",
+   "pages": [
+    "hr-freelancer-invoice#source.prices-hr-HR-freelance.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source domain name only, states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source name only."
+    }
+   ]
+  },
+  "prose-779cf903d9b7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Materijal i rad",
+   "pages": [
+    "data/law/hr-HR.json#ui.fieldsets.lines"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for material and labor option."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-78365aa045f3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "PDV",
+   "pages": [
+    "data/law/hr-HR.json#ui.taxLine"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for VAT field with no rate or rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a tax field; states no rule."
+    }
+   ]
+  },
+  "prose-788946bd8f6d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Primjer: Silikonsko brtvljenje oko umivaonika",
+   "pages": [
+    "hr-plumbing-estimate#line_items.items[7].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example placeholder label for silicone sealing work."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example heading, no rule or amount."
+    }
+   ]
+  },
+  "prose-78a1cc51faaa": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Štemanje zida, zamjena oštećenih zidnih cijevi i nabava same miješalice ako je kupuje naručitelj.",
+   "pages": [
+    "hr-plumbing-estimate#form.sample.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample exclusion text."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample exclusions text."
+    }
+   ]
+  },
+  "prose-792cc13969dc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Konkretna isporuka: Navedite broj stranica, kartica teksta, sati ili isporučenih datoteka umjesto općenitog opisa.",
+   "pages": [
+    "hr-freelancer-invoice#must_show[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to list specific deliverable units instead of general descriptions."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on describing the deliverable."
+    }
+   ]
+  },
+  "prose-7a75aa25ddfb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Kupac",
+   "pages": [
+    "data/law/hr-HR.json#ui.fieldsets.customer"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for buyer."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-7abda0c6bd1e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Način uplate (IBAN)",
+   "pages": [
+    "hr-freelancer-invoice#form.labels.pay"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for payment method IBAN, states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-7d79096669af": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Krešimir Đurić",
+   "pages": [
+    "hr-plumbing-estimate#form.sample.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample person name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample name."
+    }
+   ]
+  },
+  "prose-826adc859b3e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Česta pitanja o vodoinstalaterskoj ponudi",
+   "pages": [
+    "hr-plumbing-estimate#faq_heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "FAQ section heading describing the page content."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "FAQ heading only."
+    }
+   ]
+  },
+  "prose-83468b83efc9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Materijal i troškovi",
+   "pages": [
+    "data/law/hr-HR.json#ui.parts_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for material and expenses."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-866ec0f96cf7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Zašto zapisati prije početka",
+   "pages": [
+    "hr-plumbing-estimate#must_show.why_label"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Column or section heading explaining usefulness of noting details."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading."
+    }
+   ]
+  },
+  "prose-875ac3db3625": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Dodaj stavku",
+   "pages": [
+    "data/law/hr-HR.json#ui.buttons.add"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label to add an item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-87c4956d391d": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Prema Vodiču kroz Fiskalizaciju 2.0 Porezne uprave, eRačun je elektronički račun u strukturiranom obliku i nije PDF te se ne može poslati mailom.",
+   "pages": [
+    "hr-estimate-generator#body[5]",
+    "hr-invoice-generator#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "eRačun je elektronički račun u strukturiranom obliku, koji omogućuje automatsku obradu podataka. eRačun nije PDF i ne može se poslati mailom.",
+     "note": "Source confirms eRačun is a structured electronic invoice, not a PDF, and cannot be sent by email."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "eRačun nije PDF i ne može se poslati mailom.",
+     "note": "Source states eRačun is structured, not PDF, and cannot be emailed."
+    }
+   ],
+   "source_url": "https://porezna-uprava.gov.hr/hr/vodic-kroz-fiskalizaciju-2-0/8149",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "02809fb91835f6023d57d70f601482f50e2ec6783140682d0226fc397922728c"
+  },
+  "prose-87fea4038c33": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Zamjena miješalice na kuhinjskom sudoperu s ispitivanjem spojeva",
+   "pages": [
+    "hr-plumbing-estimate#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample service line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample item title."
+    }
+   ]
+  },
+  "prose-8889e60b6594": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Valjanost (dana)",
+   "pages": [
+    "data/law/hr-HR.json#ui.fields.validDays"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for validity period in days."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-8aa1cb5ef9c3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Izrada ponude i predračuna",
+   "pages": [
+    "hr-estimate-generator#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page heading naming the document creation tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading only."
+    }
+   ]
+  },
+  "prose-8e7a4b850dac": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Usluge",
+   "pages": [
+    "data/law/hr-HR.json#ui.fieldsets.lines_plain"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for services."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-910b90bebb46": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Uskladite opis obavljenih elektroinstalacijskih ili drugih radova s prihvaćenom ponudom, upišite već uplaćeni predujam u polje uplaćenog iznosa i provjerite IBAN te datum dospijeća. Ako ste obveznik PDV-a, provjerite primijenjenu stopu i OIB kupca prije izdavanja računa u svom računovodstvenom sustavu.",
+   "pages": [
+    "hr-invoice-generator#body[7]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on checking fields, deposit, IBAN, due date, VAT rate, and OIB."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Only instructions to the reader; VAT mention is conditional, states no rule."
+    }
+   ]
+  },
+  "prose-91dffd9b6502": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Zvonimirova ulica 55, 51000 Rijeka",
+   "pages": [
+    "hr-plumbing-estimate#form.sample.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample address."
+    }
+   ]
+  },
+  "prose-9247c818d350": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Transakcijski račun (IBAN)",
+   "pages": [
+    "hr-invoice-generator#form.sample.pay"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Demo payment method text in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample field label."
+    }
+   ]
+  },
+  "prose-96f4c6b4bb9f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Zatezne kamate",
+   "pages": [
+    "data/law/hr-HR.json#ui.late_fee"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the late payment interest field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field; states no rate or rule."
+    }
+   ]
+  },
+  "prose-9778afd2011d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Izrada nacrta računa u pregledniku | InvoiceSnap",
+   "pages": [
+    "hr-invoice-generator#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title describing the browser invoice draft tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title describing the tool."
+    }
+   ]
+  },
+  "prose-9807fd6631c4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Preuzimanje na vlastiti uređaj",
+   "pages": [
+    "hr-invoice-generator#body[8]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Label describing downloading the file to the user's device."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading about downloading."
+    }
+   ]
+  },
+  "prose-982c9db78c2d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ulica Ivana Gundulića 42, 21000 Split",
+   "pages": [
+    "hr-invoice-generator#form.sample.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Invented demo street address in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional address."
+    }
+   ]
+  },
+  "prose-98c1eb4ee934": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Word",
+   "pages": [
+    "data/law/hr-HR.json#ui.buttons.docx"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form export format label."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-9998954f00cb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Broj dokumenta",
+   "pages": [
+    "data/law/hr-HR.json#ui.inv_no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for document number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-9a07c3e252c1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Rad",
+   "pages": [
+    "data/law/hr-HR.json#ui.labor_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for labor."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-9c99e977440e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Porezna uprava (Fiskalizacija 2.0)",
+   "pages": [
+    "hr-estimate-generator#source.law-hr-HR-1.short",
+    "hr-freelancer-invoice#source.law-hr-HR-1.short",
+    "hr-invoice-generator#source.law-hr-HR-1.short",
+    "hr-plumbing-estimate#source.law-hr-HR-1.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title stating no rule itself."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title, no rule stated."
+    }
+   ]
+  },
+  "prose-9cf3bd738e6d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ove smjernice vrijede za vodoinstalacije i druge kućne obrtničke zahvate. Odvojite dolazak i dijagnostiku od same ugradnje te jasno naznačite tko kupuje sanitarije ili rezervne dijelove.",
+   "pages": [
+    "hr-plumbing-estimate#must_show.intro"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes guideline scope and gives instructions for structuring the quote."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Practical instructions on structuring a quote; no law or amount."
+    }
+   ]
+  },
+  "prose-9d2ece10d64d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Vizualni identitet i katalog jesen 2026.",
+   "pages": [
+    "hr-freelancer-invoice#form.sample.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional project title in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample project description."
+    }
+   ]
+  },
+  "prose-9e5f5383b3bf": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Unesite poreznu stopu samo ako obračunavate porez zasebno na osnovicu. Provjerite vlastiti porezni status.",
+   "pages": [
+    "data/law/hr-HR.json#ui.tax_hint"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label giving input instructions without stating any legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on using the field. No law, rate or authority claim."
+    }
+   ]
+  },
+  "prose-9ec03758adbe": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Naziv",
+   "pages": [
+    "data/law/hr-HR.json#ui.fields.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the name field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-9fd7586fc0ba": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Osnovni građevinski materijal i potrošni pribor",
+   "pages": [
+    "hr-estimate-generator#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample demo line item for construction materials."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item."
+    }
+   ]
+  },
+  "prose-9ff7d9173c6f": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Za službeni račun u krajnjoj potrošnji (B2C) provedite fiskalizaciju pri izdavanju računa, a za B2B eRačun upotrijebite pristupnu točku, informacijskog posrednika ili aplikaciju MIKROeRAČUN kada ispunjavate uvjete.",
+   "pages": [
+    "hr-invoice-generator#body[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Kod računa u krajnjoj potrošnji fiskalizacija se provodi tijekom izdavanja računa",
+     "note": "B2C fiscalization occurs at issuance; B2B eRačun uses an access point, intermediary, or MIKROeRAČUN for eligible non-VAT SMEs."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Kod računa u krajnjoj potrošnji fiskalizacija se provodi tijekom izdavanja računa koji se izdaje krajnjem primatelju",
+     "note": "B2C is fiscalized at issuing. The source also covers access points, intermediaries and MIKROeRAČUN (for small or medium non-VAT businesses) for eRačun."
+    }
+   ],
+   "source_url": "https://porezna-uprava.gov.hr/hr/vodic-kroz-fiskalizaciju-2-0/8149",
+   "also_sources": [
+    "https://porezna-uprava.gov.hr/hr/sadrzaj-racuna/8038"
+   ],
+   "source_fetched": "2026-12-06",
+   "source_sha256": "02809fb91835f6023d57d70f601482f50e2ec6783140682d0226fc397922728c"
+  },
+  "prose-a009a137533b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Izrada nacrta računa",
+   "pages": [
+    "hr-invoice-generator#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading describing the invoice draft creation page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading describing the form."
+    }
+   ]
+  },
+  "prose-a0b797d1705a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Željko Čović",
+   "pages": [
+    "hr-estimate-generator#form.sample.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample fictional client name stating no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample name."
+    }
+   ]
+  },
+  "prose-a133a4120d89": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tek dogovarate cijenu radova? Izraditi ponudu ili predračun",
+   "pages": [
+    "hr-invoice-generator#body[10]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Prompt and link directing users to create a quote or proforma."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Navigation prompt to another page."
+    }
+   ]
+  },
+  "prose-a486562f9be6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Napišite opseg radova, količine i svoje cijene u eurima pa pošaljite kupcu jasnu ponudu prije početka izvođenja.",
+   "pages": [
+    "hr-estimate-generator#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction telling the reader how to prepare and send a quote."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to write scope, quantities and prices in euros and send a quote."
+    }
+   ]
+  },
+  "prose-a513b1c2bf15": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Preuzmite dokument kao PDF, Word ili Excel izravno iz preglednika.",
+   "pages": [
+    "hr-invoice-generator#body[9]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction describing document export options from the browser."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction about download formats; no legal claim."
+    }
+   ]
+  },
+  "prose-a5628f50d4a3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Datum isporuke",
+   "pages": [
+    "data/law/hr-HR.json#ui.service_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the delivery date field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-a5d1dafd8b49": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Datum izdavanja",
+   "pages": [
+    "data/law/hr-HR.json#ui.inv_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for issue date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-a6ffe1f13e16": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Sastavite ponudu za vodoinstalacije i obrtničke radove u eurima i preuzmite PDF, Word ili Excel.",
+   "pages": [
+    "hr-plumbing-estimate#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction describing how to create and download a plumbing or trade quote."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to draft a quote and download."
+    }
+   ]
+  },
+  "prose-aa2ce7359435": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ulica braće Radića 12, 51000 Rijeka",
+   "pages": [
+    "hr-plumbing-estimate#form.sample.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample address."
+    }
+   ]
+  },
+  "prose-ad443ae11cd0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Planirani početak",
+   "pages": [
+    "data/law/hr-HR.json#ui.start_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the planned start field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-ad8c00354807": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Datum ponude",
+   "pages": [
+    "data/law/hr-HR.json#ui.est_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the quote date field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-aec27eb5818a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Mjesto izvođenja, ako se razlikuje",
+   "pages": [
+    "data/law/hr-HR.json#ui.fields.siteAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the alternate place of performance field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-b0f5184c7276": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "InvoiceSnap browser export implementation",
+   "pages": [
+    "hr-estimate-generator#source.product-browser-exports.name",
+    "hr-freelancer-invoice#source.product-browser-exports.name",
+    "hr-invoice-generator#source.product-browser-exports.name",
+    "hr-plumbing-estimate#source.product-browser-exports.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title naming software export implementation."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title, no rule stated."
+    }
+   ]
+  },
+  "prose-b15bbee6132e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "broj",
+   "pages": [
+    "data/law/hr-HR.json#ui.required.no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a number field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-b1f5accb9bdb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Vrijedi do",
+   "pages": [
+    "data/law/hr-HR.json#ui.valid_until"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Simple form field label meaning valid until."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-b2a4b9e0c08d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Stopa PDV-a u %",
+   "pages": [
+    "data/law/hr-HR.json#ui.fields.rate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the VAT rate percentage field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field; states no rate."
+    }
+   ]
+  },
+  "prose-b2fb95507bb0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Demontaža stare miješalice, ugradnja nove kuhinjske slavine, spajanje na kutne ventile i tlačna provjera spojeva.",
+   "pages": [
+    "hr-plumbing-estimate#form.sample.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample work scope description."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample job description."
+    }
+   ]
+  },
+  "prose-b3b4dfcecbb0": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Pripremite pregled obavljenih radova, količina i iznosa za provjeru s kupcem. Preuzeti PDF nije fiskalizirani račun niti strukturirani eRačun.",
+   "pages": [
+    "hr-invoice-generator#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "eRačun je elektronički račun u strukturiranom obliku, koji omogućuje automatsku obradu podataka. eRačun nije PDF i ne može se poslati mailom.",
+     "note": "Tool generates local PDFs with no network fiscalization, and Porezna uprava states eRačun is structured, not PDF."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "eRačun je elektronički račun u strukturiranom obliku, koji omogućuje automatsku obradu podataka. eRačun nije PDF",
+     "note": "Source says an eRačun is structured and not a PDF; a plain PDF therefore is not a structured eRačun. Fiscalized part is not covered."
+    }
+   ],
+   "source_url": "https://porezna-uprava.gov.hr/hr/vodic-kroz-fiskalizaciju-2-0/8149",
+   "also_sources": [
+    "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/038183491b24aeffa19eb5b48fd891b5c0828610/src/static/assets/tool.js"
+   ],
+   "source_fetched": "2026-12-06",
+   "source_sha256": "02809fb91835f6023d57d70f601482f50e2ec6783140682d0226fc397922728c"
+  },
+  "prose-b4eb43717add": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Oporezivo",
+   "pages": [
+    "data/law/hr-HR.json#ui.taxed"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Simple form field label meaning taxable."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-b5094a13dad0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Zidarski i završni građevinski radovi",
+   "pages": [
+    "hr-estimate-generator#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample demo line item for construction works."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item."
+    }
+   ]
+  },
+  "prose-b75b0866b799": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Dodano",
+   "pages": [
+    "data/law/hr-HR.json#ui.added"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form UI label."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-b8690e729ce5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Uplaćeni predujam",
+   "pages": [
+    "hr-freelancer-invoice#form.labels.paid"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for paid deposit, states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-b901a88a39ce": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Glavna polja su popunjena.",
+   "pages": [
+    "data/law/hr-HR.json#ui.complete"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form UI status message."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-b9266606dcb9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ostatak po završetku radova i ispitivanju nepropusnosti.",
+   "pages": [
+    "hr-plumbing-estimate#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample payment note."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample payment terms text."
+    }
+   ]
+  },
+  "prose-ba6543949208": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Završna jezična lektura prevedenog priručnika",
+   "pages": [
+    "hr-freelancer-invoice#example.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample proofreading line item, states no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented demo text."
+    }
+   ]
+  },
+  "prose-bbc5ff7ec4e8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Jedinica",
+   "pages": [
+    "data/law/hr-HR.json#ui.unit"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Simple form field label meaning unit."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-bc708a861bcb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Izraditi ponudu ili predračun",
+   "pages": [
+    "hr-estimate-generator#link_text"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Action label describing creating a quote or proforma invoice."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Button label."
+    }
+   ]
+  },
+  "prose-be00dfc1ed6b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Navedite što nije uključeno, poput materijala koje nabavlja kupac ili naknadnih građevinskih zahvata.",
+   "pages": [
+    "hr-estimate-generator#form.sample.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample placeholder instructing what exclusions to list."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample placeholder instruction."
+    }
+   ]
+  },
+  "prose-c03d38851160": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Primjer: Montaža kratkog promotivnog videa",
+   "pages": [
+    "hr-freelancer-invoice#line_items.items[8].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example label for short video editing, states no rate or rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example item label; no rule or amount."
+    }
+   ]
+  },
+  "prose-c052e379e6ff": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Očisti obrazac",
+   "pages": [
+    "data/law/hr-HR.json#ui.buttons.clear"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label to clear the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-c17376608725": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Grafički prijelom brošure proizvoda od 12 stranica",
+   "pages": [
+    "hr-freelancer-invoice#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional line item description in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item."
+    }
+   ]
+  },
+  "prose-c41e55d5809b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Naziv klijenta",
+   "pages": [
+    "hr-freelancer-invoice#form.labels.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for client name, states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-c66cd9da80e8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Način plaćanja",
+   "pages": [
+    "data/law/hr-HR.json#ui.pay_by"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for payment method."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-c6b2c9168c42": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Predložak nacrta računa za slobodne djelatnosti",
+   "pages": [
+    "hr-freelancer-invoice#title",
+    "hr-freelancer-invoice#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page or link title describing a draft invoice template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Template title/link text; no rule or amount."
+    }
+   ]
+  },
+  "prose-c9b8ca8c4663": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Oblikovanje logotipa u vektorskim formatima (3 prijedloga, 2 kruga izmjena)",
+   "pages": [
+    "hr-freelancer-invoice#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional line item description in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item."
+    }
+   ]
+  },
+  "prose-c9c05f205e20": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Kovačićeva ulica 28, 10000 Zagreb",
+   "pages": [
+    "hr-estimate-generator#form.sample.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample fictional client address stating no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample address."
+    }
+   ]
+  },
+  "prose-ca12db1e56d2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Točna adresa i prostorija: Upišite kat, stan i prostoriju u kojoj izvodite zahvat kako bi pristup i vrijeme rada bili jasni.",
+   "pages": [
+    "hr-plumbing-estimate#must_show[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on entering address and room details and why it helps."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on filling the address field."
+    }
+   ]
+  },
+  "prose-cba54f5be2df": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Količina",
+   "pages": [
+    "data/law/hr-HR.json#ui.qty"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Simple form field label meaning quantity."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-cbaa41881f8e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Predujam",
+   "pages": [
+    "data/law/hr-HR.json#ui.deposit_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for deposit."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-cbf608c1659b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Prava korištenja",
+   "pages": [
+    "data/law/hr-HR.json#ui.rights"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the usage rights field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-cd71c6e0d270": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Šalje li ovaj obrazac upisane podatke putem mreže? Ne. Obrazac izrađuje PDF, Word i Excel na vašem uređaju i ne šalje upisane vrijednosti putem mreže.",
+   "pages": [
+    "hr-plumbing-estimate#faq[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "One document model feeds the live paper, PDF, Word and Excel. No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Browser JS creates PDF, Word, and Excel locally and never sends typed form values over the network."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "The code builds all three file types in the browser. Only the file type and page go to GA4, never form values."
+    }
+   ],
+   "source_url": "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/038183491b24aeffa19eb5b48fd891b5c0828610/src/static/assets/tool.js",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "5f9a8828f252f92369aea6099dded5b728bdc0272e81badc92a3da5f9fd2afda"
+  },
+  "prose-cf46ef8d869d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Nacrt dokumenta i podaci iz obrasca",
+   "pages": [
+    "hr-invoice-generator#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading describing the draft document and form data."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading describing the draft and form data."
+    }
+   ]
+  },
+  "prose-d072b7427ea7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Što učiniti ako tijekom radova otkrijem dodatni kvar u zidu? Zaustavite dodatni zahvat, objasnite kupcu zatečeno stanje i izradite novu ponudu za taj dio posla. Nastavite tek nakon potvrde.",
+   "pages": [
+    "hr-plumbing-estimate#faq[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Procedural instruction for handling additional defects discovered during work."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on handling extra defects: stop, explain, quote anew."
+    }
+   ]
+  },
+  "prose-d0763fb4a395": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Opis",
+   "pages": [
+    "data/law/hr-HR.json#ui.desc"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for description."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-d0dc6ba155b5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Kako odrediti vlastite cijene u ponudi? Unesite vlastite troškove dolaska, materijala, pristupa instalaciji i hitnosti te zamijenite sve primjere u tablici vlastitim iznosima.",
+   "pages": [
+    "hr-plumbing-estimate#faq[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction telling the user to enter their own costs and replace table examples."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to enter own costs and replace sample amounts."
+    }
+   ]
+  },
+  "prose-d15c71e0ceb8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "NACRT RAČUNA",
+   "pages": [
+    "data/law/hr-HR.json#ui.title_invoice"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for draft invoice title."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a document type."
+    }
+   ]
+  },
+  "prose-d1c2472703b4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Napomene",
+   "pages": [
+    "data/law/hr-HR.json#ui.fields.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for notes."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-d1c7d440cd89": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Đurđica Šarić",
+   "pages": [
+    "hr-invoice-generator#form.sample.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Invented demo customer name in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional name."
+    }
+   ]
+  },
+  "prose-d258015aabaa": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Naziv tvrtke ili obrta",
+   "pages": [
+    "data/law/hr-HR.json#ui.fields.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the company or trade name field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-d3a762b19ff4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Pripremite nacrt računa u eurima u pregledniku i preuzmite PDF, Word ili Excel.",
+   "pages": [
+    "hr-invoice-generator#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction describing how to prepare a draft invoice in euros and download it."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to prepare a draft invoice and download."
+    }
+   ]
+  },
+  "prose-d4d93b5e10d5": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Prema uputama Porezne uprave o sadržaju računa, za račune u krajnjoj potrošnji (B2C) propisuju se vrijeme izdavanja (sat i minuta), oznaka operatera, oznaka načina plaćanja, Jedinstveni identifikator računa (JIR), Zaštitni kod izdavatelja (ZKI) i QR kod.",
+   "pages": [
+    "hr-invoice-generator#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "kao dodatni sadržaj računa u B2C propisuju se: vrijeme izdavanja (sat i minuta), oznaka operatera, oznaka načina plaćanja računa",
+     "note": "Source lists all six required B2C additional invoice elements: time, operator, payment method, JIR, ZKI, and QR code."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "vrijeme izdavanja (sat i minuta), oznaka operatera, oznaka načina plaćanja računa - novčanice, kartica, transakcijski račun i ostalo, Jedinstveni identifikator računa (JIR), Zaštitni kod izdavatelja obveznika fiskalizacije računa (ZKI) i QR",
+     "note": "Source lists all these elements as additional B2C invoice content."
+    }
+   ],
+   "source_url": "https://porezna-uprava.gov.hr/hr/sadrzaj-racuna/8038",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "341cde0a6b520d64c8aa6cdc6dfae1d462bd49dcf8d93413abf017caebaac4ae"
+  },
+  "prose-d519663dd7c9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Zamjena automatskih osigurača u razvodnom ormariću",
+   "pages": [
+    "hr-invoice-generator#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Invented demo service line item in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line item; demo text."
+    }
+   ]
+  },
+  "prose-d580f713f472": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Projekt ili narudžbenica",
+   "pages": [
+    "data/law/hr-HR.json#ui.fields.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label naming project or purchase order, states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-d597ed585e67": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Razdvojite svaku fazu posla u zasebnu stavku s količinom i mjernom jedinicom, poput sata, kvadratnog metra ili kompleta. Odvojite rad od materijala kako bi kupac odmah vidio cijenu izvođenja i trošak nabave. Upišite rok valjanosti ponude i postotak predujma za rezervaciju termina.",
+   "pages": [
+    "hr-estimate-generator#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on structuring quote items and explaining why separating costs helps."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on splitting items, separating labour and materials, entering validity and deposit."
+    }
+   ]
+  },
+  "prose-d6ec35d5145b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Primjer: Dodatni krug grafičkih izmjena",
+   "pages": [
+    "hr-freelancer-invoice#line_items.items[6].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example label for graphic revisions, states no amount or rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example item label; no rule or amount."
+    }
+   ]
+  },
+  "prose-d7f65820a749": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Provjera stavki i podataka prije izdavanja",
+   "pages": [
+    "hr-invoice-generator#body[6]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading about reviewing items and details before issuing."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading with instruction to check data."
+    }
+   ]
+  },
+  "prose-d9560e207706": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Unesite stopu PDV-a samo ako je vaša usluga oporeziva PDV-om. Ovaj obrazac ne određuje vaš porezni status.",
+   "pages": [
+    "hr-freelancer-invoice#form.tax_hint"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form instruction on entering VAT and disclaimer about the form's scope."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction plus disclaimer; states no tax rule."
+    }
+   ]
+  },
+  "prose-dd46236f7192": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Slobodne djelatnosti",
+   "pages": [
+    "hr-freelancer-invoice#crumb"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page heading naming a category without stating any rule or claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "A category heading; no claim."
+    }
+   ]
+  },
+  "prose-dda3a1e529ca": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "jedna stavka",
+   "pages": [
+    "data/law/hr-HR.json#ui.required.items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label or placeholder meaning one item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-de807a5a46a2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Zakon o računovodstvu (NN 85/24)",
+   "pages": [
+    "hr-freelancer-invoice#source.law-hr-HR-4.short",
+    "hr-plumbing-estimate#source.law-hr-HR-4.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Short cited Accounting Act source title, states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Title of a cited source; states no rule."
+    }
+   ]
+  },
+  "prose-e0b6e8a0eb39": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Šalju li se podaci upisani u obrazac na poslužitelj? Ne. Podaci koje upišete u obrazac ne šalju se mrežom, a datoteke PDF, Word i Excel izrađuju se u pregledniku.",
+   "pages": [
+    "hr-freelancer-invoice#faq[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "One document model feeds the live paper, PDF, Word and Excel. No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Browser JS builds PDF, Word, and Excel locally and sends no entered form data over the network."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "The source says no form data goes on the network. PDF, Word and Excel are built in the page's own code."
+    }
+   ],
+   "source_url": "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/038183491b24aeffa19eb5b48fd891b5c0828610/src/static/assets/tool.js",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "5f9a8828f252f92369aea6099dded5b728bdc0272e81badc92a3da5f9fd2afda"
+  },
+  "prose-e0eedb208e7f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Primjer: Kutni ventil 1/2\" – 3/8\"",
+   "pages": [
+    "hr-plumbing-estimate#line_items.items[6].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example placeholder label for an angle valve item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example item label with no rule or amount."
+    }
+   ]
+  },
+  "prose-e2e296f41ff7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Rok plaćanja (dana)",
+   "pages": [
+    "data/law/hr-HR.json#ui.fields.dueDays"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the payment term in days field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-e51a7e81c254": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "PONUDA ZA",
+   "pages": [
+    "data/law/hr-HR.json#ui.prepared_for"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label heading for quote recipient."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-e6634c5dd1f4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Primjer: Sitni brtveni i pričvrsni materijal",
+   "pages": [
+    "hr-plumbing-estimate#line_items.items[9].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item for filling out the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example heading, no rule or amount."
+    }
+   ]
+  },
+  "prose-e70b6afadb94": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Telefon ili e-pošta",
+   "pages": [
+    "data/law/hr-HR.json#ui.fields.bizContact"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the phone or email field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-e7b469f39ddb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Propisi za račune, PDV i eRačun u Hrvatskoj",
+   "pages": [
+    "hr-freelancer-invoice#rules.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading naming the topic of Croatian invoice regulations, states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading; states no specific rule."
+    }
+   ]
+  },
+  "prose-e7dcf2b665f4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Vodoinstalacije Čorak d.o.o.",
+   "pages": [
+    "hr-plumbing-estimate#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample company name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional company name."
+    }
+   ]
+  },
+  "prose-ea6677ac8c65": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "eMajstor.hr: Vodoinstalater – cijena vodoinstalaterskih radova 2026",
+   "pages": [
+    "hr-plumbing-estimate#source.prices-hr-HR.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Title of a cited source, states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title, states no rule."
+    }
+   ]
+  },
+  "prose-eaaf19a412c9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Obrazac sadrži ogledne podatke. Zamijenite ih podacima svoga posla.",
+   "pages": [
+    "data/law/hr-HR.json#ui.sample_hint"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form notice instructing users to replace sample data."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Tells reader to replace demo data. No rule stated."
+    }
+   ]
+  },
+  "prose-eb21013c1ac7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Rok i IBAN: Jasno označite broj dana za plaćanje i transakcijski račun za uplatu.",
+   "pages": [
+    "hr-freelancer-invoice#must_show[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to state payment days and bank account clearly."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to state days and account."
+    }
+   ]
+  },
+  "prose-ed970f7ad030": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Samo materijal",
+   "pages": [
+    "data/law/hr-HR.json#ui.fields.taxOn_parts"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the material-only option."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-eeae40344bf3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Prazan PDF",
+   "pages": [
+    "data/law/hr-HR.json#ui.buttons.blank"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label for blank PDF."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-ef67179200f5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Prilaz Gjure Deželića 31, 10000 Zagreb",
+   "pages": [
+    "hr-freelancer-invoice#form.sample.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional sender address in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional address."
+    }
+   ]
+  },
+  "prose-f13ea972ab98": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ukloni ovu stavku",
+   "pages": [
+    "data/law/hr-HR.json#ui.remove"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label instructing to remove this item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label."
+    }
+   ]
+  },
+  "prose-f33adc63c3ea": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Opišite radove koje ova ponuda pokriva, uključujući pripremu i završno čišćenje.",
+   "pages": [
+    "hr-estimate-generator#form.sample.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample placeholder instructing what work details to describe."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample placeholder instruction."
+    }
+   ]
+  },
+  "prose-f3c890c6acbb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Strojno odčepljivanje odvoda umivaonika u radnom vremenu",
+   "pages": [
+    "hr-plumbing-estimate#example.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample drain unclogging line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample job title."
+    }
+   ]
+  },
+  "prose-f4926f271919": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Što unijeti u ponudu prije početka radova",
+   "pages": [
+    "hr-estimate-generator#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading introducing guidance on what to include in a quote."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-f506fcc8afd3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Naziv i OIB: Upišite naziv obrta ili samostalne djelatnosti i OIB na vrh dokumenta.",
+   "pages": [
+    "hr-freelancer-invoice#must_show[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form instruction telling the user to enter business name and OIB at the top."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form instruction on entering name and OIB."
+    }
+   ]
+  },
+  "prose-f5259fbfbce9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Datum",
+   "pages": [
+    "data/law/hr-HR.json#ui.fields.date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the date field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-f6f48fb36280": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Stavke slobodnih djelatnosti za dodavanje",
+   "pages": [
+    "hr-freelancer-invoice#line_items.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading labeling freelance line items available to add."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading describing items to add."
+    }
+   ]
+  },
+  "prose-f70a698c5e41": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Vukovarska ulica 19, 21000 Split",
+   "pages": [
+    "hr-invoice-generator#form.sample.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Invented demo customer address in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional address."
+    }
+   ]
+  },
+  "prose-f7929c2ed42e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Klijent",
+   "pages": [
+    "data/law/hr-HR.json#ui.fieldsets.client"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for client."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-f7994ab82c88": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Fleksibilna priključna crijeva i brtveni materijal",
+   "pages": [
+    "hr-plumbing-estimate#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample material line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample item title."
+    }
+   ]
+  },
+  "prose-f9d8b186288f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Provjerite ovaj broj: {value}",
+   "pages": [
+    "data/law/hr-HR.json#ui.bad_number"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form UI prompt asking user to verify a number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-fa595282d765": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Dodaj",
+   "pages": [
+    "data/law/hr-HR.json#ui.buttons.add_item"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-fa6791d04910": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Materijal / troškovi",
+   "pages": [
+    "data/law/hr-HR.json#ui.material"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for material and expenses."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-faba1e00af8e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Excel",
+   "pages": [
+    "data/law/hr-HR.json#ui.buttons.xlsx"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form export format label."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-fbe6082f53ec": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Način plaćanja (IBAN)",
+   "pages": [
+    "data/law/hr-HR.json#ui.fields.pay"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the payment method IBAN field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-fcfb294fa65f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Nije uključeno",
+   "pages": [
+    "data/law/hr-HR.json#ui.fields.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the excluded items field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-fd7e02e022f3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ukupno",
+   "pages": [
+    "data/law/hr-HR.json#ui.total_small"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Simple form field label meaning total."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label."
+    }
+   ]
+  },
+  "prose-fec21f08c7c8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Uplata na transakcijski račun do datuma dospijeća.",
+   "pages": [
+    "hr-invoice-generator#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Demo payment note in form sample; states no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample payment note; demo text."
+    }
+   ]
+  },
+  "range-3d12974bed23": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Oblikovanje jednostavnih oglasa i reklama: EUR 40-EUR 100 per oglas (column: EUR bez PDV-a · Zagreb, Hrvatska · jedinica navedena u retku)",
+   "pages": [
+    "hr-freelancer-invoice#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Oblikovanje jednostavnih oglasa / reklama za časopise i knjige cijena na upit – zavisno o složenosti, od 40,00 do 100,00 €",
+     "note": "Matches EUR 40–100 excl. VAT in Zagreb; source specifies ads for magazines/books and leaves unit column blank."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "cijena na upit – zavisno o složenosti, od 40,00 do 100,00 €",
+     "note": "Simple ads/promos range 40–100 €; unit not listed in row, but ad is the item."
+    }
+   ],
+   "source_url": "https://urednik.hr/cjenik-usluga/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "8cf9c259628c6cb57a6b7fce878d7f338dc22233a281979ac74d1f0ff0de29b3"
+  },
+  "range-41d70a254d04": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Oblikovanje logotipa (EPS, AI, JPG, GIF): EUR 150-EUR 300 per logotip (column: EUR bez PDV-a · Zagreb, Hrvatska · jedinica navedena u retku)",
+   "pages": [
+    "hr-freelancer-invoice#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Oblikovanje logotipa, isporuka u formatima EPS, AI, JPG i GIF\tlogotip\tcijena na upit – zavisno o složenosti, od 150,00 do 300,00 €",
+     "note": "Matches EUR 150–300 excl. VAT per logotip with EPS, AI, JPG, GIF delivery in Zagreb, Croatia."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "cijena na upit – zavisno o složenosti, od 150,00 do 300,00 €",
+     "note": "Logo design, EPS/AI/JPG/GIF, per logotip, 150–300 €, excl. VAT."
+    }
+   ],
+   "source_url": "https://urednik.hr/cjenik-usluga/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "8cf9c259628c6cb57a6b7fce878d7f338dc22233a281979ac74d1f0ff0de29b3"
+  },
+  "range-459f8a3493cc": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Odčepljivanje odvoda (redovna tarifa, radni dani): EUR 40-EUR 150 per kom (column: EUR po komadu (kom) · Hrvatska · izvor ne navodi je li PDV uključen)",
+   "pages": [
+    "hr-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Odčepljivanje odvoda\nRedovna tarifa, radni dani\n40 - 150\n€/kom",
+     "note": "Matches 40–150 €/kom for regular weekday drain unclogging; Croatian source does not state VAT status."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Redovna tarifa, radni dani\n40 - 150\n€/kom",
+     "note": "Odčepljivanje odvoda regular tariff weekdays is 40-150 €/kom."
+    }
+   ],
+   "source_url": "https://www.emajstor.hr/cijene/vodoinstalacije",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "33dc7294ced3e5466c688b286ee71c43a0b2c7100bbfb549773024823abd1f41"
+  },
+  "range-68202ee234c3": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Ugradnja ili zamjena slavine (montaža): EUR 24-EUR 50 per kom (column: EUR po komadu (kom) · Hrvatska · izvor ne navodi je li PDV uključen)",
+   "pages": [
+    "hr-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Ugradnja, zamjena slavine\nMontaža\n24 - 50\n€/kom",
+     "note": "Matches 24–50 €/kom for faucet installation/replacement labor; Croatian source does not state VAT status."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Ugradnja, zamjena slavine\nMontaža\n24 - 50\n€/kom",
+     "note": "Montaža of slavine is 24-50 €/kom."
+    }
+   ],
+   "source_url": "https://www.emajstor.hr/cijene/vodoinstalacije",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "33dc7294ced3e5466c688b286ee71c43a0b2c7100bbfb549773024823abd1f41"
+  },
+  "range-98571c992877": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Zamjena sifona: EUR 30-EUR 60 per kom (column: EUR po komadu (kom) · Hrvatska · izvor ne navodi je li PDV uključen)",
+   "pages": [
+    "hr-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Zamjena sifona\n30 - 60\n€/kom",
+     "note": "Matches 30–60 €/kom for siphon replacement; Croatian source does not state VAT status."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Zamjena sifona\n30 - 60\n€/kom",
+     "note": "Matches 30-60 €/kom."
+    }
+   ],
+   "source_url": "https://www.emajstor.hr/cijene/vodoinstalacije",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "33dc7294ced3e5466c688b286ee71c43a0b2c7100bbfb549773024823abd1f41"
+  },
+  "range-b3c9637afb9c": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Prijepis teksta iz otisnutog predloška: EUR 2-EUR 4 per kartica (column: EUR bez PDV-a · Zagreb, Hrvatska · jedinica navedena u retku)",
+   "pages": [
+    "hr-freelancer-invoice#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Prijepis teksta – iz otisnutog predloška (ovisno o predlošku i nužnoj obradi)\tkartica\tod 2,00 € do 4,00 €",
+     "note": "Matches EUR 2–4 excl. VAT per kartica for transcribing printed text in Zagreb, Croatia."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "od 2,00 € do 4,00 €",
+     "note": "Transcription from printed original is 2–4 € per kartica."
+    }
+   ],
+   "source_url": "https://urednik.hr/cjenik-usluga/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "8cf9c259628c6cb57a6b7fce878d7f338dc22233a281979ac74d1f0ff0de29b3"
+  },
+  "range-c3a33b6aad73": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Popravak curenja cijevi: EUR 100-EUR 200 per kom (column: EUR po komadu (kom) · Hrvatska · izvor ne navodi je li PDV uključen)",
+   "pages": [
+    "hr-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Popravak curenja cijevi\n100 - 200\n€/kom",
+     "note": "Matches 100–200 €/kom for pipe leak repair in the price calculator; VAT status not stated."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Popravak curenja cijevi\n100 - 200\n€/kom",
+     "note": "Matches 100-200 €/kom."
+    }
+   ],
+   "source_url": "https://www.emajstor.hr/cijene/vodoinstalacije",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "33dc7294ced3e5466c688b286ee71c43a0b2c7100bbfb549773024823abd1f41"
+  },
+  "range-e68bd72ad247": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Dorade i uređivanje radova u Wordu: EUR 50-EUR 150 per rad (column: EUR bez PDV-a · Zagreb, Hrvatska · jedinica navedena u retku)",
+   "pages": [
+    "hr-freelancer-invoice#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Dorade / uređivanje diplomskih, magistarskih i doktorskih radova u Wordu\t\tzavisno o složenosti, od 50,00 do 150,00 €",
+     "note": "Matches EUR 50–150 excl. VAT in Zagreb; source specifies bachelor's, master's, doctoral theses and leaves unit column blank."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "zavisno o složenosti, od 50,00 do 150,00 €",
+     "note": "Editing theses in Word 50–150 €; per-rad unit is implied, not stated."
+    }
+   ],
+   "source_url": "https://urednik.hr/cjenik-usluga/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "8cf9c259628c6cb57a6b7fce878d7f338dc22233a281979ac74d1f0ff0de29b3"
+  },
+  "range-e9f154ce7ff7": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Popravak vodokotlića: EUR 30-EUR 50 per kom (column: EUR po komadu (kom) · Hrvatska · izvor ne navodi je li PDV uključen)",
+   "pages": [
+    "hr-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Popravak vodokotlića\n30 - 50\n€/kom",
+     "note": "Matches 30–50 €/kom for cistern repair; Croatian source does not state VAT status."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Popravak vodokotlića\n30 - 50\n€/kom",
+     "note": "Matches 30-50 €/kom."
+    }
+   ],
+   "source_url": "https://www.emajstor.hr/cijene/vodoinstalacije",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "33dc7294ced3e5466c688b286ee71c43a0b2c7100bbfb549773024823abd1f41"
+  },
+  "range-f03a918d732d": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Ugradnja bojlera 50 – 80 L: EUR 80-EUR 150 per kom (column: EUR po komadu (kom) · Hrvatska · izvor ne navodi je li PDV uključen)",
+   "pages": [
+    "hr-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Ugradnja bojlera 50 - 80L\n80 - 150\n€/kom",
+     "note": "Matches 80–150 €/kom for 50–80 L water heater installation; VAT status not stated."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Ugradnja bojlera 50 - 80L\n80 - 150\n€/kom",
+     "note": "Matches 80-150 €/kom for 50-80 L boiler."
+    }
+   ],
+   "source_url": "https://www.emajstor.hr/cijene/vodoinstalacije",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "33dc7294ced3e5466c688b286ee71c43a0b2c7100bbfb549773024823abd1f41"
+  },
+  "range-fc176a8f7f44": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Grafički prijelom časopisa, udžbenika i priručnika: EUR 2-EUR 15 per stranica (column: EUR bez PDV-a · Zagreb, Hrvatska · jedinica navedena u retku)",
+   "pages": [
+    "hr-freelancer-invoice#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Grafička priprema – prijelom časopisa, udžbenika, priručnika, monografija i drugi zahtjevniji prijelomi s jedinstvenim dizajnom svake stranice\tstranica\tcijena na upit\nod 2,00 do 15,00 €",
+     "note": "Matches EUR 2–15 excl. VAT per stranica in Zagreb; source also covers monographs and complex layouts."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "stranicacijena na upitod 2,00 do 15,00 €",
+     "note": "Magazine, textbook, manual layout is 2.00–15.00 € per page."
+    }
+   ],
+   "source_url": "https://urednik.hr/cjenik-usluga/",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "8cf9c259628c6cb57a6b7fce878d7f338dc22233a281979ac74d1f0ff0de29b3"
+  },
+  "rule-10508cdb92b2": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Elementi fiskaliziranog računa u krajnjoj potrošnji (B2C). Prema Poreznoj upravi, dodatni sadržaj računa u krajnjoj potrošnji (B2C) uključuje vrijeme izdavanja (sat i minuta), oznaku operatera, oznaku načina plaćanja, Jedinstveni identifikator računa (JIR), Zaštitni kod izdavatelja (ZKI) i QR kod.",
+   "pages": [
+    "hr-plumbing-estimate#rules[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "kao dodatni sadržaj računa u B2C propisuju se: vrijeme izdavanja (sat i minuta), oznaka operatera, oznaka načina plaćanja računa",
+     "note": "Source lists all six additional B2C invoice elements: issue time, operator mark, payment method, JIR, ZKI, and QR code."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "vrijeme izdavanja (sat i minuta), oznaka operatera, oznaka načina plaćanja računa - novčanice, kartica, transakcijski račun i ostalo, Jedinstveni identifikator računa (JIR), Zaštitni kod izdavatelja obveznika fiskalizacije računa (ZKI) i QR",
+     "note": "Source lists the same B2C additional invoice elements."
+    }
+   ],
+   "source_url": "https://porezna-uprava.gov.hr/hr/sadrzaj-racuna/8038",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "341cde0a6b520d64c8aa6cdc6dfae1d462bd49dcf8d93413abf017caebaac4ae"
+  },
+  "rule-22dd6ba83886": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Fiskalizacija 2.0 i eRačun u B2B poslovanju. Prema Vodiču kroz Fiskalizaciju 2.0 Porezne uprave, eRačun je elektronički račun u strukturiranom obliku i nije PDF te se ne može poslati mailom; od 1. siječnja 2026. obvezan je za izdavanje i zaprimanje poreznim obveznicima u sustavu PDV-a, a od 1. siječnja 2027. i za izdavanje ostalim obveznicima.",
+   "pages": [
+    "hr-plumbing-estimate#rules[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Prva faza počinje 1. siječnja 2026. godine obvezom izdavanja i zaprimanja eRačuna za sve porezne obveznike u sustavu PDV-a",
+     "note": "Source confirms B2B eRačun format, non-PDF/no-email rule, 1 Jan 2026 VAT mandate, and 1 Jan 2027 non-VAT issuance."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Prva faza počinje 1. siječnja 2026. godine obvezom izdavanja i zaprimanja eRačuna za sve porezne obveznike u sustavu PDV-a",
+     "note": "Phase 2 from 1 Jan 2027: those who only received in 2026 start issuing. Matches."
+    }
+   ],
+   "source_url": "https://porezna-uprava.gov.hr/hr/vodic-kroz-fiskalizaciju-2-0/8149",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "02809fb91835f6023d57d70f601482f50e2ec6783140682d0226fc397922728c"
+  },
+  "rule-3bce810808f1": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Čuvanje knjigovodstvenih isprava. Prema članku 10. Zakona o računovodstvu (NN 85/24), isprave na temelju kojih su podaci uneseni u dnevnik, glavnu knjigu ili pomoćne knjige čuvaju se najmanje 11 godina.",
+   "pages": [
+    "hr-freelancer-invoice#rules[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "3. isprave na temelju kojih su podaci uneseni u dnevnik i glavnu knjigu – najmanje 11 godina 4. isprave na temelju kojih su podaci uneseni u pomoćne knjige – najmanje 11 godina.",
+     "note": "Article 10(2) requires keeping journal, general ledger, and subsidiary ledger source documents for at least 11 years."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "isprave na temelju kojih su podaci uneseni u dnevnik i glavnu knjigu – najmanje 11 godina 4. isprave na temelju kojih su podaci uneseni u pomoćne knjige – najmanje 11 godina",
+     "note": "Article 10(2) points 3 and 4 set 11 years minimum for journal, ledger and auxiliary books documents."
+    }
+   ],
+   "source_url": "https://narodne-novine.nn.hr/clanci/sluzbeni/full/2024_07_85_1474.html",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "574bf23a43a60823ffdc09e1f5b5cc21b5a37ef2a6830b6e1461e725ead610ba"
+  },
+  "rule-6d8f694d9d0d": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Obveza eRačuna i Fiskalizacija 2.0. Prema Vodiču kroz Fiskalizaciju 2.0 Porezne uprave, eRačun je elektronički račun u strukturiranom obliku i nije PDF te se ne može poslati mailom; od 1. siječnja 2026. obvezan je za izdavanje i zaprimanje poreznim obveznicima u sustavu PDV-a, a od 1. siječnja 2027. i za izdavanje ostalim obveznicima. Porezna uprava pruža besplatnu aplikaciju MIKROeRAČUN za male ili srednje poduzetnike koji nisu u sustavu PDV-a.",
+   "pages": [
+    "hr-freelancer-invoice#rules[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Porezna uprava pruža besplatnu aplikaciju MIKROeRAČUN za male ili srednje poduzetnike koji nisu u sustavu PDV-a",
+     "note": "Source confirms eRačun format, 2026 VAT and 2027 non-VAT rollout dates, and free MIKROeRAČUN app for non-VAT SMEs."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Porezna uprava pruža besplatnu aplikaciju MIKROeRAČUN za male ili srednje poduzetnike koji nisu u sustavu PDV-a",
+     "note": "All parts match: structured, not PDF, 2026 and 2027 phases, free MIKROeRAČUN for non-VAT small and medium businesses."
+    }
+   ],
+   "source_url": "https://porezna-uprava.gov.hr/hr/vodic-kroz-fiskalizaciju-2-0/8149",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "02809fb91835f6023d57d70f601482f50e2ec6783140682d0226fc397922728c"
+  },
+  "rule-90f2389f9f90": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Rok čuvanja knjigovodstvenih isprava. Prema članku 10. Zakona o računovodstvu (NN 85/24), isprave na temelju kojih su podaci uneseni u dnevnik, glavnu knjigu ili pomoćne knjige čuvaju se najmanje 11 godina.",
+   "pages": [
+    "hr-plumbing-estimate#rules[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "3. isprave na temelju kojih su podaci uneseni u dnevnik i glavnu knjigu – najmanje 11 godina 4. isprave na temelju kojih su podaci uneseni u pomoćne knjige – najmanje 11 godina.",
+     "note": "Article 10(2) requires keeping journal, general ledger, and subsidiary ledger source documents for at least 11 years."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "isprave na temelju kojih su podaci uneseni u dnevnik i glavnu knjigu – najmanje 11 godina 4. isprave na temelju kojih su podaci uneseni u pomoćne knjige – najmanje 11 godina",
+     "note": "Article 10(2) points 3 and 4 set 11 years minimum for journal, ledger and auxiliary books documents."
+    }
+   ],
+   "source_url": "https://narodne-novine.nn.hr/clanci/sluzbeni/full/2024_07_85_1474.html",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "574bf23a43a60823ffdc09e1f5b5cc21b5a37ef2a6830b6e1461e725ead610ba"
+  },
+  "rule-9e4d859170c9": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Podaci na računu iz članka 79. Zakona o PDV-u. Prema uputi Porezne uprave, račun temeljem kojeg porezni obveznik ostvaruje pravo na odbitak pretporeza treba sadržavati podatke propisane člankom 79. Zakona o PDV-u; bez tih podataka ne postoji pravo na odbitak pretporeza.",
+   "pages": [
+    "hr-freelancer-invoice#rules[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Ako izdani račun ne sadrži podatke propisane člankom 79. Zakona o PDV-u temeljem takvog računa ne postoji pravo na odbitak pretporeza.",
+     "note": "Source confirms invoices need Article 79 VAT Act data; without it, no right to deduct input VAT exists."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Ako izdani račun ne sadrži podatke propisane člankom 79. Zakona o PDV-u temeljem takvog računa ne postoji pravo na odbitak pretporeza.",
+     "note": "Source states invoice must contain Art. 79 data and without them no input VAT deduction right exists."
+    }
+   ],
+   "source_url": "https://porezna-uprava.gov.hr/hr/obveza-izdavanja-i-zaprimanja-eracuna/8327",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "67c5d8e824147d8175206d8a4f0363c6e96f74111bc17ccbaf8fe31f3eddb30b"
+  },
+  "rule-de35beb5dfeb": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Stope PDV-a u Hrvatskoj. Prema podacima Porezne uprave za porez na dodanu vrijednost (PDV), primjenjuju se stope 0%, 5%, 13% i 25% prema Zakonu o porezu na dodanu vrijednost.",
+   "pages": [
+    "hr-freelancer-invoice#rules[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "STOPA/IZNOS 0%, 5%, 13% i 25% NAZIV I BROJ RAČUNA Državni proračun Republike Hrvatske HR1210010051863000160 PROPISI Zakon o porezu na dodanu vrijednost",
+     "note": "Porezna uprava lists PDV rates 0%, 5%, 13%, and 25% under Zakon o porezu na dodanu vrijednost."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "STOPA/IZNOS 0%, 5%, 13% i 25%",
+     "note": "Source lists rates 0%, 5%, 13%, 25% for PDV and cites the Zakon o porezu na dodanu vrijednost."
+    }
+   ],
+   "source_url": "https://porezna-uprava.gov.hr/hr/pdv-3938/3938",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "8a98a13d51c2925db0998f43cad0555f99d1b4ad46ecccebe0f34950f7ce1340"
+  }
+ }
+}

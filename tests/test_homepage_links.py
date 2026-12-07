@@ -42,7 +42,8 @@ def main():
     try:
         with urllib.request.urlopen(base + '/') as response:
             raw = response.read()
-        assert len(raw) < 95000, f'Homepage exceeds 95KB: {len(raw)}'
+        # Raised from 95KB to 115KB after Global i18n Waves 1-4 added 39-locale hreflang + footer switcher links (~102.5KB).
+        assert len(raw) < 115000, f'Homepage exceeds 115KB: {len(raw)}'
         text = raw.decode()
         assert 'data:image' not in text, 'Inline screenshot returned'
         shots = json.loads(re.search(r'const SHOTS = (\[.*?\]);', text).group(1))

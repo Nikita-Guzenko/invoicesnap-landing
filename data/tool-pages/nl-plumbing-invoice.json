@@ -1,0 +1,212 @@
+{
+  "id": "nl-plumbing-invoice",
+  "checked": "2026-12-05",
+  "locale": "nl",
+  "law": "nl-NL",
+  "type": "trade_invoice",
+  "slug": "invoice-template/plumbing",
+  "title": "Factuurvoorbeeld voor de loodgieter",
+  "description": "Maak een loodgietersfactuur met werkzaamheden en materialen. Nederlandse prijsbronnen, bewaarregels en downloads in PDF, Word en Excel.",
+  "h1": "Factuurvoorbeeld voor de loodgieter",
+  "crumb": "Factuurvoorbeeld voor de loodgieter",
+  "link_text": "Factuurvoorbeeld voor de loodgieter",
+  "lede_html": "Maak een factuur voor het uitgevoerde werk. Vul je werkzaamheden, materialen, betaalgegevens en toepasselijke btw in.",
+  "demand": [
+    "nl-NL:factuur loodgieter"
+  ],
+  "parent": null,
+  "related": [
+    "nl-invoice-generator",
+    "nl-estimate-generator"
+  ],
+  "form": {
+    "kind": "invoice",
+    "sample": {
+      "bizName": "Voorbeeldbedrijf",
+      "bizAddr": "Voorbeeldstraat 12, 1012 AB Amsterdam",
+      "bizId": "",
+      "bizContact": "contact@example.com",
+      "pay": "Bankoverschrijving",
+      "custName": "Voorbeeldklant",
+      "custAddr": "Modelstraat 8, 1013 AB Amsterdam",
+      "siteAddr": "Modelstraat 8, 1013 AB Amsterdam",
+      "no": "1001",
+      "date": "2026-12-05",
+      "svc": "2026-12-05",
+      "dueDays": "30",
+      "paid": "",
+      "rate": "",
+      "taxOn": "all",
+      "terms": "Betalingsvoorwaarden volgens afspraak.",
+      "items": [
+        {
+          "d": "Keukenkraan aansluiten op bestaande stopkranen",
+          "q": 1,
+          "u": "post",
+          "r": 120,
+          "k": "L"
+        },
+        {
+          "d": "Aansluitslangen controleren op lekkage",
+          "q": 1,
+          "u": "post",
+          "r": 35,
+          "k": "L"
+        }
+      ]
+    }
+  },
+  "source_ids": [
+    "prices-nl-NL",
+    "law-nl-NL-2",
+    "law-nl-NL-1",
+    "product-browser-exports"
+  ],
+  "translation_group": "plumbing-invoice",
+  "must_show": {
+    "heading": "Gegevens van de uitgevoerde klus",
+    "intro_html": "Maak onderscheid tussen de locatie van de klus, het factuuradres en de vervangen onderdelen. Vermeld eventuele extra werkzaamheden apart van de oorspronkelijke opdracht.",
+    "why_label": "Waarom je dit invult",
+    "rows": [
+      [
+        "Klusadres",
+        "Laat zien op welke woning de rekening betrekking heeft."
+      ],
+      [
+        "Uitvoerdatum",
+        "Noteer wanneer het werk is gedaan."
+      ],
+      [
+        "Materialen en montage",
+        "Splits geleverde onderdelen en werkzaamheden."
+      ],
+      [
+        "Aanbetaling",
+        "Maak duidelijk wat de klant al heeft betaald."
+      ]
+    ]
+  },
+  "example": {
+    "heading": "Tweede voorbeeld: kleine lekkage bij de wastafel",
+    "intro_html": "Dit is een andere fictieve klus; de bedragen zijn alleen rekenvoorbeelden.",
+    "items": [
+      {
+        "d": "Afvoerverbinding onder badkamerwastafel afdichten",
+        "q": 1,
+        "u": "post",
+        "r": 95,
+        "k": "L"
+      },
+      {
+        "d": "Lekkende wartel vervangen en waterafvoer testen",
+        "q": 1,
+        "u": "post",
+        "r": 25,
+        "k": "L"
+      }
+    ],
+    "total_label": "Subtotaal"
+  },
+  "line_items": {
+    "heading": "Loodgietersklussen met Nederlandse richtbedragen",
+    "intro_html": "Vergelijk de bedragen met de gekoppelde bron. Controleer btw, materiaal, voorrijkosten en werkzaamheden voordat je een prijs afspreekt.",
+    "range_label": "EUR per klus · Nederland · controleer btw en inbegrepen kosten",
+    "items": [
+      {
+        "name": "Kraan vervangen (Nederland; controleer btw, materiaal en voorrijkosten; kleine klus)",
+        "unit": "klus",
+        "range_unit": "klus",
+        "kind": "L",
+        "low": 75,
+        "high": 100,
+        "sample": 87.5,
+        "src": "prices-nl-NL",
+        "plus": false
+      },
+      {
+        "name": "Afvoer ontstoppen (Nederland; controleer btw, materiaal en voorrijkosten; kleine klus, geen groot project)",
+        "unit": "klus",
+        "range_unit": "klus",
+        "kind": "L",
+        "low": 85,
+        "high": 125,
+        "sample": 105.0,
+        "src": "prices-nl-NL",
+        "plus": false
+      },
+      {
+        "name": "Sifon vervangen (Nederland; controleer btw, materiaal en voorrijkosten; kleine klus)",
+        "unit": "klus",
+        "range_unit": "klus",
+        "kind": "L",
+        "low": 60,
+        "high": 90,
+        "sample": 75.0,
+        "src": "prices-nl-NL",
+        "plus": false
+      },
+      {
+        "name": "Wasmachineaansluiting maken (Nederland; controleer btw, materiaal en voorrijkosten; middelgrote klus)",
+        "unit": "klus",
+        "range_unit": "klus",
+        "kind": "L",
+        "low": 100,
+        "high": 200,
+        "sample": 150.0,
+        "src": "prices-nl-NL",
+        "plus": false
+      },
+      {
+        "name": "Voorbeeld: Aansluitslang voor koud water",
+        "unit": "post",
+        "kind": "M"
+      },
+      {
+        "name": "Voorbeeld: Afdichtring voor de afvoer",
+        "unit": "post",
+        "kind": "M"
+      },
+      {
+        "name": "Voorbeeld: Afvoer van het oude onderdeel",
+        "unit": "post",
+        "kind": "M"
+      },
+      {
+        "name": "Voorbeeld: Werkplek afdekken en opruimen",
+        "unit": "post",
+        "kind": "M"
+      }
+    ]
+  },
+  "rules": {
+    "heading": "Factureren en administratie bewaren",
+    "items": [
+      {
+        "title": "Bewaartermijn",
+        "html": "Bewaar facturen in beginsel zeven jaar; voor onroerende zaken en bepaalde bijzondere regelingen geldt tien jaar.",
+        "src": "law-nl-NL-2"
+      },
+      {
+        "title": "Digitale factuur",
+        "html": "Een digitale factuur moet voldoen aan de fiscale voorwaarden, waaronder instemming van de afnemer. Dit PDF-bestand verstuurt geen gestructureerde e-factuur via Peppol.",
+        "src": "law-nl-NL-1"
+      },
+      {
+        "title": "Factuurgegevens",
+        "html": "Vermeld de verplichte gegevens op de factuur. Voor digitaal factureren moet de afnemer instemmen.",
+        "src": "law-nl-NL-1"
+      }
+    ]
+  },
+  "faq_heading": "Vragen over een loodgietersfactuur",
+  "faq": [
+    {
+      "q": "Hoe vermeld ik meerwerk?",
+      "a": "Omschrijf de extra klus en de afgesproken prijs op een aparte regel. Bewaar de bevestiging van de opdrachtgever bij je administratie."
+    },
+    {
+      "q": "Mag ik een richtbedrag als vaste prijs gebruiken?",
+      "a": "Controleer eerst de bereikbaarheid en benodigde onderdelen. Vergelijk de voorwaarden met de bron en leg de prijsafspraak vast."
+    }
+  ]
+}

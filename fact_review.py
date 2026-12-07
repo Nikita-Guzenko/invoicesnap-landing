@@ -31,7 +31,7 @@ MAX_AGE_DAYS = 365  # As gate 4: a check older than this is no check.
 MIN_CHECKS = 2
 LAW_FIELDS = ("tax_name", "tax_rate", "required_fields", "exemption_text", "reverse_charge", "retention", "estimate_word_html", "notes")
 # Page data that does not print as text: ids, links to other pages, search terms, one-word units. All else is checked, so a new text field cannot skip the gate.
-NOT_PRINTED = {"id", "law", "locale", "slug", "parent", "type", "kind", "k", "range_unit", "src", "page", "related", "source_ids", "demand", "checked", "body_html"}
+NOT_PRINTED = {"id", "law", "locale", "slug", "parent", "type", "kind", "k", "range_unit", "src", "page", "related", "source_ids", "demand", "checked", "body_html", "translation_group"}
 BLOCK_END = re.compile(r"</(?:p|li|tr|h2|h3|table|ul|ol|div)>")
 
 
@@ -86,14 +86,16 @@ def page_blocks(page: dict) -> list[tuple[str, str]]:
     return out
 
 
-def page_statements(page: dict, sources: dict) -> list[dict]:
+def page_statements(page: dict, sources: dict, currency: str = "USD") -> list[dict]:
     """Everything on this page that the record must cover."""
     out: list[dict] = []
     by_url = {s["url"].rstrip("/"): k for k, s in sources.items()}
     for it in (page.get("line_items") or {}).get("items", []):
         if it.get("low") is not None:
             unit = f" per {it['range_unit']}" if it.get("range_unit") else ""
-            claim = f"{it['name']}: ${it['low']}-${it['high']}{'+' if it.get('plus') else ''}{unit}"
+            symbol = "$" if currency == "USD" else currency + " "
+            # 2026-12-05: review the actual local currency; a USD claim cannot verify a European source.
+            claim = f"{it['name']}: {symbol}{it['low']}-{symbol}{it['high']}{'+' if it.get('plus') else ''}{unit}"
             # The column head is part of what the page says: "Employee wage range" turns "PR consulting" into a wage, not a consulting fee (9 Nov 2026).
             label = (page.get("line_items") or {}).get("range_label", "Typical range (US)")
             out.append({"id": sid("range", f"{claim}|{it.get('src')}"), "kind": "range", "claim": f"{claim} (column: {label})", "source_id": it.get("src"), "place": "line_items"})
@@ -207,7 +209,7 @@ def problems_for(page: dict, law_id: str, law: dict, record: dict | None, source
     # sources_html always lists what a rule or a range cites.
     linked |= {sources[r["src"]]["url"].rstrip("/") for r in (page.get("rules") or {}).get("items", []) if r.get("src") in sources}
     linked |= {sources[i["src"]]["url"].rstrip("/") for i in (page.get("line_items") or {}).get("items", []) if i.get("src") in sources}
-    for st in law_statements(law) + page_statements(page, sources):
+    for st in law_statements(law) + page_statements(page, sources, law.get("currency", "USD")):
         entry = entries.get(st["id"])
         out += statement_problems(st, entry, today)
         # Nikita's order, 9 Nov 2026: a page that states a fact links its source.

@@ -1,0 +1,5922 @@
+{
+ "locale": "ca-ES",
+ "method": "Automated. Each checker model read the fetched source text on its own and did not see the other verdicts. No person reviewed these facts.",
+ "updated": "2026-12-06",
+ "checkers": [
+  "AGY/gemini-4-neon-high",
+  "Claude/claude-sonnet-5-5"
+ ],
+ "statements": {
+  "law-3526a117def4": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "tax_name: IVA",
+   "pages": [
+    "data/law/ca-ES.json#tax_name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Facturació IVA",
+     "note": "Page explicitly covers IVA (Impost sobre el Valor Afegit)."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Llei 37/1992). Així mateix, s'hauran de conservar amb el seu contingut original, ordenadament i durant el termini que estableix la Llei General Tributària",
+     "note": "The page covers IVA invoice rules (Impost sobre el Valor Afegit, Llei 37/1992), so tax name IVA matches."
+    }
+   ],
+   "source_url": "https://sede.agenciatributaria.gob.es/Sede/ca_es/iva/facturacion-registro/facturacion-iva/obligacion-conservar-facturas.html",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "4fed5c9929c3193b330002f839a263bc9b07d97264a7e61994dc976b2ec56c97"
+  },
+  "law-6a66667c1154": {
+   "type": "advice",
+   "kind": "law",
+   "claim": "estimate_word_html: Pressupost: Detalla la feina, els materials, el preu, la validesa i les condicions d'acceptació abans de començar.",
+   "pages": [
+    "data/law/ca-ES.json#estimate_word_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on what details to include in an estimate before starting work."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on what to detail in an estimate; no law or amount stated."
+    }
+   ]
+  },
+  "law-8272ee862a33": {
+   "type": "advice",
+   "kind": "law",
+   "claim": "tax_rate: Introdueix el tipus d'IVA aplicable a la teva operació.",
+   "pages": [
+    "data/law/ca-ES.json#tax_rate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to enter the applicable VAT rate; states no specific rate or rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to enter the applicable VAT rate; states no rate."
+    }
+   ]
+  },
+  "law-8f166cf39eb5": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "retention: El termini general de conservació fiscal de factures i justificants és de 4 anys; hi ha terminis més llargs en supòsits especials.",
+   "pages": [
+    "data/law/ca-ES.json#retention"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "conservar les factures i justificants que tinguin relació amb els seus bons tributaris durant el termini de prescripció de 4 anys",
+     "note": "Confirms 4-year general retention and longer special cases (regularization period plus 4 years; 5 years for investment gold)."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "durant el termini de prescripció de 4 anys",
+     "note": "General period is 4 years; longer periods exist for regularization (plus 4 years) and investment gold (5 years)."
+    }
+   ],
+   "source_url": "https://sede.agenciatributaria.gob.es/Sede/ca_es/iva/facturacion-registro/facturacion-iva/obligacion-conservar-facturas.html",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "4fed5c9929c3193b330002f839a263bc9b07d97264a7e61994dc976b2ec56c97"
+  },
+  "law-a13b2d11ce54": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "e_invoice: L'AEAT indica que els obligats tributaris han de tenir adaptats els seus sistemes informàtics de facturació (SIF / VERI*FACTU) abans del 6 d'octubre de 2028 segons el Reial Decret-llei 43/2026. Aquest formulari crea fitxers PDF, Word o Excel al teu navegador i no envia cap dada del formulari per la xarxa a l'AEAT ni a VERI*FACTU.",
+   "pages": [
+    "data/law/ca-ES.json#e_invoice"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Per tant, els obligats tributaris hauran de tenir adaptats els seus SIF abans del 6 d'octubre de 2028.",
+     "note": "Matches RDL 43/2026 deadline (before 6 Oct 2028) and browser PDF/Word/Excel export with no form data sent."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Els obligats tributaris hauran de tenir adaptats els seus SIF abans del 6 d'octubre de 2028.",
+     "note": "Deadline matches. Code comment: no form data on the network, and downloads are generated client-side."
+    }
+   ],
+   "source_url": "https://sede.agenciatributaria.gob.es/Sede/ca_es/iva/sistemas-informaticos-facturacion-verifactu/preguntas-frecuentes/cuestiones-generales-objeto.html",
+   "also_sources": [
+    "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/038183491b24aeffa19eb5b48fd891b5c0828610/src/static/assets/tool.js"
+   ],
+   "source_fetched": "2026-12-06",
+   "source_sha256": "df7779eadb2042bf43c7d248416bd046de60ab28977c5b7464d1ba4730532c4c"
+  },
+  "law-b446f19e5d38": {
+   "type": "advice",
+   "kind": "law",
+   "claim": "required_fields: Comprova les dades obligatòries segons el teu règim fiscal i el tipus d'operació abans d'emetre la factura.",
+   "pages": [
+    "data/law/ca-ES.json#required_fields"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to check mandatory fields for one's tax regime; states no specific rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to check required data; states no specific requirement."
+    }
+   ]
+  },
+  "prose-00ba97b43bef": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Com puc adaptar el document si el client el prefereix en castellà? Pots modificar les descripcions de les partides directament al formulari o passar a la versió en castellà si necessites enviar un «presupuesto» o una «factura» en aquella llengua.",
+   "pages": [
+    "ca-electrical-estimate#faq[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on editing fields or switching to the Spanish page version."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on editing the form or language."
+    }
+   ]
+  },
+  "prose-01a04a4262e6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Plantilla de pressupost d'electricista | InvoiceSnap",
+   "pages": [
+    "ca-electrical-estimate#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title describing the electrician quote template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title."
+    }
+   ]
+  },
+  "prose-03e9868bc27f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Agència Tributària (AEAT): Preguntes freqüents sobre Sistemes Informàtics de Facturació (SIF) i VERI*FACTU",
+   "pages": [
+    "ca-electrical-estimate#source.law-ca-ES-1.name",
+    "ca-estimate-generator#source.law-ca-ES-1.name",
+    "ca-freelancer-invoice#source.law-ca-ES-1.name",
+    "ca-invoice-generator#source.law-ca-ES-1.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Title of a cited AEAT FAQ source stating no specific rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title; states no rule."
+    }
+   ]
+  },
+  "prose-0497d33a77f9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "AEAT (conservació de factures)",
+   "pages": [
+    "ca-electrical-estimate#source.law-ca-ES-2.short",
+    "ca-estimate-generator#source.law-ca-ES-2.short",
+    "ca-freelancer-invoice#source.law-ca-ES-2.short",
+    "ca-invoice-generator#source.law-ca-ES-2.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Short name of a cited AEAT source stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source name only."
+    }
+   ]
+  },
+  "prose-06517961f4b3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Transferència bancària",
+   "pages": [
+    "ca-invoice-generator#form.sample.pay"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample fictional payment method."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, payment method text."
+    }
+   ]
+  },
+  "prose-06e3c66abe89": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Núm. de pressupost",
+   "pages": [
+    "data/law/ca-ES.json#ui.est_no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for quote number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for quote number field."
+    }
+   ]
+  },
+  "prose-09dfcb7ddde6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Adreça de facturació",
+   "pages": [
+    "data/law/ca-ES.json#ui.fields.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for billing address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for billing address field."
+    }
+   ]
+  },
+  "prose-0a3264732520": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Buida el formulari",
+   "pages": [
+    "data/law/ca-ES.json#ui.buttons.clear"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form action label to clear the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a button: clear the form."
+    }
+   ]
+  },
+  "prose-0b4eb2d74ea6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Exemple: Retirada del quadre antic i comprovació de presa de terra",
+   "pages": [
+    "ca-electrical-estimate#line_items.items[9].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line-item description for panel removal with no factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example item heading; no rule or amount."
+    }
+   ]
+  },
+  "prose-0ba0cef369c9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Crea un pressupost",
+   "pages": [
+    "ca-estimate-generator#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page heading for the quote creation tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading, instruction."
+    }
+   ]
+  },
+  "prose-0bdc3fe2acb9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Per què ajuda quan treballes pel teu compte",
+   "pages": [
+    "ca-freelancer-invoice#must_show.why_label"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading introducing why the page or tool helps."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading about usefulness, no rule or amount."
+    }
+   ]
+  },
+  "prose-0c1a65485eb3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Adreça",
+   "pages": [
+    "data/law/ca-ES.json#ui.fields.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for address field."
+    }
+   ]
+  },
+  "prose-0c760b93c4d8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Cronoshare: guia de preus de butlletí elèctric (CIE i BRIE a Catalunya)",
+   "pages": [
+    "ca-electrical-estimate#source.prices-ca-ES-elec-2.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Title of a cited source stating no rule or price."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title; states no rule."
+    }
+   ]
+  },
+  "prose-0d4bb27f662e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Bestreta i saldo pendent: Resta l'import ja cobrat perquè el total pendent quedi visible d'un cop d'ull.",
+   "pages": [
+    "ca-freelancer-invoice#must_show[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction explaining why subtracting a deposit makes the balance clear."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to subtract amount already paid."
+    }
+   ]
+  },
+  "prose-0e72130c1a82": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Plantilla de pressupost d'electricista",
+   "pages": [
+    "ca-electrical-estimate#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading naming the electrician quote template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-0ece2f31e208": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Nom fiscal i NIF: Posa les mateixes dades d'alta fiscal perquè comptabilitat pugui associar el pagament.",
+   "pages": [
+    "ca-freelancer-invoice#must_show[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction explaining why matching tax details in the field is useful."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to enter the same tax details; no rule stated."
+    }
+   ]
+  },
+  "prose-0f7e4ace8077": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "AEAT (contingut de les factures)",
+   "pages": [
+    "ca-electrical-estimate#source.law-ca-ES-3.short",
+    "ca-estimate-generator#source.law-ca-ES-3.short",
+    "ca-freelancer-invoice#source.law-ca-ES-3.short",
+    "ca-invoice-generator#source.law-ca-ES-3.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Short name of a cited AEAT source stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source name only."
+    }
+   ]
+  },
+  "prose-0fd50dc5ae12": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Descriu les tasques incloses en aquest pressupost i les estances o elements afectats.",
+   "pages": [
+    "ca-estimate-generator#form.sample.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample placeholder instruction."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample placeholder."
+    }
+   ]
+  },
+  "prose-10493d9397c9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Per evitar dubtes abans de començar",
+   "pages": [
+    "ca-electrical-estimate#must_show.why_label"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Subheading explaining the purpose of clarifying details before starting work."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading explaining why to be specific; no fact."
+    }
+   ]
+  },
+  "prose-11239872d178": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Total",
+   "pages": [
+    "data/law/ca-ES.json#ui.total_small"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for total."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-12462c0a3e31": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Idioma de la factura: Si el client opera en castellà, adapta els conceptes de les línies abans d'exportar.",
+   "pages": [
+    "ca-freelancer-invoice#must_show[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to adapt line-item descriptions to Spanish before exporting."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to adapt line wording for Spanish-speaking clients."
+    }
+   ]
+  },
+  "prose-12fa9b35ebdc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Puc fer servir els intervals de la taula com a preu tancat? Revisa primer l'estat real del quadre, el cablejat i l'accés a la finca. Consulta les condicions de cada font i calcula els teus costos abans de confirmar un import.",
+   "pages": [
+    "ca-electrical-estimate#faq[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions to inspect site conditions and calculate own costs before quoting."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to check conditions and costs."
+    }
+   ]
+  },
+  "prose-14e1cf3c08bc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Avinguda Diagonal 412, 08037 Barcelona",
+   "pages": [
+    "ca-estimate-generator#form.sample.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional."
+    }
+   ]
+  },
+  "prose-151fbe2bda7e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Estesa de línia dedicada de 25 A per a placa d'inducció",
+   "pages": [
+    "ca-electrical-estimate#example.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample describing fictional kitchen electrical line with no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented demo text."
+    }
+   ]
+  },
+  "prose-15bf2e744e18": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Carrer del Consell de Cent 310, 08007 Barcelona",
+   "pages": [
+    "ca-electrical-estimate#form.sample.custAddr",
+    "ca-electrical-estimate#form.sample.siteAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo client address in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional address."
+    }
+   ]
+  },
+  "prose-1764ac5466ce": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Descripció",
+   "pages": [
+    "data/law/ca-ES.json#ui.desc"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for description."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for description field."
+    }
+   ]
+  },
+  "prose-1beace64b72a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "El PDF no pot mostrar aquests caràcters: {chars}. Fes servir Word o Excel per a aquest text.",
+   "pages": [
+    "data/law/ca-ES.json#ui.pdf_lost"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes PDF export limitation and advises using Word or Excel."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes a page limitation and suggests a workaround; no rule."
+    }
+   ]
+  },
+  "prose-1c42f7ef8389": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Muntatge de tres punts de llum encastats al sostre del menjador",
+   "pages": [
+    "ca-electrical-estimate#example.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample describing fictional light installation work with no legal claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented demo text."
+    }
+   ]
+  },
+  "prose-1d1a98839923": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Com paga el client",
+   "pages": [
+    "ca-freelancer-invoice#form.labels.pay"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the payment method field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-1e84b08c59bf": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tot",
+   "pages": [
+    "data/law/ca-ES.json#ui.fields.taxOn_all"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form option label meaning all items."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label 'All'."
+    }
+   ]
+  },
+  "prose-1ed51cb7aab8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Termini de pagament (dies)",
+   "pages": [
+    "data/law/ca-ES.json#ui.fields.dueDays"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for payment term in days."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for payment term in days field."
+    }
+   ]
+  },
+  "prose-225404014f2b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Exemple: Recàrrec per lliurament urgent en 24 hores",
+   "pages": [
+    "ca-freelancer-invoice#line_items.items[8].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Illustrative example line-item wording, states no rate or rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item, no amount."
+    }
+   ]
+  },
+  "prose-231cd17805b7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "InvoiceSnap export code",
+   "pages": [
+    "ca-electrical-estimate#source.product-browser-exports.short",
+    "ca-estimate-generator#source.product-browser-exports.short",
+    "ca-freelancer-invoice#source.product-browser-exports.short",
+    "ca-invoice-generator#source.product-browser-exports.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source name only; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title, states no rule."
+    }
+   ]
+  },
+  "prose-25ef7c13c2a1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Cronoshare: guia de preus de serveis de coaching a Espanya i Barcelona",
+   "pages": [
+    "ca-freelancer-invoice#source.prices-ca-ES-freelance-2.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title, no rule stated."
+    }
+   ]
+  },
+  "prose-27f412485be0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Com preparar una proposta clara",
+   "pages": [
+    "ca-estimate-generator#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading for proposal preparation advice."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-281cd3de9661": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Crea una factura en línia | InvoiceSnap",
+   "pages": [
+    "ca-invoice-generator#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title describing the online invoice tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title."
+    }
+   ]
+  },
+  "prose-28ed69947a64": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Què ha de reflectir una factura de serveis professionals",
+   "pages": [
+    "ca-freelancer-invoice#must_show.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading describing page content, states no specific rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading, states no specific rule."
+    }
+   ]
+  },
+  "prose-2b0b73471602": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Plantilla de factura per a autònoms | InvoiceSnap",
+   "pages": [
+    "ca-freelancer-invoice#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title describing the freelancer invoice template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title."
+    }
+   ]
+  },
+  "prose-2ba32756f766": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Partides habituals amb intervals de Barcelona i Espanya",
+   "pages": [
+    "ca-electrical-estimate#line_items.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading describing a table of sample items and regional ranges."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading; states no actual amount or rule."
+    }
+   ]
+  },
+  "prose-2de10239d5f8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Normes fiscals que afecten la factura d'autònom",
+   "pages": [
+    "ca-freelancer-invoice#rules.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading describing page content, states no actual tax rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading, states no specific rule."
+    }
+   ]
+  },
+  "prose-2ebfbf84c860": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Certificats BRIE o CIE: Aclareix si l'emissió del butlletí i les taxes de registre estan incloses.",
+   "pages": [
+    "ca-electrical-estimate#must_show[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to clarify whether certificates and registration fees are included."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field guidance only."
+    }
+   ]
+  },
+  "prose-2f3df791f26e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Preparació de parets i aplicació de pintura plàstica en dues capes",
+   "pages": [
+    "ca-estimate-generator#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional."
+    }
+   ]
+  },
+  "prose-2f588afe14a6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Nom",
+   "pages": [
+    "data/law/ca-ES.json#ui.fields.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for name field."
+    }
+   ]
+  },
+  "prose-2f8f072b0719": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Materials i mà d'obra",
+   "pages": [
+    "data/law/ca-ES.json#ui.fieldsets.lines"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for materials and labor section."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label 'Materials and labour'."
+    }
+   ]
+  },
+  "prose-3215980ff6de": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Materials / despeses",
+   "pages": [
+    "data/law/ca-ES.json#ui.material"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for materials and expenses field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label 'Materials / expenses'."
+    }
+   ]
+  },
+  "prose-37b76935ada3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Aplica a",
+   "pages": [
+    "data/law/ca-ES.json#ui.fields.taxOn"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for tax or option scope selector."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label 'Applies to'."
+    }
+   ]
+  },
+  "prose-37f5d9dac41a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Per a oficis, autònoms i petits negocis",
+   "pages": [
+    "ca-invoice-generator#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes the intended audience of the page or tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Audience tagline."
+    }
+   ]
+  },
+  "prose-381d58be8d21": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Substitució del quadre elèctric d'habitatge i verificació de circuits",
+   "pages": [
+    "ca-electrical-estimate#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo line item description in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample text."
+    }
+   ]
+  },
+  "prose-38ae16e97758": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Exemple: Interruptor diferencial de 40 A i magnetotèrmics",
+   "pages": [
+    "ca-electrical-estimate#line_items.items[6].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line-item description with no price, rule, or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example item heading; no rule or amount."
+    }
+   ]
+  },
+  "prose-392e30337ca5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Maquetació bilingüe (DTP) del document final en format d'impremta",
+   "pages": [
+    "ca-freelancer-invoice#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample showing a fictional layout service line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented line item."
+    }
+   ]
+  },
+  "prose-3a6eb0790f39": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Data",
+   "pages": [
+    "data/law/ca-ES.json#ui.fields.date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for date field."
+    }
+   ]
+  },
+  "prose-3ba66c83c07d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "PDF en blanc",
+   "pages": [
+    "data/law/ca-ES.json#ui.buttons.blank"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for blank PDF download option."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for blank PDF."
+    }
+   ]
+  },
+  "prose-3c420a4ae93a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Revisió d'instal·lació i emissió del butlletí blau (BRIE)",
+   "pages": [
+    "ca-electrical-estimate#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo line item description in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample text."
+    }
+   ]
+  },
+  "prose-3c4b2063c406": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "FACTURA",
+   "pages": [
+    "data/law/ca-ES.json#ui.title_invoice"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form document title label for an invoice."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label 'INVOICE'."
+    }
+   ]
+  },
+  "prose-3cc1c8b1d4c0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Indica l'adreça exacta de la instal·lació, la potència o els circuits afectats i si la proposta inclou tramitació de certificats. Aquest mateix esquema serveix per a altres oficis de reforma o manteniment.",
+   "pages": [
+    "ca-electrical-estimate#must_show.intro"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on details to include and description of template versatility."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on what to fill in."
+    }
+   ]
+  },
+  "prose-3cc711deda37": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Núm. de factura",
+   "pages": [
+    "data/law/ca-ES.json#ui.inv_no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for invoice number field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label 'Invoice no.'."
+    }
+   ]
+  },
+  "prose-3d44e3b632be": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Factura per a autònoms",
+   "pages": [
+    "ca-freelancer-invoice#crumb"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page or template heading describing the invoice type."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title; no claim."
+    }
+   ]
+  },
+  "prose-3db66d99ebf1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Data del servei",
+   "pages": [
+    "data/law/ca-ES.json#ui.service_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for service date field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for service date."
+    }
+   ]
+  },
+  "prose-3f36d5bd47d0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Només materials",
+   "pages": [
+    "data/law/ca-ES.json#ui.fields.taxOn_parts"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form option label meaning materials only."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label 'Materials only'."
+    }
+   ]
+  },
+  "prose-426d856fd3a1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Plantilla de factura per a autònoms",
+   "pages": [
+    "ca-freelancer-invoice#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page heading for the freelancer invoice template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-426ffe60533d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Què convé concretar en una oferta d'electricista",
+   "pages": [
+    "ca-electrical-estimate#must_show.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading introducing guidance on what to specify in an electrician quote."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading about what to specify in an offer; states no rule."
+    }
+   ]
+  },
+  "prose-4271567322ce": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Afegeix",
+   "pages": [
+    "data/law/ca-ES.json#ui.buttons.add_item"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label to add an item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for button."
+    }
+   ]
+  },
+  "prose-4287ce702d62": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Marta Puigdomènech",
+   "pages": [
+    "ca-invoice-generator#form.sample.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample fictional client name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented name."
+    }
+   ]
+  },
+  "prose-42ab9a05dcd0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Acceptat per: ______________________ Data: ____________",
+   "pages": [
+    "data/law/ca-ES.json#ui.accept_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for acceptance signature and date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for signature line."
+    }
+   ]
+  },
+  "prose-4526fcf708fd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Els camps principals estan complets.",
+   "pages": [
+    "data/law/ca-ES.json#ui.complete"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form status message indicating main fields are complete."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label saying main fields are complete; no legal or monetary claim."
+    }
+   ]
+  },
+  "prose-485cbc3ae5b4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Unitat",
+   "pages": [
+    "data/law/ca-ES.json#ui.unit"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for unit."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-488142d866f5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Qualsevol ampliació de circuits detectada durant la revisió es pressupostarà per escrit abans d'executar-la.",
+   "pages": [
+    "ca-electrical-estimate#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo quote condition in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample text."
+    }
+   ]
+  },
+  "prose-4b9f6fd0ace2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Data de la factura",
+   "pages": [
+    "data/law/ca-ES.json#ui.inv_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for invoice date field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label 'Invoice date'."
+    }
+   ]
+  },
+  "prose-520573a4225d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Recàrrec per demora: Anota únicament les condicions de retard pactades prèviament al contracte.",
+   "pages": [
+    "ca-freelancer-invoice#must_show[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to record only late-fee terms previously agreed in contract."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to note agreed late terms; no rule stated."
+    }
+   ]
+  },
+  "prose-55202dba25d0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "FACTURAR A",
+   "pages": [
+    "data/law/ca-ES.json#ui.bill_to"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form section label for billing recipient."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-5587a6c25b01": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Materials i despeses",
+   "pages": [
+    "data/law/ca-ES.json#ui.parts_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form section label for materials and expenses."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-5599c2af3a10": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Comprova aquest número: {value}",
+   "pages": [
+    "data/law/ca-ES.json#ui.bad_number"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form validation prompt label."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label prompting to check a number."
+    }
+   ]
+  },
+  "prose-55e14489be86": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Inici previst",
+   "pages": [
+    "data/law/ca-ES.json#ui.start_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for expected start date field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for planned start."
+    }
+   ]
+  },
+  "prose-57dce437f0c0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Subtotal estimat",
+   "pages": [
+    "ca-electrical-estimate#example.total_label"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "UI label naming the estimated subtotal field on the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label, no claim."
+    }
+   ]
+  },
+  "prose-5a44e95645ad": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Preguntes sobre pressupostos d'electricitat",
+   "pages": [
+    "ca-electrical-estimate#faq_heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "FAQ section heading describing the page content."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "FAQ heading; no claim."
+    }
+   ]
+  },
+  "prose-5b4c53d0247a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Cablejat lliure d'halògens, endolls schuko i petit material elèctric",
+   "pages": [
+    "ca-electrical-estimate#example.items[2].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample listing demo wiring and small materials without legal claims."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented demo text."
+    }
+   ]
+  },
+  "prose-5b701ffcbdda": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Mà d'obra",
+   "pages": [
+    "data/law/ca-ES.json#ui.labor_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for labor section or field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label 'Labour'."
+    }
+   ]
+  },
+  "prose-5c5afad9898f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "PRESSUPOST",
+   "pages": [
+    "data/law/ca-ES.json#ui.title_estimate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form document title label for an estimate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label 'QUOTE'."
+    }
+   ]
+  },
+  "prose-60c0e1407f32": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Descarrega PDF",
+   "pages": [
+    "data/law/ca-ES.json#ui.buttons.pdf"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label to download PDF."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a PDF download button."
+    }
+   ]
+  },
+  "prose-64379ef2df38": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Exemple: Preparació de glossari terminològic del projecte",
+   "pages": [
+    "ca-freelancer-invoice#line_items.items[9].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Illustrative example line-item wording, states no factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item."
+    }
+   ]
+  },
+  "prose-65cc44705d61": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Cronoshare (coaching)",
+   "pages": [
+    "ca-freelancer-invoice#source.prices-ca-ES-freelance-2.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source name."
+    }
+   ]
+  },
+  "prose-6872a5ebdd18": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Falta",
+   "pages": [
+    "data/law/ca-ES.json#ui.missing"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "UI form label indicating a missing value."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label, no claim."
+    }
+   ]
+  },
+  "prose-69bc216d86d3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Indica els treballs, permisos o materials que queden fora del preu.",
+   "pages": [
+    "ca-estimate-generator#form.sample.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample placeholder instruction."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample placeholder."
+    }
+   ]
+  },
+  "prose-6ee8ca3e4151": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Verifica les mencions obligatòries del teu règim d'IVA abans d'emetre el document. Segons les preguntes freqüents de l'AEAT (Reial Decret-llei 43/2026), l'adaptació dels sistemes informàtics de facturació (SIF) és exigible abans del 6 d'octubre de 2028. Aquesta eina produeix fitxers PDF, Word o Excel dins del navegador, sense enviar els valors del formulari a cap servidor ni fer cap tramesa a VERI*FACTU.",
+   "pages": [
+    "ca-invoice-generator#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Per tant, els obligats tributaris hauran de tenir adaptats els seus SIF abans del 6 d'octubre de 2028.",
+     "note": "AEAT FAQ cites RDL 43/2026 for 6 Oct 2028 SIF deadline; tool.js exports PDF/Word/Excel locally without sending form values."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Els obligats tributaris hauran de tenir adaptats els seus SIF abans del 6 d'octubre de 2028.",
+     "note": "FAQ cites RDL 43/2026. Code builds PDF, Word and Excel in the browser; only the file type goes to GA4."
+    }
+   ],
+   "source_url": "https://sede.agenciatributaria.gob.es/Sede/ca_es/iva/sistemas-informaticos-facturacion-verifactu/preguntas-frecuentes/cuestiones-generales-objeto.html",
+   "also_sources": [
+    "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/038183491b24aeffa19eb5b48fd891b5c0828610/src/static/assets/tool.js"
+   ],
+   "source_fetched": "2026-12-06",
+   "source_sha256": "df7779eadb2042bf43c7d248416bd046de60ab28977c5b7464d1ba4730532c4c"
+  },
+  "prose-6f839960d58a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Nom o raó social del client",
+   "pages": [
+    "ca-freelancer-invoice#form.labels.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the client name field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-72a3e2dd4f20": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Segon exemple: programa de coaching individual en línia",
+   "pages": [
+    "ca-freelancer-invoice#example.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading introducing an example invoice on the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example heading."
+    }
+   ]
+  },
+  "prose-7312c5a8861f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Utilitza aquest formulari per a traducció, coaching, fotografia, consultoria o qualsevol servei independent, i descarrega el fitxer en PDF, Word o Excel sense obrir cap compte. Substitueix els dos exemples ficticis pel teu encàrrec.",
+   "pages": [
+    "ca-freelancer-invoice#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions for using the form and replacing sample entries."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form instructions."
+    }
+   ]
+  },
+  "prose-73935c408349": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Drets d'ús: Aclareix quins fitxers finals es cedeixen i en quin moment es transfereixen.",
+   "pages": [
+    "ca-freelancer-invoice#must_show[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction advising the user to clarify file and rights transfer terms."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to clarify which files and when rights transfer."
+    }
+   ]
+  },
+  "prose-7526dd304379": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Instal·lacions del Vallès",
+   "pages": [
+    "ca-invoice-generator#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample fictional business name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented business name."
+    }
+   ]
+  },
+  "prose-752b5a5ccee2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Com puc afegir línies addicionals al document? Fes clic al botó per afegir files al formulari, o descarrega el fitxer en Word o Excel si vols afegir-hi apartats o càlculs personalitzats abans d'enviar-lo.",
+   "pages": [
+    "ca-freelancer-invoice#faq[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on how to add rows in the form or edit in Word/Excel."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Only instructions on adding rows or downloading the file; no law, rate or amount."
+    }
+   ]
+  },
+  "prose-78ca9fc6f0fb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Carrer de Sants 114, 08028 Barcelona",
+   "pages": [
+    "ca-estimate-generator#form.sample.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional."
+    }
+   ]
+  },
+  "prose-78cbc269d14b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Subministrament de material: Indica qui aporta lluminàries, endolls, carregadors o equips.",
+   "pages": [
+    "ca-electrical-estimate#must_show[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to specify who supplies electrical materials and equipment."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field guidance only."
+    }
+   ]
+  },
+  "prose-78d03d8cbe1e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Segon exemple: nous punts de llum i línia per a la cuina",
+   "pages": [
+    "ca-electrical-estimate#example.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading introducing a second sample quote scenario on the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example heading; no rule or amount."
+    }
+   ]
+  },
+  "prose-79629430d95b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Afegit",
+   "pages": [
+    "data/law/ca-ES.json#ui.added"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form status label."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-799c255d9dfc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "No inclòs",
+   "pages": [
+    "data/law/ca-ES.json#ui.fields.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field or option label for not included."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for not-included field."
+    }
+   ]
+  },
+  "prose-7a2a38d8392d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Especifica l'abast del treball, les partides excloses, la data d'inici prevista i fins quan mantens el preu ofert. Si el client demana feines extra, envia una revisió numerada i demana confirmació escrita abans de començar-les.",
+   "pages": [
+    "ca-estimate-generator#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on specifying scope and handling extra work requests."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions only."
+    }
+   ]
+  },
+  "prose-7ad049d02156": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Saldo pendent",
+   "pages": [
+    "data/law/ca-ES.json#ui.balance_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for balance due."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-7ae442636ebb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Transferència bancària a compte IBAN",
+   "pages": [
+    "ca-freelancer-invoice#form.sample.pay"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample showing a demo payment method."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, payment method text."
+    }
+   ]
+  },
+  "prose-7c0b02272a7a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Exportació en PDF, Word i Excel",
+   "pages": [
+    "ca-invoice-generator#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes available document export formats on the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading naming export formats; no rule or figure."
+    }
+   ]
+  },
+  "prose-7d40f52da2be": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Necessites pressupostar abans? Crea un pressupost · Plantilla de factura per a autònoms",
+   "pages": [
+    "ca-invoice-generator#body[6]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Links to related estimate and freelancer invoice templates."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Navigation prompt to create an estimate or use a template."
+    }
+   ]
+  },
+  "prose-7f20142ef94a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Carrer d'Enric Granados 52, 08008 Barcelona",
+   "pages": [
+    "ca-freelancer-invoice#form.sample.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample showing a fictional street address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional address."
+    }
+   ]
+  },
+  "prose-7f7c780cd2bf": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "He d'incloure les regates i la pintura al pressupost elèctric? Només si les fas tu o les contractes dins del preu acordat. Si els treballs de paleta queden fora, escriu-ho clarament al camp de conceptes no inclosos.",
+   "pages": [
+    "ca-electrical-estimate#faq[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Practical instruction on including or excluding auxiliary work in the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on scope of the quote; no law or amount."
+    }
+   ]
+  },
+  "prose-83b90081193b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Jordi Casals i Riera",
+   "pages": [
+    "ca-estimate-generator#form.sample.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample client name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional."
+    }
+   ]
+  },
+  "prose-83ea5633641f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Cronoshare: guia de preus de traducció professional a Espanya i Barcelona",
+   "pages": [
+    "ca-freelancer-invoice#source.prices-ca-ES-freelance.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title, no rule stated."
+    }
+   ]
+  },
+  "prose-845c32e90109": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Abast del treball",
+   "pages": [
+    "data/law/ca-ES.json#ui.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for scope of work field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for scope of work."
+    }
+   ]
+  },
+  "prose-8471e7f765c0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Telèfon o correu electrònic",
+   "pages": [
+    "data/law/ca-ES.json#ui.fields.bizContact"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for phone or email."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for phone or email field."
+    }
+   ]
+  },
+  "prose-848642200d42": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Bestreta de 150 € rebuda per transferència el 18/11/2026.",
+   "pages": [
+    "ca-freelancer-invoice#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample showing a fictional deposit amount and transfer date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented amount and date."
+    }
+   ]
+  },
+  "prose-84871a760b20": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "número",
+   "pages": [
+    "data/law/ca-ES.json#ui.required.no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for number field."
+    }
+   ]
+  },
+  "prose-8583473335c9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Deixa clar qui emet el document, quins lliurables o sessions s'han completat, quina bestreta s'ha cobrat, quin saldo resta pendent i en quines condicions es cedeixen els drets d'ús.",
+   "pages": [
+    "ca-freelancer-invoice#must_show.intro"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on details to clarify on the invoice."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on what to make clear."
+    }
+   ]
+  },
+  "prose-85ef381e4fbb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "PRESSUPOST PER A",
+   "pages": [
+    "data/law/ca-ES.json#ui.prepared_for"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form heading label for quote recipient."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-86935796dc2c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Lliurables concrets: Detalla pàgines, sessions, hores o fites en lloc d'escriure només «serveis».",
+   "pages": [
+    "ca-freelancer-invoice#must_show[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on how to describe deliverables clearly in the invoice."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on how to describe deliverables."
+    }
+   ]
+  },
+  "prose-86c1311dd911": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Crea una factura",
+   "pages": [
+    "ca-invoice-generator#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructional heading or button text for creating an invoice."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading instruction."
+    }
+   ]
+  },
+  "prose-875d1ac85443": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Normativa fiscal i de facturació a tenir en compte",
+   "pages": [
+    "ca-electrical-estimate#rules.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading introducing tax and invoicing topics without stating any rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading; states no specific rule."
+    }
+   ]
+  },
+  "prose-878079308b00": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "una línia",
+   "pages": [
+    "data/law/ca-ES.json#ui.required.items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label fragment naming a line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-89f9b2c5d079": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Carrer de Provença 245, 08008 Barcelona",
+   "pages": [
+    "ca-electrical-estimate#form.sample.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo street address in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional address."
+    }
+   ]
+  },
+  "prose-8a3315f9155b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "NIF de l'autònom",
+   "pages": [
+    "ca-freelancer-invoice#form.labels.bizId"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the freelancer tax ID field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-8ae7f2b2b8b5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Drets d'ús",
+   "pages": [
+    "data/law/ca-ES.json#ui.rights"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for usage rights field; states no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for usage rights field."
+    }
+   ]
+  },
+  "prose-8f7a5820bb6e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Dades fiscals i sistemes de facturació",
+   "pages": [
+    "ca-invoice-generator#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading describing tax details and invoicing systems without stating any rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading only; states no rule or figure."
+    }
+   ]
+  },
+  "prose-91206fc2a64b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Prem Afegeix per inserir una línia al formulari. Cada interval surt de la guia indicada a la mateixa fila i inclou un valor d'exemple dins la forquilla. Pren-lo només com a referència i fixa el preu segons els teus costos.",
+   "pages": [
+    "ca-freelancer-invoice#line_items.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes how the form button and reference rows work, with pricing advice."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes the form button and ranges as reference; tells reader to set price by own costs. No rule or amount stated."
+    }
+   ]
+  },
+  "prose-913b7c504326": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Exemple: Sessió de seguiment i revisió d'objectius",
+   "pages": [
+    "ca-freelancer-invoice#line_items.items[7].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Illustrative example line-item wording, states no factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item."
+    }
+   ]
+  },
+  "prose-9292147e90bc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Quan convé emplenar el camp de drets d'ús? Escriu-hi sempre què es cedeix i quan té efecte la cessió, especialment en traduccions, textos, dissenys o materials formatius.",
+   "pages": [
+    "ca-freelancer-invoice#faq[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on when and how to complete the usage-rights field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on filling the rights field; no law stated."
+    }
+   ]
+  },
+  "prose-92cf7b77ad3f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Crea un pressupost en euros al navegador. Gratis i sense registre. Descarrega PDF, Word o Excel en format A4. Les dades es queden al teu navegador.",
+   "pages": [
+    "ca-estimate-generator#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes the browser tool's features and export formats."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes the tool and page; no law or rate."
+    }
+   ]
+  },
+  "prose-92e846cab0ec": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Exemple: Cable lliure d'halògens de 2,5 mm² i tubs corrugats",
+   "pages": [
+    "ca-electrical-estimate#line_items.items[7].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line-item description for cables and conduits with no factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example item heading; no rule or amount."
+    }
+   ]
+  },
+  "prose-93d19c15665e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Cronoshare: guia de preus d'electricista per hora a Espanya i Barcelona",
+   "pages": [
+    "ca-electrical-estimate#source.prices-ca-ES-elec.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Title of a cited source stating no rule or amount."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title; states no rule."
+    }
+   ]
+  },
+  "prose-93d3b30dc113": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Obra auxiliar exclosa: Anota si regates, paleta, guix i pintura queden fora del pressupost.",
+   "pages": [
+    "ca-electrical-estimate#must_show[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to note excluded masonry and painting work in the quote."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field guidance only."
+    }
+   ]
+  },
+  "prose-93e9704eb578": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tipus en %",
+   "pages": [
+    "data/law/ca-ES.json#ui.fields.rate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for percentage rate field; states no legal rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a percentage rate field."
+    }
+   ]
+  },
+  "prose-948fe603f61d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Client",
+   "pages": [
+    "data/law/ca-ES.json#ui.fieldsets.customer"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for client section."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label 'Client'."
+    }
+   ]
+  },
+  "prose-950afe5e2cf2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Cronoshare (BRIE / CIE)",
+   "pages": [
+    "ca-electrical-estimate#source.prices-ca-ES-elec-2.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Short name of a cited source stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source name only."
+    }
+   ]
+  },
+  "prose-9613993da743": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Venciment",
+   "pages": [
+    "data/law/ca-ES.json#ui.due_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for due date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for due date field."
+    }
+   ]
+  },
+  "prose-96e46563e6c8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "NIF",
+   "pages": [
+    "data/law/ca-ES.json#ui.fields.bizId"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for tax ID number, states no requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for tax ID (NIF) field."
+    }
+   ]
+  },
+  "prose-9756b1cbca15": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Com reflecteixo una bestreta que el client ja ha abonat? Introdueix l'import rebut al camp de bestreta ja cobrada. El document mostrarà el total, la quantitat pagada i el saldo pendent.",
+   "pages": [
+    "ca-freelancer-invoice#faq[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on entering a deposit and description of form output."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes how the form handles an advance payment."
+    }
+   ]
+  },
+  "prose-984e477f6607": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "AEAT (SIF / VERI*FACTU)",
+   "pages": [
+    "ca-electrical-estimate#source.law-ca-ES-1.short",
+    "ca-estimate-generator#source.law-ca-ES-1.short",
+    "ca-freelancer-invoice#source.law-ca-ES-1.short",
+    "ca-invoice-generator#source.law-ca-ES-1.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Short name of a cited AEAT source stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source name only."
+    }
+   ]
+  },
+  "prose-98c1eb4ee934": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Word",
+   "pages": [
+    "data/law/ca-ES.json#ui.buttons.docx"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form export format label for Word."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a download format."
+    }
+   ]
+  },
+  "prose-9b27bcaf577d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Sessió addicional de preparació d'entrevistes directives",
+   "pages": [
+    "ca-freelancer-invoice#example.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample demo text with no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample demo text."
+    }
+   ]
+  },
+  "prose-9cf6da24ab7d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Laia Ferrer Traduccions",
+   "pages": [
+    "ca-freelancer-invoice#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample showing a fictional business name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional name."
+    }
+   ]
+  },
+  "prose-9fcf669012c7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Total a pagar",
+   "pages": [
+    "data/law/ca-ES.json#ui.gross"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for total amount due."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label 'Total to pay'."
+    }
+   ]
+  },
+  "prose-9fe9068dabf2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Un altre servei independent amb imports ficticis per mostrar el càlcul; posa sempre les teves tarifes.",
+   "pages": [
+    "ca-freelancer-invoice#example.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes fictional demo figures and instructs user to enter own rates."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes a fictional demo example and tells reader to use own rates."
+    }
+   ]
+  },
+  "prose-a0b7bc6b98cc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Organitza el preu de la mà d'obra, els mecanismes i els butlletins elèctrics (BRIE o CIE) abans d'intervenir. Dos exemples ficticis diferents mostren com desglossar una oferta d'ofici o d'electricitat.",
+   "pages": [
+    "ca-electrical-estimate#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions for organizing quote items and description of fictional page examples."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction and page description; no rule stated."
+    }
+   ]
+  },
+  "prose-a1115c4906ed": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Vàlid fins al",
+   "pages": [
+    "data/law/ca-ES.json#ui.valid_until"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for validity date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-a334707e61a6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Cronoshare (traducció)",
+   "pages": [
+    "ca-freelancer-invoice#source.prices-ca-ES-freelance.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Cited source title stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source name."
+    }
+   ]
+  },
+  "prose-a3653da8ce2e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Pintura mat blanca, cinta de carrosser i plàstics protectors",
+   "pages": [
+    "ca-estimate-generator#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample materials item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional."
+    }
+   ]
+  },
+  "prose-a55937a745c5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Traducció català-anglès del catàleg anual, encàrrec 14/11",
+   "pages": [
+    "ca-freelancer-invoice#form.sample.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample showing a fictional project description and order date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented description."
+    }
+   ]
+  },
+  "prose-a6834135d7af": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Bestreta en %",
+   "pages": [
+    "data/law/ca-ES.json#ui.fields.depositPct"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for deposit percentage."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for advance percentage field."
+    }
+   ]
+  },
+  "prose-a7c1cc86c647": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Introdueix el tipus aplicable a l'operació. Comprova el teu règim d'IVA i les exempcions.",
+   "pages": [
+    "data/law/ca-ES.json#ui.tax_hint"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form instruction telling the user to enter a rate and check their VAT regime."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction to check own VAT regime; states no rule or rate."
+    }
+   ]
+  },
+  "prose-a92f285befae": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Factura feines de traducció, coaching o consultoria en euros al navegador. Sense registre. Drets d'ús, demora, PDF, Word, Excel i intervals citats.",
+   "pages": [
+    "ca-freelancer-invoice#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page description listing template uses, formats, and features."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes the page; no rule stated."
+    }
+   ]
+  },
+  "prose-a9f8a90cb53d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Afegeix les línies de feina i els materials utilitzats, indica la data del servei i comprova el venciment abans de descarregar el fitxer. Les xifres preomplertes són imports inventats per il·lustrar les sumes; substitueix-les pels teus preus reals. Pots adaptar el text de cada línia directament al formulari segons l'idioma del projecte.",
+   "pages": [
+    "ca-invoice-generator#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions for filling out the form and explanation of pre-filled demo figures."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form instructions; says the prefilled amounts are invented. No law or real figure."
+    }
+   ]
+  },
+  "prose-aa8b8df7c1eb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Quantitats inventades per il·lustrar un altre encàrrec elèctric; substitueix-les sempre per les teves pròpies tarifes.",
+   "pages": [
+    "ca-electrical-estimate#example.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Explains demo amounts are fictional and instructs replacing them with own rates."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Says the example amounts are invented; tells reader to use own rates."
+    }
+   ]
+  },
+  "prose-ab5aa97074c4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Notes",
+   "pages": [
+    "data/law/ca-ES.json#ui.fields.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for notes field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label 'Notes'."
+    }
+   ]
+  },
+  "prose-ab606308d264": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Prepara una factura en euros al navegador. Gratis i sense compte. PDF, Word i Excel en format A4. Les dades del formulari es queden al teu navegador.",
+   "pages": [
+    "ca-invoice-generator#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes the web form features, export formats, and local storage."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes the tool and its features, no law or rate."
+    }
+   ]
+  },
+  "prose-adbacaa23584": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "EUR · A4 · IVA. Crea i descarrega el document des del teu dispositiu sense obrir cap compte.",
+   "pages": [
+    "ca-invoice-generator#body[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes template defaults and how to create and download without an account."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes the tool: currency, paper size, VAT label, no account needed. No law or rate stated."
+    }
+   ]
+  },
+  "prose-aeccf582ffe3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Emplena la teva factura en euros directament al navegador: detalla els serveis realitzats, comprova el càlcul de l'IVA i descarrega el document sense registre.",
+   "pages": [
+    "ca-invoice-generator#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions for using the browser form, states no tax rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions for using the form."
+    }
+   ]
+  },
+  "prose-aefe8092600a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Condicions",
+   "pages": [
+    "data/law/ca-ES.json#ui.fieldsets.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for terms section."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label 'Terms'."
+    }
+   ]
+  },
+  "prose-afba1a0ce1c8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "materials",
+   "pages": [
+    "data/law/ca-ES.json#ui.parts_short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming materials."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-b0f5184c7276": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "InvoiceSnap browser export implementation",
+   "pages": [
+    "ca-electrical-estimate#source.product-browser-exports.name",
+    "ca-estimate-generator#source.product-browser-exports.name",
+    "ca-freelancer-invoice#source.product-browser-exports.name",
+    "ca-invoice-generator#source.product-browser-exports.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source name only; states no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title, states no rule."
+    }
+   ]
+  },
+  "prose-b1de8311a1d5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Substitució de clau de pas d'aigua freda i comprovació d'estanquitat",
+   "pages": [
+    "ca-invoice-generator#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample fictional service line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample line description."
+    }
+   ]
+  },
+  "prose-b234d0dc6f6e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Lloc del servei, si és diferent",
+   "pages": [
+    "data/law/ca-ES.json#ui.fields.siteAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for optional service location field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for service location."
+    }
+   ]
+  },
+  "prose-b3277ac06d4a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Quantitat",
+   "pages": [
+    "data/law/ca-ES.json#ui.qty"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for quantity."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-b5509321c84c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Obra de paleta, regates, guix, pintura i taxes administratives externes no detallades a les partides.",
+   "pages": [
+    "ca-electrical-estimate#form.sample.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo exclusions list in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample text; states no requirement."
+    }
+   ]
+  },
+  "prose-b55b56046eeb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Editorial Mediterrània SL",
+   "pages": [
+    "ca-freelancer-invoice#form.sample.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample showing a fictional client name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional client name."
+    }
+   ]
+  },
+  "prose-b8aaa7867ad4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Vàlvula d'esfera de llautó, tefló i juntes de connexió",
+   "pages": [
+    "ca-invoice-generator#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample fictional materials line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample material description."
+    }
+   ]
+  },
+  "prose-bb9942ae03a0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "IVA",
+   "pages": [
+    "data/law/ca-ES.json#ui.taxLine"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the VAT field; states no rate or rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label 'VAT'; names a field only."
+    }
+   ]
+  },
+  "prose-bc18881d95f8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Bestreta ja cobrada",
+   "pages": [
+    "ca-freelancer-invoice#form.labels.paid"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the advance payment field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-bc2333f45de2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Subjecte a impost",
+   "pages": [
+    "data/law/ca-ES.json#ui.taxed"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label indicating taxable item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-bc7c3a1e5dfe": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Instal·lacions Elèctriques del Besòs",
+   "pages": [
+    "ca-electrical-estimate#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo business name in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional name."
+    }
+   ]
+  },
+  "prose-bdc8a35e04ef": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Plaça de Catalunya 18, 08002 Barcelona",
+   "pages": [
+    "ca-freelancer-invoice#form.sample.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample showing a fictional client address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional address."
+    }
+   ]
+  },
+  "prose-c01ef872c175": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Carrer Major 28, 08201 Sabadell",
+   "pages": [
+    "ca-invoice-generator#form.sample.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample fictional street address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented address."
+    }
+   ]
+  },
+  "prose-c150d6fae41a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Agència Tributària (AEAT): Facturació IVA — Obligació de conservar les factures",
+   "pages": [
+    "ca-electrical-estimate#source.law-ca-ES-2.name",
+    "ca-estimate-generator#source.law-ca-ES-2.name",
+    "ca-freelancer-invoice#source.law-ca-ES-2.name",
+    "ca-invoice-generator#source.law-ca-ES-2.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Title of a cited AEAT reference page naming the topic without stating terms."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title; states no rule itself."
+    }
+   ]
+  },
+  "prose-c309e20a73e5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Total estimat",
+   "pages": [
+    "data/law/ca-ES.json#ui.estimate_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for estimated total."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for estimated total field."
+    }
+   ]
+  },
+  "prose-c3c444bd5059": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "nom de l'empresa",
+   "pages": [
+    "data/law/ca-ES.json#ui.required.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for company name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for company name field."
+    }
+   ]
+  },
+  "prose-c4525aaa0b3e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Feina",
+   "pages": [
+    "data/law/ca-ES.json#ui.fieldsets.lines_plain"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for job or work field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label 'Job'."
+    }
+   ]
+  },
+  "prose-c46cae5ff3bb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Renovació del quadre general de protecció, comprovació d'aïllament i emissió del butlletí blau (BRIE) un cop verificada la instal·lació existent.",
+   "pages": [
+    "ca-electrical-estimate#form.sample.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo work description in form sample with no legal claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample text; states no requirement."
+    }
+   ]
+  },
+  "prose-c565046532e3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "nom del client",
+   "pages": [
+    "data/law/ca-ES.json#ui.required.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for client name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-c672ea67cad9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Recàrrec per demora",
+   "pages": [
+    "data/law/ca-ES.json#ui.late_fee"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for late fee."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for late payment surcharge field."
+    }
+   ]
+  },
+  "prose-c7ba3d1f95f8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Separar temps, materials i millores opcionals",
+   "pages": [
+    "ca-estimate-generator#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading advising how to separate quote items."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-c8e2d17ca2a2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Pagament per transferència dins del termini acordat.",
+   "pages": [
+    "ca-invoice-generator#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample fictional payment note with no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample payment note; no law stated."
+    }
+   ]
+  },
+  "prose-c929c472ad93": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Elimina aquesta línia",
+   "pages": [
+    "data/law/ca-ES.json#ui.remove"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "UI button label to delete a line."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label, instruction."
+    }
+   ]
+  },
+  "prose-c9a48f687f6f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Data del pressupost",
+   "pages": [
+    "data/law/ca-ES.json#ui.est_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for quote date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for quote date field."
+    }
+   ]
+  },
+  "prose-cc142cfb0df6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Forma de pagament",
+   "pages": [
+    "data/law/ca-ES.json#ui.pay_by"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for payment method."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for payment method field."
+    }
+   ]
+  },
+  "prose-cc3affd7ce14": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Núria Soler i Prat",
+   "pages": [
+    "ca-electrical-estimate#form.sample.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional demo client name in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional name."
+    }
+   ]
+  },
+  "prose-ccc402a1dace": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Crea un pressupost en línia | InvoiceSnap",
+   "pages": [
+    "ca-estimate-generator#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title describing the online quote tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Page title."
+    }
+   ]
+  },
+  "prose-cd86f232b744": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "projecte",
+   "pages": [
+    "data/law/ca-ES.json#ui.required.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming project."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-cf0c5e2c6d77": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Quadre i proteccions: Especifica si s'actualitza el quadre elèctric o només un circuit concret.",
+   "pages": [
+    "ca-electrical-estimate#must_show[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction on specifying panel or circuit scope in the quote."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field guidance only."
+    }
+   ]
+  },
+  "prose-d04f0090bccd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Passar a crear la factura · Veure la plantilla d'electricista",
+   "pages": [
+    "ca-estimate-generator#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Navigation links to other templates on the site."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Navigation links."
+    }
+   ]
+  },
+  "prose-d16ca89b952d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ja pagat",
+   "pages": [
+    "data/law/ca-ES.json#ui.paid_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for amount already paid."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for already-paid field."
+    }
+   ]
+  },
+  "prose-d4c785779a2b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Rambla de Catalunya 74, 08008 Barcelona",
+   "pages": [
+    "ca-invoice-generator#form.sample.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample fictional client address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented address."
+    }
+   ]
+  },
+  "prose-d6577e95efba": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Subtotal",
+   "pages": [
+    "data/law/ca-ES.json#ui.net"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for subtotal."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-d7666395026a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Adreça de la instal·lació: Diferencia l'habitatge o local on es fa la feina de l'adreça de facturació.",
+   "pages": [
+    "ca-electrical-estimate#must_show[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Explains how to fill in the installation address field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Field guidance only."
+    }
+   ]
+  },
+  "prose-d796662e910a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "S'aplica l'interès de demora pactat al contracte un cop superat el venciment.",
+   "pages": [
+    "ca-freelancer-invoice#form.sample.lateFee"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample showing fictional late-interest note referring to contract terms."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented demo text."
+    }
+   ]
+  },
+  "prose-d942f6488657": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Import",
+   "pages": [
+    "data/law/ca-ES.json#ui.amount"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for amount."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-d9c91cee85ee": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Drets d'ús o propietat intel·lectual",
+   "pages": [
+    "ca-freelancer-invoice#form.labels.rights"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field, states no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-d9d392e29709": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Condicions de pagament i calendari segons l'acord amb el client.",
+   "pages": [
+    "ca-estimate-generator#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample placeholder text."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample placeholder."
+    }
+   ]
+  },
+  "prose-da2530141530": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Preu unitari",
+   "pages": [
+    "data/law/ca-ES.json#ui.price"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for unit price."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-dc34e8b742fc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Exemple: Revisió lingüística i correcció d'estil",
+   "pages": [
+    "ca-freelancer-invoice#line_items.items[6].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Illustrative example line-item wording, states no factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line item."
+    }
+   ]
+  },
+  "prose-de3551d41b07": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Agència Tributària (AEAT): Facturació IVA — Contingut de les factures",
+   "pages": [
+    "ca-electrical-estimate#source.law-ca-ES-3.name",
+    "ca-estimate-generator#source.law-ca-ES-3.name",
+    "ca-freelancer-invoice#source.law-ca-ES-3.name",
+    "ca-invoice-generator#source.law-ca-ES-3.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Title of a cited AEAT source on invoice content stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source title; states no rule itself."
+    }
+   ]
+  },
+  "prose-df2fb1a2d0ef": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Distingeix les hores d'execució dels consumibles i marca clarament qui subministra els equips o les peces especials. Quan un element no es pot valorar fins que es revisa o es desmunta la instal·lació, anota-ho a les notes i explica com comunicaràs qualsevol variació d'import. Conserva una còpia identificable de cada versió lliurada. Si un client et demana el document amb la terminologia en castellà («presupuesto»), pots redactar les descripcions en l'idioma que acordeu o utilitzar la versió en castellà del lloc.",
+   "pages": [
+    "ca-estimate-generator#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on itemizing quotes, keeping copies, and using site languages."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions and options; no legal claim."
+    }
+   ]
+  },
+  "prose-dfa31c563f9c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Les dades d'exemple ja estan emplenades. Adapta-les a la teva feina.",
+   "pages": [
+    "data/law/ca-ES.json#ui.sample_hint"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes pre-filled sample data and instructs user to adapt it."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instruction about demo data."
+    }
+   ]
+  },
+  "prose-e003ce5f6bee": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Bestreta inicial",
+   "pages": [
+    "data/law/ca-ES.json#ui.deposit_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for initial deposit."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for an initial advance payment field."
+    }
+   ]
+  },
+  "prose-e06473a15512": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Traducció especialitzada i jurada de memòria corporativa (8 pàgines)",
+   "pages": [
+    "ca-freelancer-invoice#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample showing a fictional translation line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented line item."
+    }
+   ]
+  },
+  "prose-e90724a35de0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Pack de 4 sessions individuals de coaching professional per videoconferència",
+   "pages": [
+    "ca-freelancer-invoice#example.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample demo text with no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample demo text."
+    }
+   ]
+  },
+  "prose-eaaa5fd199c6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Dubtes freqüents en factures d'autònom",
+   "pages": [
+    "ca-freelancer-invoice#faq_heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "FAQ section heading describing the page content."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading."
+    }
+   ]
+  },
+  "prose-ecf5651cb306": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Projecte o comanda",
+   "pages": [
+    "data/law/ca-ES.json#ui.fields.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming the project or order field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-ed5d2f1601c8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tipus",
+   "pages": [
+    "data/law/ca-ES.json#ui.kind"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for rate or type field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label 'Type'."
+    }
+   ]
+  },
+  "prose-f0cdfeddb811": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Els drets de publicació de la traducció final passen al client en rebre el pagament íntegre.",
+   "pages": [
+    "ca-freelancer-invoice#form.sample.rights"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample showing fictional rights-transfer wording with no legal rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented demo text."
+    }
+   ]
+  },
+  "prose-f0dcc919c865": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Lloc del servei",
+   "pages": [
+    "data/law/ca-ES.json#ui.service_at"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form field label for service location."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-f1886d4a5970": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Cronoshare (electricista)",
+   "pages": [
+    "ca-electrical-estimate#source.prices-ca-ES-elec.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Short name of a cited source stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Source name only."
+    }
+   ]
+  },
+  "prose-f2660ea3a7a1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Vista prèvia del document",
+   "pages": [
+    "data/law/ca-ES.json#ui.preview"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "UI label for document preview."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-f2f4b2d94748": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Prem Afegeix per portar una partida al formulari. Cada interval prové de la guia enllaçada a la mateixa fila i serveix només d'orientació, no de tarifa recomanada. Comprova a cada fila si la font indica IVA o no l'especifica.",
+   "pages": [
+    "ca-electrical-estimate#line_items.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "UI instructions for adding items and checking linked source notes."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Explains how the table works; instruction to check each row."
+    }
+   ]
+  },
+  "prose-f30b7d6bc759": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "La teva empresa",
+   "pages": [
+    "data/law/ca-ES.json#ui.your_biz"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for sender company section."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label 'Your company'."
+    }
+   ]
+  },
+  "prose-f5565e46ae3f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Conceptes d'autònoms per afegir",
+   "pages": [
+    "ca-freelancer-invoice#line_items.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Section heading introducing freelancer line items to add to the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "A heading naming items to add; states no rule or fact."
+    }
+   ]
+  },
+  "prose-f81f61014fe7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Afegeix una línia",
+   "pages": [
+    "data/law/ca-ES.json#ui.buttons.add"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form button label to add a line."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for button."
+    }
+   ]
+  },
+  "prose-f8ee3d9bc3d8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Validesa (dies)",
+   "pages": [
+    "data/law/ca-ES.json#ui.fields.validDays"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for quote validity in days."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label for validity in days."
+    }
+   ]
+  },
+  "prose-f94252879e39": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Detalla quadres elèctrics, punts de llum o butlletí BRIE i descarrega el pressupost en PDF, Word o Excel. Intervals citats de Barcelona i Espanya.",
+   "pages": [
+    "ca-electrical-estimate#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes template features, export formats, and cited ranges on the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Describes what the page offers; states no rule or amount."
+    }
+   ]
+  },
+  "prose-f9b4b8d906ca": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Exemple: Mecanismes, endolls i marcs de paret",
+   "pages": [
+    "ca-electrical-estimate#line_items.items[8].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example line-item description for outlets and frames with no factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Example item heading; no rule or amount."
+    }
+   ]
+  },
+  "prose-faba1e00af8e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Excel",
+   "pages": [
+    "data/law/ca-ES.json#ui.buttons.xlsx"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form export format label for Excel."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form label naming a download format."
+    }
+   ]
+  },
+  "prose-fb1fe6a47bb8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Pressupost d'electricista",
+   "pages": [
+    "ca-electrical-estimate#crumb"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Document title heading for the electrician quote form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-fbfaa47565e4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Diferencial autorearmable, magnetotèrmics i caixa d'encastar",
+   "pages": [
+    "ca-electrical-estimate#form.sample.items[2].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample listing demo electrical items without stating any legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, invented demo text."
+    }
+   ]
+  },
+  "prose-fc4b7bef4abd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Pintures i Reformes Montjuïc",
+   "pages": [
+    "ca-estimate-generator#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Fictional form sample business name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Form sample, fictional."
+    }
+   ]
+  },
+  "prose-ff56c3a211de": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Prepara el pressupost abans d'iniciar l'encàrrec: descriu les tasques, separa la mà d'obra dels materials i revisa la vista prèvia abans d'enviar-la.",
+   "pages": [
+    "ca-estimate-generator#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions to the reader on preparing a quote."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-06",
+     "quote": "",
+     "note": "Instructions on preparing a quote."
+    }
+   ]
+  },
+  "range-0e3383608e5d": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Sessió individual de coaching en línia a Espanya (IVA no especificat a la taula de la font): EUR 20-EUR 65 per sessió (column: EUR · Espanya i Barcelona · IVA indicat per fila)",
+   "pages": [
+    "ca-freelancer-invoice#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Sesión individual (online) por sesión 20 € – 65 €",
+     "note": "Matches Spain national table for online individual coaching (20 € – 65 € per session); table omits VAT."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Sesión individual (online) por sesión 20 € – 65 €",
+     "note": "Online individual session range 20–65 € per session, national estimate, matches."
+    }
+   ],
+   "source_url": "https://www.cronoshare.com/cuanto-cuesta/servicio-coaching",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "2d1cc56876cd7293742ad881c62d6388284e98369a084209f458465dfa9b0bd8"
+  },
+  "range-2b08afce2009": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Instal·lació de punt de llum en horari laboral a Espanya (IVA no especificat a la taula de la font): EUR 50-EUR 70 per servei (column: EUR · Espanya i Barcelona · IVA indicat per fila)",
+   "pages": [
+    "ca-electrical-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Instalar punto de luz En horario laboral 50 € – 70 €",
+     "note": "Spain national table lists 50-70 EUR for installing a light point during working hours; table omits VAT."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Instalar punto de luz\tEn horario laboral\t50 € – 70 €",
+     "note": "National table lists 50–70 € for a light point in working hours."
+    }
+   ],
+   "source_url": "https://www.cronoshare.com/cuanto-cuesta/electricista-hora",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "8514088aa06deb70e1e36458384eaf5bcf048fd0842aa93e417ce73a6ee67e37"
+  },
+  "range-51374af3e482": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Desplaçament d'electricista a Barcelona, zones amb regulació (IVA no especificat a la taula de la font): EUR 15-EUR 50 per servei (column: EUR · Espanya i Barcelona · IVA indicat per fila)",
+   "pages": [
+    "ca-electrical-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Barcelona Desplazamiento (zonas regulación) 15 € – 50 €",
+     "note": "City table lists 15-50 EUR for callout in regulated zones of Barcelona; table omits VAT."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Barcelona\tDesplazamiento (zonas regulación)\t15 € – 50 €",
+     "note": "Barcelona travel in regulated zones is 15–50 €."
+    }
+   ],
+   "source_url": "https://www.cronoshare.com/cuanto-cuesta/electricista-hora",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "8514088aa06deb70e1e36458384eaf5bcf048fd0842aa93e417ce73a6ee67e37"
+  },
+  "range-582e59aaeded": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Sessió de coaching a Barcelona (IVA no especificat a la taula de la font): EUR 39-EUR 400 per sessió (column: EUR · Espanya i Barcelona · IVA indicat per fila)",
+   "pages": [
+    "ca-freelancer-invoice#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Precio (algunos ofrecen la primera sesión gratis) Coaching en Madrid 79 € - 300 € Coaching en Barcelona 39 € - 400 €",
+     "note": "Matches Barcelona city table (39 € - 400 €); text refers to sessions and table omits VAT."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Coaching en Barcelona 39 € - 400 €",
+     "note": "Barcelona city table gives 39–400 €; VAT not specified in table, per-session range matches."
+    }
+   ],
+   "source_url": "https://www.cronoshare.com/cuanto-cuesta/servicio-coaching",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "2d1cc56876cd7293742ad881c62d6388284e98369a084209f458465dfa9b0bd8"
+  },
+  "range-631c1e5b66bb": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Maquetació (DTP) de traducció a Espanya (habitualment sense IVA segons la font): EUR 5-EUR 20 per pàgina (column: EUR · Espanya i Barcelona · IVA indicat per fila)",
+   "pages": [
+    "ca-freelancer-invoice#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Maquetación (DTP) Por página 5 € – 20 € Depende del formato (InDesign, PDF, tablas, gráficos)",
+     "note": "Spain translation table lists Maquetación (DTP) at 5–20 € per page; FAQ confirms prices usually exclude VAT."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Maquetación (DTP)\n      Por página\n      5 € – 20 €",
+     "note": "DTP is 5–20 € per page, listed in the Spain-wide table. Prices normally exclude VAT."
+    }
+   ],
+   "source_url": "https://www.cronoshare.com/cuanto-cuesta/traduccion",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "2574bb368926bb9c4227a2a95c81d2713b3808fb3baf5423511954b97fe5d578"
+  },
+  "range-7e6d95df9596": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "BRIE a Catalunya, butlletí blau de reconeixement (preu orientatiu amb IVA; taxes a part): EUR 40-EUR 80 per certificat (column: EUR · Espanya i Barcelona · IVA indicat per fila)",
+   "pages": [
+    "ca-electrical-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "BRIE (Cataluña) Boletín azul de reconocimiento 40–80 €",
+     "note": "Matches Spain table (BRIE Catalonia 40–80 €) and notes stating indicative prices include VAT with regional fees separate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "BRIE (Cataluña) Boletín azul de reconocimiento 40–80 €",
+     "note": "Table gives BRIE (Cataluña) boletín azul de reconocimiento at 40–80 €; notes say indicative prices with IVA, fees extra."
+    }
+   ],
+   "source_url": "https://www.cronoshare.com/cuanto-cuesta/boletin-electrico",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "7b51da90a57abda40b3f11596fe15999b85d2f36ebf3e2902102b0aa64d384ee"
+  },
+  "range-8dc9641a6847": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "CIE per augment de potència a Espanya (preu orientatiu amb IVA; taxes a part): EUR 90-EUR 160 per certificat (column: EUR · Espanya i Barcelona · IVA indicat per fila)",
+   "pages": [
+    "ca-electrical-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "CIE por aumento de potencia Revisión instalación, CIE y gestión con distribuidora 90–160 €",
+     "note": "Matches Spain table (CIE power increase 90–160 €) and notes stating indicative prices include VAT with regional fees separate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "CIE por aumento de potencia Revisión instalación, CIE y gestión con distribuidora 90–160 €",
+     "note": "Table gives CIE for power increase at 90–160 €; notes say prices indicative with IVA, regional fees may be added."
+    }
+   ],
+   "source_url": "https://www.cronoshare.com/cuanto-cuesta/boletin-electrico",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "7b51da90a57abda40b3f11596fe15999b85d2f36ebf3e2902102b0aa64d384ee"
+  },
+  "range-93f7a9b4e923": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Encàrrec mínim recomanat de traducció general a Espanya (habitualment sense IVA segons la font): EUR 20-EUR 35 per encàrrec (column: EUR · Espanya i Barcelona · IVA indicat per fila)",
+   "pages": [
+    "ca-freelancer-invoice#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Traducción general Por palabra 0,05 € – 0,12 € Textos no especializados (emails, blogs, corporativo). Mínimo por encargo recomendado: 20 € – 35 €",
+     "note": "Spain service table lists 20–35 € recommended minimum for general translation; FAQ confirms prices usually exclude VAT."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Mínimo por encargo recomendado: 20 € – 35 €",
+     "note": "General translation minimum per order is 20–35 €. Source says prices normally exclude VAT."
+    }
+   ],
+   "source_url": "https://www.cronoshare.com/cuanto-cuesta/traduccion",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "2574bb368926bb9c4227a2a95c81d2713b3808fb3baf5423511954b97fe5d578"
+  },
+  "range-ae1a733d8b07": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Pack de 4 sessions individuals de coaching a Espanya (IVA no especificat a la taula de la font): EUR 150-EUR 280 per bo (column: EUR · Espanya i Barcelona · IVA indicat per fila)",
+   "pages": [
+    "ca-freelancer-invoice#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Pack 4 sesiones individual bono 150 € – 280 €",
+     "note": "Matches Spain national table for 4-session individual pack (150 € – 280 € per bono); table omits VAT."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Pack 4 sesiones individual bono 150 € – 280 €",
+     "note": "Pack of 4 individual sessions, bono, 150–280 €, matches."
+    }
+   ],
+   "source_url": "https://www.cronoshare.com/cuanto-cuesta/servicio-coaching",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "2d1cc56876cd7293742ad881c62d6388284e98369a084209f458465dfa9b0bd8"
+  },
+  "range-dc24b53a0ef7": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Renovació parcial o completa de quadre elèctric a Espanya (IVA no especificat a la taula de la font): EUR 300-EUR 600 per servei (column: EUR · Espanya i Barcelona · IVA indicat per fila)",
+   "pages": [
+    "ca-electrical-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Cuadro eléctrico Renovación parcial/completa 300 € – 600 €",
+     "note": "Spain national table lists 300-600 EUR for partial or full electrical panel renewal; table omits VAT."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Cuadro eléctrico\tRenovación parcial/completa\t300 € – 600 €",
+     "note": "National table lists 300–600 € for partial or complete panel renewal."
+    }
+   ],
+   "source_url": "https://www.cronoshare.com/cuanto-cuesta/electricista-hora",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "8514088aa06deb70e1e36458384eaf5bcf048fd0842aa93e417ce73a6ee67e37"
+  },
+  "range-de64d1a55212": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Traducció professional a Barcelona per pàgina (habitualment sense IVA segons la font): EUR 35-EUR 120 per pàgina (column: EUR · Espanya i Barcelona · IVA indicat per fila)",
+   "pages": [
+    "ca-freelancer-invoice#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Barcelona Por palabra / página 0,06 € – 0,13 € / 35 € – 120 €",
+     "note": "Barcelona table lists 35–120 EUR per page; FAQ states prices are normally expressed excluding VAT."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Barcelona\n      Por palabra / página\n      0,06 € – 0,13 € / 35 € – 120 €",
+     "note": "Barcelona per page is 35–120 €. Source says prices are normally without VAT."
+    }
+   ],
+   "source_url": "https://www.cronoshare.com/cuanto-cuesta/traduccion",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "2574bb368926bb9c4227a2a95c81d2713b3808fb3baf5423511954b97fe5d578"
+  },
+  "range-e47a5e412bf0": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "Mà d'obra d'electricista a Barcelona, hora estàndard (IVA no especificat a la taula de la font): EUR 25-EUR 60 per hora (column: EUR · Espanya i Barcelona · IVA indicat per fila)",
+   "pages": [
+    "ca-electrical-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Barcelona Hora estándar / Urgencia nocturna 25 € – 60 €/h / 120 € – 200 €",
+     "note": "City table lists 25-60 EUR/h for standard hour in Barcelona; table omits VAT."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Barcelona\tHora estándar / Urgencia nocturna\t25 € – 60 €/h / 120 € – 200 €",
+     "note": "Barcelona standard hour is 25–60 €/h."
+    }
+   ],
+   "source_url": "https://www.cronoshare.com/cuanto-cuesta/electricista-hora",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "8514088aa06deb70e1e36458384eaf5bcf048fd0842aa93e417ce73a6ee67e37"
+  },
+  "rule-154409b87bfe": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Registre de facturació i codi QR del reglament SIF. El Reial Decret 1007/2023 exigeix que els sistemes informàtics de facturació generin un registre de facturació i afegeixin un codi QR a la factura expedida. Els fitxers PDF d'aquest formulari es creen localment al navegador sense connexió amb l'AEAT.",
+   "pages": [
+    "ca-freelancer-invoice#rules[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "obliguen que aquests SIF, en el moment d'expedició de la factura, generin i guardin o remetin a l'Agència Tributària un resum de la factura –anomenat registre de facturació–",
+     "note": "Matches RD 1007/2023 billing record and QR code requirements and local browser PDF creation without AEAT connection."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "obliguen als SIF que incloguin un codi QR a la factura expedida",
+     "note": "FAQ also says SIF must generate a registre de facturació. The PDF is built locally in tool.js, with no AEAT call."
+    }
+   ],
+   "source_url": "https://sede.agenciatributaria.gob.es/Sede/ca_es/iva/sistemas-informaticos-facturacion-verifactu/preguntas-frecuentes/cuestiones-generales-objeto.html",
+   "also_sources": [
+    "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/038183491b24aeffa19eb5b48fd891b5c0828610/src/static/assets/tool.js"
+   ],
+   "source_fetched": "2026-12-06",
+   "source_sha256": "df7779eadb2042bf43c7d248416bd046de60ab28977c5b7464d1ba4730532c4c"
+  },
+  "rule-268bc2f3e196": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Sistemes informàtics de facturació (VERI*FACTU). Arran del Reial Decret-llei 43/2026, l'AEAT estableix que els obligats tributaris han de tenir adaptats els seus sistemes informàtics de facturació (SIF) abans del 6 d'octubre de 2028. Aquest formulari només crea i descarrega fitxers PDF, Word o Excel al teu navegador i no envia dades a l'AEAT.",
+   "pages": [
+    "ca-electrical-estimate#rules[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Per tant, els obligats tributaris hauran de tenir adaptats els seus SIF abans del 6 d'octubre de 2028.",
+     "note": "Matches RDL 43/2026 deadline (before 6 Oct 2028) and browser PDF/Word/Excel export with no AEAT data sent."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Els obligats tributaris hauran de tenir adaptats els seus SIF abans del 6 d'octubre de 2028.",
+     "note": "Date and RDL 43/2026 match. Code header says no form data goes on the network; files are built in the browser."
+    }
+   ],
+   "source_url": "https://sede.agenciatributaria.gob.es/Sede/ca_es/iva/sistemas-informaticos-facturacion-verifactu/preguntas-frecuentes/cuestiones-generales-objeto.html",
+   "also_sources": [
+    "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/038183491b24aeffa19eb5b48fd891b5c0828610/src/static/assets/tool.js"
+   ],
+   "source_fetched": "2026-12-06",
+   "source_sha256": "df7779eadb2042bf43c7d248416bd046de60ab28977c5b7464d1ba4730532c4c"
+  },
+  "rule-2882fe87e9f8": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Conservació de factures i justificants. L'AEAT indica que empresaris i professionals han de conservar factures i justificants durant el termini general de prescripció de 4 anys (article 29.2.e de la Llei 58/2003 i article 165.Uno de la Llei 37/1992), o més temps en supòsits especials.",
+   "pages": [
+    "ca-electrical-estimate#rules[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "durant el termini de prescripció de 4 anys (article 29.2, lletra e) de la Llei 58/2003, de 17 de desembre, General Tributària i 165.Uno de la Llei 37/1992)",
+     "note": "Confirms 4-year retention, both cited legal articles, and longer periods for regularization and investment gold."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "durant el termini de prescripció de 4 anys (article 29.2, lletra e) de la Llei 58/2003, de 17 de desembre, General Tributària i 165.Uno de la Llei 37/1992)",
+     "note": "4 years and both articles match. Longer periods appear for regularization (plus 4 years) and investment gold (5 years)."
+    }
+   ],
+   "source_url": "https://sede.agenciatributaria.gob.es/Sede/ca_es/iva/facturacion-registro/facturacion-iva/obligacion-conservar-facturas.html",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "4fed5c9929c3193b330002f839a263bc9b07d97264a7e61994dc976b2ec56c97"
+  },
+  "rule-58b9e7fa01b1": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Conservació accessible en paper o format electrònic. Les còpies de factures emeses i les factures rebudes es poden arxivar en paper o per mitjans electrònics garantint-ne l'autenticitat d'origen, la integritat del contingut, la llegibilitat i l'accés sense demora per part de l'Administració tributària.",
+   "pages": [
+    "ca-freelancer-invoice#rules[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "l'autenticitat del seu origen, la integritat del seu contingut i la seva llegibilitat, així com l'accés a ells per part de l'Administració tributària sense demora",
+     "note": "Confirms paper or electronic storage for issued and received invoices ensuring authenticity, integrity, legibility, and prompt tax authority access."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "en paper o format electrònic, s'hauran de conservar per qualsevol medi que permeti garantir a l'obligat a la seva conservació l'autenticitat del seu origen, la integritat del seu contingut i la seva llegibilitat",
+     "note": "Source also requires access by the tax administration without delay; it covers received invoices and copies of issued invoices."
+    }
+   ],
+   "source_url": "https://sede.agenciatributaria.gob.es/Sede/ca_es/iva/facturacion-registro/facturacion-iva/obligacion-conservar-facturas.html",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "4fed5c9929c3193b330002f839a263bc9b07d97264a7e61994dc976b2ec56c97"
+  },
+  "rule-8e1f26fffcb2": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Contingut de la factura completa. Segons l'AEAT, la factura completa ha d'incloure número i si escau sèrie, data d'expedició, nom i cognoms o raó social i domicili de l'expedidor i del destinatari, NIF de l'expedidor (i del destinatari en els supòsits previstos per la norma), descripció de les operacions amb preu unitari sense impost, tipus impositiu i quota tributària consignada per separat.",
+   "pages": [
+    "ca-electrical-estimate#rules[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "El tipus impositiu o tipus impositius, en el seu cas, aplicats a les operacions. La quota tributària que, en el seu cas, es repercuteixi, que s'haurà de consignar per separat.",
+     "note": "All listed full-invoice fields match AEAT's Factura completa requirements."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "Descripció de les operacions, consignant-se totes les dades necessàries per a la determinació de la base imposable de l'Impost i el seu import, incloent el preu unitari sense Impost",
+     "note": "Source lists number/series, date, names, addresses, NIFs, unit price without tax, rate, separate tax quota; recipient NIF only in set cases."
+    }
+   ],
+   "source_url": "https://sede.agenciatributaria.gob.es/Sede/ca_es/iva/facturacion-registro/facturacion-iva/contenido-facturas.html",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "c6b7c2a1603feecb7a84b959a390cd54d31d6aee39905ce6527b3674b2c54f4d"
+  },
+  "rule-b64739531493": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "Requisits de la factura completa i data d'operació. Per a una factura completa, l'AEAT exigeix indicar la data d'operació o de cobrament anticipat quan difereixi de la data d'expedició, a més de sèries específiques per a factures rectificatives i les mencions d'operació exempta o inversió del subjecte passiu si escauen.",
+   "pages": [
+    "ca-freelancer-invoice#rules[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "La data en què s'hagin efectuat les operacions que es documenten o en la qual, en el seu cas, s'hagi rebut el pagament anticipat, sempre que es tracti d'una data diferent a la d'expedició",
+     "note": "Source confirms operation/advance-payment date if different, specific series for rectifying invoices, and exempt/reverse-charge mentions if applicable."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-06",
+     "quote": "La data en què s'hagin efectuat les operacions que es documenten o en la qual, en el seu cas, s'hagi rebut el pagament anticipat, sempre que es tracti d'una data diferent a la d'expedició de la factura.",
+     "note": "Source also requires separate series for rectificatives and mention of exempt operation or reverse charge."
+    }
+   ],
+   "source_url": "https://sede.agenciatributaria.gob.es/Sede/ca_es/iva/facturacion-registro/facturacion-iva/contenido-facturas.html",
+   "source_fetched": "2026-12-06",
+   "source_sha256": "c6b7c2a1603feecb7a84b959a390cd54d31d6aee39905ce6527b3674b2c54f4d"
+  }
+ }
+}

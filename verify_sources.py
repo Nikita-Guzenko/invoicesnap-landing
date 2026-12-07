@@ -19,12 +19,35 @@ ROOT = Path(__file__).parent
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
 
 
+def _indian_group(digits: str) -> str:
+    if len(digits) <= 3:
+        return digits
+    rest, tail = digits[:-3], digits[-3:]
+    head = len(rest) % 2 or 2
+    return ",".join([rest[:head]] + [rest[i:i + 2] for i in range(head, len(rest), 2)] + [tail])
+
+
 def spellings(n: float) -> list[str]:
-    out = {f"{n:,.2f}", f"{n:.2f}"}
+    """Locale-aware spellings: US comma, European dot/space/NBSP/NNBSP thousands, Indian lakhs/crores, and comma decimals."""
+    out: set[str] = set()
     if n == int(n):
-        out |= {f"{int(n):,}", str(int(n)), f"{int(n)}.00", f"{int(n):,}.00"}
+        cands = [(str(int(n)), ""), (str(int(n)), "00")]
     else:
-        out |= {f"{n:g}", f"{n:.1f}"}
+        exact = f"{n:.10f}".rstrip("0").rstrip(".")
+        cands = list(dict.fromkeys(s.partition(".")[::2] for s in (f"{n:.2f}", exact, f"{n:.1f}")))
+    for whole_s, frac in cands:
+        comma = f"{int(whole_s):,}"
+        groups = [("plain", whole_s), ("comma", comma), ("dot", comma.replace(",", ".")),
+                  ("space", comma.replace(",", " ")), ("nbsp", comma.replace(",", "\u00a0")),
+                  ("nnbsp", comma.replace(",", "\u202f")), ("indian", _indian_group(whole_s))]
+        for kind, g in groups:
+            if not frac:
+                out.add(g)
+            else:
+                if kind != "dot":
+                    out.add(f"{g}.{frac}")
+                if kind not in ("comma", "indian"):
+                    out.add(f"{g},{frac}")
     if n < 1:  # EFA prints 25 cents as 25.0¢, and the pages quote 0.25.
         out |= {f"{n * 100:.1f}¢", f"{n * 100:g}¢"}
     return sorted(out)
@@ -32,18 +55,39 @@ def spellings(n: float) -> list[str]:
 
 # Statutes write some amounts in words (NY GBL 1410: "eight hundred dollars").
 WORDS = {800.0: "eight hundred", 120.0: "one hundred twenty", 30.0: "thirty", 20.0: "twenty"}
+ARAB_NORM = str.maketrans("٠١٢٣٤٥٦٧٨٩٫٬\u00a0\u202f\u2009", "0123456789.,   ")
+
+
+def _num_regex(s: str) -> str:
+    head = r"(?<![\d.,])(?<!\d[\u00a0\u202f])"
+    tail = r"(?![\d]|[.,]\d|[\u00a0\u202f]\d{3}(?!\d))"
+    if any(sp in s for sp in (" ", "\u00a0", "\u202f")):
+        head = r"(?<![\d.,])(?<!\d[ \u00a0\u202f])"
+        tail = r"(?![\d]|[.,]\d|[ \u00a0\u202f]\d{3}(?!\d))"
+    return head + re.escape(s) + tail
+
+
+def spans(n: float, text: str) -> list[tuple[int, int]]:
+    out: list[tuple[int, int]] = []
+    norm = text.translate(ARAB_NORM)
+    if n in WORDS and WORDS[n] in " ".join(norm.lower().split()):
+        pat = r"\s+".join(re.escape(p) for p in WORDS[n].split())
+        out.extend(m.span() for m in re.finditer(pat, norm, re.I))
+    # Keep NBSP/NNBSP distinct from ASCII space so "Price 1\u00a0500 ₽" never matches bare 500 while still normalizing Arabic digits.
+    arab_only = text.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩٫٬\u2009", "0123456789., "))
+    out.extend(m.span() for s in spellings(n) for m in re.finditer(_num_regex(s), arab_only))
+    return out
 
 
 def on_page(n: float, text: str) -> bool:
-    if n in WORDS and WORDS[n] in " ".join(text.lower().split()):  # The page breaks lines inside "one hundred\ntwenty".
-        return True
-    return any(re.search(r"(?<![\d.,])" + re.escape(s) + r"(?![\d])", text) for s in spellings(n))
+    return bool(spans(n, text))
 
 
 def near(low: float, high: float, text: str, limit: int = 300) -> bool:
-    def spots(n: float) -> list[int]:
-        return [m.start() for s in spellings(n) for m in re.finditer(r"(?<![\d.,])" + re.escape(s) + r"(?![\d])", text)]
-    return any(abs(a - b) <= limit for a in spots(low) for b in spots(high))
+    lo, hi = spans(low, text), spans(high, text)
+    if low == high:
+        return bool(lo)
+    return any(abs(a[0] - b[0]) <= limit and (a[1] <= b[0] or b[1] <= a[0]) for a in lo for b in hi)
 
 
 def range_pairs(pages: list[dict]) -> dict[str, set[tuple[float, float]]]:

@@ -1,0 +1,212 @@
+{
+  "id": "zh-Hans-plumbing-estimate",
+  "checked": "2026-12-05",
+  "locale": "zh-Hans",
+  "law": "zh-CN",
+  "type": "trade_estimate",
+  "slug": "estimate-template/plumbing",
+  "title": "水电维修报价单模板，在线填写",
+  "description": "用这个水电维修报价单模板写明水管维修的工作内容、不包含的项目和预付款，再下载为 PDF、Word 或 Excel 文件。",
+  "h1": "水电维修报价单模板",
+  "crumb": "水电维修报价单模板",
+  "link_text": "水电维修报价单模板",
+  "lede_html": "开工前先给客户报价。表单里是一个示例维修项目，下面还有第二个不同的示例，方便您参考填写自己的报价单。",
+  "demand": [
+    "zh-CN:水电 报价单"
+  ],
+  "parent": null,
+  "related": [
+    "zh-Hans-invoice-generator",
+    "zh-Hans-estimate-generator"
+  ],
+  "form": {
+    "kind": "estimate",
+    "sample": {
+      "bizName": "示例水电维修",
+      "bizAddr": "示例市示例区样板路12号",
+      "bizId": "",
+      "bizContact": "contact@example.com",
+      "custName": "示例客户",
+      "custAddr": "示例市示例区模板街8号3单元",
+      "siteAddr": "示例市示例区模板街8号3单元",
+      "date": "2026-12-05",
+      "rate": "",
+      "taxOn": "all",
+      "no": "BJ-2001",
+      "validDays": "15",
+      "start": "2026-12-12",
+      "depositPct": "",
+      "scope": "更换卫生间两个进水角阀和厨房水龙头，完工后通水检查。",
+      "exclusions": "不含墙内暗管维修和瓷砖修补。",
+      "terms": "付款条件以双方约定为准。",
+      "items": [
+        {
+          "d": "更换卫生间进水角阀并检查密封",
+          "q": 2,
+          "u": "个",
+          "r": 50,
+          "k": "L"
+        },
+        {
+          "d": "更换厨房单把水龙头（龙头由客户自备）",
+          "q": 1,
+          "u": "次",
+          "r": 70,
+          "k": "L"
+        }
+      ]
+    }
+  },
+  "source_ids": [
+    "prices-zh-CN",
+    "law-zh-CN-1",
+    "law-zh-CN-2",
+    "law-zh-CN-3",
+    "product-browser-exports-cjk"
+  ],
+  "translation_group": "plumbing-estimate",
+  "must_show": {
+    "heading": "把维修内容写具体",
+    "intro_html": "客户要能分清检测、维修和材料三部分。写明哪些部位可以直接维修，哪些工作需要另外报价。",
+    "why_label": "为什么要写",
+    "rows": [
+      [
+        "施工地址",
+        "写明漏水或故障所在的房屋。"
+      ],
+      [
+        "包含的工作",
+        "把检测和修复分开写。"
+      ],
+      [
+        "材料",
+        "写明龙头或配件由谁购买。"
+      ],
+      [
+        "有效期和预付款",
+        "写明您给客户的条件。"
+      ]
+    ]
+  },
+  "example": {
+    "heading": "另一个维修示例：厨房下水",
+    "intro_html": "这些金额是虚构的，只用来演示第二个示例的计算。",
+    "items": [
+      {
+        "d": "拆下厨房水槽存水弯并清理连接管",
+        "q": 1,
+        "u": "次",
+        "r": 100,
+        "k": "L"
+      },
+      {
+        "d": "更换水槽下水软管和密封圈",
+        "q": 1,
+        "u": "套",
+        "r": 45,
+        "k": "M"
+      }
+    ],
+    "total_label": "小计"
+  },
+  "line_items": {
+    "heading": "水电维修（水管部分）项目与参考价",
+    "intro_html": "每个金额都可以点开来源核对。报价前，请核对材料、税费和现场条件。",
+    "range_label": "人民币（元）· 中国成都参考价 · 仅人工及服务费，材料另计 · 来源未说明是否含税",
+    "items": [
+      {
+        "name": "更换水龙头",
+        "unit": "次",
+        "kind": "L",
+        "low": 50,
+        "high": 80,
+        "sample": 65.0,
+        "src": "prices-zh-CN",
+        "plus": false
+      },
+      {
+        "name": "更换角阀",
+        "unit": "个",
+        "range_unit": "个",
+        "kind": "L",
+        "low": 40,
+        "high": 60,
+        "sample": 50.0,
+        "src": "prices-zh-CN",
+        "plus": false
+      },
+      {
+        "name": "普通管道疏通",
+        "unit": "次",
+        "kind": "L",
+        "low": 80,
+        "high": 120,
+        "sample": 100.0,
+        "src": "prices-zh-CN",
+        "plus": false
+      },
+      {
+        "name": "暗管测漏",
+        "unit": "次",
+        "kind": "L",
+        "low": 100,
+        "high": 200,
+        "sample": 150.0,
+        "src": "prices-zh-CN",
+        "plus": false
+      },
+      {
+        "name": "示例：不锈钢编织进水软管",
+        "unit": "根",
+        "kind": "M"
+      },
+      {
+        "name": "示例：生料带和密封辅料",
+        "unit": "项",
+        "kind": "M"
+      },
+      {
+        "name": "示例：拆除旧配件",
+        "unit": "项",
+        "kind": "L"
+      },
+      {
+        "name": "示例：施工区域保护和清洁",
+        "unit": "项",
+        "kind": "L"
+      }
+    ]
+  },
+  "rules": {
+    "heading": "完工以后：发票、保存和增值税",
+    "items": [
+      {
+        "title": "发票存根联的保存",
+        "html": "开具发票的单位和个人应当按照国家有关规定存放和保管发票；已经开具的发票存根联，应当保存5年。",
+        "src": "law-zh-CN-1"
+      },
+      {
+        "title": "数电发票",
+        "html": "税务机关建设全国统一的电子发票服务平台，提供免费的数电发票开票、用票服务。数电发票与纸质发票具有同等法律效力。",
+        "src": "law-zh-CN-2"
+      },
+      {
+        "title": "增值税税率和征收率",
+        "html": "增值税税率分为百分之十三、百分之九、百分之六和零税率；适用简易计税方法计算缴纳增值税的征收率为百分之三。",
+        "src": "law-zh-CN-3"
+      }
+    ]
+  },
+  "faq_heading": "关于水电维修报价单的问题",
+  "faq": [
+    {
+      "q": "查漏后发现还要做更多工作，怎么办？",
+      "a": "写明新增的工作范围和价格，请客户确认后再做额外的工作。"
+    },
+    {
+      "q": "参考价就是我的报价吗？",
+      "a": "不是。请先查看所附来源，再根据进场难度、材料、地区和现场条件确定您的价格。"
+    }
+  ],
+  "body_html": ""
+}

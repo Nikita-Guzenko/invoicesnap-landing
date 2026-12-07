@@ -1,0 +1,3973 @@
+{
+ "locale": "ko-KR",
+ "method": "Automated. Each checker model read the fetched source text on its own and did not see the other verdicts. No person reviewed these facts.",
+ "updated": "2026-12-05",
+ "checkers": [
+  "AGY/gemini-4-neon-high",
+  "Claude/claude-sonnet-5-5"
+ ],
+ "statements": {
+  "law-18e2711e9fdb": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "e_invoice: 법인사업자와 직전 연도 공급가액(과세·면세) 합계가 8천만원 이상인 개인사업자는 전자세금계산서 발급의무자입니다. 전자세금계산서는 홈택스나 발급대행시스템으로 발급하는 XML 파일이며, 이 PDF는 전자세금계산서가 아닙니다.",
+   "pages": [
+    "data/law/ko-KR.json#e_invoice"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "발급의무자 법인사업자 직전 연도 공급가액(과·면세) 합계 8천만원 이상 개인사업자",
+     "note": "NTS confirms mandatory issuers (corporations, ≥80M KRW sole proprietors) and Hometax/ERP/ASP XML requirement, excluding PDF."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "법인사업자 직전 연도 공급가액(과·면세) 합계 8천만원 이상 개인사업자",
+     "note": "Obligated issuers and the issuance via Hometax or ERP/ASP agency system, XML file, all match the source."
+    }
+   ],
+   "source_url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2228&cntntsId=7786",
+   "also_sources": [
+    "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/bab668756ba428b05b2851f00bf944d1948f0a6e/src/static/assets/tool.js"
+   ],
+   "source_fetched": "2026-12-05",
+   "source_sha256": "e7157ed19aafaa48d747dd58c9c6dd6e13acaafcff175f5552acbe4e0bacf721"
+  },
+  "law-1a915dd1d1a4": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "tax_rate: 일반과세자의 부가가치세 세율은 모든 업종에서 과세표준의 10%입니다. 거래에 맞는 세율을 입력하세요.",
+   "pages": [
+    "data/law/ko-KR.json#tax_rate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "일반과세자의 부가가치세 세율 : 업종, 세율 포함 업종 세율 모든 업종 10%",
+     "note": "Source confirms 10% general taxpayer VAT rate across all industries; trailing instruction ignored."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "일반과세자의 부가가치세 세율 : 업종, 세율 포함 업종 세율 모든 업종 10%",
+     "note": "Fact of 10% for all industries matches; the instruction to enter the rate is plain guidance."
+    }
+   ],
+   "source_url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2275&cntntsId=7696",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "17ecc5568957d664982f245d7129392b32a05ab8c859c91f60f2109b82093f9f"
+  },
+  "law-3b873db2a9f7": {
+   "type": "advice",
+   "kind": "law",
+   "claim": "estimate_word_html: 견적서: 작업 범위, 금액, 유효기간을 적고 고객의 동의를 받은 뒤 작업을 시작합니다.",
+   "pages": [
+    "data/law/ko-KR.json#estimate_word_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction on filling estimate terms and getting consent before work."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "견적서: 작업 범위, 금액, 유효기간을 적고 고객의 동의를 받은 뒤 작업을 시작합니다.",
+     "note": "Instruction."
+    }
+   ]
+  },
+  "law-719612d84f98": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "retention: 개인사업자는 장부와 증빙서류를 소득세 확정신고기한이 지난 날부터 5년간 보존해야 합니다.",
+   "pages": [
+    "data/law/ko-KR.json#retention"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "장부 및 증빙서류는 소득세 확정신고기한이 지난 날부터 5년간 보존하여야 합니다.",
+     "note": "Matches the 5-year retention rule for books and supporting documents from the income tax filing deadline."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "장부 및 증빙서류는 소득세 확정신고기한이 지난 날부터 5년간 보존하여야 합니다.",
+     "note": "Same fact as the other statement; the source matches on period (5 years) and start point (after the filing deadline)."
+    }
+   ],
+   "source_url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2227&cntntsId=7670",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "35cac5f45b0be0efc6eecfc2c7062baae5320a252d64062117d4f4de346ad819"
+  },
+  "law-7ad03d9ed721": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "tax_name: 부가가치세",
+   "pages": [
+    "data/law/ko-KR.json#tax_name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "일반과세자의 부가가치세 세율",
+     "note": "Source names the tax 부가가치세."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "일반과세자의 부가가치세 세율",
+     "note": "Source page covers 부가가치세 (value-added tax) rates."
+    }
+   ],
+   "source_url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2275&cntntsId=7696",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "17ecc5568957d664982f245d7129392b32a05ab8c859c91f60f2109b82093f9f"
+  },
+  "law-9eb3d66a938e": {
+   "type": "fact",
+   "kind": "law",
+   "claim": "required_fields: 이 양식으로 만든 견적서와 청구서는 세금계산서가 아닙니다. 세금계산서는 법령에 정한 서식이나 전자적 방법으로 따로 발급합니다.",
+   "pages": [
+    "data/law/ko-KR.json#required_fields"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "종이(세금)계산서 : 附則 제49조 별지14호 서식 및 所則 제100조 별지28호 서식에 의해 작성된 (세금)계산서 자체 전자(세금)계산서 : 附則 제50조 ① 및 所則 제96조의3 전자(세금)계산서의 표준에 따라 생성·발급·전송된 XML파일 자체",
+     "note": "NTS defines tax invoices as statutory forms or standard XML; tool.js composes generic estimates/invoices, not tax invoices."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "종이(세금)계산서 : 附則 제49조 별지14호 서식 및 所則 제100조 별지28호 서식에 의해 작성된 (세금)계산서 자체",
+     "note": "Source says tax invoices are issued in legally set paper form or electronic XML; the statement matches. The claim about this tool's PDF isn't a tax invoice is a product description."
+    }
+   ],
+   "source_url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2228&cntntsId=7786",
+   "also_sources": [
+    "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/bab668756ba428b05b2851f00bf944d1948f0a6e/src/static/assets/tool.js"
+   ],
+   "source_fetched": "2026-12-05",
+   "source_sha256": "e7157ed19aafaa48d747dd58c9c6dd6e13acaafcff175f5552acbe4e0bacf721"
+  },
+  "prose-0027619d6115": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "국세청 일반과세자의 부가가치세 세율",
+   "pages": [
+    "ko-plumbing-estimate#source.law-ko-KR-3.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source title stating no rule or rate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "국세청 일반과세자의 부가가치세 세율",
+     "note": "Source title; states no rate."
+    }
+   ]
+  },
+  "prose-00e65ebb3d8a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "번호",
+   "pages": [
+    "data/law/ko-KR.json#ui.required.no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "번호",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-01dfd369cfa7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "작업",
+   "pages": [
+    "data/law/ko-KR.json#ui.fieldsets.lines_plain"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for work."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "작업",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-05cf980552e0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "배관 공사 견적서 질문",
+   "pages": [
+    "ko-plumbing-estimate#faq_heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "FAQ section heading for plumbing estimates."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "배관 공사 견적서 질문",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-088b0ee1af4b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "고객명",
+   "pages": [
+    "data/law/ko-KR.json#ui.required.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for customer name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "고객명",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-09f16ea5b25d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "사업자 정보",
+   "pages": [
+    "data/law/ko-KR.json#ui.fieldsets.business"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form section label for business details."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "사업자 정보",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-09f76a1b7a67": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "날짜",
+   "pages": [
+    "data/law/ko-KR.json#ui.fields.date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "날짜",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-0a3d32b461c5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "세율(%)",
+   "pages": [
+    "data/law/ko-KR.json#ui.fields.rate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for tax rate percentage."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "세율(%)",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-0ab4b7853316": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "결제 조건은 계약 내용에 따릅니다.",
+   "pages": [
+    "ko-estimate-generator#form.sample.terms",
+    "ko-invoice-generator#form.sample.terms",
+    "ko-plumbing-estimate#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample placeholder text for payment terms."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "결제 조건은 계약 내용에 따릅니다.",
+     "note": "Form sample; no legal requirement."
+    }
+   ]
+  },
+  "prose-0ad1500b138e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "단가",
+   "pages": [
+    "data/law/ko-KR.json#ui.price"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for unit price."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "단가",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-0c9e12903b30": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "이해하기 쉬운 견적서 만들기",
+   "pages": [
+    "ko-estimate-generator#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading on making clear estimates."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "이해하기 쉬운 견적서 만들기",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-0f957e56449b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "PDF 다운로드",
+   "pages": [
+    "data/law/ko-KR.json#ui.buttons.pdf"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form export button label for PDF download."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "PDF 다운로드",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-141968b8ce72": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "문서 미리보기",
+   "pages": [
+    "data/law/ko-KR.json#ui.preview"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form UI label for document preview."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "문서 미리보기",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-149df7a8bd3e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "합계",
+   "pages": [
+    "data/law/ko-KR.json#ui.total_small"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for total."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "합계",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-17181d21ee9a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "견적서 작성",
+   "pages": [
+    "ko-estimate-generator#crumb",
+    "ko-estimate-generator#link_text"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Heading describing the estimate creation section."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "견적서 작성",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-1904245086e9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "작업 범위, 제외 항목, 계약금을 적어 배관 공사 견적서를 작성하세요.",
+   "pages": [
+    "ko-plumbing-estimate#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction on what details to enter when creating a plumbing estimate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction on what to write in a plumbing estimate; no rule stated."
+    }
+   ]
+  },
+  "prose-193302fd29ea": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "사용한 자재",
+   "pages": [
+    "ko-invoice-generator#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample materials line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "사용한 자재",
+     "note": "Form sample."
+    }
+   ]
+  },
+  "prose-1da1d3d7f4d2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "배관 공사 견적서 양식",
+   "pages": [
+    "ko-plumbing-estimate#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page heading describing the plumbing estimate form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "배관 공사 견적서 양식",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-20117b58ecd1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "자재비",
+   "pages": [
+    "data/law/ko-KR.json#ui.parts_short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for materials cost."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "자재비",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-22b798e9a087": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "예: 기존 기구 철거",
+   "pages": [
+    "ko-plumbing-estimate#line_items.items[6].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Example item suggestion for the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "예: 기존 기구 철거",
+     "note": "Example item."
+    }
+   ]
+  },
+  "prose-231cd17805b7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "InvoiceSnap export code",
+   "pages": [
+    "ko-estimate-generator#source.product-browser-exports-cjk.short",
+    "ko-invoice-generator#source.product-browser-exports-cjk.short",
+    "ko-plumbing-estimate#source.product-browser-exports-cjk.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source name stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "InvoiceSnap export code",
+     "note": "Source title."
+    }
+   ]
+  },
+  "prose-23b4a3b0b42c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "작업 내용과 금액을 입력해 공사 전에 고객에게 보낼 견적서를 만드세요.",
+   "pages": [
+    "ko-estimate-generator#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction telling the user how to create an estimate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "작업 내용과 금액을 입력해 공사 전에 고객에게 보낼 견적서를 만드세요.",
+     "note": "Instruction."
+    }
+   ]
+  },
+  "prose-23d4d783eb8e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "견적서에 포함할 작업 범위를 적습니다.",
+   "pages": [
+    "ko-estimate-generator#form.sample.scope",
+    "ko-plumbing-estimate#form.sample.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample placeholder instructing what scope to enter."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "견적서에 포함할 작업 범위를 적습니다.",
+     "note": "Form sample instruction."
+    }
+   ]
+  },
+  "prose-2795ec04ea53": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "입력한 내용은 브라우저 안에만 머뭅니다.",
+   "pages": [
+    "ko-invoice-generator#body[6]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Source states no form data goes on the network and typed values never appear in requests."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "No libraries and no form data on the network: gate_browser.py fails a page if a typed value appears in any request.",
+     "note": "Source says no form data goes over the network, so typed input stays in the browser. GA4 events carry no form values."
+    }
+   ],
+   "source_url": "https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/bab668756ba428b05b2851f00bf944d1948f0a6e/src/static/assets/tool.js",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "14992f996378c6d31dc606cdb2ccd54a1d26f88a8bd826571c7720c9daf4d120"
+  },
+  "prose-285bbd1b63f4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "계약금(%)",
+   "pages": [
+    "data/law/ko-KR.json#ui.fields.depositPct"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for deposit percentage."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "계약금(%)",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-28e058c7cec8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "주소",
+   "pages": [
+    "data/law/ko-KR.json#ui.fields.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "주소",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-291ac97193c1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "조건",
+   "pages": [
+    "data/law/ko-KR.json#ui.fieldsets.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form section label for terms."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "조건",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-2b7f1c744a37": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "이 줄 삭제",
+   "pages": [
+    "data/law/ko-KR.json#ui.remove"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form button label to delete row."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "이 줄 삭제",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-2dce585098e5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "견적서 번호",
+   "pages": [
+    "data/law/ko-KR.json#ui.est_no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for estimate number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "견적서 번호",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-307e93a2ca98": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "배수 호스 연결부 패킹 교체",
+   "pages": [
+    "ko-plumbing-estimate#example.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample plumbing work line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "배수 호스 연결부 패킹 교체",
+     "note": "Form sample."
+    }
+   ]
+  },
+  "prose-32e278346e20": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "청구일",
+   "pages": [
+    "data/law/ko-KR.json#ui.inv_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for invoice date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "청구일",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-342d0d3b4237": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "합의한 작업 인건비",
+   "pages": [
+    "ko-estimate-generator#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample line item description."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "합의한 작업 인건비",
+     "note": "Form sample."
+    }
+   ]
+  },
+  "prose-3494c66b144b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "김제 수도 수전 설치 수리 비용 (미소)",
+   "pages": [
+    "ko-plumbing-estimate#source.prices-ko-KR.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source title stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "김제 수도 수전 설치 수리 비용 (미소)",
+     "note": "Source title."
+    }
+   ]
+  },
+  "prose-39e1a3c1cc49": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "예: 급수용 플렉시블 호스",
+   "pages": [
+    "ko-plumbing-estimate#line_items.items[4].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Example item suggestion for the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "예: 급수용 플렉시블 호스",
+     "note": "Example item."
+    }
+   ]
+  },
+  "prose-3ba854e72ee9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "견적 제외 항목",
+   "pages": [
+    "data/law/ko-KR.json#ui.fields.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for excluded items."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "견적 제외 항목",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-3c3c069f013b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "착공 예정일",
+   "pages": [
+    "data/law/ko-KR.json#ui.start_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for scheduled start date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "착공 예정일",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-3f211f9302c8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "국세청 간편장부 안내",
+   "pages": [
+    "ko-estimate-generator#source.law-ko-KR-4.name",
+    "ko-plumbing-estimate#source.law-ko-KR-4.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source title stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "국세청 간편장부 안내",
+     "note": "Source title."
+    }
+   ]
+  },
+  "prose-3f6e1a369fc8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "결제 방법",
+   "pages": [
+    "data/law/ko-KR.json#ui.pay_by"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for payment method."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "결제 방법",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-49afb5cf049c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "포함 작업: 점검과 수리를 나누어 적습니다.",
+   "pages": [
+    "ko-plumbing-estimate#must_show[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction on separating inspection and repair in included work."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "포함 작업: 점검과 수리를 나누어 적습니다.",
+     "note": "Field explanation."
+    }
+   ]
+  },
+  "prose-4a12f9833048": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "수량",
+   "pages": [
+    "data/law/ko-KR.json#ui.qty"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for quantity."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "수량",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-4ac9675b6f9c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "국세청",
+   "pages": [
+    "ko-estimate-generator#source.law-ko-KR-4.short",
+    "ko-invoice-generator#source.law-ko-KR-1.short",
+    "ko-plumbing-estimate#source.law-ko-KR-1.short",
+    "ko-plumbing-estimate#source.law-ko-KR-3.short",
+    "ko-plumbing-estimate#source.law-ko-KR-4.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source name stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "국세청",
+     "note": "Source name."
+    }
+   ]
+  },
+  "prose-4c8bd1e07d56": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "결제 기한(일)",
+   "pages": [
+    "data/law/ko-KR.json#ui.fields.dueDays"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for payment terms in days."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "결제 기한(일)",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-4d7153d3a8eb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "청구서",
+   "pages": [
+    "data/law/ko-KR.json#ui.title_invoice"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form document type label for invoice."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "청구서",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-4efc4ddfcfa0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "견적일",
+   "pages": [
+    "data/law/ko-KR.json#ui.est_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for estimate date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "견적일",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-528eff4cbea6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "작업 내용과 금액을 입력해 공사 전에 고객에게 보낼 견적서를 작성하세요.",
+   "pages": [
+    "ko-estimate-generator#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction on entering work details and amounts to create a pre-job estimate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to write an estimate; states no rule or amount."
+    }
+   ]
+  },
+  "prose-565e88669f68": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "상호명",
+   "pages": [
+    "data/law/ko-KR.json#ui.your_biz"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for business name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "상호명",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-57ad9a65202a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "PDF에서 다음 문자를 표시할 수 없습니다: {chars}. 이 문자는 Word나 Excel에서 사용하세요.",
+   "pages": [
+    "data/law/ko-KR.json#ui.pdf_lost"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form UI warning about unsupported PDF characters and export instruction."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "이 문자는 Word나 Excel에서 사용하세요.",
+     "note": "Form message; instruction."
+    }
+   ]
+  },
+  "prose-597593c9e0cd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "입력하지 않은 항목",
+   "pages": [
+    "data/law/ko-KR.json#ui.missing"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for unfilled fields."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "입력하지 않은 항목",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-5b1cd9843903": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "배관 공사 견적서 양식 (작성용)",
+   "pages": [
+    "ko-plumbing-estimate#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page title describing the plumbing estimate form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "배관 공사 견적서 양식 (작성용)",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-5c705e1a45d0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "금액",
+   "pages": [
+    "data/law/ko-KR.json#ui.amount"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for amount."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "금액",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-5de80eb8bfd4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "연체 이자",
+   "pages": [
+    "data/law/ko-KR.json#ui.late_fee"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for late interest."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "연체 이자",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-5e98fe88e70c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "이 금액은 다른 현장의 계산을 보여 주기 위한 예시입니다.",
+   "pages": [
+    "ko-plumbing-estimate#example.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes the page's example calculation."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "이 금액은 다른 현장의 계산을 보여 주기 위한 예시입니다.",
+     "note": "Disclaimer that amounts are examples."
+    }
+   ]
+  },
+  "prose-6143024885d7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "서울특별시 예시구 견본로 34",
+   "pages": [
+    "ko-estimate-generator#form.sample.custAddr",
+    "ko-invoice-generator#form.sample.custAddr",
+    "ko-plumbing-estimate#form.sample.custAddr",
+    "ko-plumbing-estimate#form.sample.siteAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "서울특별시 예시구 견본로 34",
+     "note": "Form sample."
+    }
+   ]
+  },
+  "prose-624ac8c8a434": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "청구서 무료 작성",
+   "pages": [
+    "ko-invoice-generator#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page heading describing the free invoice tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "청구서 무료 작성",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-67c4737ff728": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "시공 장소(주소와 다른 경우)",
+   "pages": [
+    "data/law/ko-KR.json#ui.fields.siteAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for work site address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "시공 장소(주소와 다른 경우)",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-69712392abde": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "견적서 무료 작성",
+   "pages": [
+    "ko-estimate-generator#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page heading describing the free estimate tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "견적서 무료 작성",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-69f61ae8d7aa": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "계약금",
+   "pages": [
+    "data/law/ko-KR.json#ui.deposit_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for deposit."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "계약금",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-6b8e46b14898": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "예시 내용이 채워져 있습니다. 작업에 맞게 바꾸세요.",
+   "pages": [
+    "data/law/ko-KR.json#ui.sample_hint"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form notice instructing user to replace sample content."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "예시 내용이 채워져 있습니다. 작업에 맞게 바꾸세요.",
+     "note": "Form instruction."
+    }
+   ]
+  },
+  "prose-6c7230aace51": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "고객이 점검, 수리, 자재를 구분할 수 있게 적습니다. 확인한 범위와 별도 견적이 필요한 작업도 적습니다.",
+   "pages": [
+    "ko-plumbing-estimate#must_show.intro"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction on separating items so customers can read them clearly."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "고객이 점검, 수리, 자재를 구분할 수 있게 적습니다.",
+     "note": "Instruction."
+    }
+   ]
+  },
+  "prose-6ce2eadb694d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "마친 작업과 금액을 입력해 고객에게 보낼 청구서를 작성하세요.",
+   "pages": [
+    "ko-invoice-generator#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction on entering completed work and amounts to create an invoice."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to write an invoice; no rule stated."
+    }
+   ]
+  },
+  "prose-6f47f57c492b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "시공 장소: 누수가 있는 건물과 위치를 특정합니다.",
+   "pages": [
+    "ko-plumbing-estimate#must_show[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction on how to fill the work site field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "시공 장소: 누수가 있는 건물과 위치를 특정합니다.",
+     "note": "Field explanation."
+    }
+   ]
+  },
+  "prose-70a34a56b11d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "사업자등록번호",
+   "pages": [
+    "data/law/ko-KR.json#ui.fields.bizId"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for business registration number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "사업자등록번호",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-70cad3876b4f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "항목 나누어 적기",
+   "pages": [
+    "ko-invoice-generator#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading on itemizing entries separately."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "항목 나누어 적기",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-7135e0424b3d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "견적서",
+   "pages": [
+    "data/law/ko-KR.json#ui.title_estimate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form document type label for estimate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "견적서",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-7256e668b0ab": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "각 금액의 출처를 확인하세요. 부가가치세, 자재, 작업 조건을 확인한 뒤 가격을 정합니다.",
+   "pages": [
+    "ko-plumbing-estimate#line_items.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to verify sources, VAT, materials, and conditions before pricing."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "각 금액의 출처를 확인하세요.",
+     "note": "Instruction."
+    }
+   ]
+  },
+  "prose-7533de10dee1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "주방 싱크대 배수 트랩 분리 후 청소",
+   "pages": [
+    "ko-plumbing-estimate#example.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample plumbing work line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "주방 싱크대 배수 트랩 분리 후 청소",
+     "note": "Form sample."
+    }
+   ]
+  },
+  "prose-788faa463d0a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "배관 작업 항목과 가격 범위",
+   "pages": [
+    "ko-plumbing-estimate#line_items.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading naming plumbing items and price ranges section."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "배관 작업 항목과 가격 범위",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-78d411284559": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "작업 내용을 정확히 적기",
+   "pages": [
+    "ko-plumbing-estimate#must_show.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading advising accurate work descriptions."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "작업 내용을 정확히 적기",
+     "note": "Heading instruction."
+    }
+   ]
+  },
+  "prose-7a6514b0e382": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "과세 대상",
+   "pages": [
+    "data/law/ko-KR.json#ui.fields.taxOn"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for taxable scope."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "과세 대상",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-7b0ae216f164": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "세면대 아래 앵글밸브 교체",
+   "pages": [
+    "ko-plumbing-estimate#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample plumbing work line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "세면대 아래 앵글밸브 교체",
+     "note": "Form sample."
+    }
+   ]
+  },
+  "prose-7bca9d6f27e5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "합계 금액",
+   "pages": [
+    "data/law/ko-KR.json#ui.gross"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for total amount."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "합계 금액",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-7c611f50d9c9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "단위",
+   "pages": [
+    "data/law/ko-KR.json#ui.unit"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for unit."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "단위",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-7f57b9cb5c8e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "청구 대상",
+   "pages": [
+    "data/law/ko-KR.json#ui.bill_to"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for billing recipient."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "청구 대상",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-8417db3e97ac": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "거래처",
+   "pages": [
+    "data/law/ko-KR.json#ui.fieldsets.client"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for client/counterparty."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "거래처",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-84920b8ffe8e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "인건비",
+   "pages": [
+    "data/law/ko-KR.json#ui.labor_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for labor cost."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "인건비",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-8524c41ed830": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "청구서와 세금계산서",
+   "pages": [
+    "ko-invoice-generator#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading naming invoices and tax invoices; states no rule or fact."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Heading only; states no law, rate or amount."
+    }
+   ]
+  },
+  "prose-867c49fff4be": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "유효기간(일)",
+   "pages": [
+    "data/law/ko-KR.json#ui.fields.validDays"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for validity period in days."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "유효기간(일)",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-8a0ba9d412f3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "결제 기한",
+   "pages": [
+    "data/law/ko-KR.json#ui.due_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for payment due date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "결제 기한",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-8a6a4c8ca03f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "유효기간",
+   "pages": [
+    "data/law/ko-KR.json#ui.valid_until"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for validity period."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "유효기간",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-8cc1f612cd42": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "앵글밸브 부품",
+   "pages": [
+    "ko-plumbing-estimate#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample plumbing part line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "앵글밸브 부품",
+     "note": "Form sample."
+    }
+   ]
+  },
+  "prose-8e0126e6527c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "InvoiceSnap browser export implementation (Unicode/CJK PDF fonts)",
+   "pages": [
+    "ko-estimate-generator#source.product-browser-exports-cjk.name",
+    "ko-invoice-generator#source.product-browser-exports-cjk.name",
+    "ko-plumbing-estimate#source.product-browser-exports-cjk.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source title only; states no rule or factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Source title only; states no rule."
+    }
+   ]
+  },
+  "prose-8f747d9a20ae": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "PDF, Word, Excel",
+   "pages": [
+    "ko-invoice-generator#body[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Lists supported export formats on the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "PDF, Word, Excel",
+     "note": "Format names."
+    }
+   ]
+  },
+  "prose-9522ccf6af6b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "과세",
+   "pages": [
+    "data/law/ko-KR.json#ui.taxed"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for taxable status."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "과세",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-98c1eb4ee934": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Word",
+   "pages": [
+    "data/law/ko-KR.json#ui.buttons.docx"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form export button label for Word."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Word",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-9a50caa4c31a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "이용 범위",
+   "pages": [
+    "data/law/ko-KR.json#ui.rights"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for usage scope."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "이용 범위",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-9a5ea1d3d411": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "자재: 수전이나 부품을 누가 준비하는지 적습니다.",
+   "pages": [
+    "ko-plumbing-estimate#must_show[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction on stating who supplies parts in materials field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "자재: 수전이나 부품을 누가 준비하는지 적습니다.",
+     "note": "Field explanation."
+    }
+   ]
+  },
+  "prose-9acccf779af9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "작업 인건비",
+   "pages": [
+    "ko-invoice-generator#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample text for labor cost; states no legal or regulatory requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample demo text, fictional."
+    }
+   ]
+  },
+  "prose-9e2799ec94c8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "견적서를 먼저 만들려면: 견적서 작성",
+   "pages": [
+    "ko-invoice-generator#body[7]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Navigation instruction linking to the estimate creator."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "견적서를 먼저 만들려면: 견적서 작성",
+     "note": "Navigation."
+    }
+   ]
+  },
+  "prose-a1312a7c7f55": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "적는 이유",
+   "pages": [
+    "ko-plumbing-estimate#must_show.why_label"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading explaining why to include fields."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "적는 이유",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-a29fe8933372": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "공급가액",
+   "pages": [
+    "data/law/ko-KR.json#ui.net"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for supply value."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "공급가액",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-a457dec0631d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "시공 장소",
+   "pages": [
+    "data/law/ko-KR.json#ui.service_at"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for work site."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "시공 장소",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-a4b69faf0c11": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "전체",
+   "pages": [
+    "data/law/ko-KR.json#ui.fields.taxOn_all"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form option label for all items."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "전체",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-a87f3e37e357": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "자재비만(인건비에 과세하지 않는 경우)",
+   "pages": [
+    "data/law/ko-KR.json#ui.fields.taxOn_parts"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming a conditional tax option; asserts no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label naming a field; no legal requirement stated."
+    }
+   ]
+  },
+  "prose-aa3ad9fb613f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "작업 순서를 고객과 함께 확인합니다. 대상 공간, 준비할 설비, 출입과 주차 조건을 적어 둡니다. 기본 공사와 선택 사항을 나누어 적으면 고객이 고르기 쉽습니다. 철거하기 전에는 상태를 알 수 없는 부분을 전제 조건으로 적습니다. 알 수 없는 범위에 금액을 약속하지 않기 위해서입니다. 변경이 생기면 어떻게 다시 견적을 낼지도 적어 둡니다. 협의한 견적서는 날짜를 붙여 보관하고, 나중에 무엇이 왜 바뀌었는지 설명할 수 있게 합니다.",
+   "pages": [
+    "ko-estimate-generator#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions on filling out estimates and why each detail helps."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "작업 순서를 고객과 함께 확인합니다.",
+     "note": "Instructions and rationale; no law or amount."
+    }
+   ]
+  },
+  "prose-aad32cc35765": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "집수리, 설비 수리, 프리랜서 작업은 자재와 작업 시간을 나누어 적습니다. 예시 금액은 계산을 보여 주는 값이므로 실제 금액으로 바꾸세요.",
+   "pages": [
+    "ko-invoice-generator#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions on separating materials and labor and replacing sample values."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "집수리, 설비 수리, 프리랜서 작업은 자재와 작업 시간을 나누어 적습니다.",
+     "note": "Instruction; sample amounts flagged as illustrative."
+    }
+   ]
+  },
+  "prose-ab360225af0f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "주요 항목을 모두 입력했습니다.",
+   "pages": [
+    "data/law/ko-KR.json#ui.complete"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form status label indicating key fields are complete."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "주요 항목을 모두 입력했습니다.",
+     "note": "Form status message."
+    }
+   ]
+  },
+  "prose-abfc5cfac2b9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "견적 금액",
+   "pages": [
+    "data/law/ko-KR.json#ui.estimate_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for estimate amount."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "견적 금액",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-adaad0c8419e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "견적서 무료 작성 | InvoiceSnap",
+   "pages": [
+    "ko-estimate-generator#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page title describing the free estimate tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "견적서 무료 작성 | InvoiceSnap",
+     "note": "Page title."
+    }
+   ]
+  },
+  "prose-adec3445bad9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "포함하는 작업, 제외하는 작업, 유효기간, 계약금을 적습니다. 범위가 바뀌면 작업 전에 고객의 동의를 받습니다.",
+   "pages": [
+    "ko-estimate-generator#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction on what to write and getting consent before changes."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "포함하는 작업, 제외하는 작업, 유효기간, 계약금을 적습니다.",
+     "note": "Instructions only."
+    }
+   ]
+  },
+  "prose-b03b31a953c7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "서울특별시 예시구 견본로 12",
+   "pages": [
+    "ko-estimate-generator#form.sample.bizAddr",
+    "ko-invoice-generator#form.sample.bizAddr",
+    "ko-plumbing-estimate#form.sample.bizAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample address."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "서울특별시 예시구 견본로 12",
+     "note": "Form sample."
+    }
+   ]
+  },
+  "prose-b099377cc22d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "잔액",
+   "pages": [
+    "data/law/ko-KR.json#ui.balance_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for balance."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "잔액",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-b36cf9bb9ca1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "거래에 맞는 세율을 입력하세요. 인건비와 자재비 모두에 세율을 적용하려면 '전체'를 선택하세요.",
+   "pages": [
+    "data/law/ko-KR.json#ui.tax_hint"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label instructing how to enter a tax rate and apply it."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label with input instruction; no rate or rule stated."
+    }
+   ]
+  },
+  "prose-b3a1e7a7b8e0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "예: 작업 구역 보양과 정리",
+   "pages": [
+    "ko-plumbing-estimate#line_items.items[7].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Example item suggestion for the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "예: 작업 구역 보양과 정리",
+     "note": "Example item."
+    }
+   ]
+  },
+  "prose-b4150c605499": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "송파구 하수구 뚫음 청소 업체 비용 (미소)",
+   "pages": [
+    "ko-plumbing-estimate#source.prices-ko-KR-2.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source title stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "송파구 하수구 뚫음 청소 업체 비용 (미소)",
+     "note": "Source title."
+    }
+   ]
+  },
+  "prose-b46e6cd6c3e1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "작업 중에 추가 공사가 필요하면 어떻게 하나요? 추가할 작업과 금액을 적고 고객의 동의를 받은 뒤 작업을 시작합니다.",
+   "pages": [
+    "ko-plumbing-estimate#faq[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction on documenting extra work and getting consent first."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "추가할 작업과 금액을 적고 고객의 동의를 받은 뒤 작업을 시작합니다.",
+     "note": "Instruction."
+    }
+   ]
+  },
+  "prose-b60e7b3ac3d3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "빈 PDF",
+   "pages": [
+    "data/law/ko-KR.json#ui.buttons.blank"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form button label for blank PDF."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "빈 PDF",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-b73accca8a4a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "추가",
+   "pages": [
+    "data/law/ko-KR.json#ui.buttons.add_item"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form button label to add an item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "추가",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-badafa605f75": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "청구서 번호",
+   "pages": [
+    "data/law/ko-KR.json#ui.inv_no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for invoice number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "청구서 번호",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-bc59084d20ba": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "miso.kr",
+   "pages": [
+    "ko-plumbing-estimate#source.prices-ko-KR.short",
+    "ko-plumbing-estimate#source.prices-ko-KR-2.short"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source domain name stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "miso.kr",
+     "note": "Source name."
+    }
+   ]
+  },
+  "prose-bcfe077e7cfb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "국세청 전자(세금)계산서 개요",
+   "pages": [
+    "ko-invoice-generator#source.law-ko-KR-1.name",
+    "ko-plumbing-estimate#source.law-ko-KR-1.name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Cited source title stating no rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "국세청 전자(세금)계산서 개요",
+     "note": "Source title."
+    }
+   ]
+  },
+  "prose-bd673ef84a33": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "청구서 무료 작성 | InvoiceSnap",
+   "pages": [
+    "ko-invoice-generator#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Page title describing the free invoice tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "청구서 무료 작성 | InvoiceSnap",
+     "note": "Page title."
+    }
+   ]
+  },
+  "prose-bda2f91b99d5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "기결제 금액",
+   "pages": [
+    "data/law/ko-KR.json#ui.paid_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for amount already paid."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "기결제 금액",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-bf73261ef5cd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "마친 작업과 금액을 항목별로 적어 고객에게 보낼 청구서를 만드세요.",
+   "pages": [
+    "ko-invoice-generator#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction on listing completed work to create an invoice."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "마친 작업과 금액을 항목별로 적어 고객에게 보낼 청구서를 만드세요.",
+     "note": "Instruction."
+    }
+   ]
+  },
+  "prose-c1572a462f1c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "이 도구로 만든 PDF를 세금계산서로 사용하지 마세요.",
+   "pages": [
+    "ko-invoice-generator#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Direct instruction telling the reader not to use the tool's PDF as a tax invoice."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to reader not to use the PDF as a tax invoice; states no rule itself."
+    }
+   ]
+  },
+  "prose-c8ece2a4dc53": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "숫자를 확인하세요: {value}",
+   "pages": [
+    "data/law/ko-KR.json#ui.bad_number"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form validation prompt label."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "숫자를 확인하세요: {value}",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-cb0f24046b50": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "내용",
+   "pages": [
+    "data/law/ko-KR.json#ui.desc"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for description."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "내용",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-cb8c6b238f80": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "비고",
+   "pages": [
+    "data/law/ko-KR.json#ui.fields.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for notes."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "비고",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-cde634bd68ac": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "자재비·경비",
+   "pages": [
+    "data/law/ko-KR.json#ui.parts_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for materials and expenses."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "자재비·경비",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-cef4d8ab741c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "수신",
+   "pages": [
+    "data/law/ko-KR.json#ui.prepared_for"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for recipient."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "수신",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-cfa4ae9b0d2c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "가격 범위가 제 단가인가요? 아닙니다. 출처를 확인하고 이동 거리, 자재, 작업 조건을 확인한 뒤 가격을 정하세요.",
+   "pages": [
+    "ko-plumbing-estimate#faq[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Clarifies page price ranges and instructs how to set own prices."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "출처를 확인하고 이동 거리, 자재, 작업 조건을 확인한 뒤 가격을 정하세요.",
+     "note": "Instruction."
+    }
+   ]
+  },
+  "prose-d15bb6452577": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "추가했습니다",
+   "pages": [
+    "data/law/ko-KR.json#ui.added"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form UI status label."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "추가했습니다",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-d1a49186e628": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "청구서 작성",
+   "pages": [
+    "ko-invoice-generator#crumb",
+    "ko-invoice-generator#link_text"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Heading describing the invoice creation section."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "청구서 작성",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-d2a97b1e72c8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "발급과 보관 규칙",
+   "pages": [
+    "ko-plumbing-estimate#rules.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading only; states no rule itself."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "발급과 보관 규칙",
+     "note": "Heading only."
+    }
+   ]
+  },
+  "prose-d3a80c8df39b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "현장 자재",
+   "pages": [
+    "ko-estimate-generator#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample line item description."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "현장 자재",
+     "note": "Form sample."
+    }
+   ]
+  },
+  "prose-d77100b69bdb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "견적에 포함하지 않는 작업과 자재를 적습니다.",
+   "pages": [
+    "ko-estimate-generator#form.sample.exclusions",
+    "ko-plumbing-estimate#form.sample.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample placeholder instructing what exclusions to enter."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "견적에 포함하지 않는 작업과 자재를 적습니다.",
+     "note": "Form sample instruction."
+    }
+   ]
+  },
+  "prose-d8460d93db67": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "다른 가상 현장: 주방 배수",
+   "pages": [
+    "ko-plumbing-estimate#example.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Heading introducing another fictional site example."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "다른 가상 현장: 주방 배수",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-d8616dcfe8a3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "부가가치세",
+   "pages": [
+    "data/law/ko-KR.json#ui.taxLine"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for VAT."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "부가가치세",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-d8ba487317ac": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "구분",
+   "pages": [
+    "data/law/ko-KR.json#ui.kind"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for category."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "구분",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-d8c2d9c7b01c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "항목 1줄",
+   "pages": [
+    "data/law/ko-KR.json#ui.required.items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for one item row."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "항목 1줄",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-d989e47607e3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "작성 예시 고객",
+   "pages": [
+    "ko-estimate-generator#form.sample.custName",
+    "ko-invoice-generator#form.sample.custName",
+    "ko-plumbing-estimate#form.sample.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample customer name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "작성 예시 고객",
+     "note": "Form sample."
+    }
+   ]
+  },
+  "prose-da66fb2604ba": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "예시설비(작성 예)",
+   "pages": [
+    "ko-estimate-generator#form.sample.bizName",
+    "ko-invoice-generator#form.sample.bizName",
+    "ko-plumbing-estimate#form.sample.bizName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Fictional form sample business name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "예시설비(작성 예)",
+     "note": "Form sample."
+    }
+   ]
+  },
+  "prose-daf9d0723ed0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "유효기간과 계약금: 고객에게 제시하는 조건을 적습니다.",
+   "pages": [
+    "ko-plumbing-estimate#must_show[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction on entering validity and deposit terms."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "유효기간과 계약금: 고객에게 제시하는 조건을 적습니다.",
+     "note": "Field explanation."
+    }
+   ]
+  },
+  "prose-dd013f41a2cb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "작업일",
+   "pages": [
+    "data/law/ko-KR.json#ui.service_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for work date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "작업일",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-e05f3ed8cd61": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "프로젝트 또는 발주 번호",
+   "pages": [
+    "data/law/ko-KR.json#ui.fields.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for project or PO number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "프로젝트 또는 발주 번호",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-e0797458c879": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "위 내용에 동의합니다 (성명·서명): ______________________ 날짜: ____________",
+   "pages": [
+    "data/law/ko-KR.json#ui.accept_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form label for customer consent signature and date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "위 내용에 동의합니다 (성명·서명)",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-e1da9ac8553e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "누수, 수전, 배수 막힘 같은 작업을 시작하기 전에 금액을 제시하세요. 가상의 현장 작성 예시와 다른 현장의 계산 예시를 준비했습니다.",
+   "pages": [
+    "ko-plumbing-estimate#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to quote before work and description of page examples."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "누수, 수전, 배수 막힘 같은 작업을 시작하기 전에 금액을 제시하세요.",
+     "note": "Instruction."
+    }
+   ]
+  },
+  "prose-e2f49d9aac5b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "견적 범위 정하기",
+   "pages": [
+    "ko-estimate-generator#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Section heading about defining estimate scope."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "견적 범위 정하기",
+     "note": "Heading."
+    }
+   ]
+  },
+  "prose-e79e75969b10": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "청구서 작성으로 이동",
+   "pages": [
+    "ko-estimate-generator#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Navigation link label to the invoice page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "청구서 작성으로 이동",
+     "note": "Navigation link."
+    }
+   ]
+  },
+  "prose-e7be0e0ef539": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "고객",
+   "pages": [
+    "data/law/ko-KR.json#ui.fieldsets.customer"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for customer."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "고객",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-e9866c6d9322": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "양식 지우기",
+   "pages": [
+    "data/law/ko-KR.json#ui.buttons.clear"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form button label to clear the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "양식 지우기",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-ec84ff430fe5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "예: 연결부 패킹",
+   "pages": [
+    "ko-plumbing-estimate#line_items.items[5].name"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Example item suggestion for the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "예: 연결부 패킹",
+     "note": "Example item."
+    }
+   ]
+  },
+  "prose-f05481bea1dd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "프로젝트",
+   "pages": [
+    "data/law/ko-KR.json#ui.required.project"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for project."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "프로젝트",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-f5125aac07a5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "자재비와 인건비",
+   "pages": [
+    "data/law/ko-KR.json#ui.fieldsets.lines"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form option label for materials and labor."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "자재비와 인건비",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-f56036892a90": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "작업 범위",
+   "pages": [
+    "data/law/ko-KR.json#ui.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for scope of work."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "작업 범위",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-f71f5865d5a5": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "법인사업자와 직전 연도 공급가액(과세·면세) 합계가 8천만원 이상인 개인사업자는 전자세금계산서 발급의무자입니다. 전자세금계산서는 홈택스나 발급대행시스템으로 따로 발급합니다. 국세청 전자세금계산서 안내",
+   "pages": [
+    "ko-invoice-generator#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "발급의무자 법인사업자 직전 연도 공급가액(과·면세) 합계 8천만원 이상 개인사업자",
+     "note": "Matches obligated issuers (corporations, sole proprietors ≥80M KRW prior-year supply) and issuance via Hometax or ERP/ASP."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "직전 연도 공급가액(과·면세) 합계 8천만원 이상 개인사업자",
+     "note": "Source lists 법인사업자 and individuals ≥80M won; issuance via 홈택스 or 발급대행시스템 (ERP, ASP)."
+    }
+   ],
+   "source_url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2228&cntntsId=7786",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "e7157ed19aafaa48d747dd58c9c6dd6e13acaafcff175f5552acbe4e0bacf721"
+  },
+  "prose-f97c19125dba": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "전화번호 또는 이메일",
+   "pages": [
+    "data/law/ko-KR.json#ui.fields.bizContact"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form field label for phone or email."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "전화번호 또는 이메일",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-f9b13cf5fe3e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "줄 추가",
+   "pages": [
+    "data/law/ko-KR.json#ui.buttons.add"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form button label to add a row."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "줄 추가",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-faba1e00af8e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Excel",
+   "pages": [
+    "data/law/ko-KR.json#ui.buttons.xlsx"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form export button label for Excel."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "Excel",
+     "note": "Form label."
+    }
+   ]
+  },
+  "prose-fd008a20f6c3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "계좌 이체",
+   "pages": [
+    "ko-invoice-generator#form.sample.pay"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Form sample payment method."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "계좌 이체",
+     "note": "Form sample."
+    }
+   ]
+  },
+  "range-237520ceafef": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "욕실 샤워수전·혼합수전 교체: KRW 80000-KRW 220000 per 건 (column: 원/건 · 한국 지역별 안내 글(김제·송파) · 부가가치세 포함 여부 표시 없음)",
+   "pages": [
+    "ko-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "욕실 샤워수전·혼합수전\t온수·냉수 배관 점검, 수압 테스트까지 진행\t80,000원-220,000원",
+     "note": "Gimje faucet replacement guide lists bathroom shower/mixer faucet at 80,000-220,000 KRW; VAT inclusion not stated."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "욕실 샤워수전·혼합수전\t온수·냉수 배관 점검, 수압 테스트까지 진행\t80,000원-220,000원",
+     "note": "Table row matches 80,000–220,000원 for bathroom shower/mixer faucet replacement."
+    }
+   ],
+   "source_url": "https://miso.kr/blog/%EA%B9%80%EC%A0%9C-%EC%88%98%EB%8F%84-%EC%88%98%EC%A0%84-%EC%84%A4%EC%B9%98-%EC%88%98%EB%A6%AC-%EB%B9%84%EC%9A%A9",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "84be78b27637a71e03acefe537ce29c9eef2c61800424ea743e7d1e398f42ec5"
+  },
+  "range-a2292404fdb1": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "하수구 뚫음 청소: KRW 80000-KRW 150000 per 건 (column: 원/건 · 한국 지역별 안내 글(김제·송파) · 부가가치세 포함 여부 표시 없음)",
+   "pages": [
+    "ko-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "송파구 하수구 뚫음 청소 업체 비용은 일반적으로 80,000원-150,000원 사이입니다.",
+     "note": "Songpa guide states typical drain unclogging cleaning cost is 80,000-150,000 KRW; VAT inclusion is not stated."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "송파구 하수구 뚫음 청소 업체 비용은 일반적으로 80,000원-150,000원 사이입니다.",
+     "note": "Source gives 80,000–150,000원 as the general cost range for drain clearing in Songpa."
+    }
+   ],
+   "source_url": "https://miso.kr/blog/%EC%86%A1%ED%8C%8C-%ED%95%98%EC%88%98%EA%B5%AC-%EB%9A%AB%EC%9D%8C-%EC%B2%AD%EC%86%8C-%EC%97%85%EC%B2%B4-%EB%B9%84%EC%9A%A9",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "3131726b54b63adae1c66e92125e418d2b9f5f7023ef61e06f31e1370a3c5a2e"
+  },
+  "range-b8f10f33216c": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "기본 수도 수전 교체: KRW 50000-KRW 120000 per 건 (column: 원/건 · 한국 지역별 안내 글(김제·송파) · 부가가치세 포함 여부 표시 없음)",
+   "pages": [
+    "ko-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "기본 수도 수전 교체\t기존 위치 그대로 교체, 벽 타공·배관 추가 없음\t50,000원-120,000원",
+     "note": "Gimje guide table lists basic faucet replacement at 50,000-120,000 KRW; VAT inclusion is not stated."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "기본 수도 수전 교체\t기존 위치 그대로 교체, 벽 타공·배관 추가 없음\t50,000원-120,000원",
+     "note": "Table row matches 50,000–120,000원 for basic faucet replacement."
+    }
+   ],
+   "source_url": "https://miso.kr/blog/%EA%B9%80%EC%A0%9C-%EC%88%98%EB%8F%84-%EC%88%98%EC%A0%84-%EC%84%A4%EC%B9%98-%EC%88%98%EB%A6%AC-%EB%B9%84%EC%9A%A9",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "84be78b27637a71e03acefe537ce29c9eef2c61800424ea743e7d1e398f42ec5"
+  },
+  "range-c6351efc6b1a": {
+   "type": "fact",
+   "kind": "range",
+   "claim": "싱크대·세면대 수전 교체: KRW 70000-KRW 180000 per 건 (column: 원/건 · 한국 지역별 안내 글(김제·송파) · 부가가치세 포함 여부 표시 없음)",
+   "pages": [
+    "ko-plumbing-estimate#line_items"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "싱크대·세면대 수전 교체\t싱크볼 분리, 실리콘 정리, 배수 연결 점검 포함\t70,000원-180,000원",
+     "note": "Gimje guide table lists sink/basin faucet replacement at 70,000-180,000 KRW; VAT inclusion is not stated."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "싱크대·세면대 수전 교체\t싱크볼 분리, 실리콘 정리, 배수 연결 점검 포함\t70,000원-180,000원",
+     "note": "Table row matches 70,000–180,000원 for sink/basin faucet replacement."
+    }
+   ],
+   "source_url": "https://miso.kr/blog/%EA%B9%80%EC%A0%9C-%EC%88%98%EB%8F%84-%EC%88%98%EC%A0%84-%EC%84%A4%EC%B9%98-%EC%88%98%EB%A6%AC-%EB%B9%84%EC%9A%A9",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "84be78b27637a71e03acefe537ce29c9eef2c61800424ea743e7d1e398f42ec5"
+  },
+  "rule-34273a720b6e": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "부가가치세 세율. 일반과세자의 부가가치세 세율은 모든 업종에서 과세표준의 10%입니다.",
+   "pages": [
+    "ko-plumbing-estimate#rules[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "일반과세자의 부가가치세 세율 : 업종, 세율 포함 업종 세율 모든 업종 10%",
+     "note": "Source states the VAT rate for general taxpayers is 10% across all industries."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "일반과세자의 부가가치세 세율 : 업종, 세율 포함 업종 세율 모든 업종 10%",
+     "note": "Source table lists 10% for all industries for general taxpayers."
+    }
+   ],
+   "source_url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2275&cntntsId=7696",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "17ecc5568957d664982f245d7129392b32a05ab8c859c91f60f2109b82093f9f"
+  },
+  "rule-8b28a29acb17": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "전자세금계산서 발급의무. 법인사업자와 직전 연도 공급가액(과세·면세) 합계가 8천만원 이상인 개인사업자는 전자세금계산서 발급의무자입니다. 전자세금계산서는 홈택스나 발급대행시스템으로 발급하는 XML 파일입니다.",
+   "pages": [
+    "ko-plumbing-estimate#rules[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "발급의무자 법인사업자 직전 연도 공급가액(과·면세) 합계 8천만원 이상 개인사업자",
+     "note": "Matches obligated issuers (corporations, sole proprietors ≥80M KRW), Hometax/ERP/ASP issuance, and standard XML file definition."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "전자(세금)계산서 : 附則 제50조 ① 및 所則 제96조의3 전자(세금)계산서의 표준에 따라 생성·발급·전송된 XML파일 자체",
+     "note": "Obligation matches; e-invoice is an XML file issued via 홈택스 or ERP/ASP systems."
+    }
+   ],
+   "source_url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2228&cntntsId=7786",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "e7157ed19aafaa48d747dd58c9c6dd6e13acaafcff175f5552acbe4e0bacf721"
+  },
+  "rule-c3033e6e57c4": {
+   "type": "fact",
+   "kind": "rule",
+   "claim": "장부 보존. 개인사업자는 장부와 증빙서류를 소득세 확정신고기한이 지난 날부터 5년간 보존해야 합니다.",
+   "pages": [
+    "ko-plumbing-estimate#rules[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "장부 및 증빙서류는 소득세 확정신고기한이 지난 날부터 5년간 보존하여야 합니다.",
+     "note": "Matches the 5-year retention rule for books and supporting documents from the income tax filing deadline."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-05",
+     "quote": "장부 및 증빙서류는 소득세 확정신고기한이 지난 날부터 5년간 보존하여야 합니다.",
+     "note": "Source states the 5-year retention from the day after the final return deadline; it also lists a loss-carryforward exception."
+    }
+   ],
+   "source_url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2227&cntntsId=7670",
+   "source_fetched": "2026-12-05",
+   "source_sha256": "35cac5f45b0be0efc6eecfc2c7062baae5320a252d64062117d4f4de346ad819"
+  }
+ }
+}
