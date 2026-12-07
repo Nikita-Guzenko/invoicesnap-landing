@@ -38,6 +38,7 @@ Facts that are not obvious:
 from __future__ import annotations
 
 import argparse
+import base64
 import datetime as dt
 import hashlib
 import html
@@ -62,6 +63,48 @@ TITLE_MAX, DESCRIPTION_MAX = 70, 170  # Longer text is cut in search results: a 
 
 class BuildError(Exception):
     pass
+
+
+def finish_security_headers(out: Path) -> None:
+    """Hash exact rendered executable scripts; JSON data is inert (NIK-869, 2026-12-05).
+
+    Keep script execution free of unsafe-inline/eval. Legacy homepage event attributes
+    need script-src-attr unsafe-inline, including dynamically generated quantity controls.
+    HSTS deliberately excludes subdomains: app.invoicesnap.work has separate hosting.
+    """
+    class Scripts(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=False)
+            self.active = False
+            self.parts = []
+            self.hashes = set()
+
+        def handle_starttag(self, tag, attrs):
+            a = dict(attrs)
+            if tag == 'script':
+                self.active = 'src' not in a and a.get('type', '').lower() in (
+                    '', 'text/javascript', 'application/javascript', 'module')
+                self.parts = []
+
+        def handle_data(self, data):
+            if self.active:
+                self.parts.append(data)
+
+        def handle_endtag(self, tag):
+            if tag == 'script' and self.active:
+                digest = hashlib.sha256(''.join(self.parts).encode()).digest()
+                self.hashes.add("'sha256-" + base64.b64encode(digest).decode() + "'")
+                self.active = False
+
+    scripts = Scripts()
+    for page in sorted(out.rglob('*.html')):
+        scripts.feed(page.read_text(encoding='utf-8'))
+    path = out / '_headers'
+    policy = path.read_text(encoding='utf-8')
+    policy = policy.replace("script-src 'self'", "script-src 'self' " + ' '.join(sorted(scripts.hashes)), 1)
+    if any(len(line) > 2000 for line in policy.splitlines()):
+        raise BuildError('Cloudflare _headers line exceeds 2000 characters; split the policy before publishing')
+    path.write_text(policy, encoding='utf-8')
 
 
 class PageText(HTMLParser):
@@ -470,6 +513,7 @@ class Site:
         for path in removed:
             del self.lock[path]
         self.write_sitemaps(by_locale)
+        finish_security_headers(self.out)
         for warning in self.warnings:
             print(f"warning: {warning}", file=sys.stderr)
         if self.check and (stale or removed):

@@ -257,6 +257,8 @@ def check_page(ctx, base: str, path: str, out: Path, shots: Path | None) -> list
     page.on("request", lambda r: requests.append(r.url + " " + (r.post_data or "")))
     errors: list[str] = []
     page.on("pageerror", lambda err: errors.append(str(err)))
+    # CSP failures must fail the real download gate, not disappear in the console.
+    page.on("console", lambda msg: errors.append(msg.text) if 'Content Security Policy' in msg.text else None)
     try:
         page.goto(base + path, wait_until="domcontentloaded", timeout=60000)
         page.wait_for_function("window.__invoice!==undefined", timeout=20000)
