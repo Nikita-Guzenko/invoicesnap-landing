@@ -111,6 +111,29 @@ def check(folder):
         icon_file = folder / 'assets' / icon_name
         assert icon_file.is_file(), f'missing {icon_file}'
         assert icon_file.stat().st_size < 20_480, f'{icon_file} too large: {icon_file.stat().st_size} bytes'
+    tool_css = (folder / 'assets' / 'tool.css').read_text()
+    base_grid2 = re.search(r'\.grid2\s*\{[^}]*grid-template-columns\s*:\s*repeat\(2[^}]*align-items\s*:\s*end', tool_css)
+    stack_grid2 = re.search(r'@media\s*\(\s*max-width\s*:\s*480px\s*\)\s*\{[^}]*\.grid2\s*\{[^}]*grid-template-columns\s*:\s*minmax\(0,\s*1fr\)', tool_css)
+    assert base_grid2 and stack_grid2 and stack_grid2.start() > base_grid2.start(), (
+        'tool.css must baseline-align .grid2 and stack to 1 column on <=480px phones AFTER the 2-col rule (NIK-924)'
+    )
+    mq900 = re.search(r'@media\s*\(\s*max-width\s*:\s*900px\s*\)\s*\{(.*?)\n@media', tool_css, re.S)
+    assert mq900, 'tool.css @media(max-width:900px) block missing'
+    mq900_body = mq900.group(1)
+    assert re.search(r'\.btn\.sm\s*\{[^}]*min-height\s*:\s*44px', mq900_body), (
+        'tool.css @media(max-width:900px) must set min-height:44px on .btn.sm (NIK-924)'
+    )
+    assert re.search(r'\.row\s+\.x\s*\{[^}]*width\s*:\s*44px[^}]*height\s*:\s*44px', mq900_body), (
+        'tool.css @media(max-width:900px) must set 44x44px on .row .x (NIK-924)'
+    )
+    assert re.search(r'\.links\s+a\s*\{[^}]*min-height\s*:\s*44px', tool_css), (
+        'tool.css must set min-height:44px on .links a (NIK-924)'
+    )
+    site_css = (folder / 'assets' / 'site.css').read_text()
+    for sel in (r'\.brand', r'\.nav\s+a', r'\.site-footer\s+a'):
+        assert re.search(rf'{sel}\s*\{{[^}}]*min-height\s*:\s*44px', site_css), (
+            f'site.css must set min-height:44px on {sel} (NIK-924)'
+        )
     assert subpages >= 26, f'Expected at least 26 subpages, got {subpages}'
     print(f'PASS {len(pages)} deferred analytics tags + lean icon checks; {subpages} semantic/schema breadcrumbs and Updated/dateModified pairs')
 
