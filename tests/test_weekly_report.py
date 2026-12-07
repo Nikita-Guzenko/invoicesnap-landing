@@ -119,6 +119,9 @@ class ReportingTests(unittest.TestCase):
             data = report.web_observability(START, END, False)
         self.assertIn('POSTHOG_READ_KEY', data['posthog_events']['reason'])
         self.assertIn('SENTRY_READ_TOKEN', data['sentry_web_errors']['reason'])
+        # NIK-686: unconfigured optional providers stay unknown without triggering systemd exit-3 read-failed alerts.
+        self.assertFalse(data['posthog_events']['reason'].startswith('read failed'))
+        self.assertFalse(data['sentry_web_errors']['reason'].startswith('read failed'))
         self.assertFalse(any('posthog.com' in r.full_url or 'sentry.io' in r.full_url for r in self.requests))
 
     def test_historical_and_offline_do_not_query(self):

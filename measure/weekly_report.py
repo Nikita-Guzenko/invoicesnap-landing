@@ -224,7 +224,7 @@ def web_observability(start, end, offline):
     # https://posthog.com/docs/sql . Hosts are fixed; never send invoice content to this query.
     key, project = os.environ.get('POSTHOG_READ_KEY'), os.environ.get('POSTHOG_PROJECT_ID', '')
     if not key or not project.isdigit():
-        out['posthog_events']['reason'] = 'read failed: configure POSTHOG_READ_KEY (project query read) and POSTHOG_PROJECT_ID in vault'
+        out['posthog_events']['reason'] = 'not configured: set POSTHOG_READ_KEY (project query read) and POSTHOG_PROJECT_ID in vault'
     else:
         try:
             # Project-local date literals shift the UTC week; always give the absolute timezone.
@@ -248,7 +248,7 @@ def web_observability(start, end, offline):
     token = os.environ.get('SENTRY_READ_TOKEN')
     org, project = os.environ.get('SENTRY_ORG', ''), os.environ.get('SENTRY_PROJECT_ID', '')
     if not token or not re.fullmatch(r'[A-Za-z0-9_-]+', org) or not project.isdigit():
-        out['sentry_web_errors']['reason'] = 'read failed: configure SENTRY_READ_TOKEN (event:read), SENTRY_ORG and SENTRY_PROJECT_ID in vault'
+        out['sentry_web_errors']['reason'] = 'not configured: set SENTRY_READ_TOKEN (event:read), SENTRY_ORG and SENTRY_PROJECT_ID in vault'
     else:
         try:
             params = urllib.parse.urlencode({'project': project, 'dataset': 'errors', 'field': 'count()',
