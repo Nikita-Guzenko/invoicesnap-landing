@@ -1,9 +1,11 @@
 {
  "locale": "en-US",
  "method": "Automated. Each checker model read the fetched source text on its own and did not see the other verdicts. No person reviewed these facts.",
- "updated": "2026-12-05",
+ "updated": "2026-12-08",
  "checkers": [
+  "AGY/gemini-4-neon-high",
   "Claude Sonnet (claude --model sonnet)",
+  "Claude/claude-sonnet-5-5",
   "Codex GPT-6 current session",
   "anthropic/claude-sonnet",
   "gemini-sub/gemini-3.8-flash-high"
@@ -258,6 +260,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "form label"
+    }
+   ]
+  },
+  "prose-011addef2faf": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Questions about quote templates",
+   "pages": [
+    "quote-template#faq_heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Section heading on the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Section heading."
     }
    ]
   },
@@ -525,13 +551,42 @@
     }
    ]
   },
+  "prose-02ca47ea2378": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Sample Property Management",
+   "pages": [
+    "work-order-template#form.sample.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Fictional demo customer name in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form sample, fictional."
+    }
+   ]
+  },
   "prose-02d201704323": {
    "type": "advice",
    "kind": "prose",
    "claim": "100 Main St, Springfield, IL 62701",
    "pages": [
+    "change-order-template#form.sample.bizAddr",
     "estimate-generator#form.sample.bizAddr",
-    "invoice-generator#form.sample.bizAddr"
+    "invoice-generator#form.sample.bizAddr",
+    "quote-template#form.sample.bizAddr",
+    "receipt-generator#form.sample.bizAddr",
+    "receipt-template#form.sample.bizAddr",
+    "work-order-template#form.sample.bizAddr"
    ],
    "checks": [
     {
@@ -718,6 +773,30 @@
     }
    ]
   },
+  "prose-05022782204d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "A blank receipt PDF to fill in by hand.",
+   "pages": [
+    "receipt-generator#body[6]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Describes the blank receipt PDF download."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Describes the blank PDF."
+    }
+   ]
+  },
   "prose-051f0bc30438": {
    "type": "advice",
    "kind": "prose",
@@ -870,7 +949,7 @@
    "kind": "prose",
    "claim": "Add the change order as its own line on the next contractor invoice .",
    "pages": [
-    "how-much-over-an-estimate#body[18]"
+    "how-much-over-an-estimate#body[19]"
    ],
    "checks": [
     {
@@ -1159,6 +1238,30 @@
     }
    ]
   },
+  "prose-09429ac950d0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Your business Name, address, phone or email, and a tax or license number if you use one.",
+   "pages": [
+    "receipt-template#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Instruction on what to write in the business field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Says what to write; 'if you use one' states no requirement."
+    }
+   ]
+  },
   "prose-0a2ea8aa6622": {
    "type": "advice",
    "kind": "prose",
@@ -1306,6 +1409,79 @@
     }
    ]
   },
+  "prose-0bab2dc7a014": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Quote number",
+   "pages": [
+    "quote-template#form.labels.no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form label naming a field, stating no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-0bb190a2dd78": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Price holds for (days)",
+   "pages": [
+    "quote-template#form.labels.validDays"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form label naming a field, stating no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-0c18fe420d3c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Quote template",
+   "pages": [
+    "quote-template#crumb",
+    "quote-template#link_text"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Page or template heading with no factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Heading only."
+    }
+   ]
+  },
   "prose-0c2f831c6996": {
    "type": "advice",
    "kind": "prose",
@@ -1400,6 +1576,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "source name"
+    }
+   ]
+  },
+  "prose-0d1ea3328cbe": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Date paid The day that the money came in, not the day of the work.",
+   "pages": [
+    "receipt-template#body[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Instruction defining what to enter in the Date paid field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Field instruction."
     }
    ]
   },
@@ -1551,6 +1751,30 @@
     }
    ]
   },
+  "prose-0ea2b7014277": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Questions about work orders",
+   "pages": [
+    "work-order-template#faq_heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Section heading describing the page's FAQ section without stating any factual claims."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "A heading about work orders; states no law, rate, amount or authority requirement."
+    }
+   ]
+  },
   "prose-0eb979d24868": {
    "type": "advice",
    "kind": "prose",
@@ -1620,6 +1844,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "Fictional retainer description in form sample."
+    }
+   ]
+  },
+  "prose-0f792f3904d9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Type what the customer paid for, how they paid and how much. Then download the receipt. No account.",
+   "pages": [
+    "receipt-generator#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Instructions for using the form and tool description."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Instructions for using the form."
     }
    ]
   },
@@ -2008,6 +2256,30 @@
     }
    ]
   },
+  "prose-11daa5aed2d1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Can I show an apprentice and a journeyman on one job? Yes. Give the apprentice and journeyman separate labor lines, each with hours and an hourly rate, so the customer can check both charges.",
+   "pages": [
+    "electrical-invoice#faq[3]"
+   ],
+   "checks": [
+    {
+     "checker": "Claude Sonnet (claude --model sonnet)",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction on using separate labor lines on the form; no law, rate or amount stated."
+    },
+    {
+     "checker": "Codex GPT-6 current session",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes supported separate labor lines."
+    }
+   ]
+  },
   "prose-11fc1d879a1c": {
    "type": "advice",
    "kind": "prose",
@@ -2081,6 +2353,30 @@
     }
    ]
   },
+  "prose-12ffe9dafc99": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Work order number",
+   "pages": [
+    "work-order-template#form.labels.no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form label naming a field with no legal rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
   "prose-1303c06b0b01": {
    "type": "advice",
    "kind": "prose",
@@ -2102,6 +2398,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "Form label naming a field"
+    }
+   ]
+  },
+  "prose-137eac7d7521": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Do I need a separate line for delivery? List delivery separately when the material price does not include it. Name the load or trip so the customer can distinguish delivery from materials.",
+   "pages": [
+    "landscaping-estimate#faq[2]"
+   ],
+   "checks": [
+    {
+     "checker": "Claude Sonnet (claude --model sonnet)",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction on listing delivery separately for clarity; no rule or amount claimed."
+    },
+    {
+     "checker": "Codex GPT-6 current session",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructs delivery line formatting."
     }
    ]
   },
@@ -2150,6 +2470,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "Explains why itemizing tasks per room is useful."
+    }
+   ]
+  },
+  "prose-13a07416764b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Use it when a signed job gets more or different work.",
+   "pages": [
+    "estimate-hub#rows[10]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Instruction on when to use the change order form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Instruction on when to use a change order."
     }
    ]
   },
@@ -2222,6 +2566,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "section heading"
+    }
+   ]
+  },
+  "prose-155a870d8012": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Keep a running total",
+   "pages": [
+    "change-order-template#body[11]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Short instruction heading."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Heading."
     }
    ]
   },
@@ -2472,7 +2840,9 @@
    "claim": "200 Oak Ave, Springfield, IL 62704",
    "pages": [
     "estimate-generator#form.sample.custAddr",
-    "invoice-generator#form.sample.custAddr"
+    "invoice-generator#form.sample.custAddr",
+    "quote-template#form.sample.custAddr",
+    "receipt-generator#form.sample.custAddr"
    ],
    "checks": [
     {
@@ -2542,6 +2912,54 @@
     }
    ]
   },
+  "prose-18852a7b731b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "A line for the customer to accept and date it.",
+   "pages": [
+    "quote-template#body[8]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Suggested acceptance and date line to include on a quote."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "List item telling what to include."
+    }
+   ]
+  },
+  "prose-18870d72c875": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "What if the customer paid only part of the total? Type the amount that you received in the amount paid field. The receipt then shows the balance that is still due.",
+   "pages": [
+    "receipt-generator#faq[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Instructions for partial payments and description of what the form shows."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form instruction about partial payment."
+    }
+   ]
+  },
   "prose-18b20158a981": {
    "type": "advice",
    "kind": "prose",
@@ -2590,6 +3008,30 @@
     }
    ]
   },
+  "prose-18c61ba04ab6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Quote date",
+   "pages": [
+    "quote-template#form.ui.est_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Template field label with no factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Document label."
+    }
+   ]
+  },
   "prose-18eaa1b6c316": {
    "type": "advice",
    "kind": "prose",
@@ -2611,6 +3053,54 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "form sample"
+    }
+   ]
+  },
+  "prose-192fe69f922e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Cedar pickets, rails and posts",
+   "pages": [
+    "quote-template#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form sample demo line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form sample text, no rule stated."
+    }
+   ]
+  },
+  "prose-1931ec40a545": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Work completed. Customer signature: ______________ Date: ____________",
+   "pages": [
+    "work-order-template#form.ui.accept_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form signature line text."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Signature line on the form."
     }
    ]
   },
@@ -2784,6 +3274,30 @@
     }
    ]
   },
+  "prose-19e7d134e58f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Free Work Order Template: Job Ticket in PDF, Word or Excel",
+   "pages": [
+    "work-order-template#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Page title describing the work order template and file formats."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Page title describing a free template."
+    }
+   ]
+  },
   "prose-19e8c3552f3e": {
    "type": "advice",
    "kind": "prose",
@@ -2830,6 +3344,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "Instructs to add scope of work."
+    }
+   ]
+  },
+  "prose-1a1324ea3cf3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Stop and fill in a change order when the customer asks for something that is not in the signed contract, or when you find a problem that changes the price. Do the extra work only after both of you sign it.",
+   "pages": [
+    "change-order-template#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Instructions on when to complete and sign a change order."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Instruction only; no rule stated."
     }
    ]
   },
@@ -2905,6 +3443,31 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "section heading"
+    }
+   ]
+  },
+  "prose-1b3b016fd426": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Change order template",
+   "pages": [
+    "change-order-template#crumb",
+    "change-order-template#link_text"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Heading naming the template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form heading."
     }
    ]
   },
@@ -3370,7 +3933,7 @@
    "kind": "prose",
    "claim": "Get a signature, then do the work.",
    "pages": [
-    "how-much-over-an-estimate#body[17]"
+    "how-much-over-an-estimate#body[18]"
    ],
    "checks": [
     {
@@ -3509,6 +4072,30 @@
     }
    ]
   },
+  "prose-21cbb6723e31": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tell the crew what to do, where and when. The customer signs when the work is done.",
+   "pages": [
+    "work-order-template#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Describes how to use the work order form and its sign-off step."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Describes the purpose of a work order; no legal or money claim."
+    }
+   ]
+  },
   "prose-223cc23982d3": {
    "type": "advice",
    "kind": "prose",
@@ -3578,6 +4165,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "Instructions on using invoices versus receipts and description of form."
+    }
+   ]
+  },
+  "prose-22bafc87e975": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Can I start the change before the customer signs? Wait for both signatures on the change order before you do the extra work. Keep the signed copy with the contract.",
+   "pages": [
+    "change-order-template#faq[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Pure instructions to wait for signatures and keep a copy."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Instruction to wait for signatures."
     }
    ]
   },
@@ -3677,30 +4288,6 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "source name"
-    }
-   ]
-  },
-  "prose-230e6f5bd460": {
-   "type": "advice",
-   "kind": "prose",
-   "claim": "Can I make a quote with InvoiceSnap? Yes. Use the estimate form and download the file.",
-   "pages": [
-    "invoicesnap-vs-jobber#faq[1]"
-   ],
-   "checks": [
-    {
-     "checker": "anthropic/claude-sonnet",
-     "verdict": "advice",
-     "date": "2026-11-09",
-     "quote": "",
-     "note": "Describes the form; instruction."
-    },
-    {
-     "checker": "gemini-sub/gemini-3.8-flash-high",
-     "verdict": "advice",
-     "date": "2026-11-09",
-     "quote": "",
-     "note": "instruction and form description"
     }
    ]
   },
@@ -3906,7 +4493,7 @@
    "kind": "prose",
    "claim": "Show the customer the reason, with a photo.",
    "pages": [
-    "how-much-over-an-estimate#body[15]"
+    "how-much-over-an-estimate#body[16]"
    ],
    "checks": [
     {
@@ -4029,7 +4616,7 @@
    "kind": "prose",
    "claim": "Write a change order with the added scope, price and days.",
    "pages": [
-    "how-much-over-an-estimate#body[16]"
+    "how-much-over-an-estimate#body[17]"
    ],
    "checks": [
     {
@@ -4120,6 +4707,54 @@
     }
    ]
   },
+  "prose-25f77379367d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Porcelain tile upgrade over allowance",
+   "pages": [
+    "change-order-template#form.sample.items[2].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Invented demo line item in the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form sample; demo line item."
+    }
+   ]
+  },
+  "prose-260f16140102": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Is this receipt generator free? Yes. The form, the PDF, the Word file, the Excel file and the blank PDF are free. You do not need an account.",
+   "pages": [
+    "receipt-generator#faq[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "FAQ describing the form's free availability and no-account feature."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Describes the tool being free."
+    }
+   ]
+  },
   "prose-2623d80ce7ef": {
    "type": "advice",
    "kind": "prose",
@@ -4141,6 +4776,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "Workflow step heading"
+    }
+   ]
+  },
+  "prose-2625dd0d2359": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "How do I link the change order to the contract? Write the date of the original contract in the notes field. The sample notes show one way to word it.",
+   "pages": [
+    "change-order-template#faq[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Instructs how to use the notes field and describes sample text."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Instruction to write the contract date in notes; describes form use only."
     }
    ]
   },
@@ -4673,6 +5332,54 @@
     }
    ]
   },
+  "prose-294f67188544": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Free Receipt Template: Printable PDF, Word and Excel",
+   "pages": [
+    "receipt-template#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Page title describing the template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Page title, no rule or amount."
+    }
+   ]
+  },
+  "prose-29622775b837": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Does a work order need prices? Add prices when the customer must sign for the cost. For a ticket with only the work to do, print the blank PDF and write the steps by hand.",
+   "pages": [
+    "work-order-template#faq[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Direct instructions to the reader on filling out or printing the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Tells the reader when to add prices and how to print a blank PDF. No law or rate."
+    }
+   ]
+  },
   "prose-29bf28c717c1": {
    "type": "advice",
    "kind": "prose",
@@ -4871,6 +5578,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "Sample text for interest clause."
+    }
+   ]
+  },
+  "prose-2b8e11a6a3b2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Can I make a quote in Excel? Yes. Download the Excel file. It keeps the line totals, tax and deposit as formulas, so a change in a price updates the total.",
+   "pages": [
+    "quote-template#faq[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Instruction to download Excel file and description of its formulas."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Describes the Excel download and its formulas; no law or rate."
     }
    ]
   },
@@ -5166,6 +5897,54 @@
     }
    ]
   },
+  "prose-2db07487211c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Make a receipt with a payment method and a balance line.",
+   "pages": [
+    "invoice-hub#rows[11]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Instruction describing the receipt template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Instruction on what a receipt contains."
+    }
+   ]
+  },
+  "prose-2dcab51daf53": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "The scheduled date.",
+   "pages": [
+    "work-order-template#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Describes the scheduled date field on the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "List item describing a field."
+    }
+   ]
+  },
   "prose-2ddd55670955": {
    "type": "advice",
    "kind": "prose",
@@ -5211,6 +5990,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "Sample item description"
+    }
+   ]
+  },
+  "prose-2e0a82cda46f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Answer by",
+   "pages": [
+    "change-order-template#form.ui.valid_until"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form label."
     }
    ]
   },
@@ -5673,6 +6476,30 @@
     }
    ]
   },
+  "prose-31201155f2b5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Keep a copy",
+   "pages": [
+    "receipt-generator#body[8]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Short instruction or heading for the reader."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Heading."
+    }
+   ]
+  },
   "prose-3180e071136c": {
    "type": "advice",
    "kind": "prose",
@@ -5917,13 +6744,41 @@
     }
    ]
   },
+  "prose-33483ecd9b26": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "A work order number that you use only once.",
+   "pages": [
+    "work-order-template#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Describes the work order number field and how to use it."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "List item describing a field."
+    }
+   ]
+  },
   "prose-33574d61ddd4": {
    "type": "advice",
    "kind": "prose",
    "claim": "License no. 00000",
    "pages": [
+    "change-order-template#form.sample.bizId",
     "estimate-generator#form.sample.bizId",
-    "plumbing-invoice#form.sample.bizId"
+    "plumbing-invoice#form.sample.bizId",
+    "quote-template#form.sample.bizId",
+    "receipt-template#form.sample.bizId",
+    "work-order-template#form.sample.bizId"
    ],
    "checks": [
     {
@@ -6249,7 +7104,8 @@
    "pages": [
     "consulting-invoice#form.sample.bizId",
     "handyman-invoice#form.sample.bizId",
-    "invoice-generator#form.sample.bizId"
+    "invoice-generator#form.sample.bizId",
+    "receipt-generator#form.sample.bizId"
    ],
    "checks": [
     {
@@ -6341,6 +7197,30 @@
     }
    ]
   },
+  "prose-36d974d9e811": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Change accepted. Customer: ______________ Contractor: ______________ Date: ________",
+   "pages": [
+    "change-order-template#form.ui.accept_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Template signature line on the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Signature line on the form; no claim."
+    }
+   ]
+  },
   "prose-3707e6822722": {
    "type": "advice",
    "kind": "prose",
@@ -6362,6 +7242,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "Section heading"
+    }
+   ]
+  },
+  "prose-374e19401517": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "The owner asked for the niche and the tile upgrade after demolition.",
+   "pages": [
+    "change-order-template#form.sample.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Invented demo reason text in the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form sample; demo text."
     }
    ]
   },
@@ -6430,6 +7334,8 @@
     "invoice-hub#source.irs-long.short",
     "invoice-hub#source.irs-keep.short",
     "plumbing-invoice#source.irs-rec.short",
+    "receipt-generator#source.irs-rec.short",
+    "receipt-template#source.irs-rec.short",
     "what-to-include-on-an-invoice#source.irs-rec.short",
     "what-to-include-on-an-invoice#source.irs-long.short"
    ],
@@ -6471,6 +7377,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "form field label"
+    }
+   ]
+  },
+  "prose-389f67bb29f4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Press the blank PDF button to get an empty receipt with ruled lines. Print a few and keep them in the truck for jobs where you have no laptop.",
+   "pages": [
+    "receipt-template#body[14]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Instructions for using the blank PDF button and printing receipts."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Instruction about the blank PDF button and printing; no rule or fact."
     }
    ]
   },
@@ -6582,6 +7512,30 @@
     }
    ]
   },
+  "prose-3a6d09dfe9d1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "A free quote template with scope, exclusions, a valid-until date and a deposit line. Fill it in online and download PDF, Word or Excel. No sign-up.",
+   "pages": [
+    "quote-template#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Describes the template features and download instructions."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Describes the template and its form; no rule or amount."
+    }
+   ]
+  },
   "prose-3a8fd55628b4": {
    "type": "advice",
    "kind": "prose",
@@ -6630,6 +7584,55 @@
     }
    ]
   },
+  "prose-3b17dad2a93b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Field What to write",
+   "pages": [
+    "receipt-template#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Table header for field instructions."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Table header."
+    }
+   ]
+  },
+  "prose-3b1df79ff04e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Amount paid",
+   "pages": [
+    "receipt-generator#form.ui.paid_line",
+    "receipt-generator#form.labels.paid"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form field or column label."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Field label, no rule stated."
+    }
+   ]
+  },
   "prose-3b46ff182e67": {
    "type": "advice",
    "kind": "prose",
@@ -6651,6 +7654,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "Form sample text."
+    }
+   ]
+  },
+  "prose-3b4d4c8d5b6e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "What to put on a quote",
+   "pages": [
+    "quote-template#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Section heading introducing a list of quote items."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Heading only."
     }
    ]
   },
@@ -6918,6 +7945,30 @@
     }
    ]
   },
+  "prose-3d0bd988881d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "A Word file that you can edit.",
+   "pages": [
+    "receipt-generator#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Describes the Word file output of the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Describes the Word output."
+    }
+   ]
+  },
   "prose-3d2d548d87f4": {
    "type": "advice",
    "kind": "prose",
@@ -7088,6 +8139,31 @@
     }
    ]
   },
+  "prose-3e5317abfbe1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Change to the work",
+   "pages": [
+    "change-order-template#form.ui.scope",
+    "change-order-template#form.labels.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Section heading on the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Section heading for a form; no rule or amount."
+    }
+   ]
+  },
   "prose-3e67752f99c3": {
    "type": "advice",
    "kind": "prose",
@@ -7181,6 +8257,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "Form sample text"
+    }
+   ]
+  },
+  "prose-3f7137821472": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Change date",
+   "pages": [
+    "change-order-template#form.ui.est_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form label."
     }
    ]
   },
@@ -7427,6 +8527,30 @@
     }
    ]
   },
+  "prose-413536dfff3a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "The new finish date, if the change moves it.",
+   "pages": [
+    "change-order-template#body[8]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Describes an optional field to include on the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Describes a form field."
+    }
+   ]
+  },
   "prose-417af85a0d52": {
    "type": "advice",
    "kind": "prose",
@@ -7544,6 +8668,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "source name"
+    }
+   ]
+  },
+  "prose-425eb4e16153": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "For cash, write \"Cash\" and give the receipt at once. For a check, add the check number. For a card, add only the last four digits, never the full card number.",
+   "pages": [
+    "receipt-template#body[12]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Instructions to the reader for recording payment methods."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Instructions to the reader; no law or rate stated."
     }
    ]
   },
@@ -7743,6 +8891,30 @@
    "source_fetched": "2026-11-09",
    "source_sha256": "bfdbcdc46cfea75da5c549fbd6283c0a495e605b2e7248b57489670e8f72d121"
   },
+  "prose-43d3aaf921d2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Name the rooms and surfaces, preparation work, coat count and paint product. State who supplies the paint and which repairs the price excludes.",
+   "pages": [
+    "painting-estimate#must_show.intro"
+   ],
+   "checks": [
+    {
+     "checker": "Claude Sonnet (claude --model sonnet)",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructions on what to state in a painting estimate; no law or amount."
+    },
+    {
+     "checker": "Codex GPT-6 current session",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Directs painting scope entry."
+    }
+   ]
+  },
   "prose-440c7ac974e7": {
    "type": "advice",
    "kind": "prose",
@@ -7867,6 +9039,54 @@
     }
    ]
   },
+  "prose-453612a44b46": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "The change to the work, in plain words.",
+   "pages": [
+    "change-order-template#body[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Instruction on describing the change in the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Describes a form field."
+    }
+   ]
+  },
+  "prose-4555d33c0e2e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "A receipt PDF on US Letter paper, ready to email or print.",
+   "pages": [
+    "receipt-generator#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Describes the PDF output of the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Describes the PDF output."
+    }
+   ]
+  },
   "prose-455f1279698c": {
    "type": "advice",
    "kind": "prose",
@@ -7912,6 +9132,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "Template title heading"
+    }
+   ]
+  },
+  "prose-45bb5e024148": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Free Receipt Generator: Make a Paid Receipt in PDF, Word or Excel",
+   "pages": [
+    "receipt-generator#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Page title describing the receipt generator tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Page title describing the tool."
     }
    ]
   },
@@ -7992,6 +9236,7 @@
    "kind": "prose",
    "claim": "sq ft",
    "pages": [
+    "change-order-template#form.sample.items[2].u",
     "cleaning-invoice#line_items.items[7].unit",
     "landscaping-estimate#form.sample.items[0].u",
     "landscaping-estimate#form.sample.items[1].u",
@@ -8074,6 +9319,30 @@
     }
    ]
   },
+  "prose-464e118609af": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Press the blank PDF button for an empty work order with ruled lines. The crew can fill it in by hand at the job site.",
+   "pages": [
+    "work-order-template#body[12]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Describes the blank PDF button and how to use the printed form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Instruction about a button and how the crew uses the blank form."
+    }
+   ]
+  },
   "prose-46b63c43b563": {
    "type": "advice",
    "kind": "prose",
@@ -8095,6 +9364,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "Source name without rule"
+    }
+   ]
+  },
+  "prose-46bf77f63efd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Use it after the customer pays: cash, check or card.",
+   "pages": [
+    "invoice-hub#rows[10]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Instruction on when to use the receipt form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Instruction on when to use a receipt."
     }
    ]
   },
@@ -8271,7 +9564,9 @@
    "kind": "prose",
    "claim": "Sample Customer",
    "pages": [
-    "estimate-generator#form.sample.custName"
+    "estimate-generator#form.sample.custName",
+    "quote-template#form.sample.custName",
+    "receipt-generator#form.sample.custName"
    ],
    "checks": [
     {
@@ -8384,6 +9679,78 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "template heading"
+    }
+   ]
+  },
+  "prose-4a6d7bcd0940": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "The change order number, for example CO-1, CO-2, CO-3 on the same job.",
+   "pages": [
+    "change-order-template#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Describes a field to include with example numbering."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Describes a form field."
+    }
+   ]
+  },
+  "prose-4aaac2fc38c6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "The scope: what you will do, where, and with what materials.",
+   "pages": [
+    "quote-template#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Describes what scope details to put on a quote."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "List item telling what to include."
+    }
+   ]
+  },
+  "prose-4aee73ee5edf": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Cash, check or card",
+   "pages": [
+    "receipt-template#body[11]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Section heading for payment method instructions."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Heading only."
     }
    ]
   },
@@ -8524,6 +9891,30 @@
     }
    ]
   },
+  "prose-4b6a79045fd3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Can I edit the receipt in Word? Yes. Download the Word file and change it there. The Excel file keeps the totals as formulas.",
+   "pages": [
+    "receipt-template#faq[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Describes downloadable Word and Excel template files and how to edit them."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Describes the file formats and how to edit them."
+    }
+   ]
+  },
   "prose-4b6f5305bbdb": {
    "type": "advice",
    "kind": "prose",
@@ -8593,6 +9984,31 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "Source name title stating no rule."
+    }
+   ]
+  },
+  "prose-4bc06f06de99": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "New finish date",
+   "pages": [
+    "change-order-template#form.ui.start_date",
+    "change-order-template#form.labels.start"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form label."
     }
    ]
   },
@@ -8789,6 +10205,30 @@
     }
    ]
   },
+  "prose-4d718ce65f3d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Install a 6 ft cedar privacy fence along the back lot line, 60 linear feet, with one walk gate.",
+   "pages": [
+    "quote-template#form.sample.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form sample demo text stating no law or authority requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form sample; invented demo text."
+    }
+   ]
+  },
   "prose-4e1b62bc1b55": {
    "type": "advice",
    "kind": "prose",
@@ -8885,6 +10325,31 @@
     }
    ]
   },
+  "prose-4ee939a74e80": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Payment method",
+   "pages": [
+    "receipt-generator#form.ui.pay_method",
+    "receipt-generator#form.labels.pay"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form field label for payment method."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Field label."
+    }
+   ]
+  },
   "prose-4eec72725518": {
    "type": "advice",
    "kind": "prose",
@@ -8909,27 +10374,27 @@
     }
    ]
   },
-  "prose-4f0faef4fbd8": {
+  "prose-4f0215c1c067": {
    "type": "advice",
    "kind": "prose",
-   "claim": "Does an invoice need a signature? Your contract or your customer can ask for one. Check your contract.",
+   "claim": "Parts and hours, so that the invoice matches the work.",
    "pages": [
-    "what-to-include-on-an-invoice#faq[0]"
+    "work-order-template#body[6]"
    ],
    "checks": [
     {
-     "checker": "anthropic/claude-sonnet",
+     "checker": "AGY/gemini-4-neon-high",
      "verdict": "advice",
-     "date": "2026-11-09",
+     "date": "2026-12-08",
      "quote": "",
-     "note": "Instruction, page or form description; no rule stated."
+     "note": "Describes the parts and hours field and why it is useful."
     },
     {
-     "checker": "gemini-sub/gemini-3.8-flash-high",
+     "checker": "Claude/claude-sonnet-5-5",
      "verdict": "advice",
-     "date": "2026-11-09",
+     "date": "2026-12-08",
      "quote": "",
-     "note": "Advises checking contract terms rather than stating a legal requirement."
+     "note": "Explains why the field is useful."
     }
    ]
   },
@@ -9113,6 +10578,30 @@
     }
    ]
   },
+  "prose-5119021bc8ce": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Deposit in %, optional",
+   "pages": [
+    "work-order-template#form.labels.depositPct"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form label naming an optional field with no legal rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
   "prose-51d2361f4fae": {
    "type": "advice",
    "kind": "prose",
@@ -9230,6 +10719,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "document type label"
+    }
+   ]
+  },
+  "prose-5300545f8c36": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Quote total",
+   "pages": [
+    "quote-template#form.ui.estimate_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Template field label with no factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Document label."
     }
    ]
   },
@@ -9377,6 +10890,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "Guidance on maintenance invoice notes"
+    }
+   ]
+  },
+  "prose-54a28b70ae3c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Change order no.",
+   "pages": [
+    "change-order-template#form.ui.est_no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form label."
     }
    ]
   },
@@ -10307,6 +11844,30 @@
    "source_fetched": "2026-11-09",
    "source_sha256": "c9d0263152433e763401f82bcab1dc895aeb57befc10a52d911fb7f382507245"
   },
+  "prose-5dc6f67741ea": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Make a receipt for a payment you received. Add the payment method and a receipt number, then download a PDF, Word or Excel file. Free, no sign-up.",
+   "pages": [
+    "receipt-generator#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Instructions and description of the receipt generator tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Describes the tool and instructs the reader."
+    }
+   ]
+  },
   "prose-5dcd8b052076": {
    "type": "advice",
    "kind": "prose",
@@ -10788,6 +12349,54 @@
     }
    ]
   },
+  "prose-61b8c44fba1a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tenant is home after 9 am. Shut-off valve is under the sink. Park on the street.",
+   "pages": [
+    "work-order-template#form.sample.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Fictional demo site access notes in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form sample, demo text."
+    }
+   ]
+  },
+  "prose-61ebf493df29": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Receipt number",
+   "pages": [
+    "receipt-generator#form.labels.no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form label naming a field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
   "prose-623433f158af": {
    "type": "advice",
    "kind": "prose",
@@ -10809,6 +12418,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "Navigation advice and feature description."
+    }
+   ]
+  },
+  "prose-6275f29854f0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Call the office before any extra work.",
+   "pages": [
+    "work-order-template#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Fictional demo note in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form sample, demo text."
     }
    ]
   },
@@ -10862,6 +12495,30 @@
     }
    ]
   },
+  "prose-63068f5cdede": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Thank you. Keep this receipt for your records.",
+   "pages": [
+    "receipt-generator#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form sample demo text."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form sample, demo text."
+    }
+   ]
+  },
   "prose-6334484577e4": {
    "type": "advice",
    "kind": "prose",
@@ -10891,7 +12548,7 @@
    "kind": "prose",
    "claim": "Sample wording, not legal advice: \"This estimate covers the scope above. If we find hidden damage or you change the scope, we will send a written change order with the added price and days. We start that work after you sign it.\"",
    "pages": [
-    "how-much-over-an-estimate#body[21]"
+    "how-much-over-an-estimate#body[22]"
    ],
    "checks": [
     {
@@ -10907,6 +12564,31 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "Sample estimate wording disclaimer and suggested text."
+    }
+   ]
+  },
+  "prose-6393973e2e79": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "CHANGE ORDER",
+   "pages": [
+    "change-order-template#form.ui.title_estimate",
+    "change-order-template#form.ui.fieldsets.document_estimate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form title label."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form label."
     }
    ]
   },
@@ -11200,6 +12882,57 @@
     }
    ]
   },
+  "prose-65b706c70058": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Toilet fill valve and flapper kit",
+   "pages": [
+    "work-order-template#form.sample.items[2].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Fictional demo line item in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form sample, demo text."
+    }
+   ]
+  },
+  "prose-65c36a95bdd1": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "The IRS page on business records names receipt books and invoices as documents for gross receipts.",
+   "pages": [
+    "receipt-template#body[16]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-08",
+     "quote": "Documents for gross receipts include the following:Cash register tapes Deposit information (cash and credit sales) Receipt books Invoices",
+     "note": "The page explicitly names receipt books and invoices under documents for gross receipts."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-08",
+     "quote": "Documents for gross receipts include the following:\nCash register tapes\nDeposit information (cash and credit sales)\nReceipt books\nInvoices",
+     "note": "Source lists Receipt books and Invoices under gross receipts documents."
+    }
+   ],
+   "source_url": "https://www.irs.gov/businesses/small-businesses-self-employed/what-kind-of-records-should-i-keep",
+   "source_fetched": "2026-12-08",
+   "source_sha256": "c508df90b741c5a0f767c667c235f50ad56a9e97175f24948aff1b8bc8366cbf"
+  },
   "prose-66213e9a382e": {
    "type": "advice",
    "kind": "prose",
@@ -11341,6 +13074,31 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "Form interface status message"
+    }
+   ]
+  },
+  "prose-67cf572ccc3c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "WORK ORDER",
+   "pages": [
+    "work-order-template#form.ui.title_estimate",
+    "work-order-template#form.ui.fieldsets.document_estimate"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Document title label on the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Document heading."
     }
    ]
   },
@@ -11489,6 +13247,30 @@
     }
    ]
   },
+  "prose-68cbe7ae6abe": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "When to use this form",
+   "pages": [
+    "receipt-generator#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Heading introducing form usage instructions."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Heading."
+    }
+   ]
+  },
   "prose-68de0a892973": {
    "type": "advice",
    "kind": "prose",
@@ -11513,12 +13295,36 @@
     }
    ]
   },
+  "prose-68e308a1d046": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Save each receipt you give with the invoice for the same job. Use the next number for each new receipt, so that you can find each payment later.",
+   "pages": [
+    "receipt-generator#body[10]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Gives record-keeping and numbering instructions to the reader."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Instruction to save and number receipts so payments can be found later."
+    }
+   ]
+  },
   "prose-68edf6453656": {
    "type": "advice",
    "kind": "prose",
    "claim": "Wording that helps before the work starts",
    "pages": [
-    "how-much-over-an-estimate#body[20]"
+    "how-much-over-an-estimate#body[21]"
    ],
    "checks": [
     {
@@ -11729,6 +13535,30 @@
     }
    ]
   },
+  "prose-6a5bbfdd05e2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Keep a copy of each receipt with the invoice for the same job.",
+   "pages": [
+    "receipt-template#body[17]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Gives a simple instruction on organizing receipts with invoices."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Instruction to keep a receipt copy with the invoice."
+    }
+   ]
+  },
   "prose-6aad4f950a37": {
    "type": "advice",
    "kind": "prose",
@@ -11750,6 +13580,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "form sample text"
+    }
+   ]
+  },
+  "prose-6acea509abb6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "This change order adds to the contract of 10 Nov 2026. All other terms of that contract stay the same.",
+   "pages": [
+    "change-order-template#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Invented demo contract note in the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form sample; fictional contract text."
     }
    ]
   },
@@ -12065,27 +13919,27 @@
     }
    ]
   },
-  "prose-6e16a8763469": {
+  "prose-6dfa1eba36b6": {
    "type": "advice",
    "kind": "prose",
-   "claim": "Is a signed estimate a contract? Ask a local lawyer before you rely on it.",
+   "claim": "The deposit to start, if you ask for one.",
    "pages": [
-    "estimate-vs-invoice#faq[1]"
+    "quote-template#body[7]"
    ],
    "checks": [
     {
-     "checker": "anthropic/claude-sonnet",
+     "checker": "AGY/gemini-4-neon-high",
      "verdict": "advice",
-     "date": "2026-11-09",
+     "date": "2026-12-08",
      "quote": "",
-     "note": "Instruction, page or form description; no rule stated."
+     "note": "Suggested optional deposit field to include on a quote."
     },
     {
-     "checker": "gemini-sub/gemini-3.8-flash-high",
+     "checker": "Claude/claude-sonnet-5-5",
      "verdict": "advice",
-     "date": "2026-11-09",
+     "date": "2026-12-08",
      "quote": "",
-     "note": "Advises consulting a lawyer."
+     "note": "List item telling what to include."
     }
    ]
   },
@@ -12308,6 +14162,30 @@
     }
    ]
   },
+  "prose-6f2dd052df74": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Plumbing labor",
+   "pages": [
+    "work-order-template#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Fictional demo line item in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form sample, demo text."
+    }
+   ]
+  },
   "prose-6f56db475047": {
    "type": "advice",
    "kind": "prose",
@@ -12329,6 +14207,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "Describes web tool estimate features."
+    }
+   ]
+  },
+  "prose-6f69e961c6f2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "A free receipt template with a field checklist and a printable blank. Fill it in online for a cash, check or card payment and download PDF, Word or Excel.",
+   "pages": [
+    "receipt-template#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Describes the template page and gives usage instructions."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Describes the tool and its downloads; no rule."
     }
    ]
   },
@@ -12404,6 +14306,30 @@
     }
    ]
   },
+  "prose-6ff5b2d1ad60": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Questions about change orders",
+   "pages": [
+    "change-order-template#faq_heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "FAQ section heading on the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Section heading; no claim."
+    }
+   ]
+  },
   "prose-701c3fcb205e": {
    "type": "advice",
    "kind": "prose",
@@ -12437,7 +14363,8 @@
    "claim": "What you get",
    "pages": [
     "estimate-generator#body[2]",
-    "invoice-generator#body[2]"
+    "invoice-generator#body[2]",
+    "receipt-generator#body[2]"
    ],
    "checks": [
     {
@@ -12576,6 +14503,30 @@
     }
    ]
   },
+  "prose-71f9a828d3d8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Replace the kitchen faucet. Fix the running toilet in the main bathroom. Test both for leaks.",
+   "pages": [
+    "work-order-template#form.sample.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Fictional demo work description in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form sample, demo text."
+    }
+   ]
+  },
   "prose-72208763e0c5": {
    "type": "advice",
    "kind": "prose",
@@ -12605,7 +14556,7 @@
    "kind": "prose",
    "claim": "Stop before the added cost when you can.",
    "pages": [
-    "how-much-over-an-estimate#body[14]"
+    "how-much-over-an-estimate#body[15]"
    ],
    "checks": [
     {
@@ -12621,6 +14572,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "Practical recommendation"
+    }
+   ]
+  },
+  "prose-72e6d6da77fb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Work order total",
+   "pages": [
+    "work-order-template#form.ui.estimate_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Field label."
     }
    ]
   },
@@ -12937,30 +14912,6 @@
     }
    ]
   },
-  "prose-773044b62816": {
-   "type": "advice",
-   "kind": "prose",
-   "claim": "Can I show an apprentice and a journeyman on one job? Give each person a line with hours and rate.",
-   "pages": [
-    "electrical-invoice#faq[3]"
-   ],
-   "checks": [
-    {
-     "checker": "anthropic/claude-sonnet",
-     "verdict": "advice",
-     "date": "2026-11-09",
-     "quote": "",
-     "note": "'Give each person a line with hours and rate' instructs on layout; no rate given."
-    },
-    {
-     "checker": "gemini-sub/gemini-3.8-flash-high",
-     "verdict": "advice",
-     "date": "2026-11-09",
-     "quote": "",
-     "note": "Instruction on listing apprentice and journeyman rates."
-    }
-   ]
-  },
   "prose-77342090cc3f": {
    "type": "advice",
    "kind": "prose",
@@ -13033,6 +14984,54 @@
     }
    ]
   },
+  "prose-779e6abde24a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Paid in full in cash on the date above.",
+   "pages": [
+    "receipt-template#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form sample demo text with no legal or authority claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form sample demo text; no rule stated."
+    }
+   ]
+  },
+  "prose-77a185ee392e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Questions about the receipt generator",
+   "pages": [
+    "receipt-generator#faq_heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Section heading describing the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Section heading only."
+    }
+   ]
+  },
   "prose-77a794902493": {
    "type": "advice",
    "kind": "prose",
@@ -13054,6 +15053,55 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "cited source title"
+    }
+   ]
+  },
+  "prose-77a8033b0968": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Replacement part",
+   "pages": [
+    "receipt-generator#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form sample demo text."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form sample, demo text."
+    }
+   ]
+  },
+  "prose-77c34bc39f68": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Receipt generator",
+   "pages": [
+    "receipt-generator#crumb",
+    "receipt-generator#link_text"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Label or heading naming the tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form title."
     }
    ]
   },
@@ -13177,6 +15225,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "Section heading outlining estimate contents."
+    }
+   ]
+  },
+  "prose-78722116c57b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "The date of the original contract, in the notes.",
+   "pages": [
+    "change-order-template#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Instruction on including the original contract date."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Describes a form field."
     }
    ]
   },
@@ -13498,6 +15570,30 @@
    "source_fetched": "2026-11-09",
    "source_sha256": "c9d0263152433e763401f82bcab1dc895aeb57befc10a52d911fb7f382507245"
   },
+  "prose-7a9c21e3e703": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "A quote number and the date.",
+   "pages": [
+    "quote-template#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Suggested field to include on a quote."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "List item telling what to include."
+    }
+   ]
+  },
   "prose-7ac3a146f68b": {
    "type": "advice",
    "kind": "prose",
@@ -13522,27 +15618,27 @@
     }
    ]
   },
-  "prose-7b1696ee5582": {
+  "prose-7b07d082f3ba": {
    "type": "advice",
    "kind": "prose",
-   "claim": "Do I need a separate line for delivery? Add one when the material price does not include it.",
+   "claim": "Job site",
    "pages": [
-    "landscaping-estimate#faq[2]"
+    "work-order-template#form.ui.service_at"
    ],
    "checks": [
     {
-     "checker": "anthropic/claude-sonnet",
+     "checker": "AGY/gemini-4-neon-high",
      "verdict": "advice",
-     "date": "2026-11-09",
+     "date": "2026-12-08",
      "quote": "",
-     "note": "'Add one when the material price does not include it' is conditional advice on delivery lines."
+     "note": "Short form or section label with no factual claim."
     },
     {
-     "checker": "gemini-sub/gemini-3.8-flash-high",
+     "checker": "Claude/claude-sonnet-5-5",
      "verdict": "advice",
-     "date": "2026-11-09",
+     "date": "2026-12-08",
      "quote": "",
-     "note": "Instructs when to add a delivery line item."
+     "note": "Field label for the job site; states no rule."
     }
    ]
   },
@@ -13639,6 +15735,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "form sample payment instructions"
+    }
+   ]
+  },
+  "prose-7c892763ebe4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Walk gate with hardware",
+   "pages": [
+    "quote-template#form.sample.items[2].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form sample demo line item."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form sample text, no rule stated."
     }
    ]
   },
@@ -13810,6 +15930,30 @@
     }
    ]
   },
+  "prose-7e1b2e1bb420": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "What to include",
+   "pages": [
+    "change-order-template#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Section heading introducing template fields."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Heading."
+    }
+   ]
+  },
   "prose-7e578fa3fc3a": {
    "type": "advice",
    "kind": "prose",
@@ -13914,6 +16058,7 @@
    "kind": "prose",
    "claim": "License no.",
    "pages": [
+    "change-order-template#form.labels.bizId",
     "electrical-estimate#form.labels.bizId"
    ],
    "checks": [
@@ -14030,6 +16175,30 @@
     }
    ]
   },
+  "prose-8067ef19f591": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "The added cost, line by line. For a credit, write the line with a minus price.",
+   "pages": [
+    "change-order-template#body[7]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Instruction on listing costs and negative credits on the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Instruction on filling a line."
+    }
+   ]
+  },
   "prose-8143ce53e619": {
    "type": "advice",
    "kind": "prose",
@@ -14065,6 +16234,8 @@
     "invoice-generator#source.irs-rec.name",
     "invoice-hub#source.irs-rec.name",
     "plumbing-invoice#source.irs-rec.name",
+    "receipt-generator#source.irs-rec.name",
+    "receipt-template#source.irs-rec.name",
     "what-to-include-on-an-invoice#source.irs-rec.name"
    ],
    "checks": [
@@ -14081,6 +16252,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "source title without rule"
+    }
+   ]
+  },
+  "prose-81cb04acb16f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Joint compound and paint",
+   "pages": [
+    "receipt-template#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form sample demo text with no legal or authority claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form sample demo text; no rule stated."
     }
    ]
   },
@@ -14180,6 +16375,30 @@
     }
    ]
   },
+  "prose-82a4b696ad5c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "The work to do, in short steps the crew can follow.",
+   "pages": [
+    "work-order-template#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Describes the work description field and how to fill it in."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "List item describing a field."
+    }
+   ]
+  },
   "prose-82d56cf161be": {
    "type": "fact",
    "kind": "prose",
@@ -14228,6 +16447,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "Form sample text"
+    }
+   ]
+  },
+  "prose-83290effcc1a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Patch and paint hallway drywall",
+   "pages": [
+    "receipt-template#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form sample demo text with no legal or authority claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form sample demo text; no rule stated."
     }
    ]
   },
@@ -14324,6 +16567,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "Heading describing example form"
+    }
+   ]
+  },
+  "prose-849eb7ea6e2a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "One price that you hold for a set number of days.",
+   "pages": [
+    "estimate-hub#rows[8]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Describes what the quote template is for."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Describes what a quote is; no law, amount or rate."
     }
    ]
   },
@@ -14715,6 +16982,31 @@
     }
    ]
   },
+  "prose-87882469861f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Date of sale or service",
+   "pages": [
+    "receipt-generator#form.labels.svc",
+    "receipt-template#form.labels.svc"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form label naming a field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
   "prose-87e2b9c1ffa2": {
    "type": "advice",
    "kind": "prose",
@@ -14808,6 +17100,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "Template navigation link"
+    }
+   ]
+  },
+  "prose-883af7c58059": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "An Excel file with the line totals, sales tax and balance as formulas.",
+   "pages": [
+    "receipt-generator#body[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Describes the Excel file output and its formulas."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Describes the Excel output."
     }
    ]
   },
@@ -15076,6 +17392,54 @@
     }
    ]
   },
+  "prose-89d32e315900": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Niche insert and waterproofing kit",
+   "pages": [
+    "change-order-template#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Invented demo line item in the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form sample; demo line item."
+    }
+   ]
+  },
+  "prose-89e833c38cf2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Receipt number A number that you use only once, for example 2026-014.",
+   "pages": [
+    "receipt-template#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Instruction on filling out the receipt number field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Instruction with an example number."
+    }
+   ]
+  },
   "prose-89e8d0da4bf2": {
    "type": "advice",
    "kind": "prose",
@@ -15124,6 +17488,30 @@
     }
    ]
   },
+  "prose-8a54d8026983": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Signature lines for the customer and for you.",
+   "pages": [
+    "change-order-template#body[9]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Describes signature fields to include on the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Describes the signature lines."
+    }
+   ]
+  },
   "prose-8a7235a5ab81": {
    "type": "advice",
    "kind": "prose",
@@ -15145,6 +17533,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "Describes best practices for what details to include in an estimate."
+    }
+   ]
+  },
+  "prose-8a83a4a56f2d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "The job site address, if it is not the billing address.",
+   "pages": [
+    "work-order-template#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Describes the job site address field on the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "List item describing a field."
     }
    ]
   },
@@ -15292,6 +17704,30 @@
     }
    ]
   },
+  "prose-8be56b3a2ad0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "How many days the price holds.",
+   "pages": [
+    "quote-template#body[6]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Suggested validity field to include on a quote."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "List item telling what to include."
+    }
+   ]
+  },
   "prose-8c0c22ee0e7a": {
    "type": "advice",
    "kind": "prose",
@@ -15321,6 +17757,30 @@
     }
    ]
   },
+  "prose-8c1526f487cb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Lines What the payment was for, with quantity and price.",
+   "pages": [
+    "receipt-template#body[7]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Instruction on what to write in the Lines field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Field instruction."
+    }
+   ]
+  },
   "prose-8c2113feafb1": {
    "type": "advice",
    "kind": "prose",
@@ -15345,6 +17805,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "source name title, states no rule"
+    }
+   ]
+  },
+  "prose-8c57e90807ef": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Free quote template",
+   "pages": [
+    "quote-template#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Page heading naming the template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Heading; no claim."
     }
    ]
   },
@@ -15468,6 +17952,30 @@
     }
    ]
   },
+  "prose-8d336058c8ce": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Keep each signed change order with the contract. Add each amount to the contract price before you send the final invoice, so the customer can follow the numbers. If the job runs over the first price, read how much over an estimate before you talk to the customer.",
+   "pages": [
+    "change-order-template#body[12]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Instructions on tracking totals and explaining why it helps."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Instructions only."
+    }
+   ]
+  },
   "prose-8d4e9c304e89": {
    "type": "advice",
    "kind": "prose",
@@ -15489,6 +17997,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "Describes when to use a cleaning template."
+    }
+   ]
+  },
+  "prose-8d70de9a5982": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "If the customer has not paid yet, send an invoice from the invoice generator . When the payment comes in, make the receipt here with the same line items. The receipt template page lists each field and has a printable blank.",
+   "pages": [
+    "receipt-generator#body[12]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Instructions on using the site's tools and description of the template page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Instruction on workflow, no rule stated."
     }
    ]
   },
@@ -15833,6 +18365,30 @@
     }
    ]
   },
+  "prose-91cb1631f110": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Is a signed estimate a contract? Ask a local lawyer before relying on a signed estimate as a contract. Check the wording, agreed scope and rules that apply in your state.",
+   "pages": [
+    "estimate-vs-invoice#faq[1]"
+   ],
+   "checks": [
+    {
+     "checker": "Claude Sonnet (claude --model sonnet)",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Tells reader to ask a lawyer and check wording; makes no claim about law."
+    },
+    {
+     "checker": "Codex GPT-6 current session",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Directs lawyer/local rule checks without legal conclusion."
+    }
+   ]
+  },
   "prose-91d32dd5385e": {
    "type": "advice",
    "kind": "prose",
@@ -16148,6 +18704,30 @@
     }
    ]
   },
+  "prose-94442da16888": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "What a good work order holds",
+   "pages": [
+    "work-order-template#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Section heading introducing recommended work order fields."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Heading only."
+    }
+   ]
+  },
   "prose-948fe603f61d": {
    "type": "advice",
    "kind": "prose",
@@ -16193,6 +18773,31 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "Article title describing differences between document types."
+    }
+   ]
+  },
+  "prose-950ee2c4b87f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Reason for the change",
+   "pages": [
+    "change-order-template#form.ui.exclusions",
+    "change-order-template#form.labels.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Section heading on the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form heading; no fact."
     }
    ]
   },
@@ -16340,6 +18945,30 @@
     }
    ]
   },
+  "prose-96461f9c0910": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Start from a filled sample for a small paid job, or print the blank receipt and write on it.",
+   "pages": [
+    "receipt-template#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Instruction on how to use the template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Describes page options; no rule."
+    }
+   ]
+  },
   "prose-967c7fd5dc88": {
    "type": "advice",
    "kind": "prose",
@@ -16361,6 +18990,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "Form label naming a field"
+    }
+   ]
+  },
+  "prose-96aff0b426fc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "A line for the customer to sign when the work is done.",
+   "pages": [
+    "work-order-template#body[7]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Describes the customer sign-off line on the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "List item describing a field."
     }
    ]
   },
@@ -16482,6 +19135,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "Line item heading without prices"
+    }
+   ]
+  },
+  "prose-98986861806a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Can I use this template for a deposit? Yes. Write the deposit as a line, type the amount received in the amount paid field, and add a note that it is a deposit for the job.",
+   "pages": [
+    "receipt-template#faq[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Instructions for filling out the template for a deposit."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Instructions for using the template for a deposit; no rule or amount."
     }
    ]
   },
@@ -16657,27 +19334,51 @@
     }
    ]
   },
-  "prose-9a1c081afa30": {
+  "prose-99d3aee42da4": {
    "type": "advice",
    "kind": "prose",
-   "claim": "Say which surfaces, how many coats, how much prep and which paint.",
+   "claim": "Write the change before the work",
    "pages": [
-    "painting-estimate#must_show.intro"
+    "change-order-template#body[0]"
    ],
    "checks": [
     {
-     "checker": "anthropic/claude-sonnet",
+     "checker": "AGY/gemini-4-neon-high",
      "verdict": "advice",
-     "date": "2026-11-09",
+     "date": "2026-12-08",
      "quote": "",
-     "note": "'Say which surfaces, how many coats' lists scope details to write; instruction only."
+     "note": "Short instruction heading."
     },
     {
-     "checker": "gemini-sub/gemini-3.8-flash-high",
+     "checker": "Claude/claude-sonnet-5-5",
      "verdict": "advice",
-     "date": "2026-11-09",
+     "date": "2026-12-08",
      "quote": "",
-     "note": "Instructs on details to include for painting jobs."
+     "note": "Heading with an instruction."
+    }
+   ]
+  },
+  "prose-9a026b4fca19": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "The reason for the change.",
+   "pages": [
+    "change-order-template#body[6]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Names a field to include on the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Describes a form field."
     }
    ]
   },
@@ -17185,6 +19886,54 @@
     }
    ]
   },
+  "prose-9d8d87ddc991": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Use the word that matches your promise. Write \"quote\" when you will hold the price for the scope that you describe. Write \"estimate\" when the final price can change, and use the estimate maker . Say which one it is in the notes, so that the customer knows.",
+   "pages": [
+    "quote-template#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Instructions on choosing wording and using the site's estimate tool."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Instruction on word choice; no legal claim."
+    }
+   ]
+  },
+  "prose-9dc335f5bc2e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Use it when a customer has already paid you and asks for proof. Pick the payment method, type the receipt number and enter the amount paid. The paper shows the total, the amount paid and the balance. If the customer paid only part, the balance shows what is still open.",
+   "pages": [
+    "receipt-generator#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Instructions on when and how to use the form and what it displays."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Describes when and how to use the form."
+    }
+   ]
+  },
   "prose-9e003134a2b0": {
    "type": "advice",
    "kind": "prose",
@@ -17206,6 +19955,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "instruction to fill details"
+    }
+   ]
+  },
+  "prose-9e5890fe778f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Explain the added work before you incur the cost. Record the changed scope, price and timing in a change order for the customer to sign.",
+   "pages": [
+    "how-much-over-an-estimate#body[14]"
+   ],
+   "checks": [
+    {
+     "checker": "Claude Sonnet (claude --model sonnet)",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction to explain added work and record a change order; no legal requirement claimed."
+    },
+    {
+     "checker": "Codex GPT-6 current session",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Directs change-order preparation."
     }
    ]
   },
@@ -17233,6 +20006,30 @@
     }
    ]
   },
+  "prose-9e849784f8b8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Removal of the old fence, permit fees, and moving utility lines.",
+   "pages": [
+    "quote-template#form.sample.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form sample demo exclusions stating no law or authority requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form sample; invented demo text."
+    }
+   ]
+  },
   "prose-9e91e7593f61": {
    "type": "advice",
    "kind": "prose",
@@ -17254,6 +20051,31 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "Section heading"
+    }
+   ]
+  },
+  "prose-9f0374cc6c9e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Date paid",
+   "pages": [
+    "receipt-generator#form.ui.paid_date",
+    "receipt-generator#form.labels.date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form field label for date paid."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Field label."
     }
    ]
   },
@@ -17573,6 +20395,55 @@
     }
    ]
   },
+  "prose-a1dd27d29e27": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "18 Lake St, Unit 4B, Springfield, IL 62704",
+   "pages": [
+    "work-order-template#form.sample.siteAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Fictional demo job site address in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form sample, fictional address."
+    }
+   ]
+  },
+  "prose-a1e3d013ec10": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Work order template",
+   "pages": [
+    "work-order-template#crumb",
+    "work-order-template#link_text"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Page or form heading describing the template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Page title."
+    }
+   ]
+  },
   "prose-a231a8418485": {
    "type": "advice",
    "kind": "prose",
@@ -17817,6 +20688,30 @@
     }
    ]
   },
+  "prose-a363e94f9884": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Amount paid and balance The money received now and what is still open.",
+   "pages": [
+    "receipt-template#body[8]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Instruction explaining the Amount paid and balance field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Field instruction."
+    }
+   ]
+  },
   "prose-a370c37e34fa": {
    "type": "advice",
    "kind": "prose",
@@ -17886,6 +20781,31 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "Source name with date, states no rule"
+    }
+   ]
+  },
+  "prose-a3b14164dd50": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Receipt no.",
+   "pages": [
+    "receipt-generator#form.ui.rcpt_no",
+    "receipt-template#form.ui.rcpt_no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form field label for receipt number."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Field label."
     }
    ]
   },
@@ -18297,6 +21217,30 @@
     }
    ]
   },
+  "prose-a7a0818c07dd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Service call and repair",
+   "pages": [
+    "receipt-generator#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form sample demo text."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form sample, demo text."
+    }
+   ]
+  },
   "prose-a7a2df69cb8e": {
    "type": "advice",
    "kind": "prose",
@@ -18318,6 +21262,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "source name citation"
+    }
+   ]
+  },
+  "prose-a7c7eed42b80": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Paid by The name of the person or company that paid you.",
+   "pages": [
+    "receipt-template#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Instruction on what to write in the Paid by field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Field instruction."
     }
    ]
   },
@@ -18448,6 +21416,54 @@
    "source_url": "https://www.cslb.ca.gov/resources/GuidesAndPublications/HomeImprovementContractsConsumerGuide.pdf",
    "source_fetched": "2026-11-09",
    "source_sha256": "3e87ccabbe4cbbf8ff51681a007425d05d028bf82f2053f79fa4c186f72e5eed"
+  },
+  "prose-a94b44ee332c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Does the form keep my data? No. The form runs in your browser. If you close the page, the form data is gone, so download the file first.",
+   "pages": [
+    "receipt-generator#faq[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Describes browser-only form behavior and instructs user to download first."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Describes how the form works; instructs to download."
+    }
+   ]
+  },
+  "prose-a94e7bcfcbed": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Records",
+   "pages": [
+    "receipt-template#body[15]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Section heading on the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Section heading only; states nothing."
+    }
+   ]
   },
   "prose-a953b08e603b": {
    "type": "advice",
@@ -18655,7 +21671,9 @@
    "kind": "prose",
    "claim": "Tax or license no.",
    "pages": [
-    "invoice-generator#form.labels.bizId"
+    "invoice-generator#form.labels.bizId",
+    "receipt-generator#form.labels.bizId",
+    "receipt-template#form.labels.bizId"
    ],
    "checks": [
     {
@@ -18746,6 +21764,30 @@
     }
    ]
   },
+  "prose-ab18e2f2f5fe": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Ask Joist which plan includes the features you need. Check its current details for estimates, invoices, payment options and job records before choosing a plan.",
+   "pages": [
+    "invoicesnap-vs-joist#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "Claude Sonnet (claude --model sonnet)",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Tells reader to check Joist's plan details; no specific plan, price or feature claim."
+    },
+    {
+     "checker": "Codex GPT-6 current session",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Directs checking Joist details without asserting features."
+    }
+   ]
+  },
   "prose-ab5aa97074c4": {
    "type": "advice",
    "kind": "prose",
@@ -18767,6 +21809,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "Form label"
+    }
+   ]
+  },
+  "prose-ab7ef17ae2bf": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Can I add a deposit line to the quote? Yes. Type the deposit in percent. The form prints the deposit amount under the total.",
+   "pages": [
+    "quote-template#faq[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Explains how to enter a deposit and how the form prints it."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Describes form feature: deposit in percent, amount printed under total. No external rule."
     }
    ]
   },
@@ -18918,6 +21984,30 @@
     }
    ]
   },
+  "prose-accc7883cee6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "300 Pine Rd, Springfield, IL 62703",
+   "pages": [
+    "work-order-template#form.sample.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Fictional demo address in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form sample, fictional address."
+    }
+   ]
+  },
   "prose-ad244fa5119f": {
    "type": "advice",
    "kind": "prose",
@@ -18939,6 +22029,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "Field explanation and advice on listing dates."
+    }
+   ]
+  },
+  "prose-ad25cc4e2e2a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Frame, waterproof and tile the niche",
+   "pages": [
+    "change-order-template#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Invented demo line item in the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form sample; demo line item."
     }
    ]
   },
@@ -19134,6 +22248,30 @@
     }
    ]
   },
+  "prose-af35b9422057": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "What is not included.",
+   "pages": [
+    "quote-template#body[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Suggested exclusion item to include on a quote."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "List item telling what to include."
+    }
+   ]
+  },
   "prose-af9644550c7b": {
    "type": "advice",
    "kind": "prose",
@@ -19323,6 +22461,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "Sample totals and instruction to separate sales tax."
+    }
+   ]
+  },
+  "prose-b0dd802fcbec": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Payment method Cash, check with its number, card with the last four digits, or bank transfer.",
+   "pages": [
+    "receipt-template#body[6]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Instruction on what to write in the payment method field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Lists what to write; no rule."
     }
    ]
   },
@@ -19545,6 +22707,30 @@
     }
    ]
   },
+  "prose-b1e82470c8dd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Kitchen faucet, single handle",
+   "pages": [
+    "work-order-template#form.sample.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Fictional demo line item in form sample."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form sample, demo text."
+    }
+   ]
+  },
   "prose-b1ee96f887da": {
    "type": "advice",
    "kind": "prose",
@@ -19590,6 +22776,56 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "Business advice for estimating sight-unseen properties."
+    }
+   ]
+  },
+  "prose-b25ee21962cf": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "RECEIVED FROM",
+   "pages": [
+    "receipt-generator#form.ui.received_from",
+    "receipt-template#form.ui.received_from"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form field label for payer name."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Field label."
+    }
+   ]
+  },
+  "prose-b2c4422e722a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Scheduled date",
+   "pages": [
+    "work-order-template#form.ui.start_date",
+    "work-order-template#form.labels.start"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Field label."
     }
    ]
   },
@@ -19909,6 +23145,30 @@
     }
    ]
   },
+  "prose-b60675b06fa5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "How do I show a credit on this form? Type a line with a minus price, for example -50, for the work you remove. The change order amount then shows the credit.",
+   "pages": [
+    "change-order-template#faq[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form instructions and behavior description using an illustrative negative number example."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Instruction on entering a minus price to show a credit on the form. No law or amount stated."
+    }
+   ]
+  },
   "prose-b67317f8e975": {
    "type": "advice",
    "kind": "prose",
@@ -20150,6 +23410,79 @@
     }
    ]
   },
+  "prose-b7f9e4ed2b99": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Site and access notes",
+   "pages": [
+    "work-order-template#form.ui.exclusions",
+    "work-order-template#form.labels.exclusions"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form section label."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Field label."
+    }
+   ]
+  },
+  "prose-b81accb91acf": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Access notes: keys, parking, pets, when someone is home.",
+   "pages": [
+    "work-order-template#body[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Describes the access notes field with example details."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "List item describing a field."
+    }
+   ]
+  },
+  "prose-b81dd2a2c08f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Print it for the truck",
+   "pages": [
+    "work-order-template#body[11]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Heading giving a practical printing instruction."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Heading with instruction to print."
+    }
+   ]
+  },
   "prose-b820335f20c9": {
    "type": "advice",
    "kind": "prose",
@@ -20219,6 +23552,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "Table instructions indicating timing for sending documents."
+    }
+   ]
+  },
+  "prose-b89ed46d3e2e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Quote or estimate",
+   "pages": [
+    "quote-template#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Section heading with no factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Heading only."
     }
    ]
   },
@@ -20568,6 +23925,31 @@
    "source_fetched": "2026-11-09",
    "source_sha256": "e319e836c5756c1f52ea20c2fa8771bd706f69fce8839285de4e1e6d359a1165"
   },
+  "prose-bac9ee45d8e9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Receipt template",
+   "pages": [
+    "receipt-template#crumb",
+    "receipt-template#link_text"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Template page or section title."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Heading only."
+    }
+   ]
+  },
   "prose-bace6fcfc645": {
    "type": "advice",
    "kind": "prose",
@@ -20637,6 +24019,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "Instruction on specifying permit fees in estimates."
+    }
+   ]
+  },
+  "prose-baf05a7f991f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Free change order template",
+   "pages": [
+    "change-order-template#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Heading describing the template on the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Heading."
     }
    ]
   },
@@ -20764,6 +24170,30 @@
     }
    ]
   },
+  "prose-bcd139d23ee9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "From quote to work order to invoice",
+   "pages": [
+    "work-order-template#body[9]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Section heading for workflow instructions."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Heading only."
+    }
+   ]
+  },
   "prose-bd4bad34a6d4": {
    "type": "fact",
    "kind": "prose",
@@ -20866,6 +24296,30 @@
     }
    ]
   },
+  "prose-be330adfd1c4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Copy the scope from the accepted quote into the work order. The crew adds the real hours and parts. After the sign-off, put the same lines on the invoice. If the customer asks for more work on site, write a change order first.",
+   "pages": [
+    "work-order-template#body[10]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Step-by-step instructions for moving from quote to work order to invoice."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Workflow instructions; no law or rule stated."
+    }
+   ]
+  },
   "prose-be4e83309eaf": {
    "type": "advice",
    "kind": "prose",
@@ -20911,6 +24365,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "source name"
+    }
+   ]
+  },
+  "prose-bedbeef5808a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Which form do I use: this one or the invoice generator? Use the invoice generator when you ask for payment. Use this receipt template when you have received the payment.",
+   "pages": [
+    "receipt-template#faq[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Instructs which site form to use before or after payment."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Tells which form to use for requesting versus receiving payment; no law or amount."
     }
    ]
   },
@@ -21226,6 +24704,30 @@
     }
    ]
   },
+  "prose-c186e188d72f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Price holds for (days), optional",
+   "pages": [
+    "work-order-template#form.labels.validDays"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form label naming an optional field with no legal rule."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
   "prose-c1add8421bf1": {
    "type": "fact",
    "kind": "prose",
@@ -21478,6 +24980,30 @@
     }
    ]
   },
+  "prose-c3ee00a7e39b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Due before the change in %",
+   "pages": [
+    "change-order-template#form.labels.depositPct"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form label naming a field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
   "prose-c3ef8f8e96e8": {
    "type": "advice",
    "kind": "prose",
@@ -21630,6 +25156,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "source name"
+    }
+   ]
+  },
+  "prose-c4b5409f0688": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Quote no.",
+   "pages": [
+    "quote-template#form.ui.est_no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Template field label with no factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Document label."
     }
    ]
   },
@@ -21826,6 +25376,31 @@
     }
    ]
   },
+  "prose-c612bdb946dc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Paid by (name)",
+   "pages": [
+    "receipt-generator#form.labels.custName",
+    "receipt-template#form.labels.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form label naming a field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form label."
+    }
+   ]
+  },
   "prose-c61ae58adffa": {
    "type": "advice",
    "kind": "prose",
@@ -21895,6 +25470,54 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "Guidance on payment schedules and checking local limits"
+    }
+   ]
+  },
+  "prose-c6bffc9ad079": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "After the customer accepts",
+   "pages": [
+    "quote-template#body[10]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Section heading with no factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Heading only."
+    }
+   ]
+  },
+  "prose-c6c7d1071f0c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "How long should a quote stay valid? Pick a number of days that matches how fast your material prices move. Type it in the field, and the quote prints the valid-until date.",
+   "pages": [
+    "quote-template#faq[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Instruction on choosing validity days and description of form behavior."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Instruction on choosing a validity period and how the form works."
     }
    ]
   },
@@ -22264,6 +25887,31 @@
     }
    ]
   },
+  "prose-c92d9b9da984": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Sample Homeowner",
+   "pages": [
+    "change-order-template#form.sample.custName",
+    "receipt-template#form.sample.custName"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Invented demo text in the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form sample; fictional name."
+    }
+   ]
+  },
   "prose-c96ee7214988": {
    "type": "advice",
    "kind": "prose",
@@ -22360,6 +26008,30 @@
     }
    ]
   },
+  "prose-ca8de702822a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Can I add sales tax to a receipt? Yes. Type the rate in the sales tax field. Choose if the tax applies to parts only or to all lines. Use the rate and rule of your state.",
+   "pages": [
+    "receipt-generator#faq[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Instructions for entering sales tax in the form without stating any rule or rate."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form instruction; defers to the reader's state rules."
+    }
+   ]
+  },
   "prose-caadfb242789": {
    "type": "advice",
    "kind": "prose",
@@ -22408,6 +26080,30 @@
     }
    ]
   },
+  "prose-cacfe2be1c3f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Add a recessed shower niche, 12 x 24 in, on the back wall. Change the wall tile from ceramic to porcelain.",
+   "pages": [
+    "change-order-template#form.sample.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Invented demo scope text in the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form sample; demo text."
+    }
+   ]
+  },
   "prose-cae62e1b8149": {
    "type": "advice",
    "kind": "prose",
@@ -22429,6 +26125,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "Describes billing options"
+    }
+   ]
+  },
+  "prose-caef44bdcf91": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Due before the change",
+   "pages": [
+    "change-order-template#form.ui.deposit_line"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Short form or page field label with no factual claim."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Short field label-style text describing a form value; no rule or amount."
     }
    ]
   },
@@ -22534,7 +26254,7 @@
    "kind": "prose",
    "claim": "Also list what may move the price on your job, such as hidden pipe or rotten decking, and give a unit price for them where you can.",
    "pages": [
-    "how-much-over-an-estimate#body[22]"
+    "how-much-over-an-estimate#body[23]"
    ],
    "checks": [
     {
@@ -22625,6 +26345,31 @@
     }
    ]
   },
+  "prose-cba96cb465e2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Work to do",
+   "pages": [
+    "work-order-template#form.ui.scope",
+    "work-order-template#form.labels.scope"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form section label."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Field label."
+    }
+   ]
+  },
   "prose-cbab416a8825": {
    "type": "advice",
    "kind": "prose",
@@ -22673,6 +26418,30 @@
     }
    ]
   },
+  "prose-cbebda9c3f6f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Keep the signed quote. If the work changes, write a change order before you do the extra work. For the crew, turn the quote into a work order . When the job is done, copy the same lines into the invoice generator .",
+   "pages": [
+    "quote-template#body[11]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Step-by-step instructions for handling changes, work orders, and invoicing."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Instructions on keeping the quote and using change orders; no legal claim."
+    }
+   ]
+  },
   "prose-cbee1657bdbf": {
    "type": "advice",
    "kind": "prose",
@@ -22718,6 +26487,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "source name"
+    }
+   ]
+  },
+  "prose-cc498a90f0de": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Does an invoice need a signature? Check your contract and the customer’s requirements for a signature. If one is requested, leave space on the invoice and keep the signed copy.",
+   "pages": [
+    "what-to-include-on-an-invoice#faq[0]"
+   ],
+   "checks": [
+    {
+     "checker": "Claude Sonnet (claude --model sonnet)",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Tells reader to check their contract and customer requirements; states no rule."
+    },
+    {
+     "checker": "Codex GPT-6 current session",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Directs contract/signature checks without saying required."
     }
    ]
   },
@@ -23088,6 +26881,30 @@
     }
    ]
   },
+  "prose-ce31c7f1fdb8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Free Change Order Template for Contractors: PDF, Word, Excel",
+   "pages": [
+    "change-order-template#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Page title describing the template formats offered."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Page title."
+    }
+   ]
+  },
   "prose-ce352ae2990d": {
    "type": "advice",
    "kind": "prose",
@@ -23229,6 +27046,54 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "Section heading."
+    }
+   ]
+  },
+  "prose-cf6a7c935dcb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Free receipt template",
+   "pages": [
+    "receipt-template#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Heading describing the template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Heading only."
+    }
+   ]
+  },
+  "prose-cf6a8fd62be1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Print a blank receipt",
+   "pages": [
+    "receipt-template#body[13]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Heading or instruction for printing a blank receipt."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Button or heading text."
     }
    ]
   },
@@ -23599,6 +27464,31 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "Invented demo text in form sample."
+    }
+   ]
+  },
+  "prose-d37a83995eed": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Job site, if different",
+   "pages": [
+    "change-order-template#form.labels.siteAddr",
+    "work-order-template#form.labels.siteAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form label naming a field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form label."
     }
    ]
   },
@@ -24166,6 +28056,30 @@
     }
    ]
   },
+  "prose-d89c2549f3ae": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Fence installation labor",
+   "pages": [
+    "quote-template#form.sample.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form sample demo line item stating no legal requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form sample; invented demo text."
+    }
+   ]
+  },
   "prose-d8c7331958f3": {
    "type": "advice",
    "kind": "prose",
@@ -24214,6 +28128,30 @@
     }
    ]
   },
+  "prose-d8f0b30ae543": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Put each change to a signed job in writing: what changes, why, what it costs and how it moves the finish date.",
+   "pages": [
+    "change-order-template#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Direct instruction to document job changes in writing."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Instruction to the reader."
+    }
+   ]
+  },
   "prose-d91b1e9a9074": {
    "type": "advice",
    "kind": "prose",
@@ -24243,8 +28181,13 @@
    "kind": "prose",
    "claim": "Your Business LLC",
    "pages": [
+    "change-order-template#form.sample.bizName",
     "estimate-generator#form.sample.bizName",
-    "invoice-generator#form.sample.bizName"
+    "invoice-generator#form.sample.bizName",
+    "quote-template#form.sample.bizName",
+    "receipt-generator#form.sample.bizName",
+    "receipt-template#form.sample.bizName",
+    "work-order-template#form.sample.bizName"
    ],
    "checks": [
     {
@@ -24380,6 +28323,31 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "instructions on filling form and downloading template"
+    }
+   ]
+  },
+  "prose-dbb3086f1694": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "42 Elm St, Springfield, IL 62702",
+   "pages": [
+    "change-order-template#form.sample.custAddr",
+    "receipt-template#form.sample.custAddr"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Invented demo address in the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form sample; fictional address."
     }
    ]
   },
@@ -24527,6 +28495,30 @@
     }
    ]
   },
+  "prose-deeda24861db": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Tell the crew what to do, where and when.",
+   "pages": [
+    "estimate-hub#rows[9]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Instruction describing the work order template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Describes the purpose of a work order; instruction only."
+    }
+   ]
+  },
   "prose-df26f57e840a": {
    "type": "advice",
    "kind": "prose",
@@ -24628,7 +28620,6 @@
    "kind": "prose",
    "claim": "Use it when",
    "pages": [
-    "estimate-hub#table_headers[1]",
     "invoice-hub#table_headers[1]"
    ],
    "checks": [
@@ -24936,30 +28927,6 @@
     }
    ]
   },
-  "prose-e292d565b998": {
-   "type": "advice",
-   "kind": "prose",
-   "claim": "Should I show a price per square foot? Use it if your client compares bids that way.",
-   "pages": [
-    "cleaning-estimate#faq[2]"
-   ],
-   "checks": [
-    {
-     "checker": "anthropic/claude-sonnet",
-     "verdict": "advice",
-     "date": "2026-11-09",
-     "quote": "",
-     "note": "'Use it if your client compares bids' is conditional guidance, with no rate or rule."
-    },
-    {
-     "checker": "gemini-sub/gemini-3.8-flash-high",
-     "verdict": "advice",
-     "date": "2026-11-09",
-     "quote": "",
-     "note": "Instruction on when to use price per square foot."
-    }
-   ]
-  },
   "prose-e2a53056b5ff": {
    "type": "advice",
    "kind": "prose",
@@ -25005,6 +28972,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "Form sample text."
+    }
+   ]
+  },
+  "prose-e2fc72a225f5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Give the customer one price for the work, the date until which it holds, and a line to accept it.",
+   "pages": [
+    "quote-template#lede"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Instruction on what information to include on a quote."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Instruction on what to put in a quote; no rule or amount."
     }
    ]
   },
@@ -25077,6 +29068,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "Section heading."
+    }
+   ]
+  },
+  "prose-e3c3f2ed8d68": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Free receipt generator",
+   "pages": [
+    "receipt-generator#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Heading naming the tool on the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Heading."
     }
    ]
   },
@@ -25373,6 +29388,30 @@
     }
    ]
   },
+  "prose-e766c4441891": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Fields on this receipt template",
+   "pages": [
+    "receipt-template#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Section heading describing template fields."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Heading only."
+    }
+   ]
+  },
   "prose-e76ee3ae5625": {
    "type": "fact",
    "kind": "prose",
@@ -25472,6 +29511,30 @@
     }
    ]
   },
+  "prose-e88ca5a985d8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Who signs the work order? Ask the customer or the site contact to sign the completion line when the crew finishes. Keep the signed copy with the invoice.",
+   "pages": [
+    "work-order-template#faq[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Gives instructions on getting a completion signature and filing the copy."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Instruction on who signs and keeping the copy."
+    }
+   ]
+  },
   "prose-e8d4108d9bf4": {
    "type": "advice",
    "kind": "prose",
@@ -25544,6 +29607,30 @@
     }
    ]
   },
+  "prose-e98f04c22f24": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Card ending 0000",
+   "pages": [
+    "receipt-generator#form.sample.pay"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form sample demo text."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form sample, fictional card text."
+    }
+   ]
+  },
   "prose-e9c8d670859c": {
    "type": "advice",
    "kind": "prose",
@@ -25613,6 +29700,54 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "form sample text"
+    }
+   ]
+  },
+  "prose-ea45e4bbff93": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Can I make a quote with InvoiceSnap? Yes. Fill in the estimate form with the job scope, line items and your terms, then download the quote to send yourself.",
+   "pages": [
+    "invoicesnap-vs-jobber#faq[1]"
+   ],
+   "checks": [
+    {
+     "checker": "Claude Sonnet (claude --model sonnet)",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes how to use the product form; no law or rate stated."
+    },
+    {
+     "checker": "Codex GPT-6 current session",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Describes actual estimate form workflow."
+    }
+   ]
+  },
+  "prose-ea802d5f95fa": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Change order number",
+   "pages": [
+    "change-order-template#form.labels.no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form label naming a field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form label."
     }
    ]
   },
@@ -25983,6 +30118,30 @@
     }
    ]
   },
+  "prose-ed1fb89821f9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Need an invoice first?",
+   "pages": [
+    "receipt-generator#body[11]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Section heading prompting the user about invoices."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Heading."
+    }
+   ]
+  },
   "prose-ed3811237dff": {
    "type": "advice",
    "kind": "prose",
@@ -26104,6 +30263,30 @@
     }
    ]
   },
+  "prose-edcb38156784": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "A free change order template for contractors: the change to the work, the reason, the added cost, a new finish date and two signature lines. Download PDF, Word or Excel.",
+   "pages": [
+    "change-order-template#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Describes template contents and gives a download instruction."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Describes the template contents."
+    }
+   ]
+  },
   "prose-edf020a4450e": {
    "type": "advice",
    "kind": "prose",
@@ -26125,6 +30308,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "Form sample description."
+    }
+   ]
+  },
+  "prose-ee1903a375d0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Should I show a price per square foot? Show a price per square foot when your client compares bids that way. State the area, cleaning tasks and visit frequency covered by that rate.",
+   "pages": [
+    "cleaning-estimate#faq[2]"
+   ],
+   "checks": [
+    {
+     "checker": "Claude Sonnet (claude --model sonnet)",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instruction on how to present price and scope; the 'when client compares bids' is a conditional instruction, not a stated fact."
+    },
+    {
+     "checker": "Codex GPT-6 current session",
+     "verdict": "advice",
+     "date": "2026-12-05",
+     "quote": "",
+     "note": "Instructs presentation conditional on client comparison."
     }
    ]
   },
@@ -26365,6 +30572,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "Describes download format."
+    }
+   ]
+  },
+  "prose-efdad8272580": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "A free work order template for repairs and service calls: job site, work to do, access notes, parts and labor, and a sign-off line. Download PDF, Word or Excel.",
+   "pages": [
+    "work-order-template#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Describes the work order template fields and download formats."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Describes the template contents and download formats."
     }
    ]
   },
@@ -26712,7 +30943,7 @@
    "kind": "prose",
    "claim": "Write a contractor estimate",
    "pages": [
-    "how-much-over-an-estimate#body[23]"
+    "how-much-over-an-estimate#body[24]"
    ],
    "checks": [
     {
@@ -26851,6 +31082,30 @@
     }
    ]
   },
+  "prose-f380a92ef4b8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Work order no.",
+   "pages": [
+    "work-order-template#form.ui.est_no"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Field label."
+    }
+   ]
+  },
   "prose-f39bc0a8dcfc": {
    "type": "advice",
    "kind": "prose",
@@ -26968,6 +31223,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "Explains why the permit number field is useful."
+    }
+   ]
+  },
+  "prose-f51ffe778735": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Free Quote Template: Price a Job in PDF, Word or Excel",
+   "pages": [
+    "quote-template#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Page title describing the template and formats."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Page title describing the template."
     }
    ]
   },
@@ -27235,6 +31514,30 @@
     }
    ]
   },
+  "prose-f7498e53ddde": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Date issued",
+   "pages": [
+    "work-order-template#form.ui.est_date"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form field label."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Field label."
+    }
+   ]
+  },
   "prose-f763a9eaeb34": {
    "type": "advice",
    "kind": "prose",
@@ -27359,6 +31662,30 @@
     }
    ]
   },
+  "prose-f88fefea44b8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "This quote is a fixed price for the scope above. Changes need a written change order.",
+   "pages": [
+    "quote-template#form.sample.terms"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form sample demo terms stating no law or authority requirement."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form sample; invented demo text."
+    }
+   ]
+  },
   "prose-f899ed917748": {
    "type": "advice",
    "kind": "prose",
@@ -27380,6 +31707,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "Fictional form sample text."
+    }
+   ]
+  },
+  "prose-f8b0228804d3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Customer answers within (days)",
+   "pages": [
+    "change-order-template#form.labels.validDays"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form label naming a field."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form label."
     }
    ]
   },
@@ -27674,6 +32025,30 @@
     }
    ]
   },
+  "prose-fb60d6e1ad8e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Questions about receipt templates",
+   "pages": [
+    "receipt-template#faq_heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "FAQ section heading on the page."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Section heading only."
+    }
+   ]
+  },
   "prose-fba812758ec6": {
    "type": "advice",
    "kind": "prose",
@@ -27719,30 +32094,6 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "Fictional demo business name in form sample."
-    }
-   ]
-  },
-  "prose-fbafddea8ab0": {
-   "type": "advice",
-   "kind": "prose",
-   "claim": "Ask Joist which plan has each feature.",
-   "pages": [
-    "invoicesnap-vs-joist#body[2]"
-   ],
-   "checks": [
-    {
-     "checker": "anthropic/claude-sonnet",
-     "verdict": "advice",
-     "date": "2026-11-09",
-     "quote": "",
-     "note": "Instruction to the reader only."
-    },
-    {
-     "checker": "gemini-sub/gemini-3.8-flash-high",
-     "verdict": "advice",
-     "date": "2026-11-09",
-     "quote": "",
-     "note": "Instruction directing the reader to contact Joist."
     }
    ]
   },
@@ -27850,6 +32201,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "Instruction to itemize expenses on separate lines."
+    }
+   ]
+  },
+  "prose-fd3b67971f13": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Free work order template",
+   "pages": [
+    "work-order-template#h1"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Page heading naming the template."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Heading only."
     }
    ]
   },
@@ -28048,6 +32423,30 @@
     }
    ]
   },
+  "prose-fe0cc4b0c406": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Change order amount",
+   "pages": [
+    "change-order-template#form.ui.estimate_total"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Field or section heading on the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Form heading naming a field; no fact."
+    }
+   ]
+  },
   "prose-fe16c60b7329": {
    "type": "advice",
    "kind": "prose",
@@ -28141,6 +32540,57 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "Form instructions with hypothetical rate example"
+    }
+   ]
+  },
+  "prose-fecdb763f47d": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "The IRS page on business records lists receipt books and invoices among the documents for gross receipts.",
+   "pages": [
+    "receipt-generator#body[9]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-08",
+     "quote": "Documents for gross receipts include the following:Cash register tapes Deposit information (cash and credit sales) Receipt books Invoices",
+     "note": "Both receipt books and invoices are explicitly listed under documents for gross receipts."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "confirmed",
+     "date": "2026-12-08",
+     "quote": "Documents for gross receipts include the following:\nCash register tapes\nDeposit information (cash and credit sales)\nReceipt books\nInvoices",
+     "note": "Source lists Receipt books and Invoices under gross receipts documents."
+    }
+   ],
+   "source_url": "https://www.irs.gov/businesses/small-businesses-self-employed/what-kind-of-records-should-i-keep",
+   "source_fetched": "2026-12-08",
+   "source_sha256": "c508df90b741c5a0f767c667c235f50ad56a9e97175f24948aff1b8bc8366cbf"
+  },
+  "prose-fee9913527f1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Can I use this for property management jobs? Yes. Put the property manager as the customer and the unit address as the job site. The paper shows both.",
+   "pages": [
+    "work-order-template#faq[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Gives instructions on filling customer and job site fields on the form."
+    },
+    {
+     "checker": "Claude/claude-sonnet-5-5",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Explains how to fill the form fields for property management."
     }
    ]
   },
@@ -32870,222 +37320,6 @@
    "source_url": "https://www.bls.gov/ooh/building-and-grounds-cleaning/janitors-and-building-cleaners.htm",
    "source_fetched": "2026-11-09",
    "source_sha256": "4791b71cde428cfdca192e6190b3e55bca85d540294e53b0d011f96c10232661"
-  },
-  "prose-ee1903a375d0": {
-   "type": "advice",
-   "kind": "prose",
-   "claim": "Should I show a price per square foot? Show a price per square foot when your client compares bids that way. State the area, cleaning tasks and visit frequency covered by that rate.",
-   "pages": [
-    "cleaning-estimate#faq[2]"
-   ],
-   "checks": [
-    {
-     "checker": "Claude Sonnet (claude --model sonnet)",
-     "verdict": "advice",
-     "date": "2026-12-05",
-     "quote": "",
-     "note": "Instruction on how to present price and scope; the 'when client compares bids' is a conditional instruction, not a stated fact."
-    },
-    {
-     "checker": "Codex GPT-6 current session",
-     "verdict": "advice",
-     "date": "2026-12-05",
-     "quote": "",
-     "note": "Instructs presentation conditional on client comparison."
-    }
-   ]
-  },
-  "prose-11daa5aed2d1": {
-   "type": "advice",
-   "kind": "prose",
-   "claim": "Can I show an apprentice and a journeyman on one job? Yes. Give the apprentice and journeyman separate labor lines, each with hours and an hourly rate, so the customer can check both charges.",
-   "pages": [
-    "electrical-invoice#faq[3]"
-   ],
-   "checks": [
-    {
-     "checker": "Claude Sonnet (claude --model sonnet)",
-     "verdict": "advice",
-     "date": "2026-12-05",
-     "quote": "",
-     "note": "Instruction on using separate labor lines on the form; no law, rate or amount stated."
-    },
-    {
-     "checker": "Codex GPT-6 current session",
-     "verdict": "advice",
-     "date": "2026-12-05",
-     "quote": "",
-     "note": "Describes supported separate labor lines."
-    }
-   ]
-  },
-  "prose-91cb1631f110": {
-   "type": "advice",
-   "kind": "prose",
-   "claim": "Is a signed estimate a contract? Ask a local lawyer before relying on a signed estimate as a contract. Check the wording, agreed scope and rules that apply in your state.",
-   "pages": [
-    "estimate-vs-invoice#faq[1]"
-   ],
-   "checks": [
-    {
-     "checker": "Claude Sonnet (claude --model sonnet)",
-     "verdict": "advice",
-     "date": "2026-12-05",
-     "quote": "",
-     "note": "Tells reader to ask a lawyer and check wording; makes no claim about law."
-    },
-    {
-     "checker": "Codex GPT-6 current session",
-     "verdict": "advice",
-     "date": "2026-12-05",
-     "quote": "",
-     "note": "Directs lawyer/local rule checks without legal conclusion."
-    }
-   ]
-  },
-  "prose-9e5890fe778f": {
-   "type": "advice",
-   "kind": "prose",
-   "claim": "Explain the added work before you incur the cost. Record the changed scope, price and timing in a change order for the customer to sign.",
-   "pages": [
-    "how-much-over-an-estimate#body[14]"
-   ],
-   "checks": [
-    {
-     "checker": "Claude Sonnet (claude --model sonnet)",
-     "verdict": "advice",
-     "date": "2026-12-05",
-     "quote": "",
-     "note": "Instruction to explain added work and record a change order; no legal requirement claimed."
-    },
-    {
-     "checker": "Codex GPT-6 current session",
-     "verdict": "advice",
-     "date": "2026-12-05",
-     "quote": "",
-     "note": "Directs change-order preparation."
-    }
-   ]
-  },
-  "prose-ea45e4bbff93": {
-   "type": "advice",
-   "kind": "prose",
-   "claim": "Can I make a quote with InvoiceSnap? Yes. Fill in the estimate form with the job scope, line items and your terms, then download the quote to send yourself.",
-   "pages": [
-    "invoicesnap-vs-jobber#faq[1]"
-   ],
-   "checks": [
-    {
-     "checker": "Claude Sonnet (claude --model sonnet)",
-     "verdict": "advice",
-     "date": "2026-12-05",
-     "quote": "",
-     "note": "Describes how to use the product form; no law or rate stated."
-    },
-    {
-     "checker": "Codex GPT-6 current session",
-     "verdict": "advice",
-     "date": "2026-12-05",
-     "quote": "",
-     "note": "Describes actual estimate form workflow."
-    }
-   ]
-  },
-  "prose-137eac7d7521": {
-   "type": "advice",
-   "kind": "prose",
-   "claim": "Do I need a separate line for delivery? List delivery separately when the material price does not include it. Name the load or trip so the customer can distinguish delivery from materials.",
-   "pages": [
-    "landscaping-estimate#faq[2]"
-   ],
-   "checks": [
-    {
-     "checker": "Claude Sonnet (claude --model sonnet)",
-     "verdict": "advice",
-     "date": "2026-12-05",
-     "quote": "",
-     "note": "Instruction on listing delivery separately for clarity; no rule or amount claimed."
-    },
-    {
-     "checker": "Codex GPT-6 current session",
-     "verdict": "advice",
-     "date": "2026-12-05",
-     "quote": "",
-     "note": "Instructs delivery line formatting."
-    }
-   ]
-  },
-  "prose-43d3aaf921d2": {
-   "type": "advice",
-   "kind": "prose",
-   "claim": "Name the rooms and surfaces, preparation work, coat count and paint product. State who supplies the paint and which repairs the price excludes.",
-   "pages": [
-    "painting-estimate#must_show.intro"
-   ],
-   "checks": [
-    {
-     "checker": "Claude Sonnet (claude --model sonnet)",
-     "verdict": "advice",
-     "date": "2026-12-05",
-     "quote": "",
-     "note": "Instructions on what to state in a painting estimate; no law or amount."
-    },
-    {
-     "checker": "Codex GPT-6 current session",
-     "verdict": "advice",
-     "date": "2026-12-05",
-     "quote": "",
-     "note": "Directs painting scope entry."
-    }
-   ]
-  },
-  "prose-cc498a90f0de": {
-   "type": "advice",
-   "kind": "prose",
-   "claim": "Does an invoice need a signature? Check your contract and the customer’s requirements for a signature. If one is requested, leave space on the invoice and keep the signed copy.",
-   "pages": [
-    "what-to-include-on-an-invoice#faq[0]"
-   ],
-   "checks": [
-    {
-     "checker": "Claude Sonnet (claude --model sonnet)",
-     "verdict": "advice",
-     "date": "2026-12-05",
-     "quote": "",
-     "note": "Tells reader to check their contract and customer requirements; states no rule."
-    },
-    {
-     "checker": "Codex GPT-6 current session",
-     "verdict": "advice",
-     "date": "2026-12-05",
-     "quote": "",
-     "note": "Directs contract/signature checks without saying required."
-    }
-   ]
-  },
-  "prose-ab18e2f2f5fe": {
-   "type": "advice",
-   "kind": "prose",
-   "claim": "Ask Joist which plan includes the features you need. Check its current details for estimates, invoices, payment options and job records before choosing a plan.",
-   "pages": [
-    "invoicesnap-vs-joist#body[2]"
-   ],
-   "checks": [
-    {
-     "checker": "Claude Sonnet (claude --model sonnet)",
-     "verdict": "advice",
-     "date": "2026-12-05",
-     "quote": "",
-     "note": "Tells reader to check Joist's plan details; no specific plan, price or feature claim."
-    },
-    {
-     "checker": "Codex GPT-6 current session",
-     "verdict": "advice",
-     "date": "2026-12-05",
-     "quote": "",
-     "note": "Directs checking Joist details without asserting features."
-    }
-   ]
   }
  }
 }

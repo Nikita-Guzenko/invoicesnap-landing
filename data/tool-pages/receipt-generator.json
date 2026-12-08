@@ -1,0 +1,107 @@
+{
+ "id": "receipt-generator",
+ "checked": "2026-12-08",
+ "locale": "en",
+ "law": "en-US",
+ "type": "tool",
+ "slug": "receipt-generator",
+ "title": "Free Receipt Generator: Make a Paid Receipt in PDF, Word or Excel",
+ "description": "Make a receipt for a payment you received. Add the payment method and a receipt number, then download a PDF, Word or Excel file. Free, no sign-up.",
+ "h1": "Free receipt generator",
+ "crumb": "Receipt generator",
+ "link_text": "Receipt generator",
+ "lede_html": "Type what the customer paid for, how they paid and how much. Then download the receipt. No account.",
+ "demand": [
+  "receipt maker",
+  "receipt generator"
+ ],
+ "parent": null,
+ "related": [
+  "receipt-template",
+  "invoice-generator",
+  "invoice-hub",
+  "quote-template",
+  "estimate-generator",
+  "what-to-include-on-an-invoice"
+ ],
+ "form": {
+  "kind": "receipt",
+  "ui": {
+   "title_receipt": "RECEIPT",
+   "rcpt_no": "Receipt no.",
+   "paid_date": "Date paid",
+   "pay_method": "Payment method",
+   "received_from": "RECEIVED FROM",
+   "paid_line": "Amount paid",
+   "gross": "Total",
+   "fieldsets": {
+    "document_invoice": "Receipt"
+   }
+  },
+  "labels": {
+   "bizId": "Tax or license no.",
+   "no": "Receipt number",
+   "date": "Date paid",
+   "svc": "Date of sale or service",
+   "pay": "Payment method",
+   "paid": "Amount paid",
+   "custName": "Paid by (name)"
+  },
+  "sample": {
+   "bizName": "Your Business LLC",
+   "bizAddr": "100 Main St, Springfield, IL 62701",
+   "bizContact": "you@example.com",
+   "bizId": "EIN 00-0000000",
+   "custName": "Sample Customer",
+   "custAddr": "200 Oak Ave, Springfield, IL 62704",
+   "siteAddr": "",
+   "no": "R-1001",
+   "date": "2026-12-08",
+   "svc": "2026-12-08",
+   "pay": "Card ending 0000",
+   "paid": "132",
+   "rate": "",
+   "taxOn": "all",
+   "terms": "Thank you. Keep this receipt for your records.",
+   "items": [
+    {
+     "d": "Service call and repair",
+     "q": 1,
+     "u": "visit",
+     "r": 95,
+     "k": "L"
+    },
+    {
+     "d": "Replacement part",
+     "q": 2,
+     "u": "each",
+     "r": 18.5,
+     "k": "M"
+    }
+   ]
+  }
+ },
+ "body_html": "<h2>When to use this form</h2><p>Use it when a customer has already paid you and asks for proof. Pick the payment method, type the receipt number and enter the amount paid. The paper shows the total, the amount paid and the balance. If the customer paid only part, the balance shows what is still open.</p><h2>What you get</h2><ul><li>A receipt PDF on US Letter paper, ready to email or print.</li><li>A Word file that you can edit.</li><li>An Excel file with the line totals, sales tax and balance as formulas.</li><li>A blank receipt PDF to fill in by hand.</li></ul><h2>Keep a copy</h2><p>The <a href=\"https://www.irs.gov/businesses/small-businesses-self-employed/what-kind-of-records-should-i-keep\" rel=\"noopener\">IRS page on business records</a> lists receipt books and invoices among the documents for gross receipts.</p><p>Save each receipt you give with the invoice for the same job. Use the next number for each new receipt, so that you can find each payment later.</p><h2>Need an invoice first?</h2><p>If the customer has not paid yet, send an invoice from the <a href=\"/invoice-generator/\">invoice generator</a>. When the payment comes in, make the receipt here with the same line items. The <a href=\"/receipt-template/\">receipt template</a> page lists each field and has a printable blank.</p>",
+ "faq": [
+  {
+   "q": "Is this receipt generator free?",
+   "a": "Yes. The form, the PDF, the Word file, the Excel file and the blank PDF are free. You do not need an account."
+  },
+  {
+   "q": "Can I add sales tax to a receipt?",
+   "a": "Yes. Type the rate in the sales tax field. Choose if the tax applies to parts only or to all lines. Use the rate and rule of your state."
+  },
+  {
+   "q": "What if the customer paid only part of the total?",
+   "a": "Type the amount that you received in the amount paid field. The receipt then shows the balance that is still due."
+  },
+  {
+   "q": "Does the form keep my data?",
+   "a": "No. The form runs in your browser. If you close the page, the form data is gone, so download the file first."
+  }
+ ],
+ "faq_heading": "Questions about the receipt generator",
+ "source_ids": [
+  "irs-rec"
+ ]
+}
