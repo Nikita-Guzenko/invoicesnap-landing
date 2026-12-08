@@ -179,6 +179,7 @@ def main() -> int:
         print(run(sys.executable, "tests/test_tool_gate.py").splitlines()[-1])
         print(run(sys.executable, "tests/test_page_gates.py").splitlines()[-1])
         print(run(sys.executable, "tests/test_answer_expansions.py").splitlines()[-1])
+        print(run(sys.executable, "tests/test_entity_schema.py").splitlines()[-1])  # NIK-961: publisher + app nodes, full locale homepages
         commit = commit_dist(source)
         set_source()
         wait_for_build(commit)
