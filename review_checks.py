@@ -55,7 +55,7 @@ MODELS = {
     "claude": ("claude", "Claude", "claude-sonnet-5-5"),
 }
 WORKERS = 2
-# Linux MAX_ARG_STRLEN is 128 KB; stdin piping avoids ARG_MAX, and MAX_PACKET_BYTES remains for CLI safety.
+# Linux MAX_ARG_STRLEN is 128 KB, and agy takes the prompt as one argument (agy_once): a bigger packet fails loud there, never silently.
 MAX_PACKET_BYTES = 90000
 
 
@@ -388,14 +388,19 @@ def pi_once(provider: str, model: str, packet: Path, out_file: Path) -> list[dic
 
 
 def agy_once(model: str, packet: Path, out_file: Path, work_dir: Path) -> list[dict] | None:
-    """One AGY print run from an isolated empty directory, piping the prompt on stdin to avoid ARG_MAX."""
+    """One AGY print run from an isolated empty directory; the prompt is the --print value."""
     env = {**os.environ, "PATH": f"{os.environ['HOME']}/.npm-global/bin:{os.environ['HOME']}/.local/bin:{os.environ['PATH']}"}
     prompt = packet.read_text("utf-8")
     iso = work_dir / f"iso-{packet.stem}"
     iso.mkdir(parents=True, exist_ok=True)
-    cmd = ["agy", "-p", "--model", model, "--disable-slash-commands", "--output-format", "stream-json"]
+    # NIK-959, 8 Dec 2026: agy 1.5.x reads -p/--print's VALUE as the prompt ("-p took --model as its prompt"), so "agy -p --model X"
+    # with the prompt on stdin ran nothing. Flags first, prompt attached to --print=. Packets stay under MAX_PACKET_BYTES (< 128 KB MAX_ARG_STRLEN).
+    if len(prompt.encode()) > MAX_PACKET_BYTES:
+        out_file.write_text(f"packet is {len(prompt.encode())} bytes, over MAX_PACKET_BYTES {MAX_PACKET_BYTES}: too big for one agy argument\n", "utf-8")
+        return None
+    cmd = ["agy", "--model", model, "--disable-slash-commands", "--output-format", "stream-json", f"--print={prompt}"]
     try:
-        res = subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=240, env=env, cwd=iso)
+        res = subprocess.run(cmd, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=240, env=env, cwd=iso)
         out_file.write_text(res.stdout + ("\n--- STDERR ---\n" + res.stderr if res.stderr else ""), "utf-8")
         texts = []
         for ln in res.stdout.splitlines():
@@ -405,6 +410,10 @@ def agy_once(model: str, packet: Path, out_file: Path, work_dir: Path) -> list[d
                 continue
             if ev.get("type") == "text" and isinstance(ev.get("text"), str):
                 texts.append(ev["text"])
+            # agy 1.5.x (NIK-959, 8 Dec 2026): {"event": "result", "result": {"response": "..."}} holds the final answer.
+            if ev.get("event") == "result" and isinstance((ev.get("result") or {}).get("response"), str):
+                texts = [ev["result"]["response"]]
+                break
         return parse_json("".join(texts) or res.stdout)
     except (subprocess.TimeoutExpired, OSError):
         return None
@@ -491,9 +500,26 @@ def merge(law_id: str = "en-US", write: bool = True) -> int:
                 prev[:] = [c for c in prev if c["checker"] != check["checker"]]  # A rerun replaces the checker's older verdict.
                 prev.append(check)
     record_file = ROOT / "data/law" / f"{law_id}.review.json"
+    # NIK-959, 8 Dec 2026: the cache lives in ~/.cache and can be gone (a new machine, a cleanup). A statement with no fresh verdict keeps
+    # its old record entry when the text is the same: the gate still checks its age and text. Before this, a merge from an empty cache
+    # wiped every earlier check. A fresh verdict from any checker replaces the whole old entry.
+    try:
+        old = json.loads(record_file.read_text("utf-8")).get("statements", {})
+    except (OSError, json.JSONDecodeError):
+        old = {}
     statements = {}
     fails = []
     for st_id, st in sorted(seen.items()):
+        kept = old.get(st_id)
+        # The same source too: a link that moved to another URL with the same words needs a new check (review, 8 Dec 2026).
+        now_url = sources[st["source_id"]]["url"] if st.get("source_id") in sources else st.get("source_url")
+        if st_id not in verdicts and kept and kept.get("claim") == st["claim"] and kept.get("source_url") == (None if st.get("source_id") == ADVICE else now_url):
+            statements[st_id] = {**kept, "pages": st["pages"]}
+            wanted = "advice" if kept.get("type") == "advice" else "confirmed"
+            checks = kept.get("checks", [])
+            if len({c.get("checker") for c in checks if c.get("verdict") == wanted}) < fr.MIN_CHECKS or any(c.get("verdict") != wanted for c in checks):
+                fails.append((st_id, st, checks))
+            continue
         checks = sorted(verdicts.get(st_id, []), key=lambda c: c["checker"])
         key = st.get("source_id")
         is_advice = key == ADVICE
@@ -514,8 +540,9 @@ def merge(law_id: str = "en-US", write: bool = True) -> int:
         agree = {c["checker"] for c in checks if c["verdict"] == wanted}
         if len(agree) < fr.MIN_CHECKS or any(c["verdict"] != wanted for c in checks):  # The same test as the gate: any dissent fails.
             fails.append((st_id, st, checks))
+    checkers = set(name_of.values()) | {c["checker"] for e in statements.values() for c in e.get("checks", []) if c.get("checker")}
     record = {"locale": law_id, "method": "Automated. Each checker model read the fetched source text on its own and did not see the other verdicts. No person reviewed these facts.",
-              "updated": today, "checkers": sorted(set(name_of.values())), "statements": statements}
+              "updated": today, "checkers": sorted(checkers), "statements": statements}
     if write:
         record_file.write_text(json.dumps(record, indent=1, ensure_ascii=False) + "\n", "utf-8")
     report = CACHE / "fails.json"

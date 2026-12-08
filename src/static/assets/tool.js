@@ -71,17 +71,19 @@ function compose(s,t){var k=C.kind,due=k==='estimate'?'':addDays(s.date,s.dueDay
   if(s.scope)sec.push([U.scope,s.scope]);if(s.exclusions)sec.push([U.exclusions,s.exclusions])}
  else if(k==='freelance'){meta=[[U.inv_no,s.no],[U.inv_date,fd(s.date)],[U.project,s.project],[U.due_date,fd(due)]];
   if(s.rights)sec.push([U.rights,s.rights]);if(s.lateFee)sec.push([U.late_fee,s.lateFee])}
+ /* NIK-959, 8 Dec 2026: a receipt records a payment already made: no due date, the payment method is a meta row. Words come from the page (tool_pages.page_law). */
+ else if(k==='receipt')meta=[[U.rcpt_no,s.no],[U.paid_date,fd(s.date)],[U.service_date,fd(s.svc)],[U.pay_method,s.pay]];
  else meta=[[U.inv_no,s.no],[U.inv_date,fd(s.date)],[U.service_date,fd(s.svc)],[U.due_date,fd(due)]];
- notes=lawNotes(s,t,due);if(s.terms)notes.push(s.terms);if(s.pay)notes.push(U.pay_by+': '+s.pay);
- return {title:k==='estimate'?U.title_estimate:U.title_invoice,from:[s.bizName,s.bizAddr,s.bizId,s.bizContact].filter(Boolean),
-  toLabel:k==='estimate'?U.prepared_for:U.bill_to,to:[s.custName,s.custAddr,s.siteAddr&&s.siteAddr!==s.custAddr?U.service_at+': '+s.siteAddr:''].filter(Boolean),
+ notes=lawNotes(s,t,due);if(s.terms)notes.push(s.terms);if(s.pay&&k!=='receipt')notes.push(U.pay_by+': '+s.pay);
+ return {title:(k==='estimate'?U.title_estimate:k==='receipt'?U.title_receipt:'')||U.title_invoice,from:[s.bizName,s.bizAddr,s.bizId,s.bizContact].filter(Boolean),
+  toLabel:(k==='estimate'?U.prepared_for:k==='receipt'?U.received_from:'')||U.bill_to,to:[s.custName,s.custAddr,s.siteAddr&&s.siteAddr!==s.custAddr?U.service_at+': '+s.siteAddr:''].filter(Boolean),
   meta:meta.filter(function(x){return x[1]}),metaAll:meta,tot:tot,sections:sec,notes:notes,accept:k==='estimate'?U.accept_line:''}}
 function doc(s){var t=totals(s),d=compose(s,t);d.rows=s.items.filter(function(i){return i.d||i.q||i.r}).map(function(i){var q=parseNum(i.q),r=parseNum(i.r);return {d:i.d,q:num.format(q),u:i.u||'',r:fu(r),a:fm(cents(q*r)),qn:q,rn:r,k:i.k}});d.t=t;return d}
 /* The blank PDF is for filling in by hand: labels and ruled lines, no $0.00 (review, 9 Nov 2026). */
 function blankDoc(s){var d=doc(s),B='______________',k=C.kind,tot=[];d.from=[U.your_biz,B+B,B+B];d.to=[B+B,B+B];d.meta=d.metaAll.map(function(m){return [m[0],B]});
  d.rows=[];for(var i=0;i<12;i++)d.rows.push({d:'',q:'',u:'',r:'',a:''});
  tot.push([U.net,B],[U.taxLine,B],[k==='estimate'?U.estimate_total:U.gross,B,1]);if(k==='estimate')tot.push([U.deposit_line,B]);else tot.push([U.paid_line,B],[U.balance_line,B,1]);d.tot=tot;
- d.sections=k==='estimate'?[[U.scope,B+B+B+B],[U.exclusions,B+B+B+B]]:k==='freelance'?[[U.rights,B+B+B+B],[U.late_fee,B+B+B+B]]:[];d.notes=[U.pay_by+': '+B+B];return d}
+ d.sections=k==='estimate'?[[U.scope,B+B+B+B],[U.exclusions,B+B+B+B]]:k==='freelance'?[[U.rights,B+B+B+B],[U.late_fee,B+B+B+B]]:[];d.notes=k==='receipt'?[]:[U.pay_by+': '+B+B];return d}
 function blank(){var s=JSON.parse(JSON.stringify(C.sample));Object.keys(s).forEach(function(k){if(k==='items')s.items=[{d:'',q:'',u:'',r:'',k:'L'},{d:'',q:'',u:'',r:'',k:'M'},{d:'',q:'',u:'',r:'',k:'M'},{d:'',q:'',u:'',r:'',k:'M'}];else if(C.keepOnClear.indexOf(k)<0)s[k]=''});return s}
 
 /* ---------- form ---------- */
