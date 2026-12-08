@@ -13,6 +13,8 @@ It starts at /sitemap.xml and checks (playbook rules in brackets):
   "Hidden" means the hidden attribute, <noscript> or <template>. Text hidden by CSS is not detected.
 - hreflang: self link, x-default, valid tags, every target in a sitemap, and the same set on every page of a cluster
 - JSON-LD parses, exists on each page, and WebPage, FAQPage values appear on the page [R12]
+- each page has the #organization node and a SoftwareApplication or WebApplication node; each bare @id resolves
+- at least MIN_WORDS words inside <main> (content_words counts ja, zh and th by characters)
 - internal <a> links return 200, have no query string, and every linked page is in a sitemap [R03, R31]
 - robots.txt allows the six search robots and names the sitemap; the IndexNow key file answers [R36, R03]
 - go-live gate on the free tool pages (data/tool-pages), on the bytes this crawl fetched: unique h1, gates 4 to 9 of
@@ -48,6 +50,13 @@ import tool_pages  # noqa: E402
 ROBOTS = ("Googlebot", "Bingbot", "YandexBot", "OAI-SearchBot", "PerplexityBot", "Claude-SearchBot")  # R36 list
 APP_REPO = Path.home() / "firstmate-invoicesnap" / "projects" / "invoicesnap-expo"  # Read only: gate 9 reads claim lines there.
 MIN_TEXT = 200  # Below this a page is an empty shell: it shows that the text is not rendered by the server.
+# NIK-961, 8 Dec 2026: 38 locale homepages shipped with 12-199 words in <main>. Below this a page is thin, not empty.
+MIN_WORDS = 250
+# Kana ranges skip the middle dot U+30FB: punctuation must not count as words (Codex review, 8 Dec 2026).
+NO_SPACE_SCRIPTS = ((re.compile("[\u3041-\u3096\u30a1-\u30fa\u30fc\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]"), 2),  # Han and kana: 2 characters ~ 1 word
+                    (re.compile(r"[฀-๿]"), 4))  # Thai writes no spaces between words: 4 characters ~ 1 word
+ENTITY_ID = "/#organization"  # Every page carries the publisher node with this @id, and an app node (NIK-961, 8 Dec 2026).
+APP_TYPES = {"SoftwareApplication", "WebApplication", "MobileApplication"}
 HREFLANG = re.compile(r"^(x-default|[a-z]{2,3}(-[A-Z][a-z]{3})?(-[A-Z]{2})?)$")
 NS = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
@@ -142,6 +151,49 @@ class Page(HTMLParser):
 
 def norm(text: str) -> str:
     return " ".join(text.split()).casefold()
+
+
+def content_words(text: str) -> int:
+    """Words in visible text. Scripts with no spaces count by characters (ratios in NO_SPACE_SCRIPTS), so ja, zh and th
+    meet the same MIN_WORDS bar as the other languages. Tokens without a letter or digit (·, ↗, emoji) do not count."""
+    total = 0.0
+    for pattern, ratio in NO_SPACE_SCRIPTS:
+        total += len(pattern.findall(text)) / ratio
+        text = pattern.sub(" ", text)
+    return int(total + sum(1 for token in text.split() if any(ch.isalnum() for ch in token)))
+
+
+def schema_entity_problems(nodes: list, origin: str) -> list[str]:
+    """Each page names its publisher and its app, and every bare {"@id": ...} points to a node on the same page."""
+    defined, refs, types = {}, set(), set()
+
+    def walk(value) -> None:
+        if isinstance(value, dict):
+            if "@id" in value and "@type" not in value and all(k.startswith("@") for k in value):
+                # A reference: only JSON-LD keywords, no type, no data. Extra keywords (@context) do not make it a node (Codex review, 8 Dec 2026).
+                refs.add(value["@id"])
+                return
+            kind = value.get("@type")
+            kinds = kind if isinstance(kind, list) else [kind]
+            types.update(kinds)
+            if value.get("@id") and kind:
+                defined[value["@id"]] = {**value, "@type": kinds}
+            for child in value.values():
+                walk(child)
+        elif isinstance(value, list):
+            for child in value:
+                walk(child)
+
+    walk(nodes)
+    problems = []
+    org = defined.get(origin + ENTITY_ID)
+    if not org or "Organization" not in org["@type"] or not all(org.get(k) for k in ("name", "url", "logo", "sameAs")):
+        problems.append(f"no Organization JSON-LD node with @id {origin}{ENTITY_ID}, name, url, logo and sameAs")
+    if not types & APP_TYPES:
+        problems.append("no SoftwareApplication or WebApplication JSON-LD node")
+    for ref in sorted(refs - set(defined)):
+        problems.append(f"JSON-LD @id reference {ref} has no node on the page")
+    return problems
 
 
 class Crawl:
@@ -239,6 +291,9 @@ class Crawl:
         main_text = " ".join(" ".join(page.main_text).split())
         if len(main_text) < MIN_TEXT:
             self.error(path, f"<main> has {len(main_text)} characters of server-rendered text, expected at least {MIN_TEXT}")
+        words = content_words(main_text)
+        if words < MIN_WORDS:
+            self.error(path, f"<main> has {words} words, expected at least {MIN_WORDS}: thin page, add real content (NIK-961)")
         if sitemap != f"/sitemap-{page.lang.lower()}.xml":
             self.error(path, f"lang {page.lang} is listed in {sitemap}")
         alternates = dict(page.alternates)
@@ -260,12 +315,14 @@ class Crawl:
         if not blocks:
             self.error(path, "no JSON-LD schema")
         visible = norm(" ".join(page.all_text))
+        nodes = []
         for block in blocks:
             try:
                 data = json.loads(block)
             except json.JSONDecodeError as e:
                 self.error(path, f"JSON-LD does not parse: {e}")
                 continue
+            nodes += data.get("@graph", [data])
             for node in data.get("@graph", [data]):
                 kind = node.get("@type")
                 if kind == "WebPage":
@@ -280,6 +337,9 @@ class Crawl:
                         for text in (item.get("name", ""), item.get("acceptedAnswer", {}).get("text", "")):
                             if norm(text) not in visible:
                                 self.error(path, f"FAQ schema text is not on the page: {text[:60]!r}")
+        if blocks:
+            for line in schema_entity_problems(nodes, self.origin):
+                self.error(path, line)
 
     def check_robots(self, sample: list[str]) -> None:
         status, text, _ = self.fetch("/robots.txt")

@@ -478,7 +478,8 @@ def schema_graph(page: dict, url: str, origin: str, trail: list[tuple[str, str]]
     graph: list[dict] = []
     if page["type"] in FORM_TYPES:
         graph.append({"@type": "WebApplication", "name": page["h1"], "url": url, "applicationCategory": "BusinessApplication",
-                      "operatingSystem": "Any browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": law["currency"]}})
+                      "operatingSystem": "Any browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": law["currency"]},
+                      "publisher": {"@id": f"{origin}/#organization"}})
     if page["type"] == "hub":
         graph.append({"@type": "CollectionPage", "name": page["h1"], "url": url})
     graph.append({"@type": "BreadcrumbList", "itemListElement": [

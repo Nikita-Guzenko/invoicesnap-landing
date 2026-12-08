@@ -58,7 +58,7 @@ def make_data(folder: Path) -> Path:
     home = json.loads(home_file.read_text(encoding="utf-8"))
     home["locales"]["de"] = {
         "slug": "", "title": "Fixture German home", "description": "The fixture German homepage.",
-        "h1": "Fixture German home", "body_html": "<p>" + "German homepage fixture content. " * 12 + "</p>"}
+        "h1": "Fixture German home", "body_html": "<p>" + "German homepage fixture content. " * 70 + "</p>"}
     home_file.write_text(json.dumps(home, ensure_ascii=False), encoding="utf-8")
     locales = json.loads((data / "locales.json").read_text(encoding="utf-8"))
     ui = locales["en"]["ui"]
@@ -72,7 +72,8 @@ def make_data(folder: Path) -> Path:
     for n in range(PAGES):
         page = {"id": f"fixture-{n}", "page_type": "guide", "locales": {}}
         for tag in locales:
-            filler = " ".join(f"Line {i} of page {n} in {tag} gives one plain fact." for i in range(8))
+            # 30 lines: check_site.py fails a page under MIN_WORDS (250) words in <main> (NIK-961, 8 Dec 2026).
+            filler = " ".join(f"Line {i} of page {n} in {tag} gives one plain fact." for i in range(30))
             page["locales"][tag] = {
                 "slug": f"fixture-{n}", "title": f"Fixture {n} {tag}", "description": f"Fixture page {n} in locale {tag}.",
                 "h1": f"Fixture {n} <{tag}>", "body_html": f"<p>{filler}</p>",
@@ -139,6 +140,15 @@ def mutations(out: Path) -> list[tuple[str, str, object]]:
         ("empty language sitemap", "at least one URL", lambda: (out / "sitemap-de.xml").write_text('<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>')),
         ("text only in noscript", "characters of server-rendered text", lambda: de.write_text(re.sub(r"<main>.*?</main>", "<main><h1>x</h1><noscript>" + "y" * 400 + "</noscript></main>", de.read_text(encoding="utf-8"), flags=re.S), encoding="utf-8")),
         ("IndexNow key file is gone", "IndexNow key file", lambda: next(out.glob("*.txt")).unlink()),
+        # NIK-961, 8 Dec 2026: thin pages and pages without the publisher or app node must not ship.
+        ("thin page", "words, expected at least 250",
+         lambda: de.write_text(re.sub(r"<p>Line 0 .*?</p>", "<p>" + "Thin fixture text. " * 20 + "</p>", de.read_text(encoding="utf-8"), flags=re.S), encoding="utf-8")),
+        ("no Organization node", "no Organization JSON-LD node",
+         lambda: sub(de, '"@type": "Organization", "@id": "https://invoicesnap.work/#organization"', '"@type": "Thing", "@id": "https://invoicesnap.work/#organization"')),
+        ("no app node", "no SoftwareApplication or WebApplication",
+         lambda: sub(de, '"@type": "SoftwareApplication"', '"@type": "Thing"')),
+        ("dangling @id reference", "has no node on the page",
+         lambda: sub(de, '"@id": "https://invoicesnap.work/#software", "name"', '"@id": "https://invoicesnap.work/#app", "name"')),
     ]
 
 

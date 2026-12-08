@@ -59,6 +59,7 @@ ROOT = Path(__file__).resolve().parent
 APP_REPO = Path.home() / "firstmate-invoicesnap" / "projects" / "invoicesnap-expo"  # Read only: gate 9 reads claim lines there.
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
 TITLE_MAX, DESCRIPTION_MAX = 70, 170  # Longer text is cut in search results: a warning, not an error.
+APP_STORE_URL = "https://apps.apple.com/app/id6759242022"
 
 
 class BuildError(Exception):
@@ -244,8 +245,23 @@ class Site:
             "@type": "WebPage", "@id": f"{url}#webpage", "url": url, "name": title, "description": description,
             "inLanguage": tag,
             "isPartOf": {"@type": "WebSite", "@id": f"{self.origin}/#website", "url": f"{self.origin}/", "name": "InvoiceSnap"},
-            "about": {"@id": f"{self.origin}/#software"},
+            "about": {"@id": f"{self.origin}/#software"}, "publisher": {"@id": f"{self.origin}/#organization"},
         }
+
+    def entity_nodes(self) -> list[dict]:
+        """The publisher and the app, on every page, so the @id references of each page resolve on that page.
+        NIK-961, 8 Dec 2026: 38 locale homepages and /compare/* pages pointed at #software and had no app node.
+        Same values as the homepage JSON-LD in src/pages/index.html; tests/test_entity_schema.py holds them equal.
+        featureList stays on the homepage only: its English text must be visible on the page (rule R12)."""
+        organization = f"{self.origin}/#organization"
+        return [
+            {"@type": "Organization", "@id": organization, "name": "731labs", "alternateName": "InvoiceSnap",
+             "url": f"{self.origin}/", "logo": f"{self.origin}/assets/invoicesnap-icon.png", "sameAs": [APP_STORE_URL]},
+            {"@type": "SoftwareApplication", "@id": f"{self.origin}/#software", "name": "InvoiceSnap: Estimate Maker",
+             "alternateName": ["InvoiceSnap", "Invoice Snap", "InvoiceSnap App"], "applicationCategory": "BusinessApplication",
+             "applicationSubCategory": "Invoicing, Estimates & Bookkeeping", "operatingSystem": "iOS, Web",
+             "publisher": {"@id": organization}, "downloadUrl": APP_STORE_URL},
+        ]
 
     def render_source(self, page: dict, tag: str, entry: dict, url: str, alternates: dict[str, str]) -> str:
         """A whole HTML file: its head must agree with the data; the build adds only hreflang and missing schema."""
@@ -265,21 +281,13 @@ class Site:
             component_css = (ROOT / "src/static/assets/site.css").read_text(encoding="utf-8").split("/* NIK-864, 2026-12-05:", 1)[1]
             block.append("<style>/* NIK-864, 2026-12-05:" + component_css + "</style>")
         if "application/ld+json" not in text:
-            graph = [self.web_page_node(url, tag, html.unescape(parsed.title).strip(), parsed.description)]
+            graph = [self.web_page_node(url, tag, html.unescape(parsed.title).strip(), parsed.description), *self.entity_nodes()]
             if page["id"] == "support":
                 # The verified browser chat is the contact channel, not an invented mailbox (5 Dec 2026, NIK-863).
-                organization_id = f"{self.origin}/#organization"
                 contact_id = f"{url}#contact"
-                graph[0]["publisher"] = {"@id": organization_id}
-                graph.extend([
-                    {"@type": "Organization", "@id": organization_id, "name": "731labs",
-                     "alternateName": "InvoiceSnap", "url": f"{self.origin}/",
-                     "logo": f"{self.origin}/assets/invoicesnap-icon.png",
-                     "sameAs": ["https://apps.apple.com/app/id6759242022"],
-                     "contactPoint": {"@id": contact_id}},
-                    {"@type": "ContactPoint", "@id": contact_id, "contactType": "customer support",
-                     "url": "https://app.invoicesnap.work/support/chat"},
-                ])
+                graph[1]["contactPoint"] = {"@id": contact_id}
+                graph.append({"@type": "ContactPoint", "@id": contact_id, "contactType": "customer support",
+                              "url": "https://app.invoicesnap.work/support/chat"})
             block.append(json_ld(graph))
         if text.count("</head>") != 1:
             raise BuildError(f"{where}: expected exactly one </head>")
@@ -298,7 +306,7 @@ class Site:
         name = page.get("template", "page")
         if name not in self.templates:
             self.templates[name] = Template((ROOT / "templates" / f"{name}.html").read_text(encoding="utf-8"))
-        graph = [self.web_page_node(url, tag, entry["title"], entry["description"])]
+        graph = [self.web_page_node(url, tag, entry["title"], entry["description"]), *self.entity_nodes()]
         faq_html = ""
         if entry.get("faq"):
             # The same values go to the page and to the schema, so they cannot differ (rule R12).
@@ -368,8 +376,7 @@ class Site:
         body = self.strip_blocked_links(body, page["id"])
         node = self.web_page_node(url, tag, page["title"], page["description"])
         node["dateModified"] = "__DATE_MODIFIED__"
-        node["publisher"] = {"@type": "Organization", "name": "731labs", "url": f"{self.origin}/"}
-        graph = [node] + tool_pages.schema_graph(page, url, self.origin, trail, law)
+        graph = [node, *self.entity_nodes(), *tool_pages.schema_graph(page, url, self.origin, trail, law)]
         if page.get("faq"):
             graph.append({"@type": "FAQPage", "@id": f"{url}#faq", "mainEntity": [
                 {"@type": "Question", "name": q["q"], "acceptedAnswer": {"@type": "Answer", "text": q["a"]}} for q in page["faq"]]})
