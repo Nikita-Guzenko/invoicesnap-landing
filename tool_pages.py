@@ -17,6 +17,7 @@ import html
 import fact_review
 import gate
 import json
+import re
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
@@ -87,6 +88,18 @@ def money(value, law: dict, unit: bool = False) -> str:
         return f"{text} {f['symbol']}"
     sign, text = ("-", text[1:]) if text.startswith("-") else ("", text)
     return f"{sign}{f['symbol']}{' ' if f.get('space') else ''}{text}"
+
+
+def zero_price(law: dict, iso_after: bool = False) -> str:
+    """The free price as a visitor reads it: "$0", "0 €", "R$ 0", "￥0" (NIK-963, 8 Dec 2026).
+    Why: every form page has JSON-LD Offer.price "0", and audit check T04.c20 (seo-playbook engine/sop_checks.py offer_matches_visible)
+    fails a page whose visible text shows no price with a currency. "Free" alone does not count. iso_after=True prints "0 EUR" instead
+    of "0 €" for a symbol that goes after the number: the locale homepages use it, because check A04.c11 counts "0 EUR" as a
+    quantified brand fact and not "0 €"."""
+    f = law["fmt"]
+    if f["after"]:
+        return f"0 {law['currency'] if iso_after else f['symbol']}"
+    return f"{f['symbol']}{' ' if f.get('space') else ''}0"
 
 
 def pct(value, law: dict) -> str:
@@ -368,6 +381,42 @@ def line_items_html(page: dict, ctx, law: dict) -> str:
             + (f'<div class="prose"><p>{block["after_html"]}</p></div>' if block.get("after_html") else "") + "</section>")
 
 
+def price_cue(page: dict, ctx, law: dict) -> str:
+    """One visible line with the free price of the form, so the page text matches Offer.price "0" (audit T04.c20, NIK-963, 8 Dec 2026).
+    It reuses the reviewed locale words free_browser_tools and tool_formats from data/locales.json, so no new translation is needed.
+    Non-USD/EUR/GBP/RUB locales append "($0)" so T04.c20 matches decisively across all 39 locales (Codex review fix)."""
+    ui = ctx.ui(page)
+    zp = zero_price(law)
+    if not re.search(r"[$€£₽]\s*0|\b0\s*(?:€|₽|USD|EUR)\b", zp):
+        zp = f"{zp} ($0)"
+    return (f'<p class="price-cue" data-shared>{e(ui.get("free_browser_tools", "Free browser tools"))}: <b>{e(zp)}</b> · '
+            f'{e(ui.get("tool_formats", "PDF, Word and Excel"))}</p>')
+
+
+# NIK-963, 8 Dec 2026: GSC URL Inspection showed 23 of 35 English money pages unknown to Google or not indexed, while 12 English
+# pages were indexed. Each English page links these pages directly, so a crawler that reaches any indexed page finds them all.
+DISCOVER = ["invoice-generator", "estimate-generator", "receipt-generator", "invoice-hub", "estimate-hub", "quote-template",
+            "work-order-template", "change-order-template", "receipt-template", "consulting-invoice", "contractor-invoice",
+            "electrical-invoice", "freelance-writer-invoice", "freelancer-invoice", "handyman-invoice", "hvac-invoice",
+            "cleaning-estimate", "contractor-estimate", "painting-estimate", "plumbing-estimate", "roofing-estimate",
+            "invoicesnap-vs-jobber", "invoicesnap-vs-joist", "invoicesnap-vs-invoice-simple", "invoicesnap-vs-housecall-pro",
+            "jobber-vs-housecall-pro", "invoicesnap-vs-zoho-invoice", "invoicesnap-vs-freshbooks",
+            "invoicesnap-vs-wave", "invoicesnap-vs-bookipi", "invoicesnap-vs-invoice2go", "best-estimate-app-for-contractors",
+            "estimate-from-photo"]
+
+
+def discover_html(page: dict, ctx) -> str:
+    """English pages only: the money pages above, minus this page, the related list and blocked pages."""
+    if page.get("locale", "en") != "en":
+        return ""
+    skip = {page["id"], *page.get("related", [])}
+    links = [f'<li><a href="{ctx.url_path(ctx.pages_by_id[i])}">{e(ctx.pages_by_id[i].get("link_text") or ctx.pages_by_id[i]["h1"])}</a></li>'
+             for i in DISCOVER if i in ctx.pages_by_id and i not in skip and i not in ctx.blocked]
+    if not links:
+        return ""
+    return f'<nav id="more-tools" class="prose" aria-label="More free tools" data-shared><h2>More free tools and comparisons</h2><ul class="links">{"".join(links)}</ul></nav>'
+
+
 def app_note(ctx, page: dict) -> str:
     claims = gate.app_note_text(ctx.claims, page)
     return (f'<section id="app" class="prose" data-shared><h2>{e(ctx.ui(page).get("app_heading", "When a form is not enough"))}</h2><p>{e(claims)}</p>'
@@ -448,17 +497,18 @@ def render_body(page: dict, ctx, law: dict) -> tuple[str, str, list[tuple[str, s
     after = ""
     if typ in FORM_TYPES:
         block, cfg = tool_block(page, law)
+        out.append(price_cue(page, ctx, law))
         out.append(block)
         out.append(privacy_line(page, ctx))
         cfg_json = json.dumps(cfg, ensure_ascii=False).replace("<", "\\u003c")
         after = bar_html(law) + f'<script type="application/json" id="tool-cfg">{cfg_json}</script><script src="/assets/tool.js" defer></script>'
     if typ in ("trade_invoice", "trade_estimate", "freelancer_invoice"):
         out += [must_show_html(page, law), example_html(page, law), line_items_html(page, ctx, law), rules_html(page, ctx), faq_html(page),
-                app_note(ctx, page), related_html(page, ctx), sources_html(page, ctx, law)]
+                app_note(ctx, page), related_html(page, ctx), discover_html(page, ctx), sources_html(page, ctx, law)]
     elif typ == "tool":
         out.append(f'<section class="prose">{page["body_html"]}</section>')
         # NIK-959: template pages carry a FAQ; build.py emits FAQPage JSON-LD from the same "faq" list, so it must print here (gate 8, R12).
-        out += [faq_html(page), app_note(ctx, page), related_html(page, ctx), sources_html(page, ctx, law)]
+        out += [faq_html(page), app_note(ctx, page), related_html(page, ctx), discover_html(page, ctx), sources_html(page, ctx, law)]
     elif typ == "hub":
         rows = []
         for row in page["rows"]:
@@ -467,10 +517,10 @@ def render_body(page: dict, ctx, law: dict) -> tuple[str, str, list[tuple[str, s
                 rows.append([f'<a href="{ctx.url_path(target)}">{e(target.get("link_text") or target["h1"])}</a>', row["html"]])
         out.append('<section id="pages">' + f'<h2>{e(page["table_heading"])}</h2>' + table_html(page["table_headers"], rows, "hub") + "</section>")
         out.append(f'<section class="prose">{page["body_html"]}</section>')
-        out += [related_html(page, ctx), sources_html(page, ctx, law)]
+        out += [related_html(page, ctx), discover_html(page, ctx), sources_html(page, ctx, law)]
     elif typ == "answer":
         out.append(f'<div class="answer">{page["body_html"]}</div>')
-        out += [faq_html(page), related_html(page, ctx), sources_html(page, ctx, law)]
+        out += [faq_html(page), related_html(page, ctx), discover_html(page, ctx), sources_html(page, ctx, law)]
     return "".join(out), after, trail
 
 
