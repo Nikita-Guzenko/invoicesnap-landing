@@ -84,7 +84,7 @@ def main():
                     assert all(page.locator(f'[data-f="{key}"]').input_value() == '' for key in keys), (url_path, 'clear refilled dates')
                 ctx.close()
                 print(
-                    f'PASS {len(checked_paths)}/{len(all_forms)} fresh forms (18 en + {len(checked_paths) - len(en_forms)} localized): {zone} → {expected}; edits, blanks, history and clear retained',
+                    f'PASS {len(checked_paths)}/{len(all_forms)} fresh forms ({len(en_forms)} en + {len(checked_paths) - len(en_forms)} localized): {zone} → {expected}; edits, blanks, history and clear retained',
                     flush=True,
                 )
             browser.close()
