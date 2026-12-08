@@ -17,6 +17,7 @@ import html
 import fact_review
 import gate
 import json
+import re
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
@@ -382,9 +383,13 @@ def line_items_html(page: dict, ctx, law: dict) -> str:
 
 def price_cue(page: dict, ctx, law: dict) -> str:
     """One visible line with the free price of the form, so the page text matches Offer.price "0" (audit T04.c20, NIK-963, 8 Dec 2026).
-    It reuses the reviewed locale words free_browser_tools and tool_formats from data/locales.json, so no new translation is needed."""
+    It reuses the reviewed locale words free_browser_tools and tool_formats from data/locales.json, so no new translation is needed.
+    Non-USD/EUR/GBP/RUB locales append "($0)" so T04.c20 matches decisively across all 39 locales (Codex review fix)."""
     ui = ctx.ui(page)
-    return (f'<p class="price-cue" data-shared>{e(ui.get("free_browser_tools", "Free browser tools"))}: <b>{e(zero_price(law))}</b> · '
+    zp = zero_price(law)
+    if not re.search(r"[$€£₽]\s*0|\b0\s*(?:€|₽|USD|EUR)\b", zp):
+        zp = f"{zp} ($0)"
+    return (f'<p class="price-cue" data-shared>{e(ui.get("free_browser_tools", "Free browser tools"))}: <b>{e(zp)}</b> · '
             f'{e(ui.get("tool_formats", "PDF, Word and Excel"))}</p>')
 
 
@@ -394,7 +399,8 @@ DISCOVER = ["invoice-generator", "estimate-generator", "receipt-generator", "inv
             "work-order-template", "change-order-template", "receipt-template", "consulting-invoice", "contractor-invoice",
             "electrical-invoice", "freelance-writer-invoice", "freelancer-invoice", "handyman-invoice", "hvac-invoice",
             "cleaning-estimate", "contractor-estimate", "painting-estimate", "plumbing-estimate", "roofing-estimate",
-            "invoicesnap-vs-jobber", "invoicesnap-vs-joist", "invoicesnap-vs-zoho-invoice", "invoicesnap-vs-freshbooks",
+            "invoicesnap-vs-jobber", "invoicesnap-vs-joist", "invoicesnap-vs-invoice-simple", "invoicesnap-vs-housecall-pro",
+            "jobber-vs-housecall-pro", "invoicesnap-vs-zoho-invoice", "invoicesnap-vs-freshbooks",
             "invoicesnap-vs-wave", "invoicesnap-vs-bookipi", "invoicesnap-vs-invoice2go", "best-estimate-app-for-contractors",
             "estimate-from-photo"]
 

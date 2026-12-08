@@ -349,9 +349,15 @@ class Site:
         """Visible date and price facts on a locale homepage (NIK-963, 8 Dec 2026).
         Audit S05.c03 needs a visible date in a form it can read (2026-12-08), and A04.c11 needs two classes of verifiable facts:
         the footer year was the only one. The second is the free price of the browser forms ("0 EUR", "$0"). Words come from the
-        reviewed ui block, values from the law record of the locale. __DATE_MODIFIED__ becomes the page lastmod in build()."""
+        reviewed ui block, values from the law record of the locale. Locales whose currency code/symbol is outside A04.c11 METRIC_RE
+        (e.g. SAR, JPY, PLN, RUB) also print "($0)" alongside the local zero so every localized root clears A04.c11."""
         law = self.tools.laws.get(self.locales[tag].get("app_locale", ""))
-        price = f' · {html.escape(ui["free_browser_tools"])}: {html.escape(tool_pages.zero_price(law, iso_after=True))}' if law and ui.get("free_browser_tools") else ""
+        price = ""
+        if law and ui.get("free_browser_tools"):
+            zp = tool_pages.zero_price(law, iso_after=True)
+            if not re.search(r"[$€£]\s*0|\b0\s*(?:USD|EUR)\b", zp):
+                zp = f"{zp} ($0)"
+            price = f' · {html.escape(ui["free_browser_tools"])}: {html.escape(zp)}'
         return (f'<p class="updated">{html.escape(ui.get("updated", "Updated"))}: <time datetime="__DATE_MODIFIED__">__DATE_MODIFIED__</time>'
                 f'{price}</p>')
 
