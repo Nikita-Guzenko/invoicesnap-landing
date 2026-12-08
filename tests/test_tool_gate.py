@@ -103,7 +103,8 @@ def make_data(tmp: Path) -> Path:
             ) + CJK_ROOTS + WAVE4_ROOTS + (tuple(FRCA["root"][:2]) + (f"/fr-ca/{FRCA['slug']}/", FRCA["root"][2]),):
                 value["locales"][tag] = {
                     "slug": "", "title": title, "description": title, "h1": title,
-                    "body_html": f'<p>{introduction}</p><p><a href="{path}">{title}</a></p>',
+                    # 9 copies (the shortest wave-4 intro is ~24 words): check_site.py fails a root under MIN_WORDS (250) words in <main> (NIK-961, 8 Dec 2026).
+                    "body_html": f'<p>{introduction}</p>' * 9 + f'<p><a href="{path}">{title}</a></p>',
                 }
         page_file.write_text(json.dumps(value, ensure_ascii=False), encoding="utf-8")
     locales = load(data / "locales.json")
