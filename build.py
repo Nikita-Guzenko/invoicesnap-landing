@@ -294,7 +294,24 @@ class Site:
         text = text.replace("</head>", "  " + "\n  ".join(block) + "\n</head>")
         if page["id"] == "home":
             text = text.replace("</footer>", self.language_menu(tag, alternates) + "</footer>", 1)
+        if tag == self.config["default_locale"] and page["id"] in ("home", "privacy", "support"):
+            text = self.more_tools(text, page["id"] == "home")
         return text
+
+    def more_tools(self, text: str, home: bool) -> str:
+        """Direct links from the indexed English source pages to the English money pages (NIK-963, 8 Dec 2026).
+        GSC (8 Dec) indexed /, /privacy/ and /support/ but not 23 money pages; tool pages get the same list from tool_pages.discover_html.
+        The homepage has its own CSS: its footer-link class keeps the 44 px tap target. The other pages use site.css .site-footer."""
+        ctx = self.tools
+        ids = [i for i in tool_pages.DISCOVER if i in ctx.pages_by_id and i not in ctx.blocked]
+        cls = ' class="footer-link"' if home else ""
+        links = "".join(f'<a href="{ctx.url_path(ctx.pages_by_id[i])}"{cls}>{html.escape(ctx.pages_by_id[i].get("link_text") or ctx.pages_by_id[i]["h1"])}</a>' for i in ids)
+        box = ('<nav class="container footer-links more-tools" aria-label="More free tools" style="display:flex;flex-wrap:wrap;padding-top:8px;padding-bottom:8px">'
+               if home else '<nav class="site-footer more-tools" aria-label="More free tools">')
+        marker = "<footer>" if home else '<footer class="site-footer">'
+        if text.count(marker) != 1:
+            raise BuildError(f"more_tools: expected one {marker!r}")
+        return text.replace(marker, box + links + "</nav>\n  " + marker, 1)
 
     def render_template(self, page: dict, tag: str, entry: dict, url: str, alternates: dict[str, str]) -> str:
         for key in ("title", "description", "h1", "body_html"):
@@ -323,9 +340,20 @@ class Site:
             languages = f'<details class="languages"><summary>{html.escape(ui["languages"])}</summary><ul>{links}</ul></details>'
         return self.templates[name].substitute(
             lang=tag, dir=self.locales[tag]["dir"], home_path=html.escape(self.home_path(tag)), title=html.escape(entry["title"]),
+            facts=self.facts_line(tag, ui),
             description=html.escape(entry["description"]), canonical=html.escape(url), h1=html.escape(entry["h1"]),
             seo_block=self.seo_links(alternates) + "\n  " + json_ld(graph), body=entry["body_html"], faq=faq_html,
             languages=languages, **{f"ui_{k}": html.escape(v) for k, v in ui.items()})
+
+    def facts_line(self, tag: str, ui: dict) -> str:
+        """Visible date and price facts on a locale homepage (NIK-963, 8 Dec 2026).
+        Audit S05.c03 needs a visible date in a form it can read (2026-12-08), and A04.c11 needs two classes of verifiable facts:
+        the footer year was the only one. The second is the free price of the browser forms ("0 EUR", "$0"). Words come from the
+        reviewed ui block, values from the law record of the locale. __DATE_MODIFIED__ becomes the page lastmod in build()."""
+        law = self.tools.laws.get(self.locales[tag].get("app_locale", ""))
+        price = f' · {html.escape(ui["free_browser_tools"])}: {html.escape(tool_pages.zero_price(law, iso_after=True))}' if law and ui.get("free_browser_tools") else ""
+        return (f'<p class="updated">{html.escape(ui.get("updated", "Updated"))}: <time datetime="__DATE_MODIFIED__">__DATE_MODIFIED__</time>'
+                f'{price}</p>')
 
     def strip_blocked_links(self, text: str, own_id: str = "") -> str:
         """Keep the words, drop the link to a blocked tool page. A home footer link goes whole: a dead word there looks broken (9 Nov 2026)."""
@@ -513,8 +541,9 @@ class Site:
                 if target.exists():
                     raise BuildError(f"{path}: a static file in src/static already uses this URL")
                 target.parent.mkdir(parents=True, exist_ok=True)
-                target.write_text(rendered, encoding="utf-8")
-                by_locale.setdefault(tag, []).append((path, self.lastmod(path, rendered, stale)))
+                modified = self.lastmod(path, rendered, stale)
+                target.write_text(rendered.replace("__DATE_MODIFIED__", modified), encoding="utf-8")
+                by_locale.setdefault(tag, []).append((path, modified))
                 live_paths.add(path)
         removed = sorted(set(self.lock) - live_paths)
         for path in removed:
