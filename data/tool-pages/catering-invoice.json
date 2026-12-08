@@ -1,0 +1,406 @@
+{
+ "id": "catering-invoice",
+ "checked": "2026-12-08",
+ "locale": "en",
+ "law": "en-US",
+ "type": "trade_invoice",
+ "slug": "invoice-template/catering",
+ "title": "Catering Invoice Template: Free Form, PDF, Word, Excel",
+ "description": "Bill a catered event from your browser: per-guest food, staff hours, bar, rentals, service charge and deposit. Free, no sign-up. PDF, Word or Excel.",
+ "h1": "Catering invoice template",
+ "crumb": "Catering",
+ "link_text": "Catering invoice",
+ "lede_html": "Use this form for the bill after a catered event, then save it as a PDF, Word or Excel file. The form is free ($0) and needs no account. The sample is a plated dinner for 120 guests with a bar, staff, rentals and a deposit already paid. Change it to your own event. For a short bill with no event lines, open the <a href=\"/invoice-generator/\">free invoice generator</a>.",
+ "demand": [
+  "catering invoice template"
+ ],
+ "parent": "invoice-hub",
+ "related": [
+  "quote-template",
+  "receipt-template",
+  "what-to-include-on-an-invoice",
+  "invoice-generator",
+  "invoice-hub"
+ ],
+ "form": {
+  "kind": "invoice",
+  "sample": {
+   "bizName": "Copper Table Catering LLC",
+   "bizAddr": "41 Example St, Albany, NY 12207",
+   "bizId": "Sales tax ID on file",
+   "bizContact": "events@example.com",
+   "pay": "ACH or check to Copper Table Catering LLC",
+   "custName": "Hudson Valley Rowing Club",
+   "custAddr": "PO Box 0000, Albany, NY 12201",
+   "siteAddr": "Boathouse hall, 12 Sample Rd, Albany, NY 12202",
+   "no": "CT-2611",
+   "date": "2026-12-07",
+   "svc": "2026-12-05",
+   "dueDays": "10",
+   "paid": "5000",
+   "rate": "8",
+   "taxOn": "all",
+   "terms": "Annual dinner on Dec 5. Minimum count in the contract 110, final count 120. Deposit of $5,000 received Oct 20. The 20% service charge is a house charge for event costs. It is not a gratuity and it is not paid to staff. Any tip for the crew is your choice.",
+   "items": [
+    {
+     "d": "Plated dinner, three courses, final count of 120 guests",
+     "q": 120,
+     "u": "guest",
+     "r": 58,
+     "k": "M"
+    },
+    {
+     "d": "Passed appetizers in the first hour, four kinds",
+     "q": 120,
+     "u": "guest",
+     "r": 10,
+     "k": "M"
+    },
+    {
+     "d": "Hosted bar with house spirits, beer and wine, 4 hours",
+     "q": 120,
+     "u": "guest",
+     "r": 28,
+     "k": "M"
+    },
+    {
+     "d": "Bartenders: 2 people, 5 hours each with setup",
+     "q": 10,
+     "u": "hour",
+     "r": 45,
+     "k": "L"
+    },
+    {
+     "d": "Servers: 7 people, 5 hours each",
+     "q": 35,
+     "u": "hour",
+     "r": 30,
+     "k": "L"
+    },
+    {
+     "d": "Rented tables, chairs and linens for the hall",
+     "q": 120,
+     "u": "guest",
+     "r": 11,
+     "k": "M"
+    },
+    {
+     "d": "Van delivery, setup and breakdown at the boathouse",
+     "q": 1,
+     "u": "event",
+     "r": 250,
+     "k": "M"
+    },
+    {
+     "d": "House service charge, 20% of food and bar",
+     "q": 1,
+     "u": "charge",
+     "r": 2304,
+     "k": "M"
+    }
+   ]
+  },
+  "labels": {
+   "bizId": "Sales tax or permit ID",
+   "paid": "Deposit received",
+   "siteAddr": "Event venue",
+   "svc": "Event date",
+   "terms": "Notes: guest counts, deposit, service charge or gratuity"
+  }
+ },
+ "must_show": {
+  "heading": "What to show on a catering invoice",
+  "intro_html": "Send this bill after the event. Make each line easy to find in the event order that the client signed.",
+  "why_label": "Why the client needs it",
+  "rows": [
+   [
+    "Event date, venue and event name",
+    "Name the event that this bill closes, so the client can tell it apart from other bookings with you."
+   ],
+   [
+    "Minimum count and final count",
+    "Bill the count your contract says. Write both numbers when they differ, so the client can see why the total changed."
+   ],
+   [
+    "Price per guest for each menu part",
+    "Split dinner, appetizers, dessert and bar, so the client can match each line to the signed menu."
+   ],
+   [
+    "Staff by role, people and hours",
+    "Write how many servers or bartenders worked and for how long."
+   ],
+   [
+    "Rentals, by item or per guest",
+    "Say what you rented for the event: tables, chairs, linens, glassware or a tent."
+   ],
+   [
+    "Service charge or gratuity, with its real name",
+    "Use the word that matches where the money goes. Read the tax rules below before you choose the word."
+   ],
+   [
+    "Deposit received and the date",
+    "Enter the deposit in the paid field. The invoice then shows the balance due."
+   ],
+   [
+    "Sales tax line",
+    "Show the rate and which charges it covers. Check the rules of your state."
+   ]
+  ]
+ },
+ "example": {
+  "heading": "Filled example: office lunch drop-off with a tip",
+  "intro_html": "A smaller job for another client: boxed lunches left at an office, with no staff on site. The prices are samples.",
+  "items": [
+   {
+    "d": "Boxed lunches for a staff training day, 40 people",
+    "q": 40,
+    "u": "box",
+    "r": 16,
+    "k": "M"
+   },
+   {
+    "d": "Coffee and tea urns for the morning session",
+    "q": 40,
+    "u": "guest",
+    "r": 3,
+    "k": "M"
+   },
+   {
+    "d": "Disposable plates, cups, cutlery and napkins",
+    "q": 40,
+    "u": "set",
+    "r": 1.5,
+    "k": "M"
+   },
+   {
+    "d": "Drop-off to the third floor before 11:30",
+    "q": 1,
+    "u": "trip",
+    "r": 75,
+    "k": "M"
+   },
+   {
+    "d": "Tip for the driver, amount chosen by the client",
+    "q": 1,
+    "u": "tip",
+    "r": 40,
+    "k": "M"
+   }
+  ],
+  "after_html": "The tip line here is the client's own choice. In New York, tips that a customer leaves by choice are not taxable, says the <a href=\"https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/caterers_and_catering_services.htm\" rel=\"noopener\">New York tax department</a>. Leave it out of the sales tax base."
+ },
+ "line_items": {
+  "heading": "Catering line items and typical prices",
+  "intro_html": "Press <b>Add</b> and the line goes onto the invoice. The source of each range is in the same row. The button price is a sample from inside the range. Set your own price from your menu and your contract.",
+  "items": [
+   {
+    "name": "Buffet service",
+    "unit": "guest",
+    "kind": "M",
+    "low": 15,
+    "high": 45,
+    "src": "cater-gig",
+    "plus": false,
+    "sample": 30,
+    "range_unit": "guest"
+   },
+   {
+    "name": "Plated dinner",
+    "unit": "guest",
+    "kind": "M",
+    "low": 40,
+    "high": 80,
+    "src": "cater-gig",
+    "plus": false,
+    "sample": 58,
+    "range_unit": "guest"
+   },
+   {
+    "name": "Family-style service",
+    "unit": "guest",
+    "kind": "M",
+    "low": 25,
+    "high": 60,
+    "src": "cater-gig",
+    "plus": false,
+    "sample": 40,
+    "range_unit": "guest"
+   },
+   {
+    "name": "Drop-off catering",
+    "unit": "guest",
+    "kind": "M",
+    "low": 12,
+    "high": 20,
+    "src": "cater-gig",
+    "plus": false,
+    "sample": 16,
+    "range_unit": "guest"
+   },
+   {
+    "name": "Full bar with well liquor",
+    "unit": "guest",
+    "kind": "M",
+    "low": 25,
+    "high": 35,
+    "src": "cater-gig",
+    "plus": false,
+    "sample": 28,
+    "range_unit": "guest"
+   },
+   {
+    "name": "Professional bartender",
+    "unit": "hour",
+    "kind": "L",
+    "low": 35,
+    "high": 50,
+    "src": "cater-gig",
+    "plus": false,
+    "sample": 45,
+    "range_unit": "hour"
+   },
+   {
+    "name": "Buffet attendant",
+    "unit": "hour",
+    "kind": "L",
+    "low": 25,
+    "high": 35,
+    "src": "cater-gig",
+    "plus": false,
+    "sample": 30,
+    "range_unit": "hour"
+   },
+   {
+    "name": "Waiter from an outside caterer",
+    "unit": "hour",
+    "kind": "L",
+    "low": 15,
+    "high": 25,
+    "src": "cater-ch",
+    "plus": false,
+    "sample": 22,
+    "range_unit": "hour"
+   },
+   {
+    "name": "Tables and chairs rental",
+    "unit": "guest",
+    "kind": "M",
+    "low": 8,
+    "high": 15,
+    "src": "cater-gig",
+    "plus": false,
+    "sample": 11,
+    "range_unit": "guest"
+   },
+   {
+    "name": "Cake cutting service",
+    "unit": "guest",
+    "kind": "M",
+    "low": 2,
+    "high": 3,
+    "src": "cater-gig",
+    "plus": false,
+    "sample": 2.5,
+    "range_unit": "guest"
+   },
+   {
+    "name": "Delivery fee",
+    "unit": "event",
+    "kind": "M",
+    "low": 50,
+    "high": 200,
+    "src": "cater-gig",
+    "plus": false,
+    "sample": 95
+   },
+   {
+    "name": "Setup and breakdown fee",
+    "unit": "event",
+    "kind": "M",
+    "low": 150,
+    "high": 400,
+    "src": "cater-gig",
+    "plus": false,
+    "sample": 250
+   },
+   {
+    "name": "Staff overtime",
+    "unit": "hour",
+    "kind": "L",
+    "low": 35,
+    "high": 75,
+    "src": "cater-gig",
+    "plus": false,
+    "sample": 50,
+    "range_unit": "hour"
+   },
+   {
+    "name": "Gratuity, on its own line",
+    "unit": "event",
+    "kind": "M"
+   }
+  ],
+  "after_html": "Giggster gives an 18–22% range for a service charge that covers gratuity, card fees and office costs (<a href=\"https://giggster.com/guide/portions/catering-cost/\" rel=\"noopener\">Giggster</a>). Say on the bill what your charge pays for."
+ },
+ "rules": {
+  "heading": "Tax rules for tips and service charges on a catering bill",
+  "items": [
+   {
+    "title": "New York: when a mandatory gratuity is not taxed",
+    "html": "A mandatory gratuity is not taxable if the charge is shown separately on the bill, is identified as a gratuity, and all of the money goes to the employees. If any of these conditions is not met, the gratuity is taxable with the rest of the catering bill. A service charge that is not listed as a gratuity is taxable.",
+    "src": "cater-ny-cat"
+   },
+   {
+    "title": "New York: rentals listed on their own lines",
+    "html": "A caterer's entire charge to its customer is taxable, even if charges for items such as linens, silverware or glassware are listed separately on the bill.",
+    "src": "cater-ny-cat"
+   },
+   {
+    "title": "California: mandatory charges are taxable",
+    "html": "For caterers, an optional payment designated as a tip, gratuity or service charge is not subject to tax. A mandatory payment designated as a tip, gratuity or service charge is part of taxable gross receipts, even if the caterer later pays it to employees.",
+    "src": "cater-cdtfa-1603"
+   },
+   {
+    "title": "Texas: the 20 percent line",
+    "html": "The Texas Comptroller's restaurant guide says no tax is due on a voluntary gratuity. No tax is due on a mandatory gratuity of 20 percent or less, if it is clearly labeled \"tip\" or \"gratuity\" on the bill and goes only to employees who regularly provide the service. Mandatory gratuities over 20 percent are taxable.",
+    "src": "cater-tx-rest"
+   },
+   {
+    "title": "IRS: a service charge paid to staff is wages",
+    "html": "Service charges added to a bill by the employer and given to an employee are not tips. The employer treats them as wages and includes them on the employee's Form W-2.",
+    "src": "cater-irs-tip"
+   }
+  ]
+ },
+ "faq_heading": "Catering invoice questions",
+ "faq": [
+  {
+   "q": "Is a service charge the same as a gratuity?",
+   "a": "No. The IRS treats a service charge that the employer adds to the bill and pays to staff as wages, not tips. Name each charge for what it is."
+  },
+  {
+   "q": "Should I bill the minimum count or the final count?",
+   "a": "Bill the count that your contract names. When more guests came, show the final count and the price per guest, so the client sees why the total went up."
+  },
+  {
+   "q": "Do I charge New York sales tax on rentals that I list on their own line?",
+   "a": "Yes. In New York, a caterer's entire charge to its customer is taxable, even if items such as linens or glassware are listed separately."
+  },
+  {
+   "q": "How do I show the deposit the client paid?",
+   "a": "Type it in the deposit field. The invoice prints the total, the deposit and the balance due. Write the date of the deposit in the notes."
+  },
+  {
+   "q": "Can I bill overtime when the event runs late?",
+   "a": "Bill it if your contract sets an overtime rate. Put the extra hours on their own line, with the role, the number of people and the time the event ended."
+  }
+ ],
+ "source_ids": [
+  "cater-gig",
+  "cater-ch",
+  "cater-ny-cat",
+  "cater-cdtfa-1603",
+  "cater-tx-rest",
+  "cater-irs-tip"
+ ]
+}
