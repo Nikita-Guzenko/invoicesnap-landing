@@ -1,0 +1,365 @@
+{
+ "id": "hvac-estimate",
+ "checked": "2026-12-08",
+ "locale": "en",
+ "law": "en-US",
+ "type": "trade_estimate",
+ "slug": "estimate-template/hvac",
+ "title": "HVAC Estimate Template: Fill In, Download PDF, Word, Excel",
+ "description": "Write an HVAC replacement estimate in your browser: tons, SEER2, load calculation, ducts, permit and deposit. No sign-up. US price ranges and rules.",
+ "h1": "HVAC estimate template",
+ "crumb": "HVAC",
+ "link_text": "HVAC estimate",
+ "lede_html": "Enter the new system in this form and get an estimate as a PDF, Word or Excel file. No account. The sample is a 3-ton heat pump change-out in Austin. Replace it with your own load numbers and model data.",
+ "demand": [
+  "hvac estimate template"
+ ],
+ "parent": "estimate-hub",
+ "related": [
+  "hvac-invoice",
+  "contractor-estimate",
+  "electrical-estimate",
+  "estimate-generator",
+  "how-much-over-an-estimate",
+  "estimate-hub"
+ ],
+ "form": {
+  "kind": "estimate",
+  "sample": {
+   "bizName": "Lone Star Comfort Air",
+   "bizAddr": "410 Coil Ave, Austin, TX 78702",
+   "bizId": "TACL/B/000000/E",
+   "bizContact": "(512) 555-0136",
+   "custName": "Marisol Vega",
+   "custAddr": "2918 Pecan Grove Dr, Austin, TX 78745",
+   "siteAddr": "",
+   "no": "E-1207",
+   "date": "2026-12-08",
+   "validDays": "30",
+   "start": "2027-01-11",
+   "depositPct": "20",
+   "rate": "",
+   "taxOn": "parts",
+   "scope": "Replace the 18-year-old split AC and gas furnace with a 3-ton heat pump split system. Size it from a room-by-room load calculation. Keep the supply ducts after a static pressure test and seal the plenum joints with mastic. Start up, check the charge and register the maker warranty.",
+   "exclusions": "Duct replacement, electrical panel upgrade, drywall or paint repair, asbestos testing.",
+   "terms": "Equipment price holds for 30 days. Final model numbers print on the invoice. Labor warranty: 2 years.",
+   "items": [
+    {
+     "d": "Manual J load calculation and duct static test",
+     "q": 1,
+     "u": "job",
+     "r": 225,
+     "k": "L"
+    },
+    {
+     "d": "3-ton heat pump, 15.2 SEER2, R-454B refrigerant",
+     "q": 1,
+     "u": "each",
+     "r": 4200,
+     "k": "M"
+    },
+    {
+     "d": "Matching air handler with 10 kW heat strip",
+     "q": 1,
+     "u": "each",
+     "r": 1850,
+     "k": "M"
+    },
+    {
+     "d": "Change-out labor, 2 technicians, 1 day",
+     "q": 16,
+     "u": "hour",
+     "r": 110,
+     "k": "L"
+    },
+    {
+     "d": "Recover old refrigerant, haul away old units",
+     "q": 1,
+     "u": "job",
+     "r": 175,
+     "k": "L"
+    },
+    {
+     "d": "New line set, condenser pad and disconnect",
+     "q": 1,
+     "u": "lot",
+     "r": 640,
+     "k": "M"
+    },
+    {
+     "d": "City mechanical permit and inspection",
+     "q": 1,
+     "u": "each",
+     "r": 180,
+     "k": "M"
+    }
+   ]
+  },
+  "labels": {
+   "bizId": "TDLR ACR license no.",
+   "terms": "Terms: price hold, warranty, model nos."
+  }
+ },
+ "must_show": {
+  "heading": "What an HVAC estimate should say",
+  "intro_html": "Give the size, the way you found it, the efficiency, the refrigerant and the duct plan, so the customer can compare bids line by line.",
+  "why_label": "Why it matters on a system swap",
+  "rows": [
+   [
+    "Size in tons and BTU",
+    "Write both on the equipment line."
+   ],
+   [
+    "How you sized it",
+    "Name the load calculation. A size picked from floor area alone can be too big."
+   ],
+   [
+    "SEER2 rating",
+    "Print the rating of the system you will install, not a range."
+   ],
+   [
+    "Refrigerant",
+    "Name it on the equipment line, for example R-454B."
+   ],
+   [
+    "Ducts",
+    "Say if you keep, seal or replace them, and what a test showed."
+   ],
+   [
+    "Permit and inspection",
+    "Say who pulls the permit and if the fee is in the total."
+   ],
+   [
+    "Model numbers",
+    "List the outdoor unit and the air handler or furnace by model."
+   ],
+   [
+    "Warranty",
+    "Keep the maker parts warranty apart from your labor warranty, and say who registers it."
+   ]
+  ]
+ },
+ "example": {
+  "heading": "Filled example: gas furnace swap with a new thermostat",
+  "intro_html": "A heating-only job at another home, with sample prices.",
+  "items": [
+   {
+    "d": "80% gas furnace, 60,000 BTU, upflow",
+    "q": 1,
+    "u": "each",
+    "r": 2650,
+    "k": "M"
+   },
+   {
+    "d": "Remove old furnace, reconnect flue and gas line",
+    "q": 6,
+    "u": "hour",
+    "r": 120,
+    "k": "L"
+   },
+   {
+    "d": "Programmable thermostat with new wire run",
+    "q": 1,
+    "u": "each",
+    "r": 210,
+    "k": "M"
+   },
+   {
+    "d": "Gas line pressure test after hookup",
+    "q": 1,
+    "u": "job",
+    "r": 95,
+    "k": "L"
+   },
+   {
+    "d": "Furnace replacement permit",
+    "q": 1,
+    "u": "each",
+    "r": 150,
+    "k": "M"
+   }
+  ],
+  "total_label": "Estimated total",
+  "after_html": "HomeGuide puts a gas furnace replacement at $3,800 to $12,000 (<a href=\"https://homeguide.com/costs/hvac-cost\" rel=\"noopener\">HomeGuide</a>)."
+ },
+ "line_items": {
+  "heading": "HVAC replacement line items and typical prices",
+  "intro_html": "Tap <b>Add</b> to put a line on the form. The range comes from the source in the same row. The price that the button adds is a sample inside that range, not a price recommendation.",
+  "items": [
+   {
+    "name": "HVAC change-out, furnace and AC",
+    "unit": "system",
+    "kind": "L",
+    "low": 5000,
+    "high": 11000,
+    "src": "hg-hvac",
+    "plus": false,
+    "sample": 8000
+   },
+   {
+    "name": "Heat pump, installed",
+    "unit": "system",
+    "kind": "L",
+    "low": 3800,
+    "high": 8200,
+    "src": "hg-hvac",
+    "plus": false,
+    "sample": 6000
+   },
+   {
+    "name": "3-ton heat pump and air handler",
+    "unit": "system",
+    "kind": "L",
+    "low": 5558,
+    "high": 14483,
+    "src": "toh-3ton",
+    "plus": false,
+    "sample": 8380
+   },
+   {
+    "name": "3-ton dual fuel system",
+    "unit": "system",
+    "kind": "L",
+    "low": 7252,
+    "high": 19051,
+    "src": "toh-3ton",
+    "plus": false,
+    "sample": 11084
+   },
+   {
+    "name": "Gas furnace replacement",
+    "unit": "each",
+    "kind": "L",
+    "low": 3800,
+    "high": 12000,
+    "src": "hg-hvac",
+    "plus": false,
+    "sample": 5500
+   },
+   {
+    "name": "Ductwork replacement",
+    "unit": "job",
+    "kind": "L",
+    "low": 1400,
+    "high": 5600,
+    "src": "hg-hvac",
+    "plus": false,
+    "sample": 3500
+   },
+   {
+    "name": "Zoning system",
+    "unit": "job",
+    "kind": "L",
+    "low": 2000,
+    "high": 6500,
+    "src": "hg-hvac",
+    "plus": false,
+    "sample": 3800
+   },
+   {
+    "name": "Whole-house humidifier",
+    "unit": "each",
+    "kind": "M",
+    "low": 400,
+    "high": 1200,
+    "src": "hg-hvac",
+    "plus": false,
+    "sample": 750
+   },
+   {
+    "name": "Thermostat installation",
+    "unit": "each",
+    "kind": "M",
+    "low": 140,
+    "high": 350,
+    "src": "hg-hvac",
+    "plus": false,
+    "sample": 220
+   },
+   {
+    "name": "Permit for HVAC replacement",
+    "unit": "each",
+    "kind": "M",
+    "low": 100,
+    "high": 250,
+    "src": "hg-hvac",
+    "plus": false,
+    "sample": 175
+   },
+   {
+    "name": "Old equipment removal",
+    "unit": "job",
+    "kind": "L",
+    "low": 100,
+    "high": 200,
+    "src": "hg-hvac",
+    "plus": false,
+    "sample": 150
+   },
+   {
+    "name": "Installation labor",
+    "unit": "hour",
+    "kind": "L",
+    "low": 75,
+    "high": 150,
+    "src": "hg-hvac",
+    "plus": false,
+    "sample": 110,
+    "range_unit": "hour"
+   }
+  ],
+  "after_html": "On size: This Old House says many 1,600 to 2,000 square foot homes use a 3-ton system, and that contractors use a Manual J load calculation to find the correct size (<a href=\"https://www.thisoldhouse.com/heating-cooling/3-ton-air-conditioner-cost\" rel=\"noopener\">This Old House</a>)."
+ },
+ "rules": {
+  "heading": "Rules to check before you send an HVAC estimate",
+  "items": [
+   {
+    "title": "New systems: GWP limit of 700",
+    "html": "EPA lists a global warming potential limit of 700 for new residential and light commercial AC and heat pump systems, such as mini-splits and unitary systems, from 1 January 2025. It lists no install date when all specified components were made or imported before 1 January 2025. Name the refrigerant on the estimate.",
+    "src": "epa-tt26"
+   },
+   {
+    "title": "Federal 25C credit and 2026 installs",
+    "html": "The IRS says you can claim the Energy Efficient Home Improvement Credit for improvements made through December 31, 2025. A 2026 install is after that date, so do not show the credit as a saving.",
+    "src": "irs-25c"
+   },
+   {
+    "title": "Texas: license class by system size",
+    "html": "TDLR says a Class B air conditioning and refrigeration contractor license covers cooling systems of 25 tons and under and heating systems of 1.5 million BTUs/hour and under. A Class A license covers any size.",
+    "src": "tdlr-acr"
+   },
+   {
+    "title": "California: the C-20 license",
+    "html": "CSLB says a C-20 contractor installs, maintains, services and repairs warm-air heating, ventilating and air-conditioning systems, with the ducts, registers, flues, controls and air filters of those systems.",
+    "src": "cslb-c20"
+   }
+  ]
+ },
+ "faq_heading": "HVAC estimate questions",
+ "faq": [
+  {
+   "q": "Should the load calculation be its own line?",
+   "a": "You can show it as a line, as the sample does, or include it in labor. Either way, say on the estimate how you sized the system."
+  },
+  {
+   "q": "How do I quote a system when I am not sure about the ducts?",
+   "a": "Test the static pressure before you send the price. If the ducts may need work, send a second estimate for that work, so the customer can accept each one."
+  },
+  {
+   "q": "Can I list a federal tax credit on a 2026 job?",
+   "a": "Not the 25C credit. The IRS says it covers improvements made through December 31, 2025, so leave it off a 2026 estimate."
+  },
+  {
+   "q": "How long should an HVAC estimate stay valid?",
+   "a": "The sample holds the price for 30 days. Set your own number of days in the form."
+  }
+ ],
+ "source_ids": [
+  "hg-hvac",
+  "toh-3ton",
+  "epa-tt26",
+  "irs-25c",
+  "tdlr-acr",
+  "cslb-c20"
+ ]
+}

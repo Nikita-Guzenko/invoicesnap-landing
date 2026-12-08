@@ -1,0 +1,295 @@
+{
+ "id": "independent-contractor-invoice",
+ "checked": "2026-12-08",
+ "locale": "en",
+ "law": "en-US",
+ "type": "freelancer_invoice",
+ "slug": "invoice-template/independent-contractor",
+ "title": "Independent Contractor Invoice Template for 1099 Work",
+ "description": "Bill a client business as a self-employed 1099 contractor. No sign-up. Download a PDF, Word or Excel file with your hours, fixed fees and costs.",
+ "h1": "Independent contractor invoice template",
+ "crumb": "Independent contractor",
+ "link_text": "Independent contractor invoice",
+ "lede_html": "Use this form when a business pays you as a self-employed contractor, then download a PDF, Word or Excel file. No account. The sample is a technical writer who bills hours and a fixed fee under a contract. Put in your own client and work.",
+ "demand": [
+  "independent contractor invoice template",
+  "self employed invoice template"
+ ],
+ "parent": "invoice-hub",
+ "related": [
+  "freelancer-invoice",
+  "consulting-invoice",
+  "freelance-writer-invoice",
+  "invoice-generator",
+  "what-to-include-on-an-invoice",
+  "invoice-hub"
+ ],
+ "form": {
+  "kind": "freelance",
+  "sample": {
+   "bizName": "Clearline Docs",
+   "bizAddr": "75 Example St, Austin, TX 78701",
+   "bizId": "EIN 00-0000000",
+   "bizContact": "invoices@example.com",
+   "pay": "ACH to Clearline Docs, account on file with the client",
+   "custName": "Northgate Software Inc.",
+   "custAddr": "500 Example Ave, Austin, TX 78702",
+   "no": "CD-2026-031",
+   "date": "2026-12-01",
+   "project": "Contract IC-07, release 4.2 docs",
+   "dueDays": "30",
+   "paid": "",
+   "rate": "",
+   "rights": "The client owns the final documents on full payment. The contractor keeps its own tools, notes and templates.",
+   "lateFee": "",
+   "terms": "Work done as an independent contractor under the agreement of 3 Mar 2026. No tax withheld. Form W-9 on file with the client.",
+   "items": [
+    {
+     "d": "API reference pages for release 4.2",
+     "q": 32,
+     "u": "hour",
+     "r": 58,
+     "k": "L"
+    },
+    {
+     "d": "Rewrite of the admin onboarding guide, fixed fee",
+     "q": 1,
+     "u": "project",
+     "r": 1800,
+     "k": "L"
+    },
+    {
+     "d": "Diagram tool seat for November, billed at cost",
+     "q": 1,
+     "u": "lot",
+     "r": 24,
+     "k": "M"
+    }
+   ]
+  },
+  "labels": {
+   "bizId": "EIN or tax ID",
+   "project": "Contract or PO number",
+   "rights": "Who owns the work",
+   "custName": "Client business",
+   "pay": "How the client pays"
+  },
+  "tax_hint": "Enter a rate only if your state taxes this service. The form does not decide this."
+ },
+ "must_show": {
+  "heading": "What a 1099 contractor invoice should show",
+  "intro_html": "Give the client's accounts team what it needs to pay you on time.",
+  "why_label": "Why the client's accounts team needs it",
+  "rows": [
+   [
+    "Your name or business name",
+    "Use the same name on each invoice and on the forms that you give the client."
+   ],
+   [
+    "EIN, if you have one",
+    "Print an EIN, not a Social Security number."
+   ],
+   [
+    "Contract, statement of work or PO number",
+    "Write it, so that the client can match the bill to the approved work."
+   ],
+   [
+    "Dates of service",
+    "Give the period or the delivery date of the work."
+   ],
+   [
+    "Hours, fixed fee or deliverable",
+    "Say which one each line uses. Attach a time log for hourly lines."
+   ],
+   [
+    "Reimbursable costs, apart from fees",
+    "Bill them at cost with receipts, if your contract allows it."
+   ],
+   [
+    "Due date and how to pay",
+    "Give one date and one payment method."
+   ],
+   [
+    "A note that you work as a contractor",
+    "Name the agreement. It shows that the bill comes from your own business."
+   ]
+  ]
+ },
+ "example": {
+  "heading": "Filled example: event planner, flat fee and hours",
+  "intro_html": "Another contractor, with sample amounts.",
+  "items": [
+   {
+    "d": "Venue search and contracts, user conference May 2027",
+    "q": 1,
+    "u": "project",
+    "r": 2500,
+    "k": "L"
+   },
+   {
+    "d": "On-site coordination, two event days",
+    "q": 20,
+    "u": "hour",
+    "r": 45,
+    "k": "L"
+   },
+   {
+    "d": "Venue visit travel, receipts attached",
+    "q": 1,
+    "u": "lot",
+    "r": 186,
+    "k": "M"
+   }
+  ],
+  "total_label": "Total"
+ },
+ "line_items": {
+  "heading": "Line items for contractor work",
+  "intro_html": "Tap <b>Add</b> to put a line on the form. The range comes from the source in the same row, and the button adds a sample inside it. <b>Treat each range as a guide, not as your contractor rate.</b> Set your own rate to cover your costs.",
+  "items": [
+   {
+    "name": "Software development",
+    "unit": "hour",
+    "kind": "L",
+    "low": 37.03,
+    "high": 100.3,
+    "src": "oes-swdev",
+    "plus": false,
+    "sample": 95,
+    "range_unit": "hour"
+   },
+   {
+    "name": "Technical writing",
+    "unit": "hour",
+    "kind": "L",
+    "low": 23.38,
+    "high": 62.23,
+    "src": "oes-techw",
+    "plus": false,
+    "sample": 58,
+    "range_unit": "hour"
+   },
+   {
+    "name": "Paralegal support",
+    "unit": "hour",
+    "kind": "L",
+    "low": 19.09,
+    "high": 47.51,
+    "src": "oes-para",
+    "plus": false,
+    "sample": 45,
+    "range_unit": "hour"
+   },
+   {
+    "name": "Project management",
+    "unit": "hour",
+    "kind": "L",
+    "low": 27.65,
+    "high": 78.39,
+    "src": "oes-pm",
+    "plus": false,
+    "sample": 75,
+    "range_unit": "hour"
+   },
+   {
+    "name": "Event planning",
+    "unit": "hour",
+    "kind": "L",
+    "low": 16.54,
+    "high": 47.6,
+    "src": "oes-event",
+    "plus": false,
+    "sample": 45,
+    "range_unit": "hour"
+   },
+   {
+    "name": "Data science",
+    "unit": "hour",
+    "kind": "L",
+    "low": 29.36,
+    "high": 88.51,
+    "src": "oes-data",
+    "plus": false,
+    "sample": 85,
+    "range_unit": "hour"
+   },
+   {
+    "name": "Fixed-fee deliverable",
+    "unit": "project",
+    "kind": "L"
+   },
+   {
+    "name": "Day rate",
+    "unit": "day",
+    "kind": "L"
+   },
+   {
+    "name": "Reimbursable cost at cost",
+    "unit": "lot",
+    "kind": "M"
+   }
+  ],
+  "after_html": "",
+  "range_label": "Employee wage range, May 2023 (10th to 90th percentile)"
+ },
+ "rules": {
+  "heading": "Rules to check before you bill as a contractor",
+  "items": [
+   {
+    "title": "Form 1099-NEC amount",
+    "html": "For tax years that begin after 2025, the minimum amount for reporting certain payments on information returns rose to $2,000. The client files Form 1099-NEC on or before January 31.",
+    "src": "irs-1099"
+   },
+   {
+    "title": "Self-employment tax",
+    "html": "The self-employment tax rate is 15.3%: 12.4% for social security and 2.9% for Medicare. You pay it and file Schedule SE when your net earnings from self-employment are $400 or more.",
+    "src": "irs-setax"
+   },
+   {
+    "title": "Backup withholding",
+    "html": "If you do not give the payer a correct taxpayer identification number, the payer may have to withhold 24 percent of the payment.",
+    "src": "irs-backup"
+   },
+   {
+    "title": "Contractor or employee: IRS test",
+    "html": "The IRS looks at the entire relationship and the extent of the right to direct and control the worker. All evidence of control and independence counts.",
+    "src": "irs-icemp"
+   },
+   {
+    "title": "Contractor or employee: wage law",
+    "html": "Federal minimum wage and overtime rules do not apply to properly classified independent contractors. The Department of Labor published a final rule on November 23, 2026, which takes effect on January 22, 2027.",
+    "src": "dol-ic"
+   }
+  ]
+ },
+ "faq_heading": "Independent contractor invoice questions",
+ "faq": [
+  {
+   "q": "How much should I set aside from each payment?",
+   "a": "Set aside part of each payment for tax. The IRS says individuals generally make estimated tax payments if they expect to owe tax of $1,000 or more when they file."
+  },
+  {
+   "q": "How is this page different from the freelance invoice template?",
+   "a": "Use this page when a business pays you under a contract and files a 1099 on you. The freelance invoice page fits creative jobs with deposits, rounds and usage rights."
+  },
+  {
+   "q": "Can a client call me a contractor and still set my hours?",
+   "a": "The IRS looks at the entire relationship and the extent of the right to direct and control the worker, not only the title of the contract. Read the IRS and Department of Labor rules above."
+  }
+ ],
+ "source_ids": [
+  "oes-swdev",
+  "oes-techw",
+  "oes-para",
+  "oes-pm",
+  "oes-event",
+  "oes-data",
+  "irs-1099",
+  "irs-setax",
+  "irs-backup",
+  "irs-icemp",
+  "dol-ic",
+  "irs-w9",
+  "irs-est"
+ ]
+}

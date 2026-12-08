@@ -1,0 +1,317 @@
+{
+ "id": "construction-invoice",
+ "checked": "2026-12-08",
+ "locale": "en",
+ "law": "en-US",
+ "type": "trade_invoice",
+ "slug": "invoice-template/construction",
+ "title": "Construction Invoice Template: Progress Billing and Retainage",
+ "description": "Bill a construction job by pay application: schedule of values, work this period, retainage and change orders. No sign-up. Download a PDF, Word or Excel file.",
+ "h1": "Construction invoice template",
+ "crumb": "Construction",
+ "link_text": "Construction invoice",
+ "lede_html": "Use this form for a pay application on a new build or a larger job, then download a PDF, Word or Excel file. No account. The sample is the third monthly bill on a new house in Tampa, with framing, stored lumber, a change order and 10% retainage. Put in your own numbers.",
+ "demand": [
+  "construction invoice template"
+ ],
+ "parent": "invoice-hub",
+ "related": [
+  "contractor-invoice",
+  "change-order-template",
+  "contractor-estimate",
+  "invoice-generator",
+  "what-to-include-on-an-invoice",
+  "invoice-hub",
+  "construction-estimate"
+ ],
+ "form": {
+  "kind": "invoice",
+  "sample": {
+   "bizName": "Keystone Build Group LLC",
+   "bizAddr": "2200 Example Pkwy, Tampa, FL 33602",
+   "bizId": "License CGC0000000",
+   "bizContact": "draws@example.com",
+   "pay": "ACH to Keystone Build Group LLC, or check",
+   "custName": "Harbor Lane Holdings LLC",
+   "custAddr": "PO Box 0000, Tampa, FL 33601",
+   "siteAddr": "Lot 14, 900 Example Blvd, Tampa, FL 33611",
+   "no": "PA-03",
+   "date": "2026-12-01",
+   "svc": "2026-11-30",
+   "dueDays": "20",
+   "paid": "",
+   "rate": "",
+   "taxOn": "all",
+   "terms": "Pay application 3 covers work from 1 to 30 Nov 2026. Retainage held to date after this bill: $8,120. A conditional lien waiver for this payment is attached.",
+   "items": [
+    {
+     "d": "Wall and floor framing, first floor, this period",
+     "q": 1200,
+     "u": "sq ft",
+     "r": 18,
+     "k": "L"
+    },
+    {
+     "d": "Roof sheathing over the garage, installed",
+     "q": 640,
+     "u": "sq ft",
+     "r": 3.25,
+     "k": "L"
+    },
+    {
+     "d": "CO-3, signed 12 Nov: deepen garage by 4 ft",
+     "q": 1,
+     "u": "lot",
+     "r": 3850,
+     "k": "L"
+    },
+    {
+     "d": "Second-floor lumber stored on site, supplier invoice attached",
+     "q": 1,
+     "u": "lot",
+     "r": 6400,
+     "k": "M"
+    },
+    {
+     "d": "Less 10% retainage on work billed this period",
+     "q": 1,
+     "u": "lot",
+     "r": -3393,
+     "k": "M"
+    }
+   ]
+  },
+  "labels": {
+   "bizId": "Contractor license no.",
+   "no": "Pay application no.",
+   "terms": "Notes: billing period, retainage to date, lien waiver",
+   "siteAddr": "Job site or lot"
+  }
+ },
+ "must_show": {
+  "heading": "What goes on a construction pay application",
+  "intro_html": "Bill each month against the schedule of values in your contract. Show what you finished in the period, what the owner holds back and what is due now.",
+  "why_label": "Why to include it",
+  "rows": [
+   [
+    "Pay application number and billing period",
+    "Match each bill to one month of work, so that no month is billed twice."
+   ],
+   [
+    "Schedule of values line for each charge",
+    "Use the same line names as the approved budget, so that a lender can compare them."
+   ],
+   [
+    "Work this period and work to date",
+    "Show both, so that the owner can check the percent complete on site."
+   ],
+   [
+    "Retainage held this period and in total",
+    "Keep one running total that both sides agree on before the final bill."
+   ],
+   [
+    "Signed change orders, by number",
+    "Bill an extra only after the owner signs the change order."
+   ],
+   [
+    "Materials stored on site or off site",
+    "Attach the supplier invoice and say where the material is kept, if your contract lets you bill for it."
+   ],
+   [
+    "Lien waiver for this payment",
+    "Name the waiver that you attach with this bill."
+   ],
+   [
+    "Contractor license number and job address",
+    "Print your license number. Use the lot number when the street address is new."
+   ]
+  ]
+ },
+ "example": {
+  "heading": "Filled example: final bill with retainage release",
+  "intro_html": "The last bill on the same kind of job. It releases the retainage, credits a change and closes the punch list. The prices are samples.",
+  "items": [
+   {
+    "d": "Punch list closed at owner walkthrough",
+    "q": 1,
+    "u": "job",
+    "r": 1800,
+    "k": "L"
+   },
+   {
+    "d": "Release of retainage held on pay applications 1 to 5",
+    "q": 1,
+    "u": "lot",
+    "r": 18450,
+    "k": "M"
+   },
+   {
+    "d": "Credit: owner supplied the light fixtures",
+    "q": 1,
+    "u": "lot",
+    "r": -950,
+    "k": "M"
+   },
+   {
+    "d": "As-built survey for the certificate of occupancy, at cost",
+    "q": 1,
+    "u": "lot",
+    "r": 640,
+    "k": "M"
+   }
+  ],
+  "after_html": "Write a credit as a line with a minus price. The total then shows the lower amount."
+ },
+ "line_items": {
+  "heading": "Construction line items and typical prices",
+  "intro_html": "Tap <b>Add</b> to put a line on the form. The range comes from the source in the same row. The price that the button adds is a sample inside that range. It is not a price recommendation.",
+  "items": [
+   {
+    "name": "House framing, labor and materials",
+    "unit": "sq ft",
+    "kind": "L",
+    "low": 11,
+    "high": 30,
+    "src": "hg-frame",
+    "plus": false,
+    "sample": 18,
+    "range_unit": "sq ft"
+   },
+   {
+    "name": "Framing labor only",
+    "unit": "sq ft",
+    "kind": "L",
+    "low": 7,
+    "high": 13,
+    "src": "hg-frame",
+    "plus": false,
+    "sample": 9.5,
+    "range_unit": "sq ft"
+   },
+   {
+    "name": "Roof sheathing, installed",
+    "unit": "sq ft",
+    "kind": "L",
+    "low": 2,
+    "high": 5,
+    "src": "hg-frame",
+    "plus": false,
+    "sample": 3.25,
+    "range_unit": "sq ft"
+   },
+   {
+    "name": "Concrete slab foundation",
+    "unit": "sq ft",
+    "kind": "L",
+    "low": 6,
+    "high": 14,
+    "src": "hg-slab",
+    "plus": false,
+    "sample": 9,
+    "range_unit": "sq ft"
+   },
+   {
+    "name": "Excavation",
+    "unit": "cu yd",
+    "kind": "L",
+    "low": 2.5,
+    "high": 15,
+    "src": "hg-excav",
+    "plus": false,
+    "sample": 6,
+    "range_unit": "cubic yard"
+   },
+   {
+    "name": "Excavator with operator",
+    "unit": "hour",
+    "kind": "L",
+    "low": 100,
+    "high": 300,
+    "src": "hg-excav",
+    "plus": false,
+    "sample": 175,
+    "range_unit": "hour"
+   },
+   {
+    "name": "Drywall, hang, tape and finish",
+    "unit": "sq ft",
+    "kind": "L",
+    "low": 1.5,
+    "high": 3.5,
+    "src": "hg-drywall",
+    "plus": false,
+    "sample": 2.25,
+    "range_unit": "sq ft"
+   },
+   {
+    "name": "Retainage held",
+    "unit": "lot",
+    "kind": "M"
+   },
+   {
+    "name": "Materials stored on site",
+    "unit": "lot",
+    "kind": "M"
+   },
+   {
+    "name": "Signed change order",
+    "unit": "lot",
+    "kind": "L"
+   }
+  ],
+  "after_html": "Many excavation contractors have minimum project fees of $500 to $800, says <a href=\"https://homeguide.com/costs/excavation-cost\" rel=\"noopener\">HomeGuide</a>. Bill the minimum on its own line when a small dig falls under it."
+ },
+ "rules": {
+  "heading": "Rules to check before you send a construction bill",
+  "items": [
+   {
+    "title": "Florida: notice to owner",
+    "html": "A lienor without a direct contract with the owner must serve its notice before it starts, or not later than 45 days after it starts, to furnish labor, services or materials.",
+    "src": "fl-71306"
+   },
+   {
+    "title": "Florida: final payment affidavit",
+    "html": "The contractor must deliver its final payment affidavit to the owner at least 5 days before it starts an action to enforce its lien.",
+    "src": "fl-71306"
+   },
+   {
+    "title": "Florida: retainage and incomplete requests",
+    "html": "On private jobs, the owner pays the contractor the balance of the contract price, including amounts withheld from progress payments, within 14 days after certain events. If a payment request is incomplete or has an error, the payer has 14 days to return it for correction.",
+    "src": "fl-71512"
+   },
+   {
+    "title": "California: lien releases and joint checks",
+    "html": "The CSLB guide tells owners to have subcontractors sign lien releases when their part of the work is complete. Another option it names is a joint check payable to the contractor and the subcontractor or supplier.",
+    "src": "cslb-guide"
+   }
+  ]
+ },
+ "faq_heading": "Construction invoice questions",
+ "faq": [
+  {
+   "q": "How do I show retainage on this form?",
+   "a": "Add a line with a minus price for the amount that the owner holds back this period. Write the total held to date in the notes. When the contract lets you release it, bill the held amount on its own line."
+  },
+  {
+   "q": "How do I set up a schedule of values?",
+   "a": "Split the contract price into lines such as site work, slab, framing, roofing and finishes. On each bill, charge the part of each line that is done. Agree on the lines with the owner before the first bill."
+  },
+  {
+   "q": "Do I send a lien waiver with each bill?",
+   "a": "Ask the owner or the lender which waiver they need before the first bill. Name the waiver that you attach in the notes."
+  },
+  {
+   "q": "How is this page different from the contractor invoice template?",
+   "a": "The contractor invoice page fits remodel jobs that bill by stage. This page fits new builds and larger jobs that bill each month by pay application, with retainage and stored materials."
+  }
+ ],
+ "source_ids": [
+  "hg-frame",
+  "hg-slab",
+  "hg-excav",
+  "hg-drywall",
+  "fl-71306",
+  "fl-71512",
+  "cslb-guide"
+ ]
+}

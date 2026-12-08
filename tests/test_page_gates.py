@@ -170,6 +170,10 @@ def check(folder):
         times = [n for n in nodes(updated[0]) if n['tag'] == 'time']
         assert len(times) == 1 and modified == [times[0]['attrs'].get('datetime')] and text(times[0]) == modified[0], f'{file}: Updated/dateModified mismatch'
         assert text(updated[0]).startswith(f'{expected_updated}: '), f'{file}: Updated label missing ({expected_updated})'
+        # NIK-960: FAQ answers are escaped as plain text; raw HTML tags inside #faq text indicate a broken markup escape.
+        for faq_sec in (n for n in all_nodes if n['tag'] == 'section' and n['attrs'].get('id') == 'faq'):
+            faq_text = text(faq_sec)
+            assert not re.search(r'</?[a-z][^>]*>', faq_text, re.I), f'{file}: raw HTML tag rendered in #faq text'
     for icon_name in ('invoicesnap-icon-128.png', 'invoicesnap-icon-64.png'):
         icon_file = folder / 'assets' / icon_name
         assert icon_file.is_file(), f'missing {icon_file}'
