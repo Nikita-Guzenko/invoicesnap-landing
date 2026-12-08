@@ -774,33 +774,6 @@
     }
    ]
   },
-  "prose-0354b4728a88": {
-   "type": "fact",
-   "kind": "prose",
-   "claim": "Can the customer get the old parts back? In Florida, a customer who asks when authorizing the work may inspect the removed parts, or have them returned when the shop has no warranty or exchange parts program ( Florida Statutes 559.909 ). Write the choice in the notes.",
-   "pages": [
-    "auto-repair-invoice#faq[2]"
-   ],
-   "checks": [
-    {
-     "checker": "AGY/gemini-4-neon-high",
-     "verdict": "confirmed",
-     "date": "2026-12-08",
-     "quote": "entitled to inspect parts removed from her or his vehicle or, if the shop has no warranty arrangement or exchange parts program with a manufacturer, supplier, or distributor, have them returned",
-     "note": "Matches s. 559.909(5) on inspecting or receiving removed parts upon request at authorization."
-    },
-    {
-     "checker": "Claude/claude-sonnet-5-5",
-     "verdict": "confirmed",
-     "date": "2026-12-08",
-     "quote": "Upon request made at the time the repair work is authorized by the customer, the customer is entitled to inspect parts removed from her or his vehicle or, if the shop has no warranty arrangement or exchange parts program",
-     "note": "Subsection (5) matches; warranty/exchange condition and request timing match."
-    }
-   ],
-   "source_url": "https://www.flsenate.gov/Laws/Statutes/2026/559.909",
-   "source_fetched": "2026-12-08",
-   "source_sha256": "b9f4fefd8805f7c95e7ca5e5e1a633d1864077bbfb2fbc63aac6129587ef049d"
-  },
   "prose-0375c41fdee3": {
    "type": "advice",
    "kind": "prose",
@@ -1834,10 +1807,10 @@
     }
    ]
   },
-  "prose-0a0b175cdb06": {
+  "prose-09934b52813c": {
    "type": "fact",
    "kind": "prose",
-   "claim": "Do I bill book hours or clock hours? Bill the way your estimate said. A Florida estimate must state whether the customer pays a flat rate, an hourly rate or both ( Florida Statutes 559.905 ).",
+   "claim": "Do I bill book hours or clock hours? Bill the way your estimate said. A Florida estimate must state whether the customer pays a flat rate, an hourly rate or both (Florida Statutes 559.905).",
    "pages": [
     "auto-repair-invoice#faq[0]"
    ],
@@ -1846,15 +1819,15 @@
      "checker": "AGY/gemini-4-neon-high",
      "verdict": "confirmed",
      "date": "2026-12-08",
-     "quote": "A statement as to whether the customer is being charged according to a flat rate or an hourly rate, or both.",
-     "note": "F.S. 559.905(1)(g) requires the written estimate to state whether charges use a flat rate, hourly rate, or both."
+     "quote": "(g) A statement as to whether the customer is being charged according to a flat rate or an hourly rate, or both.",
+     "note": "F.S. 559.905(1)(g) requires written motor vehicle repair estimates (over $150) to state flat rate, hourly rate, or both."
     },
     {
-     "checker": "Claude/claude-sonnet-5-5",
+     "checker": "Codex/gpt-6.1-sol",
      "verdict": "confirmed",
      "date": "2026-12-08",
-     "quote": "(g) A statement as to whether the customer is being charged according to a flat rate or an hourly rate, or both.",
-     "note": "Estimate must state flat rate, hourly rate, or both."
+     "quote": "A statement as to whether the customer is being charged according to a flat rate or an hourly rate, or both.",
+     "note": "Paragraph (1)(g) requires the estimate to state the charging method."
     }
    ],
    "source_url": "https://www.flsenate.gov/Laws/Statutes/2026/559.905",
@@ -10357,6 +10330,33 @@
      "note": "Instructs how to check agreement and format research hours."
     }
    ]
+  },
+  "prose-34b71b53bd42": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Can the customer get the old parts back? In Florida, a customer who asks when authorizing the work may inspect the removed parts, or have them returned when the shop has no warranty or exchange parts program (Florida Statutes 559.909). Write the choice in the notes.",
+   "pages": [
+    "auto-repair-invoice#faq[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-08",
+     "quote": "entitled to inspect parts removed from her or his vehicle or, if the shop has no warranty arrangement or exchange parts program with a manufacturer, supplier, or distributor, have them returned",
+     "note": "F.S. 559.909(5) allows inspection or return on request at authorization, unless shop has a warranty or exchange parts program."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-08",
+     "quote": "if the shop has no warranty arrangement or exchange parts program with a manufacturer, supplier, or distributor, have them returned to her or him.",
+     "note": "Customers who request this when authorizing repairs may inspect removed parts or receive them under the stated condition."
+    }
+   ],
+   "source_url": "https://www.flsenate.gov/Laws/Statutes/2026/559.909",
+   "source_fetched": "2026-12-08",
+   "source_sha256": "b9f4fefd8805f7c95e7ca5e5e1a633d1864077bbfb2fbc63aac6129587ef049d"
   },
   "prose-34bdfec5738e": {
    "type": "advice",
@@ -19876,7 +19876,7 @@
    "kind": "prose",
    "claim": "Shop supplies and waste disposal",
    "pages": [
-    "auto-repair-invoice#form.sample.items[5].d"
+    "auto-repair-invoice#form.sample.items[6].d"
    ],
    "checks": [
     {
@@ -22162,33 +22162,6 @@
      "note": "Form sample, placeholder license number."
     }
    ]
-  },
-  "prose-773b0ed8b638": {
-   "type": "fact",
-   "kind": "prose",
-   "claim": "How do I record added work the customer agreed to by phone? Write the date, time, name and phone number in the notes, with the added parts, labor and cost. California lets the dealer put the same facts on the invoice that it noted on the work order ( California BPC 9884.9 ).",
-   "pages": [
-    "auto-repair-invoice#faq[1]"
-   ],
-   "checks": [
-    {
-     "checker": "AGY/gemini-4-neon-high",
-     "verdict": "confirmed",
-     "date": "2026-12-08",
-     "quote": "additional parts and labor and the total additional cost, and shall do either of the following: (1) Make a notation on the invoice of the same facts set forth in the notation on the work order.",
-     "note": "BPC 9884.9(a)(1) allows noting the work order's oral-consent facts (date, time, name, phone, parts, labor, cost) on the invoice."
-    },
-    {
-     "checker": "Claude/claude-sonnet-5-5",
-     "verdict": "confirmed",
-     "date": "2026-12-08",
-     "quote": "If that consent is oral, the dealer shall make a notation on the work order of the date, time, name of person authorizing the additional repairs, and telephone number called, if any, together with a specification of the additional parts and",
-     "note": "Oral consent notation matches; (a)(1) lets dealer put same facts on invoice."
-    }
-   ],
-   "source_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=9884.9",
-   "source_fetched": "2026-12-08",
-   "source_sha256": "1ce0cd4d8e55556b5a43b1e1bbab3773340038c11830e00d44466ac3fd3314c9"
   },
   "prose-773baf230a35": {
    "type": "advice",
@@ -31959,30 +31932,6 @@
      "date": "2026-12-08",
      "quote": "",
      "note": "Describes form feature: deposit in percent, amount printed under total. No external rule."
-    }
-   ]
-  },
-  "prose-ab98b0229dd8": {
-   "type": "advice",
-   "kind": "prose",
-   "claim": "Brake fluid exchange, labor and fluid",
-   "pages": [
-    "auto-repair-invoice#form.sample.items[4].d"
-   ],
-   "checks": [
-    {
-     "checker": "AGY/gemini-4-neon-high",
-     "verdict": "advice",
-     "date": "2026-12-08",
-     "quote": "",
-     "note": "Fictional brake fluid service line item in form sample."
-    },
-    {
-     "checker": "Claude/claude-sonnet-5-5",
-     "verdict": "advice",
-     "date": "2026-12-08",
-     "quote": "",
-     "note": "Form sample line item."
     }
    ]
   },
@@ -43938,6 +43887,30 @@
     }
    ]
   },
+  "prose-eaeea5abbe54": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Labor: brake fluid exchange",
+   "pages": [
+    "auto-repair-invoice#form.sample.items[4].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Demo line item text in the form; states no legal or authority requirement."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Invented form sample; states no legal or authority requirement."
+    }
+   ]
+  },
   "prose-eaf4408c84ad": {
    "type": "advice",
    "kind": "prose",
@@ -44863,6 +44836,30 @@
     }
    ]
   },
+  "prose-efe2e1aa1036": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "DOT 3 brake fluid, 1 qt",
+   "pages": [
+    "auto-repair-invoice#form.sample.items[5].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Demo line item text in the form; states no legal or authority requirement."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "advice",
+     "date": "2026-12-08",
+     "quote": "",
+     "note": "Invented form sample; states no legal or authority requirement."
+    }
+   ]
+  },
   "prose-efe8318e68cf": {
    "type": "advice",
    "kind": "prose",
@@ -45397,6 +45394,33 @@
      "note": "form sample add-on item"
     }
    ]
+  },
+  "prose-f30e0bdac58a": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "How do I record added work the customer agreed to by phone? Write the date, time, name and phone number in the notes, with the added parts, labor and cost. California lets the dealer put the same facts on the invoice that it noted on the work order (California BPC 9884.9).",
+   "pages": [
+    "auto-repair-invoice#faq[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-08",
+     "quote": "and shall do either of the following: (1) Make a notation on the invoice of the same facts set forth in the notation on the work order.",
+     "note": "BPC 9884.9(a)(1) lists those oral-consent details and allows noting the same work-order facts on the invoice."
+    },
+    {
+     "checker": "Codex/gpt-6.1-sol",
+     "verdict": "confirmed",
+     "date": "2026-12-08",
+     "quote": "Make a notation on the invoice of the same facts set forth in the notation on the work order.",
+     "note": "Oral consent requires work-order details; copying those facts onto the invoice is an allowed option."
+    }
+   ],
+   "source_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=9884.9",
+   "source_fetched": "2026-12-08",
+   "source_sha256": "1ce0cd4d8e55556b5a43b1e1bbab3773340038c11830e00d44466ac3fd3314c9"
   },
   "prose-f320bd49fb33": {
    "type": "advice",
