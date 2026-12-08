@@ -156,7 +156,10 @@ def paper_html(s: dict, cfg: dict, law: dict) -> str:
         due = add_days(s.get("date"), s.get("dueDays"))
         if t["paid"]:
             tot += [(u["paid_line"], fm(t["paid"]), 0), (u["balance_line"], fm(t["balance"]), 1)]
-        if kind == "freelance":
+        if kind == "receipt":
+            # NIK-959, 8 Dec 2026: a receipt records a payment already made. It has no due date; the payment method is a meta row, not a "Pay by" note.
+            meta = [(u["rcpt_no"], s.get("no")), (u["paid_date"], fd(s.get("date"))), (u["service_date"], fd(s.get("svc"))), (u["pay_method"], s.get("pay"))]
+        elif kind == "freelance":
             meta = [(u["inv_no"], s.get("no")), (u["inv_date"], fd(s.get("date"))), (u["project"], s.get("project")), (u["due_date"], fd(due))]
             sections += [(u["rights"], s.get("rights")), (u["late_fee"], s.get("lateFee"))]
         else:
@@ -166,8 +169,10 @@ def paper_html(s: dict, cfg: dict, law: dict) -> str:
     if s.get("siteAddr") and s.get("siteAddr") != s.get("custAddr"):
         to.append(f"{u['service_at']}: {s['siteAddr']}")
     out = f'<div class="p-top"><div><b class="p-co">{e(biz[0] if biz else u["your_biz"])}</b>' + "".join(f"<div>{e(x)}</div>" for x in biz[1:])
-    out += f'</div><div class="p-title">{e(u["title_estimate"] if kind == "estimate" else u["title_invoice"])}</div></div>'
-    out += f'<div class="p-mid"><div><div class="p-lab">{e(u["prepared_for"] if kind == "estimate" else u["bill_to"])}</div>' + "".join(f"<div>{e(x)}</div>" for x in to)
+    title = {"estimate": u["title_estimate"], "receipt": u.get("title_receipt")}.get(kind) or u["title_invoice"]
+    to_label = {"estimate": u["prepared_for"], "receipt": u.get("received_from")}.get(kind) or u["bill_to"]
+    out += f'</div><div class="p-title">{e(title)}</div></div>'
+    out += f'<div class="p-mid"><div><div class="p-lab">{e(to_label)}</div>' + "".join(f"<div>{e(x)}</div>" for x in to)
     out += '</div><table class="p-meta">' + "".join(f"<tr><th>{e(a)}</th><td>{e(b)}</td></tr>" for a, b in meta if b) + "</table></div>"
     out += f'<table class="p-items"><thead><tr><th>{e(u["desc"])}</th><th class="n">{e(u["qty"])}</th><th>{e(u["unit"])}</th><th class="n">{e(u["price"])}</th><th class="n">{e(u["amount"])}</th></tr></thead><tbody>'
     for i in s["items"]:
@@ -176,11 +181,24 @@ def paper_html(s: dict, cfg: dict, law: dict) -> str:
     out += "".join(f'<p class="p-note"><b>{e(a)}:</b> {e(b)}</p>' for a, b in sections if b)
     if s.get("terms"):
         out += f'<p class="p-note">{e(s["terms"])}</p>'
-    if s.get("pay"):
+    if s.get("pay") and kind != "receipt":
         out += f'<p class="p-note">{e(u["pay_by"])}: {e(s["pay"])}</p>'
     if kind == "estimate":
         out += f'<p class="p-note p-accept">{e(u["accept_line"])}</p>'
     return out
+
+
+def page_law(page: dict, law: dict) -> dict:
+    """The law record with this page's own document words on top (NIK-959, 8 Dec 2026). form.ui renames the paper for one page
+    ("QUOTE", "WORK ORDER", "CHANGE ORDER") and holds the receipt words (title_receipt, rcpt_no, paid_date, pay_method, received_from),
+    which only the English receipt pages use, so the 39 law records stay as they are. The words go to tool.js in the page config,
+    so the server paper and the live paper print the same text (gate_browser.py compares them). fact_review.py checks them as page text."""
+    over = (page.get("form") or {}).get("ui")
+    if not over:
+        return law
+    # One level deep: {"fieldsets": {"document_estimate": "Quote"}} renames one legend and keeps the others.
+    ui = {k: ({**law["ui"][k], **v} if isinstance(v, dict) and isinstance(law["ui"].get(k), dict) else v) for k, v in over.items()}
+    return {**law, "ui": {**law["ui"], **ui}}
 
 
 def form_cfg(page: dict, law: dict) -> dict:
@@ -195,7 +213,7 @@ def form_cfg(page: dict, law: dict) -> dict:
 def default_required(kind: str) -> list[str]:
     if kind == "estimate":
         return ["bizName", "custName", "no", "scope", "items"]
-    if kind == "freelance":
+    if kind in ("freelance", "receipt"):
         return ["bizName", "custName", "no", "items"]
     return ["bizName", "custName", "no", "svc", "items"]
 
@@ -235,12 +253,16 @@ def form_html(page: dict, cfg: dict, law: dict) -> str:
     fs = u["fieldsets"]
     f = lambda *a, **k: field(law, form, *a, **k)  # noqa: E731
     biz = (f'<fieldset><legend>{e(fs["business"])}</legend><div class="grid2">{f("bizName", "full", auto="organization")}{f("bizAddr", "full", auto="street-address")}'
-           f'{f("bizId")}{f("bizContact")}{f("pay", "full") if kind != "estimate" else ""}</div></fieldset>')
+           f'{f("bizId")}{f("bizContact")}{f("pay", "full") if kind not in ("estimate", "receipt") else ""}</div></fieldset>')
     who = fs["client"] if kind == "freelance" else fs["customer"]
     cust = f'<fieldset><legend>{e(who)}</legend><div class="grid2">{f("custName", "full")}{f("custAddr", "full")}{f("siteAddr", "full") if kind != "freelance" else ""}</div></fieldset>'
     if kind == "estimate":
         docf = (f'<fieldset><legend>{e(fs["document_estimate"])}</legend><div class="grid2">{f("no")}{f("date", typ="date")}{f("validDays", mode="numeric")}{f("start", typ="date")}'
                 f'{f("scope", "full", textarea=True)}{f("exclusions", "full", textarea=True)}{f("depositPct", mode="decimal")}<span></span>{f("terms", "full", textarea=True)}</div></fieldset>')
+    elif kind == "receipt":
+        # The payment method sits with the payment, not with the business (NIK-959).
+        docf = (f'<fieldset><legend>{e(fs["document_invoice"])}</legend><div class="grid2">{f("no")}{f("date", typ="date")}{f("svc", typ="date")}{f("pay")}'
+                f'{f("paid", mode="decimal")}<span></span>{f("terms", "full", textarea=True)}</div></fieldset>')
     elif kind == "freelance":
         docf = (f'<fieldset><legend>{e(fs["document_invoice"])}</legend><div class="grid2">{f("no")}{f("date", typ="date")}{f("project")}{f("dueDays", mode="numeric")}'
                 f'{f("rights", "full", textarea=True)}{f("lateFee", "full")}{f("paid", mode="decimal")}<span></span>{f("terms", "full", textarea=True)}</div></fieldset>')
@@ -420,6 +442,7 @@ def bar_html(law: dict) -> str:
 def render_body(page: dict, ctx, law: dict) -> tuple[str, str, list[tuple[str, str]]]:
     """Return main HTML, the HTML after the wrapper (bar and scripts) and the breadcrumb trail."""
     crumb_html, trail = crumbs(page, ctx)
+    law = page_law(page, law)
     typ = page["type"]
     out = [crumb_html, f"<h1>{e(page['h1'])}</h1>", f'<p class="lede">{page["lede_html"]}</p>']
     after = ""
@@ -434,7 +457,8 @@ def render_body(page: dict, ctx, law: dict) -> tuple[str, str, list[tuple[str, s
                 app_note(ctx, page), related_html(page, ctx), sources_html(page, ctx, law)]
     elif typ == "tool":
         out.append(f'<section class="prose">{page["body_html"]}</section>')
-        out += [app_note(ctx, page), related_html(page, ctx), sources_html(page, ctx, law)]
+        # NIK-959: template pages carry a FAQ; build.py emits FAQPage JSON-LD from the same "faq" list, so it must print here (gate 8, R12).
+        out += [faq_html(page), app_note(ctx, page), related_html(page, ctx), sources_html(page, ctx, law)]
     elif typ == "hub":
         rows = []
         for row in page["rows"]:

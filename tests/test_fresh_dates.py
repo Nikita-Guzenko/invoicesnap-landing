@@ -38,7 +38,8 @@ def main():
             en_forms.append(url_path)
         elif loc in SAMPLE_NON_EN_LOCALES and loc not in sampled_localized:
             sampled_localized[loc] = url_path
-    assert len(en_forms) == 18, f'Expected 18 English form pages, got {len(en_forms)}'
+    # NIK-959 (8 Dec 2026): +5 English form pages (receipt generator, receipt, quote, work order and change order templates).
+    assert len(en_forms) == 23, f'Expected 23 English form pages, got {len(en_forms)}'
     assert len(all_forms) >= len(en_forms), f'Unexpected total form count: {len(all_forms)}'
     checked_paths = en_forms + [sampled_localized[loc] for loc in SAMPLE_NON_EN_LOCALES if loc in sampled_localized]
 

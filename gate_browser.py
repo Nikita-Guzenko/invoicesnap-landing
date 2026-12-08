@@ -368,7 +368,9 @@ def check_page(ctx, base: str, path: str, out: Path, shots: Path | None) -> list
     if CUSTOMER in blank:
         problems.append("gate 2: the blank PDF holds typed data")
     labels = cfg["law"]["ui"]
-    if labels["est_no"] not in blank and labels["inv_no"] not in blank:
+    # NIK-959: the number label of this page's own document kind (a receipt prints rcpt_no, from the page's form.ui).
+    number_label = {"estimate": labels["est_no"], "receipt": labels.get("rcpt_no")}.get(cfg["kind"]) or labels["inv_no"]
+    if number_label not in blank:
         problems.append("gate 2: the blank PDF has no number label, so it cannot be filled in")
     if "0.00" in blank or "0,00" in blank or "٠٫٠٠" in blank:
         problems.append("gate 2: the blank PDF prints zero amounts")

@@ -1,0 +1,112 @@
+{
+ "id": "work-order-template",
+ "checked": "2026-12-08",
+ "locale": "en",
+ "law": "en-US",
+ "type": "tool",
+ "slug": "work-order-template",
+ "title": "Free Work Order Template: Job Ticket in PDF, Word or Excel",
+ "description": "A free work order template for repairs and service calls: job site, work to do, access notes, parts and labor, and a sign-off line. Download PDF, Word or Excel.",
+ "h1": "Free work order template",
+ "crumb": "Work order template",
+ "link_text": "Work order template",
+ "lede_html": "Tell the crew what to do, where and when. The customer signs when the work is done.",
+ "demand": [
+  "work order template"
+ ],
+ "parent": "estimate-hub",
+ "related": [
+  "quote-template",
+  "change-order-template",
+  "estimate-hub",
+  "invoice-generator",
+  "plumbing-invoice",
+  "handyman-invoice"
+ ],
+ "form": {
+  "kind": "estimate",
+  "ui": {
+   "title_estimate": "WORK ORDER",
+   "est_no": "Work order no.",
+   "est_date": "Date issued",
+   "start_date": "Scheduled date",
+   "scope": "Work to do",
+   "exclusions": "Site and access notes",
+   "estimate_total": "Work order total",
+   "prepared_for": "CUSTOMER",
+   "accept_line": "Work completed. Customer signature: ______________   Date: ____________",
+   "fieldsets": {
+    "document_estimate": "Work order"
+   }
+  },
+  "labels": {
+   "bizId": "License or tax no.",
+   "no": "Work order number",
+   "validDays": "Price holds for (days), optional",
+   "start": "Scheduled date",
+   "scope": "Work to do",
+   "exclusions": "Site and access notes",
+   "depositPct": "Deposit in %, optional",
+   "siteAddr": "Job site, if different"
+  },
+  "sample": {
+   "bizName": "Your Business LLC",
+   "bizAddr": "100 Main St, Springfield, IL 62701",
+   "bizContact": "you@example.com",
+   "bizId": "License no. 00000",
+   "custName": "Sample Property Management",
+   "custAddr": "300 Pine Rd, Springfield, IL 62703",
+   "siteAddr": "18 Lake St, Unit 4B, Springfield, IL 62704",
+   "no": "WO-2041",
+   "date": "2026-12-08",
+   "validDays": "",
+   "start": "2026-12-10",
+   "depositPct": "",
+   "rate": "",
+   "taxOn": "parts",
+   "scope": "Replace the kitchen faucet. Fix the running toilet in the main bathroom. Test both for leaks.",
+   "exclusions": "Tenant is home after 9 am. Shut-off valve is under the sink. Park on the street.",
+   "terms": "Call the office before any extra work.",
+   "items": [
+    {
+     "d": "Plumbing labor",
+     "q": 2.5,
+     "u": "hour",
+     "r": 85,
+     "k": "L"
+    },
+    {
+     "d": "Kitchen faucet, single handle",
+     "q": 1,
+     "u": "each",
+     "r": 145,
+     "k": "M"
+    },
+    {
+     "d": "Toilet fill valve and flapper kit",
+     "q": 1,
+     "u": "each",
+     "r": 28,
+     "k": "M"
+    }
+   ]
+  }
+ },
+ "body_html": "<h2>What a good work order holds</h2><ul><li>A work order number that you use only once.</li><li>The job site address, if it is not the billing address.</li><li>The scheduled date.</li><li>The work to do, in short steps the crew can follow.</li><li>Access notes: keys, parking, pets, when someone is home.</li><li>Parts and hours, so that the invoice matches the work.</li><li>A line for the customer to sign when the work is done.</li></ul><h2>From quote to work order to invoice</h2><p>Copy the scope from the accepted <a href=\"/quote-template/\">quote</a> into the work order. The crew adds the real hours and parts. After the sign-off, put the same lines on the invoice. If the customer asks for more work on site, write a <a href=\"/change-order-template/\">change order</a> first.</p><h2>Print it for the truck</h2><p>Press the blank PDF button for an empty work order with ruled lines. The crew can fill it in by hand at the job site.</p>",
+ "faq": [
+  {
+   "q": "Does a work order need prices?",
+   "a": "Not always. You can leave the prices empty and give the crew only the work to do. Add prices when the customer must sign for the cost."
+  },
+  {
+   "q": "Who signs the work order?",
+   "a": "Ask the customer or the site contact to sign the completion line when the crew finishes. Keep the signed copy with the invoice."
+  },
+  {
+   "q": "Can I use this for property management jobs?",
+   "a": "Yes. Put the property manager as the customer and the unit address as the job site. The paper shows both."
+  }
+ ],
+ "faq_heading": "Questions about work orders",
+ "source_ids": []
+}

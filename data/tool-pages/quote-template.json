@@ -1,0 +1,104 @@
+{
+ "id": "quote-template",
+ "checked": "2026-12-08",
+ "locale": "en",
+ "law": "en-US",
+ "type": "tool",
+ "slug": "quote-template",
+ "title": "Free Quote Template: Price a Job in PDF, Word or Excel",
+ "description": "A free quote template with scope, exclusions, a valid-until date and a deposit line. Fill it in online and download PDF, Word or Excel. No sign-up.",
+ "h1": "Free quote template",
+ "crumb": "Quote template",
+ "link_text": "Quote template",
+ "lede_html": "Give the customer one price for the work, the date until which it holds, and a line to accept it.",
+ "demand": [
+  "quote template",
+  "free quote template",
+  "quote invoice template"
+ ],
+ "parent": "estimate-hub",
+ "related": [
+  "estimate-generator",
+  "estimate-hub",
+  "work-order-template",
+  "change-order-template",
+  "invoice-generator",
+  "estimate-vs-invoice"
+ ],
+ "form": {
+  "kind": "estimate",
+  "ui": {
+   "title_estimate": "QUOTE",
+   "est_no": "Quote no.",
+   "est_date": "Quote date",
+   "estimate_total": "Quote total",
+   "fieldsets": {
+    "document_estimate": "Quote"
+   }
+  },
+  "labels": {
+   "bizId": "License or tax no.",
+   "no": "Quote number",
+   "validDays": "Price holds for (days)"
+  },
+  "sample": {
+   "bizName": "Your Business LLC",
+   "bizAddr": "100 Main St, Springfield, IL 62701",
+   "bizContact": "you@example.com",
+   "bizId": "License no. 00000",
+   "custName": "Sample Customer",
+   "custAddr": "200 Oak Ave, Springfield, IL 62704",
+   "siteAddr": "",
+   "no": "Q-1001",
+   "date": "2026-12-08",
+   "validDays": "30",
+   "start": "2027-01-11",
+   "depositPct": "25",
+   "rate": "",
+   "taxOn": "all",
+   "scope": "Install a 6 ft cedar privacy fence along the back lot line, 60 linear feet, with one walk gate.",
+   "exclusions": "Removal of the old fence, permit fees, and moving utility lines.",
+   "terms": "This quote is a fixed price for the scope above. Changes need a written change order.",
+   "items": [
+    {
+     "d": "Fence installation labor",
+     "q": 24,
+     "u": "hour",
+     "r": 55,
+     "k": "L"
+    },
+    {
+     "d": "Cedar pickets, rails and posts",
+     "q": 60,
+     "u": "ft",
+     "r": 18,
+     "k": "M"
+    },
+    {
+     "d": "Walk gate with hardware",
+     "q": 1,
+     "u": "each",
+     "r": 240,
+     "k": "M"
+    }
+   ]
+  }
+ },
+ "body_html": "<h2>Quote or estimate</h2><p>Use the word that matches your promise. Write \"quote\" when you will hold the price for the scope that you describe. Write \"estimate\" when the final price can change, and use the <a href=\"/estimate-generator/\">estimate maker</a>. Say which one it is in the notes, so that the customer knows.</p><h2>What to put on a quote</h2><ul><li>A quote number and the date.</li><li>The scope: what you will do, where, and with what materials.</li><li>What is not included.</li><li>How many days the price holds.</li><li>The deposit to start, if you ask for one.</li><li>A line for the customer to accept and date it.</li></ul><h2>After the customer accepts</h2><p>Keep the signed quote. If the work changes, write a <a href=\"/change-order-template/\">change order</a> before you do the extra work. For the crew, turn the quote into a <a href=\"/work-order-template/\">work order</a>. When the job is done, copy the same lines into the <a href=\"/invoice-generator/\">invoice generator</a>.</p>",
+ "faq": [
+  {
+   "q": "How long should a quote stay valid?",
+   "a": "Pick a number of days that matches how fast your material prices move. Type it in the field, and the quote prints the valid-until date."
+  },
+  {
+   "q": "Can I add a deposit line to the quote?",
+   "a": "Yes. Type the deposit in percent. The form prints the deposit amount under the total."
+  },
+  {
+   "q": "Can I make a quote in Excel?",
+   "a": "Yes. Download the Excel file. It keeps the line totals, tax and deposit as formulas, so a change in a price updates the total."
+  }
+ ],
+ "faq_heading": "Questions about quote templates",
+ "source_ids": []
+}
