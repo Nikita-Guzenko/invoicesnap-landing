@@ -1,0 +1,339 @@
+{
+ "id": "subcontractor-invoice",
+ "checked": "2026-12-08",
+ "locale": "en",
+ "law": "en-US",
+ "type": "trade_invoice",
+ "slug": "invoice-template/subcontractor",
+ "title": "Subcontractor Invoice Template: Bill the General Contractor",
+ "description": "Bill the general contractor for your trade: schedule of values, percent complete, retention, change orders, lien waivers. Free, no sign-up. PDF, Word, Excel.",
+ "h1": "Subcontractor invoice template",
+ "crumb": "Subcontractor",
+ "link_text": "Subcontractor invoice",
+ "lede_html": "Use this form when you bill a general contractor for your part of a job, then save it as a PDF, Word or Excel file. The form is free ($0) and needs no account. The sample is the third progress bill from an electrical sub on a new house, with retention held and one change order. To bill a homeowner directly, open the <a href=\"/invoice-generator/\">free invoice generator</a>.",
+ "demand": [
+  "subcontractor invoice template"
+ ],
+ "parent": "invoice-hub",
+ "related": [
+  "construction-invoice",
+  "contractor-invoice",
+  "change-order-template",
+  "electrical-invoice",
+  "invoice-generator",
+  "invoice-hub"
+ ],
+ "form": {
+  "kind": "invoice",
+  "sample": {
+   "bizName": "Brightline Electric Inc.",
+   "bizAddr": "300 Example Way, Sacramento, CA 95811",
+   "bizId": "CSLB C-10 lic. 0000000",
+   "bizContact": "billing@example.com",
+   "pay": "ACH to Brightline Electric Inc.",
+   "custName": "Oakview Builders Inc. (general contractor)",
+   "custAddr": "PO Box 0000, Sacramento, CA 95812",
+   "siteAddr": "Lot 7, 410 Example Ct, Sacramento, CA 95816",
+   "no": "BE-2207-03",
+   "date": "2026-12-01",
+   "svc": "2026-11-30",
+   "dueDays": "30",
+   "paid": "",
+   "rate": "",
+   "taxOn": "all",
+   "terms": "Pay request 3 under subcontract SC-2207, GC job 24-118. Work through Nov 30. Percent complete per the schedule of values in Exhibit B. A conditional waiver and release on progress payment for this amount is attached. Retention held to date after this bill: $3,312.",
+   "items": [
+    {
+     "d": "SOV 1, rough-in wiring ($18,600 line): 60% this period, 100% to date",
+     "q": 60,
+     "u": "%",
+     "r": 186,
+     "k": "L"
+    },
+    {
+     "d": "SOV 2, 200 A panel and meter base ($4,200 line): 50% this period",
+     "q": 50,
+     "u": "%",
+     "r": 42,
+     "k": "M"
+    },
+    {
+     "d": "SOV 3, low-voltage and data rough-in ($2,400 line): 100% this period",
+     "q": 100,
+     "u": "%",
+     "r": 24,
+     "k": "L"
+    },
+    {
+     "d": "CO-E2, signed by the GC on Nov 18: two added garage EV circuits",
+     "q": 2,
+     "u": "circuit",
+     "r": 450,
+     "k": "L"
+    },
+    {
+     "d": "Retention withheld, 10% of this bill per subcontract",
+     "q": 1,
+     "u": "lot",
+     "r": -1656,
+     "k": "M"
+    }
+   ]
+  },
+  "labels": {
+   "bizId": "Contractor license no.",
+   "no": "Pay request no.",
+   "custName": "General contractor",
+   "siteAddr": "Job site",
+   "svc": "Work through",
+   "terms": "Notes: subcontract, through date, waiver, retention to date"
+  }
+ },
+ "must_show": {
+  "heading": "What a subcontractor invoice should show",
+  "intro_html": "Bill the general contractor, not the owner. Give your numbers in the same shape as your subcontract, so the GC's accounts team can move them into its own pay application.",
+  "why_label": "Why the general contractor asks for it",
+  "rows": [
+   [
+    "Subcontract number and the GC's job number",
+    "Write both numbers, so your bill goes to the right job and the right project manager."
+   ],
+   [
+    "Work-through date",
+    "Give the last day of work that this bill covers. Use the same date on your lien waiver, so the two papers match."
+   ],
+   [
+    "Schedule of values line and percent complete",
+    "Bill each line of the schedule by percent: this period and to date. Do not bill a line past 100%."
+   ],
+   [
+    "Retention held on this bill and to date",
+    "Show the minus line and the running total, so both sides agree on the amount before the last bill."
+   ],
+   [
+    "Change orders that the GC signed",
+    "Give each one its number and date. Leave unsigned extras off until the GC signs them."
+   ],
+   [
+    "Back charges you agreed to",
+    "When the GC charges you for cleanup or damage, show the agreed credit as a minus line with its date."
+   ],
+   [
+    "Lien waiver for this payment",
+    "Name the waiver you attach: a conditional one for this payment, an unconditional one for the last payment that cleared."
+   ],
+   [
+    "The payment clause of the subcontract",
+    "Quote the due date or the pay-when-paid words from your subcontract, so the GC applies the terms you signed."
+   ]
+  ]
+ },
+ "example": {
+  "heading": "Filled example: an insulation sub's last bill",
+  "intro_html": "Another trade on another house. This is the final bill: the last work, the retention now due and a back charge from the GC. The prices are samples.",
+  "items": [
+   {
+    "d": "Blown-in attic insulation to R-49, 1,850 sq ft, complete",
+    "q": 1850,
+    "u": "sq ft",
+    "r": 1.6,
+    "k": "L"
+   },
+   {
+    "d": "Closed-cell spray foam at the rim joists, 420 sq ft",
+    "q": 420,
+    "u": "sq ft",
+    "r": 2.4,
+    "k": "L"
+   },
+   {
+    "d": "Retention from pay requests 1 and 2, due with the last bill",
+    "q": 1,
+    "u": "lot",
+    "r": 1240,
+    "k": "M"
+   },
+   {
+    "d": "Back charge agreed with the GC on Dec 2: insulation debris cleanup",
+    "q": 1,
+    "u": "lot",
+    "r": -180,
+    "k": "M"
+   }
+  ],
+  "after_html": "A minus price makes a credit line, and the total goes down. For the retention line, give the pay requests it came from, so the GC can match it to its own records."
+ },
+ "line_items": {
+  "heading": "Subcontractor line items and typical prices",
+  "intro_html": "These lines cover two trades: electrical and insulation. Press <b>Add</b> and the line goes onto the invoice. The source of each range is in the same row. The button price is a sample from inside the range. Bill the price in your subcontract first.",
+  "items": [
+   {
+    "name": "New construction wiring",
+    "unit": "sq ft",
+    "kind": "L",
+    "low": 4,
+    "high": 9,
+    "src": "sub-hg-wire",
+    "plus": false,
+    "sample": 6,
+    "range_unit": "sq ft"
+   },
+   {
+    "name": "Electrician, rough-in wiring",
+    "unit": "hour",
+    "kind": "L",
+    "low": 50,
+    "high": 130,
+    "src": "sub-hg-wire",
+    "plus": false,
+    "sample": 85,
+    "range_unit": "hour"
+   },
+   {
+    "name": "Electrical panel replacement",
+    "unit": "panel",
+    "kind": "M",
+    "low": 850,
+    "high": 2500,
+    "src": "sub-hg-wire",
+    "plus": false,
+    "sample": 1600
+   },
+   {
+    "name": "Dedicated circuit",
+    "unit": "circuit",
+    "kind": "L",
+    "low": 250,
+    "high": 900,
+    "src": "sub-hg-wire",
+    "plus": false,
+    "sample": 450
+   },
+   {
+    "name": "New electrical outlet",
+    "unit": "outlet",
+    "kind": "L",
+    "low": 150,
+    "high": 350,
+    "src": "sub-hg-wire",
+    "plus": false,
+    "sample": 200
+   },
+   {
+    "name": "Electrical inspection",
+    "unit": "inspection",
+    "kind": "M",
+    "low": 100,
+    "high": 200,
+    "src": "sub-hg-wire",
+    "plus": false,
+    "sample": 150
+   },
+   {
+    "name": "Blown-in insulation, installed",
+    "unit": "sq ft",
+    "kind": "L",
+    "low": 1.0,
+    "high": 2.8,
+    "src": "sub-hg-insul",
+    "plus": false,
+    "sample": 1.6,
+    "range_unit": "sq ft"
+   },
+   {
+    "name": "Insulation replacement, old insulation removed",
+    "unit": "sq ft",
+    "kind": "L",
+    "low": 2,
+    "high": 8,
+    "src": "sub-hg-insul",
+    "plus": false,
+    "sample": 3.5,
+    "range_unit": "sq ft"
+   },
+   {
+    "name": "Insulation installer",
+    "unit": "hour",
+    "kind": "L",
+    "low": 40,
+    "high": 80,
+    "src": "sub-hg-insul",
+    "plus": true,
+    "sample": 60,
+    "range_unit": "hour"
+   },
+   {
+    "name": "Schedule of values line, by percent",
+    "unit": "%",
+    "kind": "L"
+   },
+   {
+    "name": "Retention withheld (minus price)",
+    "unit": "lot",
+    "kind": "M"
+   },
+   {
+    "name": "Back charge credit (minus price)",
+    "unit": "lot",
+    "kind": "M"
+   }
+  ],
+  "after_html": "HomeGuide says new construction wiring needs more than one inspection, including a rough-in inspection before insulation and drywall cover the wires (<a href=\"https://homeguide.com/costs/electrical-wiring-cost\" rel=\"noopener\">HomeGuide</a>)."
+ },
+ "rules": {
+  "heading": "California payment rules for subcontractors",
+  "items": [
+   {
+    "title": "Payment within 7 days of a progress payment",
+    "html": "A prime contractor or subcontractor must pay a subcontractor not later than seven days after it receives each progress payment, unless they agreed otherwise in writing. In a good faith dispute, it may withhold no more than 150 percent of the disputed amount. A violation brings a penalty, payable to the subcontractor, of 2 percent of the amount due per month.",
+    "src": "sub-ca-7108-5"
+   },
+   {
+    "title": "Retention within 10 days",
+    "html": "If a direct contractor withheld retention from subcontractors, it must pay each subcontractor its share within 10 days after it receives all or part of a retention payment. In a good faith dispute, it may withhold up to 150 percent of the estimated value of the disputed amount.",
+    "src": "sub-ca-8814"
+   },
+   {
+    "title": "Conditional waiver on a progress payment",
+    "html": "If you must sign a waiver and release to get a progress payment and you are not in fact paid, the waiver is void and unenforceable unless it is in substantially the form in Civil Code 8132. That form takes effect only when you receive payment from the bank on which the check is drawn. It does not affect retentions or extras for which you have not received payment.",
+    "src": "sub-ca-8132"
+   },
+   {
+    "title": "Unconditional waiver only after payment",
+    "html": "The unconditional waiver and release on progress payment states that you have been paid. Its notice says it is enforceable against you if you sign it, even if you have not been paid, and tells you to use a conditional form if you have not been paid.",
+    "src": "sub-ca-8134"
+   }
+  ]
+ },
+ "faq_heading": "Subcontractor invoice questions",
+ "faq": [
+  {
+   "q": "How do I bill percent complete on this form?",
+   "a": "Put the percent for this period in the quantity field and one percent of the schedule line in the price field. Write the line value and the percent to date in the description."
+  },
+  {
+   "q": "Do I send the invoice to the general contractor or to the owner?",
+   "a": "Send it to the party that signed your subcontract. Write the owner and the job address in the notes for your lien papers."
+  },
+  {
+   "q": "When must a California general contractor pay me?",
+   "a": "A prime contractor must pay a subcontractor not later than seven days after it receives each progress payment, unless the two agreed otherwise in writing."
+  },
+  {
+   "q": "Can I sign an unconditional waiver before the check clears?",
+   "a": "Its own notice says the form is enforceable against you if you sign it, even if you have not been paid. If you have not been paid, it tells you to use a conditional form."
+  },
+  {
+   "q": "How is this page different from the construction invoice template?",
+   "a": "The construction template is for the builder who bills the owner. This page is for a trade sub who bills the general contractor, with retention, back charges and waivers on the sub's side."
+  }
+ ],
+ "source_ids": [
+  "sub-hg-wire",
+  "sub-hg-insul",
+  "sub-ca-7108-5",
+  "sub-ca-8814",
+  "sub-ca-8132",
+  "sub-ca-8134"
+ ]
+}

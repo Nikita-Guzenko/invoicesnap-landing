@@ -1,0 +1,313 @@
+{
+ "id": "self-employed-invoice",
+ "checked": "2026-12-08",
+ "locale": "en",
+ "law": "en-US",
+ "type": "freelancer_invoice",
+ "slug": "invoice-template/self-employed",
+ "title": "Self-Employed Invoice Template: Free PDF, Word, Excel",
+ "description": "Bill clients as a sole proprietor: sessions, packages, visits and supplies. Free ($0), no sign-up. Download a PDF, Word or Excel invoice.",
+ "h1": "Self-employed invoice template",
+ "crumb": "Self-employed",
+ "link_text": "Self-employed invoice",
+ "lede_html": "Use this form when you work for yourself and bill your own clients, then download a PDF, Word or Excel file. The form is free ($0) and needs no account. The sample is a sole-proprietor tutor who bills a family for weekly sessions. For a blank invoice with no sample, open the <a href=\"/invoice-generator/\">free invoice generator</a>.",
+ "demand": [
+  "self employed invoice template"
+ ],
+ "parent": "invoice-hub",
+ "related": [
+  "independent-contractor-invoice",
+  "freelancer-invoice",
+  "consulting-invoice",
+  "receipt-generator",
+  "invoice-generator",
+  "invoice-hub"
+ ],
+ "form": {
+  "kind": "freelance",
+  "sample": {
+   "bizName": "Lena Ortiz Tutoring",
+   "bizAddr": "40 Example Ln, Columbus, OH 43215",
+   "bizId": "",
+   "bizContact": "lena@example.com",
+   "pay": "Zelle or check to Lena Ortiz",
+   "custName": "Dana and Chris Patel",
+   "custAddr": "118 Sample Ct, Columbus, OH 43221",
+   "no": "LO-2026-112",
+   "date": "2026-12-01",
+   "project": "Math tutoring for Maya, fall term",
+   "dueDays": "14",
+   "paid": "",
+   "rate": "",
+   "rights": "",
+   "lateFee": "",
+   "terms": "Sessions are on Tuesdays at 4:30 PM. A session canceled with less than 24 hours notice is billed in full, as agreed on September 2.",
+   "items": [
+    {
+     "d": "Algebra 1 tutoring, weekly 1-hour sessions in November",
+     "q": 4,
+     "u": "hour",
+     "r": 35,
+     "k": "L"
+    },
+    {
+     "d": "Extra exam-prep session before the unit test",
+     "q": 1.5,
+     "u": "hour",
+     "r": 35,
+     "k": "L"
+    },
+    {
+     "d": "Practice workbook bought for the student, at cost",
+     "q": 1,
+     "u": "lot",
+     "r": 18.95,
+     "k": "M"
+    }
+   ]
+  },
+  "labels": {
+   "bizId": "Tax ID, only if a client asks",
+   "custName": "Client (person or company)",
+   "project": "Service or term",
+   "pay": "How the client pays",
+   "paid": "Paid in advance"
+  },
+  "tax_hint": "Enter a tax rate only after you confirm it with your state tax agency."
+ },
+ "must_show": {
+  "heading": "What a self-employed invoice should show",
+  "intro_html": "Fill in each invoice completely, so that you can still read it at tax time.",
+  "why_label": "Why it helps a sole proprietor",
+  "rows": [
+   [
+    "Your legal name, and your business name if you use one",
+    "Print the same name on every invoice."
+   ],
+   [
+    "A new invoice number each time",
+    "Numbers in order show you at once if an invoice is missing from your records."
+   ],
+   [
+    "The client's name and how to reach them",
+    "Write the person or the company that agreed to pay, not only the person who got the service."
+   ],
+   [
+    "Dates of each session or the work period",
+    "Write the date of each session, or the first and last day of the work."
+   ],
+   [
+    "Hours, sessions or a package price",
+    "Say how each line is counted, and use one unit on each line."
+   ],
+   [
+    "Supplies or mileage that you pass on",
+    "Put them on their own lines, so your fee and your costs stay apart in your books."
+   ],
+   [
+    "Your cancellation or late-payment terms",
+    "Repeat what the client agreed to. Do not add a new term on the invoice."
+   ],
+   [
+    "How and when to pay",
+    "Give one due date and the payment methods that you accept."
+   ]
+  ]
+ },
+ "example": {
+  "heading": "Filled example: pet sitter, walks and overnight stays",
+  "intro_html": "A second self-employed job, with sample amounts.",
+  "items": [
+   {
+    "d": "Weekday dog walks, 30 minutes each, November",
+    "q": 20,
+    "u": "walk",
+    "r": 22,
+    "k": "L"
+   },
+   {
+    "d": "Overnight pet sitting at the client home, Nov. 26 to Nov. 29",
+    "q": 3,
+    "u": "night",
+    "r": 75,
+    "k": "L"
+   },
+   {
+    "d": "Thanksgiving Day surcharge",
+    "q": 1,
+    "u": "day",
+    "r": 15,
+    "k": "L"
+   },
+   {
+    "d": "Pet food bought at the client's request, receipt attached",
+    "q": 1,
+    "u": "lot",
+    "r": 31.4,
+    "k": "M"
+   }
+  ],
+  "total_label": "Total"
+ },
+ "line_items": {
+  "heading": "Self-employed line items",
+  "intro_html": "Press <b>Add</b> to put a line on the form. The source for each range is in the same row. <b>Use the range as a guide only, not as your price.</b> Set your own rate.",
+  "items": [
+   {
+    "name": "Tutoring",
+    "unit": "hour",
+    "kind": "L",
+    "low": 13.32,
+    "high": 38.67,
+    "src": "selfemp-oes-tutor",
+    "plus": false,
+    "sample": 35,
+    "range_unit": "hour"
+   },
+   {
+    "name": "Exercise training or group fitness",
+    "unit": "hour",
+    "kind": "L",
+    "low": 12.91,
+    "high": 38.82,
+    "src": "selfemp-oes-fit",
+    "plus": false,
+    "sample": 38,
+    "range_unit": "hour"
+   },
+   {
+    "name": "Massage therapy",
+    "unit": "hour",
+    "kind": "L",
+    "low": 15.5,
+    "high": 46.01,
+    "src": "selfemp-oes-massage",
+    "plus": false,
+    "sample": 45,
+    "range_unit": "hour"
+   },
+   {
+    "name": "Interior design",
+    "unit": "hour",
+    "kind": "L",
+    "low": 18.14,
+    "high": 48.97,
+    "src": "selfemp-oes-interior",
+    "plus": false,
+    "sample": 48,
+    "range_unit": "hour"
+   },
+   {
+    "name": "Pet care",
+    "unit": "hour",
+    "kind": "L",
+    "low": 11.15,
+    "high": 21.67,
+    "src": "selfemp-oes-animal",
+    "plus": false,
+    "sample": 20,
+    "range_unit": "hour"
+   },
+   {
+    "name": "Hair styling",
+    "unit": "hour",
+    "kind": "L",
+    "low": 11.31,
+    "high": 30.44,
+    "src": "selfemp-oes-hair",
+    "plus": false,
+    "sample": 30,
+    "range_unit": "hour"
+   },
+   {
+    "name": "Session package, paid in advance",
+    "unit": "package",
+    "kind": "L"
+   },
+   {
+    "name": "Monthly retainer",
+    "unit": "month",
+    "kind": "L"
+   },
+   {
+    "name": "Mileage to the client",
+    "unit": "mile",
+    "kind": "M"
+   },
+   {
+    "name": "Supplies at cost",
+    "unit": "lot",
+    "kind": "M"
+   }
+  ],
+  "after_html": "",
+  "range_label": "Employee wage range, May 2023 (10th to 90th percentile)"
+ },
+ "rules": {
+  "heading": "Tax rules a sole proprietor should know",
+  "items": [
+   {
+    "title": "Schedule C for business income",
+    "html": "You report income or loss from a business that you operated as a sole proprietor on Schedule C (Form 1040). An activity qualifies as a business if your primary purpose is income or profit and you are involved in it with continuity and regularity.",
+    "src": "selfemp-schc"
+   },
+   {
+    "title": "Quarterly estimated tax",
+    "html": "No employer withholds tax from what your clients pay you. For a self-employed person, estimated tax is the method used to pay Social Security, Medicare and income taxes, and Form 1040-ES is used to figure these taxes. You have to file an income tax return if your net earnings from self-employment were $400 or more.",
+    "src": "selfemp-setc"
+   },
+   {
+    "title": "Card and payment app payments",
+    "html": "If clients pay you directly by credit, debit or gift card, you get a Form 1099-K from your payment card processor no matter how many payments you got. A payment app or online marketplace must send you one if payments for goods or services total over $20,000 in more than 200 transactions. You must report your income whether or not you receive a Form 1099-K.",
+    "src": "selfemp-1099k"
+   },
+   {
+    "title": "Information returns from business clients",
+    "html": "For tax years beginning after 2025, the minimum threshold amount for reporting certain payments on certain information returns increased to $2,000, and it may be adjusted for inflation beginning in calendar year 2027.",
+    "src": "irs-1099"
+   },
+   {
+    "title": "Keep each invoice",
+    "html": "The IRS lists invoices among the supporting documents that business transactions generate. Keep them in an orderly fashion, for example by year and type of income, because they support the entries in your books and on your tax return.",
+    "src": "irs-rec"
+   }
+  ]
+ },
+ "faq_heading": "Self-employed invoice questions",
+ "faq": [
+  {
+   "q": "How is this page different from the independent contractor template?",
+   "a": "The independent contractor page fits work for a client business under a written contract. This page fits a sole proprietor who bills people and small companies by the session, the visit or the package."
+  },
+  {
+   "q": "Should I charge sales tax on my services?",
+   "a": "Ask your state tax agency before you put a tax rate on the form. This page does not answer that question for your state."
+  },
+  {
+   "q": "How do I bill a package of sessions paid in advance?",
+   "a": "Put the package on one line and say how many sessions it holds. When the payment arrives, enter it in the paid field."
+  },
+  {
+   "q": "What should I do when a client cancels late?",
+   "a": "Bill a fee only if your written terms say so. Name the date of the session and the term that applies, so the client can see why the line is there."
+  },
+  {
+   "q": "How long should I keep copies of my invoices?",
+   "a": "Keep them for as long as the IRS can ask about the tax return that they support. The IRS page on how long to keep records gives the period for each case."
+  }
+ ],
+ "source_ids": [
+  "selfemp-oes-tutor",
+  "selfemp-oes-fit",
+  "selfemp-oes-massage",
+  "selfemp-oes-interior",
+  "selfemp-oes-animal",
+  "selfemp-oes-hair",
+  "selfemp-schc",
+  "selfemp-setc",
+  "selfemp-1099k",
+  "irs-1099",
+  "irs-rec",
+  "irs-long"
+ ]
+}

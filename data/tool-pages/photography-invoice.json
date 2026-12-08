@@ -1,0 +1,333 @@
+{
+ "id": "photography-invoice",
+ "checked": "2026-12-08",
+ "locale": "en",
+ "law": "en-US",
+ "type": "trade_invoice",
+ "slug": "invoice-template/photography",
+ "title": "Photography Invoice Template: Sessions, Prints, Usage",
+ "description": "Bill a photo session, event hours, edited images, prints, travel and a usage license. Free ($0), no sign-up. Download a PDF, Word or Excel file.",
+ "h1": "Photography invoice template",
+ "crumb": "Photography",
+ "link_text": "Photography invoice",
+ "lede_html": "Use this form to bill a shoot after you deliver the images, then download a PDF, Word or Excel file. The form is free ($0) and needs no account. The sample is an event job with a retainer already paid, extra edited images and a usage license. To start from a blank page, open the <a href=\"/invoice-generator/\">free invoice generator</a>.",
+ "demand": [
+  "photography invoice template"
+ ],
+ "parent": "invoice-hub",
+ "related": [
+  "freelancer-invoice",
+  "quote-template",
+  "receipt-generator",
+  "invoice-generator",
+  "invoice-hub"
+ ],
+ "form": {
+  "kind": "invoice",
+  "sample": {
+   "bizName": "Cedar and Lens Photography",
+   "bizAddr": "310 Example St, Portland, OR 97205",
+   "bizId": "",
+   "bizContact": "(503) 555-0148",
+   "pay": "ACH or card through the payment link in the e-mail",
+   "custName": "Riverside Credit Union, Marketing",
+   "custAddr": "75 Sample Blvd, Portland, OR 97209",
+   "siteAddr": "900 Example Ave, Portland, OR 97232",
+   "no": "CL-26-0418",
+   "date": "2026-12-04",
+   "svc": "2026-11-20",
+   "dueDays": "15",
+   "paid": "400",
+   "rate": "",
+   "taxOn": "all",
+   "terms": "Retainer of $400 received Oct. 14 and credited above. 212 edited images delivered by download link on Dec. 2. Usage: the client's website, social media and printed member newsletters for 2 years. The photographer keeps the copyright.",
+   "items": [
+    {
+     "d": "Event coverage, member meeting, 5 hours on site",
+     "q": 5,
+     "u": "hour",
+     "r": 200,
+     "k": "L"
+    },
+    {
+     "d": "Edited images beyond the 150 in the package",
+     "q": 62,
+     "u": "image",
+     "r": 6,
+     "k": "L"
+    },
+    {
+     "d": "Usage license: web, social and print newsletter, 2 years",
+     "q": 1,
+     "u": "license",
+     "r": 350,
+     "k": "L"
+    },
+    {
+     "d": "Group portrait of the board, lit on site",
+     "q": 1,
+     "u": "session",
+     "r": 275,
+     "k": "L"
+    },
+    {
+     "d": "Travel to the venue and back, 46 miles",
+     "q": 46,
+     "u": "mile",
+     "r": 0.7,
+     "k": "M"
+    }
+   ]
+  },
+  "labels": {
+   "bizId": "Tax ID or business license",
+   "paid": "Retainer received",
+   "svc": "Shoot date",
+   "siteAddr": "Shoot location",
+   "terms": "Notes: delivery, usage license, copyright"
+  }
+ },
+ "must_show": {
+  "heading": "What a photography invoice needs",
+  "intro_html": "Put your time, the images and the right to use them on separate lines, so the client can see what each part costs.",
+  "why_label": "Why it matters on a photo job",
+  "rows": [
+   [
+    "Shoot date and location",
+    "Write the date and the place of the event or session that the client booked."
+   ],
+   [
+    "Session fee or hours of coverage",
+    "Say if it is a flat session fee or a number of hours, and when the hours started and ended."
+   ],
+   [
+    "Images included and extra images",
+    "Give the count in the package and bill extra edited images per image."
+   ],
+   [
+    "Prints, albums or other physical items",
+    "List them apart from digital files. In Minnesota, printed photos are taxable and images delivered by download are not."
+   ],
+   [
+    "How the images were delivered",
+    "Write if the files went by download link, on a drive or as prints. Minnesota asks that the invoice clearly show items delivered electronically."
+   ],
+   [
+    "Usage license",
+    "Name where the client may use the images, for how long, and if the use is exclusive."
+   ],
+   [
+    "Retainer or deposit received",
+    "Enter it in the paid field, so the invoice prints the balance due."
+   ],
+   [
+    "Copyright line",
+    "Say that you keep the copyright. Federal law makes a transfer valid only in a signed writing."
+   ]
+  ]
+ },
+ "example": {
+  "heading": "Filled example: real estate listing shoot",
+  "intro_html": "Another photo job, for a real estate agent, with sample amounts.",
+  "items": [
+   {
+    "d": "Listing photos, 3-bedroom house, 30 edited images",
+    "q": 1,
+    "u": "shoot",
+    "r": 320,
+    "k": "L"
+   },
+   {
+    "d": "Twilight exterior set, 8 edited images",
+    "q": 1,
+    "u": "set",
+    "r": 150,
+    "k": "L"
+   },
+   {
+    "d": "Next-morning delivery instead of 48 hours",
+    "q": 1,
+    "u": "job",
+    "r": 60,
+    "k": "L"
+   },
+   {
+    "d": "Mileage to the listing and back, 28 miles",
+    "q": 28,
+    "u": "mile",
+    "r": 0.7,
+    "k": "M"
+   }
+  ]
+ },
+ "line_items": {
+  "heading": "Photography line items",
+  "intro_html": "Press <b>Add</b> to put a line on the invoice. The ranges come from the price guide named in each row, and the button adds a sample price from inside the range. Your own price can be higher or lower.",
+  "items": [
+   {
+    "name": "Headshot session",
+    "unit": "session",
+    "kind": "L",
+    "low": 75,
+    "high": 350,
+    "src": "photo-bark",
+    "plus": false,
+    "sample": 250,
+    "range_unit": "session"
+   },
+   {
+    "name": "Portrait session package",
+    "unit": "package",
+    "kind": "L",
+    "low": 250,
+    "high": 1500,
+    "src": "photo-bark",
+    "plus": false,
+    "sample": 450,
+    "range_unit": "package"
+   },
+   {
+    "name": "Residential real estate session",
+    "unit": "session",
+    "kind": "L",
+    "low": 150,
+    "high": 500,
+    "src": "photo-bark",
+    "plus": false,
+    "sample": 320,
+    "range_unit": "session"
+   },
+   {
+    "name": "Corporate photo session or project",
+    "unit": "project",
+    "kind": "L",
+    "low": 400,
+    "high": 1500,
+    "src": "photo-bark",
+    "plus": false,
+    "sample": 900
+   },
+   {
+    "name": "Event coverage",
+    "unit": "hour",
+    "kind": "L",
+    "low": 150,
+    "high": 500,
+    "src": "photo-bark",
+    "plus": false,
+    "sample": 200,
+    "range_unit": "hour"
+   },
+   {
+    "name": "Day rate, catalog or destination shoot",
+    "unit": "day",
+    "kind": "L",
+    "low": 300,
+    "high": 3000,
+    "src": "photo-bark",
+    "plus": false,
+    "sample": 1800,
+    "range_unit": "day"
+   },
+   {
+    "name": "Full-day wedding package",
+    "unit": "package",
+    "kind": "L",
+    "low": 2000,
+    "high": 15000,
+    "src": "photo-bark",
+    "plus": true,
+    "sample": 4500
+   },
+   {
+    "name": "Extra edited image",
+    "unit": "image",
+    "kind": "L"
+   },
+   {
+    "name": "Print or album",
+    "unit": "item",
+    "kind": "M"
+   },
+   {
+    "name": "Usage license",
+    "unit": "license",
+    "kind": "L"
+   },
+   {
+    "name": "Travel",
+    "unit": "mile",
+    "kind": "M"
+   },
+   {
+    "name": "Rush delivery",
+    "unit": "job",
+    "kind": "L"
+   }
+  ],
+  "after_html": "For scale: the median wage for photographers was $21.47 per hour in May 2025, and many photographers are self-employed (<a href=\"https://www.bls.gov/ooh/media-and-communication/photographers.htm\" rel=\"noopener\">BLS</a>). That is pay, not the price on your invoice.",
+  "range_label": "Average price range (US)"
+ },
+ "rules": {
+  "heading": "Copyright and sales tax before you send a photo invoice",
+  "items": [
+   {
+    "title": "Copyright starts with the author",
+    "html": "Copyright in a work vests initially in the author or authors of the work. In the case of a work made for hire, the employer or other person for whom the work was prepared is considered the author.",
+    "src": "photo-usc201"
+   },
+   {
+    "title": "A transfer needs a signed writing",
+    "html": "A transfer of copyright ownership, other than by operation of law, is not valid unless an instrument of conveyance, or a note or memorandum of the transfer, is in writing and signed by the owner of the rights conveyed or the owner's authorized agent.",
+    "src": "usc-204"
+   },
+   {
+    "title": "Work made for hire on a commissioned shoot",
+    "html": "A specially ordered or commissioned work is made for hire only if it fits one of nine uses, such as a contribution to a collective work, and the parties expressly agree in a written instrument signed by them. Then the party that ordered or commissioned the work is the author and copyright owner.",
+    "src": "photo-circ30"
+   },
+   {
+    "title": "Minnesota: tax follows the delivery method",
+    "html": "Printed photos, proofs, CDs, DVDs and flash drives are taxable. Images delivered by email or downloaded from a website are not taxable, and the invoice must clearly show that the items were delivered electronically. When a sale is taxable, tax applies to the entire amount billed, including the sitting or session fee, editing, licensing fees and travel expenses.",
+    "src": "photo-mn"
+   },
+   {
+    "title": "Washington: digital photos and sitting fees",
+    "html": "Sales of digital photographs are subject to retail sales tax. Portrait and wedding photographers who sell photographs must collect sales tax on all sitting fees. Income from licensing the right to use a photo falls under the Royalties classification, and the photographer does not collect sales tax on royalties.",
+    "src": "photo-wa"
+   }
+  ]
+ },
+ "faq_heading": "Photography invoice questions",
+ "faq": [
+  {
+   "q": "Should a photography invoice list the number of edited images?",
+   "a": "Yes. Write how many edited images the package includes and how many you delivered. Bill any extra images on their own line at the price that you agreed."
+  },
+  {
+   "q": "How do I show a retainer on the final invoice?",
+   "a": "Enter the retainer in the paid field. The invoice then shows the full price, the retainer and the balance due. Write the date you received it in the notes."
+  },
+  {
+   "q": "Does a paid invoice give the client the copyright?",
+   "a": "Not by itself. A transfer of copyright ownership is valid only in a writing signed by the owner. Name the usage license on the invoice and keep any transfer in a signed contract."
+  },
+  {
+   "q": "Should I bill travel as a separate line?",
+   "a": "Bill travel on its own line when your contract allows it. In Minnesota, travel expenses are part of the taxable price when the photo sale is taxable, so check the rules of your state."
+  },
+  {
+   "q": "Should I put the session fee and the usage fee on separate lines?",
+   "a": "Yes. Put your time at the shoot on one line and the license to use the images on another. Name the uses and the period in the license line, for example a website for two years."
+  }
+ ],
+ "source_ids": [
+  "photo-bark",
+  "photo-bls",
+  "photo-usc201",
+  "usc-204",
+  "photo-circ30",
+  "photo-mn",
+  "photo-wa"
+ ]
+}
