@@ -52,7 +52,8 @@ APP_REPO = Path.home() / "firstmate-invoicesnap" / "projects" / "invoicesnap-exp
 MIN_TEXT = 200  # Below this a page is an empty shell: it shows that the text is not rendered by the server.
 # NIK-961, 8 Dec 2026: 38 locale homepages shipped with 12-199 words in <main>. Below this a page is thin, not empty.
 MIN_WORDS = 250
-NO_SPACE_SCRIPTS = ((re.compile(r"[぀-ヿ㐀-䶿一-鿿豈-﫿]"), 2),  # Han and kana: 2 characters ~ 1 word
+# Kana ranges skip the middle dot U+30FB: punctuation must not count as words (Codex review, 8 Dec 2026).
+NO_SPACE_SCRIPTS = ((re.compile("[\u3041-\u3096\u30a1-\u30fa\u30fc\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]"), 2),  # Han and kana: 2 characters ~ 1 word
                     (re.compile(r"[฀-๿]"), 4))  # Thai writes no spaces between words: 4 characters ~ 1 word
 ENTITY_ID = "/#organization"  # Every page carries the publisher node with this @id, and an app node (NIK-961, 8 Dec 2026).
 APP_TYPES = {"SoftwareApplication", "WebApplication", "MobileApplication"}
@@ -168,13 +169,15 @@ def schema_entity_problems(nodes: list, origin: str) -> list[str]:
 
     def walk(value) -> None:
         if isinstance(value, dict):
-            if set(value) == {"@id"}:
+            if "@id" in value and "@type" not in value and all(k.startswith("@") for k in value):
+                # A reference: only JSON-LD keywords, no type, no data. Extra keywords (@context) do not make it a node (Codex review, 8 Dec 2026).
                 refs.add(value["@id"])
                 return
             kind = value.get("@type")
-            types.update(kind if isinstance(kind, list) else [kind])
+            kinds = kind if isinstance(kind, list) else [kind]
+            types.update(kinds)
             if value.get("@id") and kind:
-                defined[value["@id"]] = value
+                defined[value["@id"]] = {**value, "@type": kinds}
             for child in value.values():
                 walk(child)
         elif isinstance(value, list):
@@ -184,7 +187,7 @@ def schema_entity_problems(nodes: list, origin: str) -> list[str]:
     walk(nodes)
     problems = []
     org = defined.get(origin + ENTITY_ID)
-    if not org or org.get("@type") != "Organization" or not all(org.get(k) for k in ("name", "url", "logo", "sameAs")):
+    if not org or "Organization" not in org["@type"] or not all(org.get(k) for k in ("name", "url", "logo", "sameAs")):
         problems.append(f"no Organization JSON-LD node with @id {origin}{ENTITY_ID}, name, url, logo and sameAs")
     if not types & APP_TYPES:
         problems.append("no SoftwareApplication or WebApplication JSON-LD node")

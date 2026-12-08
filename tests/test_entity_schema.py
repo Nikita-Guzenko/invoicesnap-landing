@@ -37,7 +37,20 @@ def test_content_words_counts_scripts_without_spaces():
     assert check_site.content_words("one two three · ↗ 4") == 4
     assert check_site.content_words("請求書" * 100) == 150
     assert check_site.content_words("ใบแจ้งหนี้" * 40) == 100
+    assert check_site.content_words("・" * 500) == 0  # punctuation is not a word
     assert check_site.content_words("InvoiceSnap 見積書 PDF") == 3  # 2 tokens + 3 kana/Han characters / 2, rounded down
+
+
+def test_entity_problems_fail_closed():
+    origin = "https://invoicesnap.work"
+    good = build.Site(ROOT / "data", OUT, "2026-12-08", True).entity_nodes()
+    assert check_site.schema_entity_problems(good, origin) == []
+    as_array = [{**good[0], "@type": ["Organization"]}, good[1]]
+    assert check_site.schema_entity_problems(as_array, origin) == [], "a JSON-LD @type array is valid"
+    dangling = good + [{"@type": "WebPage", "about": {"@id": f"{origin}/#missing", "@context": "https://schema.org"}}]
+    assert any("#missing" in p for p in check_site.schema_entity_problems(dangling, origin)), "extra keywords must not hide a dangling @id"
+    assert any("no Organization" in p for p in check_site.schema_entity_problems(good[1:], origin))
+    assert any("no SoftwareApplication" in p for p in check_site.schema_entity_problems(good[:1], origin))
 
 
 def test_entity_nodes_match_the_homepage():
