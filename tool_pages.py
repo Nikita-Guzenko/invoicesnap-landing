@@ -395,14 +395,15 @@ def price_cue(page: dict, ctx, law: dict) -> str:
 
 # NIK-963, 8 Dec 2026: GSC URL Inspection showed 23 of 35 English money pages unknown to Google or not indexed, while 12 English
 # pages were indexed. Each English page links these pages directly, so a crawler that reaches any indexed page finds them all.
-DISCOVER = ["invoice-generator", "estimate-generator", "receipt-generator", "invoice-hub", "estimate-hub", "quote-template",
+DISCOVER = ["invoice-generator", "estimate-generator", "quote-generator", "receipt-generator", "invoice-hub", "estimate-hub", "quote-template",
             "work-order-template", "change-order-template", "receipt-template", "consulting-invoice", "contractor-invoice",
             "electrical-invoice", "freelance-writer-invoice", "freelancer-invoice", "handyman-invoice", "hvac-invoice",
             "cleaning-estimate", "contractor-estimate", "painting-estimate", "plumbing-estimate", "roofing-estimate",
             "invoicesnap-vs-jobber", "invoicesnap-vs-joist", "invoicesnap-vs-invoice-simple", "invoicesnap-vs-housecall-pro",
             "jobber-vs-housecall-pro", "invoicesnap-vs-zoho-invoice", "invoicesnap-vs-freshbooks",
             "invoicesnap-vs-wave", "invoicesnap-vs-bookipi", "invoicesnap-vs-invoice2go", "best-estimate-app-for-contractors",
-            "estimate-from-photo"]
+            "estimate-from-photo", "automatic-quote-software", "best-invoice-app-for-iphone",
+            "how-to-send-an-invoice-from-iphone", "one-time-purchase-invoice-app"]
 
 
 def discover_html(page: dict, ctx) -> str:
