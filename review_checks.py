@@ -511,7 +511,9 @@ def merge(law_id: str = "en-US", write: bool = True) -> int:
     fails = []
     for st_id, st in sorted(seen.items()):
         kept = old.get(st_id)
-        if st_id not in verdicts and kept and kept.get("claim") == st["claim"]:
+        # The same source too: a link that moved to another URL with the same words needs a new check (review, 8 Dec 2026).
+        now_url = sources[st["source_id"]]["url"] if st.get("source_id") in sources else st.get("source_url")
+        if st_id not in verdicts and kept and kept.get("claim") == st["claim"] and kept.get("source_url") == (None if st.get("source_id") == ADVICE else now_url):
             statements[st_id] = {**kept, "pages": st["pages"]}
             wanted = "advice" if kept.get("type") == "advice" else "confirmed"
             checks = kept.get("checks", [])
