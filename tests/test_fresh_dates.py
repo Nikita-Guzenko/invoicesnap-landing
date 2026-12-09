@@ -50,7 +50,8 @@ def main():
     # NIK-995 (9 Dec 2026): +4 English template form pages (plumbing, handyman, auto repair quotes + sales receipt).
     # NIK-996 (9 Dec 2026): +3 English template form pages (concrete quote, delivery receipt, contractor receipt).
     # NIK-997 (9 Dec 2026): +3 English template form pages (remodeling quote, catering quote, simple receipt).
-    assert len(en_forms) == 80, f'Expected 80 English form pages, got {len(en_forms)}'
+    # NIK-998 (9 Dec 2026): +3 English forms (trucking invoice, fencing and drywall estimates).
+    assert len(en_forms) == 83, f'Expected 83 English form pages, got {len(en_forms)}'
     assert len(all_forms) >= len(en_forms), f'Unexpected total form count: {len(all_forms)}'
     checked_paths = en_forms + [sampled_localized[loc] for loc in SAMPLE_NON_EN_LOCALES if loc in sampled_localized]
 

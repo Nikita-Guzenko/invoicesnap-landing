@@ -1,0 +1,277 @@
+{
+ "id": "trucking-invoice",
+ "checked": "2026-12-09",
+ "locale": "en",
+ "law": "en-US",
+ "type": "trade_invoice",
+ "slug": "invoice-template/trucking",
+ "title": "Trucking Invoice Template: Load Details & Freight Charges",
+ "description": "Bill a delivered load with lane, load reference, miles, fuel surcharge and accessorial evidence. Itemize agreed charges and identify the freight payer.",
+ "h1": "Trucking invoice template",
+ "crumb": "Trucking",
+ "link_text": "Trucking",
+ "lede_html": "Create an invoice for $0 in your browser and download PDF, Word, Excel or Blank PDF without registration.",
+ "demand": [
+  "trucking invoice template"
+ ],
+ "parent": "invoice-hub",
+ "related": [
+  "invoice-generator",
+  "subcontractor-invoice",
+  "hourly-invoice",
+  "receipt-generator",
+  "invoice-hub",
+  "online-invoice-app"
+ ],
+ "form": {
+  "kind": "invoice",
+  "labels": {
+   "bizId": "Carrier authority / USDOT reference",
+   "siteAddr": "Pickup and delivery locations",
+   "terms": "Load, BOL, freight, fuel and accessorial evidence"
+  },
+  "sample": {
+   "bizName": "Prairie Route Transport LLC",
+   "bizAddr": "120 Example Freight Rd, Omaha, NE 68102",
+   "bizId": "USDOT 0000000 / MC 000000",
+   "bizContact": "(402) 555-0148",
+   "pay": "Bank transfer using the remittance details supplied with the signed rate confirmation.",
+   "custName": "Example Midwest Freight Brokerage",
+   "custAddr": "640 Sample Dock Ave, Chicago, IL 60601",
+   "siteAddr": "Omaha, NE pickup to Chicago, IL delivery",
+   "no": "TRK-2026-184",
+   "date": "2026-12-09",
+   "svc": "2026-12-08",
+   "dueDays": "30",
+   "paid": "",
+   "rate": "",
+   "taxOn": "parts",
+   "terms": "Illustrative agreed charges only. Load EX-184; BOL EX-2048. Consignor: Example Nebraska Parts; consignee: Example Illinois Supply. 20 pallets of boxed auto parts, 18,000 lb. Direct route, Prairie Route Transport only, no transfer points. Fuel billed separately from linehaul; detention approved under rate confirmation after two free hours. Signed POD and arrival/departure record attached separately.",
+   "items": [
+    {
+     "d": "Agreed dry van linehaul, Omaha to Chicago",
+     "q": 470,
+     "u": "loaded mi",
+     "r": 2.4,
+     "k": "L"
+    },
+    {
+     "d": "Contract fuel surcharge, excluded from linehaul",
+     "q": 470,
+     "u": "loaded mi",
+     "r": 0.55,
+     "k": "L"
+    },
+    {
+     "d": "Approved detention at Chicago consignee after free time",
+     "q": 1.5,
+     "u": "hour",
+     "r": 75,
+     "k": "L"
+    },
+    {
+     "d": "Receiver unloading reimbursement, receipt attached",
+     "q": 1,
+     "u": "receipt",
+     "r": 125,
+     "k": "M"
+    }
+   ]
+  }
+ },
+ "must_show": {
+  "heading": "What should a trucking invoice identify for each delivered load?",
+  "intro_html": "Match the invoice to the signed rate confirmation and delivery paperwork. For covered for-hire, non-exempt property carriers, <a href=\"https://www.law.cornell.edu/cfr/text/49/373.103\">49 CFR 373.103</a> specifies expense-bill fields.",
+  "why_label": "How it helps the freight payer reconcile the load",
+  "rows": [
+   [
+    "Carrier and remittance address",
+    "Use the same business identity as the rate confirmation; include the address where payment should be sent."
+   ],
+   [
+    "Load reference and BOL number",
+    "Connect this bill to the broker load reference and separate transport documents."
+   ],
+   [
+    "Consignor, consignee and shipment date",
+    "Name the shipping and receiving businesses; distinguish pickup date from the invoice date."
+   ],
+   [
+    "Origin, destination, route and transfers",
+    "State the shipment endpoints, participating carriers and any transfer points."
+   ],
+   [
+    "Package count and freight description",
+    "Include the number of pallets or packages and a useful commodity description."
+   ],
+   [
+    "Rating basis and exact charges",
+    "Show billed miles, weight or other rating basis, the agreed rate and each charge calculation."
+   ],
+   [
+    "Fuel and accessorial treatment",
+    "State whether fuel is included. Identify where extra services occurred and retain approval and receipts."
+   ],
+   [
+    "Payment terms and delivery proof",
+    "State the agreed due date and submit the signed proof of delivery through the payer request channel."
+   ]
+  ]
+ },
+ "example": {
+  "heading": "Filled example: flatbed delivery with approved tarp service",
+  "intro_html": "These fictional charges illustrate an all-in lane rate. Fuel is included here, so no additional fuel surcharge appears.",
+  "items": [
+   {
+    "d": "Flatbed delivery, Tulsa to Kansas City, fuel included",
+    "q": 250,
+    "u": "mile",
+    "r": 3.6,
+    "k": "L"
+   },
+   {
+    "d": "Approved tarp service at Tulsa pickup",
+    "q": 1,
+    "u": "service",
+    "r": 85,
+    "k": "L"
+   },
+   {
+    "d": "Approved additional unloading stop in Kansas City",
+    "q": 1,
+    "u": "stop",
+    "r": 60,
+    "k": "L"
+   }
+  ],
+  "after_html": "Attach the signed delivery receipt and written accessorial approval. Create a separate <a href=\"/receipt-generator/\">payment receipt</a> after funds arrive, and keep the billing and payment records together.",
+  "total_label": "Illustrative freight total"
+ },
+ "line_items": {
+  "heading": "Which trucking charges can I add to the freight bill?",
+  "intro_html": "Compare One Load Board's middle-half posted offers for November 9 to December 9, 2026 below. Select the equipment type for your shipment; do not stack equipment alternatives. Confirm your agreed rate and fuel treatment before billing. Enter separately agreed extra-service charges using the illustrative buttons.",
+  "items": [
+   {
+    "name": "Dry van posted offer benchmark",
+    "low": 2.9,
+    "high": 4.64,
+    "src": "olb-rate-index",
+    "unit": "mile",
+    "range_unit": "mile",
+    "kind": "L",
+    "sample": 3.77,
+    "plus": false
+   },
+   {
+    "name": "Flatbed posted offer benchmark",
+    "low": 2.81,
+    "high": 4.11,
+    "src": "olb-rate-index",
+    "unit": "mile",
+    "range_unit": "mile",
+    "kind": "L",
+    "sample": 3.46,
+    "plus": false
+   },
+   {
+    "name": "Reefer posted offer benchmark",
+    "low": 2.85,
+    "high": 4.64,
+    "src": "olb-rate-index",
+    "unit": "mile",
+    "range_unit": "mile",
+    "kind": "L",
+    "sample": 3.75,
+    "plus": false
+   },
+   {
+    "name": "Step deck posted offer benchmark",
+    "low": 2.87,
+    "high": 4.2,
+    "src": "olb-rate-index",
+    "unit": "mile",
+    "range_unit": "mile",
+    "kind": "L",
+    "sample": 3.54,
+    "plus": false
+   },
+   {
+    "name": "Agreed fuel surcharge - fictional example",
+    "unit": "mile",
+    "kind": "L",
+    "sample": 0.55
+   },
+   {
+    "name": "Approved detention - fictional example",
+    "unit": "hour",
+    "kind": "L",
+    "sample": 75
+   },
+   {
+    "name": "Lumper receipt reimbursement - fictional example",
+    "unit": "receipt",
+    "kind": "M",
+    "sample": 125
+   },
+   {
+    "name": "Approved extra stop - fictional example",
+    "unit": "stop",
+    "kind": "L",
+    "sample": 60
+   }
+  ],
+  "after_html": "Check your signed agreement before adding detention, layover or truck-ordered-not-used charges. For variable local work, compare our <a href=\"/invoice-template/hourly/\">hourly invoice template</a>; use the <a href=\"/for/online-invoice-app/\">online invoice app guide</a> for saved billing workflows.",
+  "range_label": "Middle half of posted offers (25th-75th percentile)"
+ },
+ "rules": {
+  "heading": "Check freight documentation and recordkeeping requirements",
+  "items": [
+   {
+    "title": "Expense bills for covered property carriers",
+    "html": "49 CFR 373.103 requires for-hire, non-exempt property carriers to issue shipment expense bills with prescribed shipment, rate, route and remittance details, including the nature and amount of special-service charges.",
+    "src": "cfr-373103"
+   },
+   {
+    "title": "For-hire, non-exempt property carrier receipts and bills of lading",
+    "html": "49 CFR 373.101 requires motor carriers subject to 49 CFR 373.100 to issue a receipt or bill of lading for property tendered in interstate or foreign commerce.",
+    "src": "cfr-373101"
+   },
+   {
+    "title": "Invoices as business supporting documents",
+    "html": "The IRS lists invoices among supporting business records.",
+    "src": "irs-rec"
+   }
+  ]
+ },
+ "faq_heading": "Questions about trucking invoices",
+ "faq": [
+  {
+   "q": "Should fuel be billed again when the agreed freight rate is all-in?",
+   "a": "Check the signed rate confirmation for fuel treatment before calculating the invoice. Show a separate surcharge only as agreed, and avoid adding fuel twice."
+  },
+  {
+   "q": "How should I organize a trucking invoice and delivery paperwork?",
+   "a": "Keep the bill of lading, signed delivery record and rate confirmation together. Use a matching load reference on the invoice and submit the documents requested by the payer."
+  },
+  {
+   "q": "How can I support a detention charge on a trucking invoice?",
+   "a": "Record arrival and release times, identify the free-time allowance, and retain written approval. Bill the agreed excess time with its rate and location."
+  },
+  {
+   "q": "Do the mileage ranges set the price for my lane?",
+   "a": "The listed benchmarks show posted offers from one load board during a dated window. Confirm the agreed shipment price before billing."
+  },
+  {
+   "q": "Can I export a document without registration?",
+   "a": "Yes. Create a document for $0 in your browser and download PDF, Word or Excel without registration."
+  }
+ ],
+ "source_ids": [
+  "olb-rate-index",
+  "cfr-373103",
+  "cfr-373101",
+  "irs-rec",
+  "photo-isnap-form",
+  "wave-invoicesnap-form"
+ ]
+}

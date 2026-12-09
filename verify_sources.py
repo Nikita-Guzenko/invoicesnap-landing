@@ -169,6 +169,15 @@ def main() -> int:
                     if r is None or r.status != 200:
                         why = f"HTTP {r.status if r else 'none'}"
                     text = page.evaluate("document.body.innerText + ' ' + [...document.querySelectorAll('table')].map(t=>t.textContent).join(' ')")
+                    if sid == "knowify-pricing" and not why:
+                        # NIK-999, 2026-12-09: Knowify initially shows yearly billing; monthly
+                        # prices are separate visible state, so collect both actual tabs.
+                        monthly = page.locator('button[data-pricing="monthly"]')
+                        if monthly.count() != 1:
+                            raise ValueError("Knowify Monthly billing tab missing; inspect the pricing page before accepting its rates")
+                        monthly.click(timeout=10000)
+                        page.wait_for_function("document.querySelector('button[data-pricing=monthly]').classList.contains('active')", timeout=10000)
+                        text += "\nMonthly billing:\n" + page.evaluate("document.body.innerText + ' ' + [...document.querySelectorAll('table')].map(t=>t.textContent).join(' ')")
             except Exception as e:  # a failed look is "unknown", never "ok"
                 why = str(e).split("\n")[0][:100]
             if why or len(text) < 200:
