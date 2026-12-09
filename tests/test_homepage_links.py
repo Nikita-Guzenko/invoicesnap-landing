@@ -63,6 +63,25 @@ def main():
                 assert page.locator('.hero-cta-row a[href="/invoice-generator/"]').count() == 1
                 assert page.locator('.hero-cta-row a[href="/estimate-generator/"]').count() == 1
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), f'Overflow at {width}'
+                # NIK-1004, 2026-12-09: shorter generated class names must retain the existing footer's appearance and tap targets.
+                footer_styles = page.evaluate('''() => {
+                    // Flex parents blockify inline-flex children; compare appearance independently of that computed display difference.
+                    const properties = ['alignItems', 'minHeight', 'color', 'fontSize', 'fontWeight', 'lineHeight'];
+                    const styles = element => Object.fromEntries(properties.map(key => [key, getComputedStyle(element)[key]]));
+                    const generated = [...document.querySelectorAll('nav.more-tools a')];
+                    return generated.map(element => {
+                        const actual = styles(element), height = element.getBoundingClientRect().height;
+                        const originalClass = element.className;
+                        element.className = 'footer-link';
+                        const expected = styles(element), expectedHeight = element.getBoundingClientRect().height;
+                        element.className = originalClass;
+                        return {href: element.getAttribute('href'), actual, expected, height, expectedHeight};
+                    });
+                }''')
+                assert footer_styles, f'No generated homepage tool links at {width}'
+                for link in footer_styles:
+                    assert link['actual'] == link['expected'] and link['height'] == link['expectedHeight'], f'Footer style mismatch at {width}: {link}'
+                    assert link['height'] >= 44, f'Footer tap target below 44px at {width}: {link}'
                 if width == 1440:
                     for path in TRADE_PATHS + ['/invoice-generator/', '/estimate-generator/']:
                         response = page.request.get(base + path)
