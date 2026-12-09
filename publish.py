@@ -6,7 +6,7 @@ Usage:
   python3 publish.py --from-branch   allow another branch (only for the first cutover, before main has the generator)
 Needs: git push access and the gh CLI. It runs the build, the crawl and the tests first and stops on any failure.
 Steps: checks -> commit dist/ on gh-pages -> Pages source = gh-pages -> wait for the Pages build -> wait until production
-       serves the same bytes as dist/ -> crawl production -> tell IndexNow about new and changed pages.
+       serves the same bytes as dist/ -> crawl production -> tell IndexNow about new and changed pages -> submit sitemaps to GSC (non-fatal).
 A failure at any step leaves the last good deployment live. Fix the cause and run it again: it requests a build if needed.
 
 Why a local script and not GitHub Actions (checked 8 Nov 2026): since 28 Sep 2026 every Actions job stops with "account is
@@ -167,6 +167,17 @@ def crawl_live() -> None:
         raise PublishError(f"production crawl failed:\n{result.stdout[-3000:]}\n{result.stderr[-500:]}")
 
 
+def notify_gsc_sitemaps() -> None:
+    """Submit sitemap.xml and sitemap-en.xml to Google Search Console without failing a live publish (NIK-995)."""
+    try:
+        import gsc_sitemaps
+        result = gsc_sitemaps.submit_sitemaps()
+        if result.get("status") == "error":
+            print("GSC sitemap warning: one or more sitemaps failed to submit (publish stays live)", file=sys.stderr)
+    except Exception as e:
+        print(f"GSC sitemap warning: unexpected error ({e}); publish stays live", file=sys.stderr)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--from-branch", action="store_true", help="allow a branch other than main (first cutover)")
@@ -180,12 +191,14 @@ def main() -> int:
         print(run(sys.executable, "tests/test_page_gates.py").splitlines()[-1])
         print(run(sys.executable, "tests/test_answer_expansions.py").splitlines()[-1])
         print(run(sys.executable, "tests/test_entity_schema.py").splitlines()[-1])  # NIK-961: publisher + app nodes, full locale homepages
+        print(run(sys.executable, "tests/test_gsc_sitemaps.py").splitlines()[-1])  # NIK-995: non-fatal GSC sitemap automation
         commit = commit_dist(source)
         set_source()
         wait_for_build(commit)
         wait_for_live_bytes()
         crawl_live()
         print(run(sys.executable, "indexnow.py"))
+        notify_gsc_sitemaps()
         print(f"published {source[:12]} as {BRANCH} {commit[:12]}")
         return 0
     except PublishError as e:
