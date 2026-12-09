@@ -429,7 +429,10 @@ DISCOVER = ["invoice-generator", "estimate-generator", "quote-generator", "recei
             "landscape-invoice-app", "trucking-invoice", "fencing-estimate", "drywall-estimate",
             # NIK-1004, 2026-12-09: homepage discovery is generated here; manual links duplicate bytes.
             "simple-invoice-app", "invoice-and-estimate-app", "auto-repair-estimate-app", "handyman-estimate-app",
-            "simple-invoice", "dj-invoice", "moving-estimate", "carpentry-estimate"]
+            "simple-invoice", "dj-invoice", "moving-estimate", "carpentry-estimate",
+            # NIK-1013, 2026-12-09: graphic design invoice, pressure washing estimate and 6 trade quotes.
+            "graphic-design-invoice", "pressure-washing-estimate", "pressure-washing-quote", "lawn-care-quote",
+            "photography-quote", "carpentry-quote", "tree-service-quote", "moving-quote"]
 
 
 def discover_html(page: dict, ctx) -> str:
