@@ -1,0 +1,143 @@
+{
+ "id": "request-for-quote-template",
+ "checked": "2026-12-09",
+ "locale": "en",
+ "law": "en-US",
+ "type": "tool",
+ "slug": "request-for-quote-template",
+ "title": "Request for Quote (RFQ) Template: Free PDF, Word & Excel",
+ "description": "Build a structured Request for Quote (RFQ) in your browser with line-item specs, quantities, quote deadline and delivery terms. Download PDF, Word or Excel.",
+ "h1": "Request for quote template",
+ "crumb": "Request for quote template",
+ "link_text": "Request for quote template",
+ "lede_html": "Send vendors identical item specs, quantities and response deadlines with this free browser RFQ form. Download PDF, Word or Excel with no account.",
+ "demand": [
+  "request for quote template"
+ ],
+ "parent": "estimate-hub",
+ "related": [
+  "quote-template",
+  "quote-generator",
+  "proforma-invoice",
+  "estimate-hub",
+  "work-order-template",
+  "change-order-template",
+  "itemized-invoice",
+  "invoice-generator"
+ ],
+ "form": {
+  "kind": "estimate",
+  "split": false,
+  "lines_label": "Requested items and target quantities",
+  "tax_hint": "Leave sales tax empty on an RFQ unless you want vendors to estimate applicable tax separately.",
+  "ui": {
+   "title_estimate": "REQUEST FOR QUOTE",
+   "est_no": "RFQ no.",
+   "est_date": "Issue date",
+   "valid_until": "Response due",
+   "start_date": "Target delivery",
+   "estimate_total": "Target total",
+   "deposit_line": "Deposit cap",
+   "prepared_for": "VENDOR",
+   "scope": "Specifications and evaluation criteria",
+   "exclusions": "Submission instructions and exclusions",
+   "accept_line": "Vendor quote submitted by: ________________________   Date: ____________",
+   "fieldsets": {
+    "business": "Buyer details",
+    "customer": "Vendor",
+    "document_estimate": "Request for quote"
+   },
+   "service_at": "Ship-to address"
+  },
+  "labels": {
+   "bizName": "Buyer organization",
+   "bizAddr": "Buyer billing address",
+   "bizId": "Buyer tax or vendor portal ID",
+   "bizContact": "Procurement contact email or phone",
+   "custName": "Vendor company name",
+   "custAddr": "Vendor address",
+   "siteAddr": "Delivery address, if different",
+   "no": "RFQ number",
+   "validDays": "Days until quote deadline",
+   "start": "Target delivery date",
+   "depositPct": "Maximum deposit % (optional)",
+   "scope": "Technical specs, quality standards and award basis",
+   "exclusions": "Submission format, freight rules and excluded costs",
+   "terms": "Validity window, payment terms and buyer notes"
+  },
+  "sample": {
+   "bizName": "Cascadia Metalworks Manufacturing Inc.",
+   "bizAddr": "1420 Example Industrial Blvd, Tacoma, WA 98421",
+   "bizId": "Buyer ID: CM-PROC-09",
+   "bizContact": "purchasing@example.com",
+   "custName": "Pacific Fastener & Alloy Supply Co.",
+   "custAddr": "905 Sample Distribution Way, Kent, WA 98032",
+   "siteAddr": "Receiving Dock B, 1420 Example Industrial Blvd, Tacoma, WA 98421",
+   "no": "RFQ-2026-314",
+   "date": "2026-12-09",
+   "validDays": "10",
+   "start": "2027-01-18",
+   "depositPct": "",
+   "rate": "",
+   "scope": "Supply stainless steel fasteners and laser-cut mounting plates per Drawing Rev C. Award basis: lowest total landed price meeting ISO tolerance and Jan 18 delivery.",
+   "exclusions": "Submit firm unit pricing, lead times, freight charges (FOB Destination) and country of origin by the response due date. Late quotes will not be evaluated.",
+   "terms": "Requested quote validity: 30 days. Buyer payment terms: Net 30 after inspection and receipt. Target unit prices above are budget estimates; vendors must confirm firm pricing.",
+   "items": [
+    {
+     "d": "304 stainless steel flange bolt M8x25, box of 100 (Spec DIN 6921)",
+     "q": 40,
+     "u": "box",
+     "r": 24.5
+    },
+    {
+     "d": "304 stainless serrated flange nut M8, box of 100",
+     "q": 40,
+     "u": "box",
+     "r": 14.25
+    },
+    {
+     "d": "11-gauge 304 stainless mounting plate, laser-cut per Drawing Rev C",
+     "q": 250,
+     "u": "pcs",
+     "r": 9.8
+    },
+    {
+     "d": "Palletized LTL freight with liftgate to Tacoma Dock B (quote separately)",
+     "q": 1,
+     "u": "shipment",
+     "r": 320
+    }
+   ]
+  }
+ },
+ "body_html": "<h2>What is a request for quote and is a vendor quotation a binding contract?</h2><p>Use a request for quote (RFQ) to give multiple suppliers the same specifications, quantities and deadline so you can compare returned unit prices side by side.</p><p>In US federal simplified acquisitions, <a href=\"https://www.law.cornell.edu/cfr/text/48/13.004\" rel=\"noopener\">48 CFR 13.004</a> states that a quotation is not an offer and cannot be accepted to form a binding contract; instead, an order issued in response is an offer, and a contract is established when the supplier accepts the order in writing or by substantial performance.</p><h2>What evaluation rules and fields should a clear RFQ include?</h2><p>An effective RFQ gives every supplier identical item specifications, delivery dates, freight rules and the exact basis on which you will pick the winner so quotes remain directly comparable.</p><p>Under <a href=\"https://www.law.cornell.edu/cfr/text/48/13.106-1\" rel=\"noopener\">48 CFR 13.106-1</a>, contracting officers soliciting quotations must notify potential quoters of the basis on which award will be made — whether price alone, or price combined with other factors such as quality and past performance. For standardized paper or automated solicitations, <a href=\"https://www.law.cornell.edu/cfr/text/48/13.307\" rel=\"noopener\">48 CFR 13.307</a> cites Standard Form 18 (SF 18, Request for Quotations) and SF 1449 as federal baseline formats.</p><ul><li><strong>Unique RFQ number and response deadline:</strong> label each solicitation cleanly and print the exact date quotes close.</li><li><strong>Line-item specs and units of measure:</strong> list SKU, drawing revision, grade, quantity and packaging unit (boxes, pallets, pieces or hours).</li><li><strong>Delivery location and target date:</strong> state the ship-to dock address, requested arrival date and freight terms (such as FOB Destination).</li><li><strong>Evaluation basis and payment terms:</strong> tell vendors whether lowest price wins or whether lead time, warranty and past performance carry weight, plus your Net 30 or deposit terms.</li><li><strong>Requested quote validity:</strong> ask suppliers to hold quoted pricing for a set window such as 30 days while you compare bids.</li></ul><h2>How do you use this browser RFQ template?</h2><p>Fill in your buyer contact information, specifications and requested quantities above, then send identical PDF or Excel copies to three or more suppliers for side-by-side comparison.</p><ol><li>Enter your buyer company name, procurement contact and receiving dock address.</li><li>List every requested item with exact specs, unit of measure and required quantity; replace the sample budget rates with your target ceiling or leave unit prices at zero so vendors fill them into the exported Excel sheet.</li><li>Set the number of days until quotes are due and pick your target delivery date.</li><li>Write your technical standards, evaluation criteria and freight instructions in the scope and submission boxes.</li><li>Download the Excel workbook if you want suppliers to type firm unit prices straight into the formula-backed columns, or send the PDF alongside your drawings.</li></ol><h2>What is the difference between an RFQ, a quote and a proforma invoice?</h2><p>Use an RFQ when you are the buyer requesting prices, send a quote or proforma invoice when you are the seller pricing an order, and issue an invoice after delivery.</p><p>If you are the seller responding to a customer inquiry with a fixed job price, open our <a href=\"/quote-template/\">free quote template</a> or <a href=\"/quote-generator/\">online quote generator</a>. For cross-border shipments where a buyer needs pre-shipment pricing for customs, import licenses or a letter of credit, the International Trade Administration explains that a pro forma invoice works as a quote in invoice format (<a href=\"https://www.trade.gov/pro-forma-invoice\" rel=\"noopener\">trade.gov</a>) — use our <a href=\"/invoice-template/proforma/\">proforma invoice template</a> for that step. Once work finishes, bill cleanly with the <a href=\"/invoice-template/itemized/\">itemized invoice template</a> or <a href=\"/invoice-generator/\">invoice generator</a>.</p><h2>What does a completed service RFQ look like?</h2><p>Review a second invented sample showing how a commercial facility manager requests comparable seasonal bids before awarding an annual maintenance contract.</p><p><b>Sample buyer:</b> Mid-Atlantic Office Properties LLC (Richmond, VA). <b>RFQ no.:</b> RFQ-2026-508. <b>Response due:</b> 14 days from issue. <b>Requested lines:</b> (1) Spring and fall rooftop HVAC inspection across 4 packaged units, qty 2 visits/year; (2) MERV-13 pleated filter replacement 20x25x2, qty 48 filters/year; (3) After-hours emergency dispatch hourly rate (quote per hour), qty 10 estimated hours. <b>Award basis:</b> total annual cost plus 4-hour emergency response commitment and written proof of business insurance and references. <b>Exclusions:</b> compressor replacements and crane rentals require separate written change orders.</p>",
+ "faq_heading": "Questions about request for quote templates",
+ "faq": [
+  {
+   "q": "Under 48 CFR 13.004, does a supplier quotation form a binding federal contract?",
+   "a": "No. Under 48 CFR 13.004, a quotation is not an offer and cannot be accepted to form a binding contract; a contract forms only when a subsequent order is accepted."
+  },
+  {
+   "q": "Should a buyer share target unit prices on an RFQ?",
+   "a": "Leave unit prices at zero on the exported Excel file if you want vendors to enter independent prices, or enter target rates when setting a strict budget ceiling."
+  },
+  {
+   "q": "Can vendors fill in their own unit prices using the Excel download?",
+   "a": "Yes. Clicking Excel exports an editable workbook with live line-total formulas so each vendor can enter firm unit prices and return an accurate subtotal."
+  },
+  {
+   "q": "What should an RFQ state about how the winning vendor will be chosen?",
+   "a": "State clearly whether award is based on lowest price alone or price combined with quality, delivery speed and past performance, matching the transparency principle in 48 CFR 13.106-1."
+  },
+  {
+   "q": "When should you use a quote template instead of an RFQ template?",
+   "a": "Use an RFQ when you are the buyer requesting prices from multiple suppliers, and use a quote template when you are the seller giving a customer one price to accept."
+  }
+ ],
+ "source_ids": [
+  "far-13004",
+  "far-13106-1",
+  "far-13307",
+  "pf-ita-pf"
+ ]
+}
