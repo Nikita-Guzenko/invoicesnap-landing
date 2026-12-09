@@ -410,7 +410,9 @@ DISCOVER = ["invoice-generator", "estimate-generator", "quote-generator", "recei
             "flooring-invoice", "concrete-invoice", "pressure-washing-invoice", "remodeling-invoice",
             "small-business-invoice-app", "contractor-invoicing-app", "freelance-invoice-app",
             "roofing-estimate-app", "hvac-billing-app",
-            "hourly-invoice", "itemized-invoice", "request-for-quote-template"]
+            "hourly-invoice", "itemized-invoice", "request-for-quote-template",
+            "construction-billing-app", "roofing-quote", "contractor-quote", "construction-quote",
+            "hvac-quote", "invoice-statement-template", "cash-receipt-template", "deposit-receipt-template"]
 
 
 def discover_html(page: dict, ctx) -> str:
