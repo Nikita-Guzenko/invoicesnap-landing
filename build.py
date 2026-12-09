@@ -304,13 +304,12 @@ class Site:
         The homepage has its own CSS: its footer-link class keeps the 44 px tap target. The other pages use site.css .site-footer."""
         ctx = self.tools
         ids = [i for i in tool_pages.DISCOVER if i in ctx.pages_by_id and i not in ctx.blocked]
-        # NIK-1004, 2026-12-09: short generated classes keep all discovery links below the homepage byte cap.
-        # Alias every existing footer-link CSS rule so generated links retain the same style and 44px targets.
+        # NIK-1004 / NIK-1013, 2026-12-09: style generated homepage discovery links via nav.more-tools a
+        # so every discovery link keeps .footer-link styling and 44px tap targets below the 115KB homepage cap.
         if home:
             text = re.sub(r"\.footer-link(:hover)?(?=\s*\{)",
-                          lambda m: m.group(0) + ",.fl" + (m.group(1) or ""), text)
-        cls = ' class="fl"' if home else ""
-        links = "".join(f'<a href="{ctx.url_path(ctx.pages_by_id[i])}"{cls}>{html.escape(ctx.pages_by_id[i].get("link_text") or ctx.pages_by_id[i]["h1"])}</a>' for i in ids)
+                          lambda m: m.group(0) + ",nav.more-tools a" + (m.group(1) or ""), text)
+        links = "".join(f'<a href="{ctx.url_path(ctx.pages_by_id[i])}">{html.escape(ctx.pages_by_id[i].get("link_text") or ctx.pages_by_id[i]["h1"])}</a>' for i in ids)
         box = ('<nav class="container footer-links more-tools" aria-label="More free tools" style="display:flex;flex-wrap:wrap;padding-top:8px;padding-bottom:8px">'
                if home else '<nav class="site-footer more-tools" aria-label="More free tools">')
         marker = "<footer>" if home else '<footer class="site-footer">'
