@@ -426,7 +426,10 @@ DISCOVER = ["invoice-generator", "estimate-generator", "quote-generator", "recei
             "remodeling-quote", "catering-quote", "simple-receipt-template",
             # NIK-998 (9 Dec 2026): newly verified free-app and trade-template demand.
             "free-invoice-app", "estimate-app", "receipt-maker-app", "online-invoice-app",
-            "landscape-invoice-app", "trucking-invoice", "fencing-estimate", "drywall-estimate"]
+            "landscape-invoice-app", "trucking-invoice", "fencing-estimate", "drywall-estimate",
+            # NIK-1004, 2026-12-09: homepage discovery is generated here; manual links duplicate bytes.
+            "simple-invoice-app", "invoice-and-estimate-app", "auto-repair-estimate-app", "handyman-estimate-app",
+            "simple-invoice", "dj-invoice", "moving-estimate", "carpentry-estimate"]
 
 
 def discover_html(page: dict, ctx) -> str:
@@ -531,6 +534,9 @@ def render_body(page: dict, ctx, law: dict) -> tuple[str, str, list[tuple[str, s
                 app_note(ctx, page), related_html(page, ctx), discover_html(page, ctx), sources_html(page, ctx, law)]
     elif typ == "tool":
         out.append(f'<section class="prose">{page["body_html"]}</section>')
+        # NIK-1004, 2026-12-09: optional structured samples distinguish fictional amounts from sourced rate claims.
+        if page.get("example"):
+            out.append(example_html(page, law))
         # NIK-959: template pages carry a FAQ; build.py emits FAQPage JSON-LD from the same "faq" list, so it must print here (gate 8, R12).
         out += [faq_html(page), app_note(ctx, page), related_html(page, ctx), discover_html(page, ctx), sources_html(page, ctx, law)]
     elif typ == "hub":

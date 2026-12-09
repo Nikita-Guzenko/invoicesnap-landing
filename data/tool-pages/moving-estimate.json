@@ -1,0 +1,297 @@
+{
+ "id": "moving-estimate",
+ "checked": "2026-12-09",
+ "locale": "en",
+ "law": "en-US",
+ "type": "trade_estimate",
+ "slug": "estimate-template/moving",
+ "title": "Moving estimate template: Inventory, Access & Crew Scope",
+ "description": "Prepare a moving estimate with inventory, addresses, crew hours, packing and access assumptions. Separate local examples from interstate estimate requirements.",
+ "h1": "Moving estimate template",
+ "crumb": "Moving estimate template",
+ "link_text": "Moving estimate template",
+ "lede_html": "Prepare an estimate for $0 without creating an account. Edit the sample, check the preview and export PDF, Word, Excel or a blank printable PDF.",
+ "demand": [
+  "moving estimate template"
+ ],
+ "parent": "estimate-hub",
+ "related": [
+  "estimate-generator",
+  "estimate-hub",
+  "moving-company-invoice",
+  "carpentry-estimate",
+  "invoice-and-estimate-app",
+  "work-order-template"
+ ],
+ "form": {
+  "kind": "estimate",
+  "labels": {
+   "scope": "Inventory, crew size and proposed moving service",
+   "terms": "Access, valuation selection and estimate revisions",
+   "siteAddr": "Origin and destination addresses"
+  },
+  "sample": {
+   "bizName": "Alder Lift Moving",
+   "bizAddr": "120 Example Way, Portland, OR 97201",
+   "bizId": "",
+   "bizContact": "(503) 555-0142",
+   "custName": "Casey Nguyen",
+   "custAddr": "450 Sample Lane, Portland, OR 97202",
+   "siteAddr": "120 Example Way, second floor, to 450 Sample Lane, ground floor",
+   "no": "MOV-2026-051",
+   "date": "2026-12-09",
+   "rate": "",
+   "taxOn": "parts",
+   "terms": "Illustrative local-move figures, not a carrier tariff or market quote. Crew calculation: two movers times five hours. Confirm inventory, access and truck parking before acceptance. Additional items or changed addresses require a revised written scope.",
+   "items": [
+    {
+     "d": "Two-person crew for apartment loading and unloading",
+     "q": 10,
+     "u": "person-hour",
+     "r": 62,
+     "k": "L"
+    },
+    {
+     "d": "Local truck and protective blankets allowance",
+     "q": 1,
+     "u": "move",
+     "r": 145,
+     "k": "L"
+    },
+    {
+     "d": "Pack six fragile kitchen boxes with supplied materials",
+     "q": 6,
+     "u": "box",
+     "r": 14,
+     "k": "L"
+    },
+    {
+     "d": "Building-approved service elevator reservation allowance",
+     "q": 1,
+     "u": "reservation",
+     "r": 40,
+     "k": "L"
+    }
+   ],
+   "validDays": "14",
+   "start": "2027-01-12",
+   "depositPct": "0",
+   "scope": "Move listed one-bedroom apartment contents between the stated addresses. Two movers; estimated five elapsed crew hours. Include furniture padding, loading, local transport and unloading into the named rooms.",
+   "exclusions": "Storage, pianos, safes, hoisting, disconnecting appliances and packing goods outside the six listed boxes."
+  }
+ },
+ "source_ids": [
+  "hg-moving-co",
+  "hg-piano-move",
+  "cfr-375-703",
+  "cfr-375-405",
+  "cfr-375-505",
+  "photo-isnap-form"
+ ],
+ "must_show": {
+  "heading": "What should a mover confirm before pricing the job?",
+  "intro_html": "Build the proposal from an inventory and access plan. Inspect stairs, heavy objects, packing work and truck-to-door distance rather than relying on bedroom count alone.",
+  "why_label": "What to clarify with the shipper",
+  "rows": [
+   [
+    "Pickup and delivery locations",
+    "Record both addresses, building entry points and the rooms served at destination."
+   ],
+   [
+    "Inventory and special objects",
+    "Identify fragile goods, unusually heavy pieces and any items needing a specialist handling plan."
+   ],
+   [
+    "Crew size and billing basis",
+    "Distinguish elapsed crew hours from person-hours; explain which basis you actually price."
+   ],
+   [
+    "Stairs, elevators and carrying distance",
+    "Write the assumed floor levels, elevator availability and truck-to-door access."
+   ],
+   [
+    "Packing and unpacking boundaries",
+    "Specify who packs which goods, supplies cartons and removes packing materials."
+   ],
+   [
+    "Truck access and reservations",
+    "Identify parking permissions, loading windows and building reservations before choosing a service date."
+   ],
+   [
+    "Valuation and supporting documents",
+    "Confirm the applicable protection options and required carrier paperwork separately from this worksheet."
+   ],
+   [
+    "Revisions and exclusions",
+    "List omitted tasks and preserve any accepted change to inventory, route or service."
+   ]
+  ]
+ },
+ "example": {
+  "heading": "Filled example: small office relocation after hours",
+  "intro_html": "Fictional planning amounts demonstrate an office move with a different inventory and schedule. Replace the assumed hours after inspecting the route and loading access.",
+  "items": [
+   {
+    "d": "Three-person crew handling desks and labeled office cartons",
+    "q": 12,
+    "u": "person-hour",
+    "r": 58,
+    "k": "L"
+   },
+   {
+    "d": "Dedicated evening vehicle and loading equipment",
+    "q": 1,
+    "u": "move",
+    "r": 190,
+    "k": "L"
+   },
+   {
+    "d": "Reusable monitor protection crates",
+    "q": 8,
+    "u": "crate",
+    "r": 12,
+    "k": "L"
+   },
+   {
+    "d": "Agreed evening access coordination",
+    "q": 1,
+    "u": "visit",
+    "r": 65,
+    "k": "L"
+   }
+  ],
+  "after_html": "This example excludes reconnecting computers and installing furniture. Prepare a <a href=\"/estimate-template/carpentry/\">carpentry estimate</a> for separately commissioned alterations, then bill delivered moving work with the <a href=\"/invoice-template/moving-company/\">moving company invoice</a>.",
+  "total_label": "Illustrative office relocation amount"
+ },
+ "line_items": {
+  "heading": "Which moving services need a separate allowance?",
+  "intro_html": "Compare the linked categories before pricing a shipment. Select one whole-move category rather than combining alternatives. Distinguish person-hours from elapsed crew hours in your calculation. Replace each inserted amount with your own priced inventory.",
+  "items": [
+   {
+    "name": "Planning benchmark: Local mover labor, per mover",
+    "unit": "hour",
+    "kind": "L",
+    "low": 50,
+    "high": 100,
+    "src": "hg-moving-co",
+    "plus": true,
+    "sample": 70,
+    "range_unit": "hour"
+   },
+   {
+    "name": "Planning benchmark: Local studio or 1-bedroom move (< 50 mi)",
+    "unit": "move",
+    "kind": "L",
+    "low": 300,
+    "high": 800,
+    "src": "hg-moving-co",
+    "plus": false,
+    "sample": 550
+   },
+   {
+    "name": "Planning benchmark: Local 2- to 3-bedroom move (< 50 mi)",
+    "unit": "move",
+    "kind": "L",
+    "low": 900,
+    "high": 2800,
+    "src": "hg-moving-co",
+    "plus": false,
+    "sample": 1750
+   },
+   {
+    "name": "Planning benchmark: Local 4- to 5-bedroom move (< 50 mi)",
+    "unit": "move",
+    "kind": "L",
+    "low": 1800,
+    "high": 6000,
+    "src": "hg-moving-co",
+    "plus": false,
+    "sample": 3400
+   },
+   {
+    "name": "Planning benchmark: Long-distance 2- to 3-bedroom move",
+    "unit": "move",
+    "kind": "L",
+    "low": 1300,
+    "high": 9500,
+    "src": "hg-moving-co",
+    "plus": false,
+    "sample": 4800
+   },
+   {
+    "name": "Planning benchmark: Full packing and furniture disassembly",
+    "unit": "job",
+    "kind": "L",
+    "low": 600,
+    "high": 2500,
+    "src": "hg-moving-co",
+    "plus": false,
+    "sample": 1350
+   },
+   {
+    "name": "Planning benchmark: Temporary moving-truck parking permit",
+    "unit": "permit",
+    "kind": "M",
+    "low": 25,
+    "high": 100,
+    "src": "hg-moving-co",
+    "plus": false,
+    "sample": 55
+   },
+   {
+    "name": "Planning benchmark: Local upright piano moving",
+    "unit": "each",
+    "kind": "L",
+    "low": 100,
+    "high": 350,
+    "src": "hg-piano-move",
+    "plus": false,
+    "sample": 225
+   }
+  ],
+  "after_html": "Use a separate row for an agreed access charge and keep its basis with the proposal. Compare the <a href=\"/for/invoice-and-estimate-app/\">invoice and estimate app workflow</a> when planning repeat relocation work."
+ },
+ "rules": {
+  "heading": "Check interstate moving estimates and carrier documentation",
+  "items": [
+   {
+    "title": "Delivery collection limits differ by estimate type",
+    "html": "For covered interstate household-goods moves, 49 CFR 375.703 distinguishes collection at delivery for binding and non-binding estimates. Read its conditions and exceptions before promising that a preliminary worksheet fixes the delivery payment.",
+    "src": "cfr-375-703"
+   },
+   {
+    "title": "Non-binding interstate estimates require the applicable written basis",
+    "html": "49 CFR 375.405 addresses non-binding estimates for interstate household-goods moves. Use the applicable carrier estimate process and identify the shipment and services rather than treating a local hourly example as an interstate tariff.",
+    "src": "cfr-375-405"
+   },
+   {
+    "title": "Keep the bill of lading with the shipment",
+    "html": "49 CFR 375.505 requires a bill of lading for covered household-goods transportation. Keep the required carrier document with the shipment.",
+    "src": "cfr-375-505"
+   }
+  ]
+ },
+ "faq_heading": "Moving estimate questions",
+ "faq": [
+  {
+   "q": "Should a moving estimate use crew hours or person-hours?",
+   "a": "State the basis explicitly. Two movers working five elapsed hours equal ten person-hours; use the quantity that matches your agreed rate rather than mixing both methods."
+  },
+  {
+   "q": "Can I use a bedroom count as the entire moving scope?",
+   "a": "Inspect the actual inventory and access conditions before pricing. List stairs, bulky objects, packing duties and loading distance so the customer understands what the proposal includes."
+  },
+  {
+   "q": "How should I prepare before requesting a carrier estimate?",
+   "a": "Review your planned move with the carrier. Ask which documents to complete, confirm the proposed services and keep your preparation notes with the written proposal."
+  },
+  {
+   "q": "How should I handle items added after the initial inventory?",
+   "a": "Record the additional goods, access effects and proposed charge in a revised scope. Keep the customer agreement and applicable carrier documentation before performing the changed service."
+  },
+  {
+   "q": "Can I download an estimate at no charge?",
+   "a": "Download PDF, Word, Excel or a blank PDF from the browser estimate generator for $0 without registration. Replace sample details, check totals and save your exported file."
+  }
+ ]
+}
