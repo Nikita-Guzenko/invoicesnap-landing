@@ -1,0 +1,130 @@
+{
+ "id": "invoice-statement-template",
+ "checked": "2026-12-09",
+ "locale": "en",
+ "law": "en-US",
+ "type": "tool",
+ "slug": "invoice-statement-template",
+ "title": "Invoice Statement Template: Free Monthly PDF, Word & Excel",
+ "description": "Create a monthly invoice statement summarizing open invoices, credits, payments received and balance due. Free browser form in PDF, Word or Excel.",
+ "h1": "Invoice statement template",
+ "crumb": "Invoice statement template",
+ "link_text": "Invoice statement template",
+ "lede_html": "Summarize open invoices, credit memos, payments received and net balance due in one monthly customer statement. Download PDF, Word or Excel free with no account.",
+ "demand": [
+  "invoice statement template"
+ ],
+ "parent": "invoice-hub",
+ "related": [
+  "invoice-hub",
+  "invoice-generator",
+  "itemized-invoice",
+  "hourly-invoice",
+  "receipt-template",
+  "cash-receipt-template",
+  "deposit-receipt-template",
+  "invoice-vs-receipt"
+ ],
+ "form": {
+  "kind": "invoice",
+  "split": false,
+  "lines_label": "Invoices, charges and credit memos in period",
+  "tax_hint": "Leave sales tax empty on an account statement when tax was already included inside each listed invoice total.",
+  "ui": {
+   "title_invoice": "INVOICE STATEMENT",
+   "inv_no": "Statement no.",
+   "inv_date": "Statement date",
+   "service_date": "Period end",
+   "due_date": "Payment due",
+   "gross": "Total billed",
+   "paid_line": "Payments received",
+   "balance_line": "Balance due",
+   "fieldsets": {
+    "document_invoice": "Invoice statement"
+   }
+  },
+  "labels": {
+   "bizId": "Business EIN or tax ID",
+   "no": "Statement number",
+   "date": "Statement date",
+   "svc": "Billing period end date",
+   "dueDays": "Days until balance due",
+   "paid": "Payments received in period ($)",
+   "siteAddr": "Account or location ID (optional)",
+   "terms": "Aging summary, payment references and remittance notes"
+  },
+  "sample": {
+   "bizName": "Harborview Mechanical & Maintenance Inc.",
+   "bizAddr": "840 Example Bayshore Dr, Jacksonville, FL 32202",
+   "bizId": "EIN 00-0000000",
+   "bizContact": "billing@example.com",
+   "pay": "ACH routing #000000000 or check payable to Harborview Mechanical & Maintenance Inc.",
+   "custName": "Bayside Logistics Park LLC",
+   "custAddr": "2100 Sample Cargo Way, Jacksonville, FL 32218",
+   "siteAddr": "Account #BLP-408 (Buildings A & B)",
+   "no": "STMT-2026-12",
+   "date": "2026-12-09",
+   "svc": "2026-12-09",
+   "dueDays": "15",
+   "paid": "680",
+   "rate": "",
+   "terms": "Statement period: Nov 1 to Dec 9, 2026. Payment received $680.00 on Nov 20 (ACH Ref #88412) applied to INV-2026-411. Aging: Current $615.00 | 1-30 days $445.00 | Over 30 days $0.00. Please list invoice numbers on remittance.",
+   "items": [
+    {
+     "d": "INV-2026-411 (Nov 4) - Monthly rooftop HVAC preventive maintenance",
+     "q": 1,
+     "u": "invoice",
+     "r": 680
+    },
+    {
+     "d": "INV-2026-429 (Nov 18) - Condenser fan relay and belt replacement",
+     "q": 1,
+     "u": "invoice",
+     "r": 445
+    },
+    {
+     "d": "INV-2026-442 (Dec 2) - Monthly rooftop HVAC preventive maintenance",
+     "q": 1,
+     "u": "invoice",
+     "r": 680
+    },
+    {
+     "d": "CR-2026-019 (Dec 4) - Credit memo for duplicate filter pack charge",
+     "q": 1,
+     "u": "credit",
+     "r": -65
+    }
+   ]
+  }
+ },
+ "body_html": "<h2>What is the difference between an invoice and an invoice statement?</h2><p>Send an invoice to request payment for one completed job or order, and send an invoice statement to summarize every invoice, credit memo and payment across a billing period.</p><p>List each job on its own numbered invoice first, then use this monthly statement template to roll those open invoice numbers and credits into one summary balance.</p><h2>What fields should every customer billing statement include?</h2><p>Include a unique statement number, billing period dates, every invoice number with its date and total, minus lines for credits, total payments received and a clear aging breakdown.</p><ul><li><strong>Business and account identifiers:</strong> print your company name, billing contact, customer billing address and customer account number.</li><li><strong>Statement date, period end and payment due date:</strong> show the exact cutoff date so clients know which recent checks or ACH transfers have cleared.</li><li><strong>Chronological invoice and credit rows:</strong> list each invoice number, issue date and billed amount on its own row, entering credit memos as negative amounts.</li><li><strong>Payments received and remaining balance:</strong> enter total payments credited during the period in the Payments received field so the template subtracts them automatically.</li><li><strong>Aging summary and remittance instructions:</strong> note current versus 30-, 60- and 90-day past-due amounts in the notes box and ask payers to reference individual invoice numbers.</li></ul><h2>How do you build a monthly billing statement with this form?</h2><p>Replace the sample company and customer fields above, enter one line per open invoice or credit memo, type payments received and download PDF, Word or Excel.</p><ol><li>Enter your business name, remittance instructions, customer name and optional account identifier.</li><li>Set the statement number, statement date, billing period end date and days until the open balance is due.</li><li>Type one row per invoice issued in the period with quantity 1 and the invoice total; enter any credit memo with a minus sign in the unit price column.</li><li>Leave sales tax blank when sales tax is already rolled into each invoice's total, so tax is not calculated twice.</li><li>Enter the total payments already received in the Payments received box and add an aging breakdown with check or ACH reference numbers in the notes field.</li><li>Check the live paper preview, then export PDF for emailing, Word for custom formatting or Excel to preserve balance formulas.</li></ol><h2>What recordkeeping and payment-timing rules relate to billing statements?</h2><p>Review the federal and state recordkeeping and payment-timing sources below before setting up your billing statement schedule.</p><ul><li><strong>IRS supporting documents and 3-year retention:</strong> IRS recordkeeping guidance lists invoices, paid bills, receipts, deposit slips and canceled checks as supporting documents for books and tax returns (<a href=\"https://www.irs.gov/businesses/small-businesses-self-employed/what-kind-of-records-should-i-keep\" rel=\"noopener\">IRS business records</a>). Separate IRS guidance generally directs taxpayers to keep records for 3 years unless a longer named period applies (<a href=\"https://www.irs.gov/businesses/small-businesses-self-employed/how-long-should-i-keep-records\" rel=\"noopener\">IRS record retention</a>).</li><li><strong>Federal 30-day prompt payment baseline:</strong> under <a href=\"https://www.law.cornell.edu/cfr/text/5/1315.4\" rel=\"noopener\">5 CFR 1315.4</a>, when a federal contract does not specify a payment due date (and discounts or accelerated methods do not apply), payment is due 30 days after the start of the payment period tied to receipt of a proper invoice.</li><li><strong>California freelance payment deadline:</strong> California Business and Professions Code 18102 requires a hiring party to pay a freelance worker on or before the contract date, or no later than 30 days after completion of services if no date is specified (<a href=\"https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=18102.\" rel=\"noopener\">CA BPC 18102</a>).</li></ul><h2>What does a second filled statement example look like?</h2><p>Compare a second invented billing statement for a commercial landscaping account covering three biweekly visits, one partial payment and a remaining open balance.</p><p>The names and numbers here are invented. <b>Sample sender:</b> Piedmont Grounds Care LLC (Greensboro, NC). <b>Statement no.:</b> STMT-2026-114. <b>Customer:</b> Elm Street Medical Plaza. <b>Period rows:</b> (1) INV-904 (Nov 6) Fall leaf clearing and bed mulching; (2) INV-918 (Nov 20) Biweekly turf service and shrub pruning; (3) INV-931 (Dec 4) Winterize irrigation backflow preventer. Enter each invoice total in the item rows and record Check #7741 in Payments received to display the remaining open balance automatically.</p><p>Need to issue a single itemized bill before sending a monthly summary? Open our <a href=\"/invoice-template/itemized/\">itemized invoice template</a> or <a href=\"/invoice-generator/\">free invoice generator</a>. Once a client pays cash or a deposit, confirm receipt with our <a href=\"/cash-receipt-template/\">cash receipt template</a> or <a href=\"/deposit-receipt-template/\">deposit receipt template</a>.</p>",
+ "faq_heading": "Questions about invoice statement templates",
+ "faq": [
+  {
+   "q": "How do I avoid adding sales tax twice on this invoice statement form?",
+   "a": "Leave the sales tax rate field blank when each listed invoice row already reflects its final billed total, so the form sums your rows directly."
+  },
+  {
+   "q": "How do I show a credit memo or billing adjustment on this statement template?",
+   "a": "Add a row with the credit memo number and enter a negative unit price, such as -65, so the total billed and balance due drop automatically."
+  },
+  {
+   "q": "When should I send an invoice statement alongside individual invoices?",
+   "a": "Send an individual invoice for each completed job first, then send an invoice statement periodically to summarize open bills, credits, payments received and any remaining balance."
+  },
+  {
+   "q": "How long does IRS guidance generally say businesses should keep billing records?",
+   "a": "IRS guidance generally instructs businesses to keep records for 3 years unless one of its named longer retention periods applies to the return or asset."
+  },
+  {
+   "q": "Does the Excel download keep formulas for payments received and balance due?",
+   "a": "Yes. Downloading Excel exports a live spreadsheet with formulas calculating each row, total billed, payments received and remaining balance due automatically."
+  }
+ ],
+ "source_ids": [
+  "irs-rec",
+  "irs-long",
+  "cfr-1315-4",
+  "ca-bpc-18102"
+ ]
+}

@@ -1,0 +1,365 @@
+{
+ "id": "hvac-quote",
+ "checked": "2026-12-09",
+ "locale": "en",
+ "law": "en-US",
+ "type": "trade_estimate",
+ "slug": "quote-template/hvac",
+ "title": "HVAC Quote Template: Free Fixed-Price PDF, Word & Excel",
+ "description": "Build a fixed-price HVAC quote for mini-splits, heat pumps, ductwork, permits and expiry date. Free browser form with PDF, Word or Excel download.",
+ "h1": "HVAC quote template",
+ "crumb": "HVAC quote",
+ "link_text": "HVAC quote",
+ "lede_html": "Quote a mini-split, heat pump or ductwork install with equipment specs, refrigerant type, price-hold window and deposit math in this free browser form. Export PDF, Word or Excel.",
+ "demand": [
+  "hvac quote template"
+ ],
+ "parent": "quote-template",
+ "related": [
+  "quote-template",
+  "quote-generator",
+  "hvac-estimate",
+  "hvac-invoice",
+  "hvac-billing-app",
+  "contractor-quote",
+  "work-order-template",
+  "change-order-template"
+ ],
+ "form": {
+  "kind": "estimate",
+  "ui": {
+   "title_estimate": "HVAC QUOTE",
+   "est_no": "Quote no.",
+   "est_date": "Quote date",
+   "estimate_total": "Quote total",
+   "fieldsets": {
+    "document_estimate": "HVAC quote"
+   }
+  },
+  "labels": {
+   "bizId": "HVAC license & EPA 608 ID",
+   "no": "Quote number",
+   "validDays": "Price holds for (days)",
+   "terms": "Quote validity, equipment warranty and permit terms"
+  },
+  "sample": {
+   "bizName": "Willamette Ductless & Heat Pump LLC",
+   "bizAddr": "512 Example MLK Blvd, Portland, OR 97214",
+   "bizId": "OR CCB #00000 / EPA 608 Univ.",
+   "bizContact": "(503) 555-0174",
+   "custName": "H. and M. Kowalski",
+   "custAddr": "3814 Sample Hawthorne Blvd, Portland, OR 97214",
+   "siteAddr": "",
+   "no": "HQ-2026-615",
+   "date": "2026-12-09",
+   "validDays": "21",
+   "start": "2027-01-22",
+   "depositPct": "25",
+   "rate": "",
+   "taxOn": "parts",
+   "scope": "Supply and install a dual-zone 24,000 BTU inverter ductless mini-split heat pump serving living room (15,000 BTU wall head) and primary bedroom (9,000 BTU wall head), including insulated copper line sets in slim duct covers, condensate drains, pressure test, vacuum pull and startup commissioning.",
+   "exclusions": "Main electrical panel upgrades, drywall patching beyond sleeve penetration, exterior concrete pad pouring and Wi-Fi router setup.",
+   "terms": "Firm equipment and labor quote valid for 21 days from issue date. Manufacturer parts warranty registered upon startup; 2-year installation labor warranty included.",
+   "items": [
+    {
+     "d": "24,000 BTU dual-zone inverter mini-split condenser and two wall heads",
+     "q": 1,
+     "u": "system",
+     "r": 4150,
+     "k": "M"
+    },
+    {
+     "d": "Mount condenser bracket, wall heads, line-set hide and condensate lines",
+     "q": 14,
+     "u": "hour",
+     "r": 125,
+     "k": "L"
+    },
+    {
+     "d": "Dedicated 240V weatherproof disconnect box, whip and surge protector",
+     "q": 1,
+     "u": "lot",
+     "r": 340,
+     "k": "M"
+    },
+    {
+     "d": "Nitrogen pressure test, micron vacuum draw and system commissioning",
+     "q": 1,
+     "u": "job",
+     "r": 260,
+     "k": "L"
+    },
+    {
+     "d": "City residential mechanical permit and final equipment inspection",
+     "q": 1,
+     "u": "permit",
+     "r": 185,
+     "k": "M"
+    }
+   ]
+  }
+ },
+ "must_show": {
+  "heading": "What should a fixed-price HVAC quote include?",
+  "intro_html": "List exact BTU or tonnage capacity, indoor head or air-handler model specs, refrigerant type, ductwork scope, electrical boundaries, permit fees and a clear price-hold date.",
+  "why_label": "Why it keeps HVAC bids comparable",
+  "rows": [
+   [
+    "BTU capacity and zone count",
+    "Print exact BTU or tonnage ratings for each indoor zone and outdoor condenser so buyers can compare competing bids."
+   ],
+   [
+    "Efficiency ratings and refrigerant name",
+    "State SEER2, HSPF2 and the specific refrigerant on the equipment row rather than vague tier descriptions."
+   ],
+   [
+    "Line-set routing and condensate plan",
+    "Specify line-set cover trim, gravity drain vs. condensate pump and exterior mounting bracket or pad."
+   ],
+   [
+    "Ductwork repair or modification scope",
+    "Clarify whether existing trunks are reused as-is, sealed with mastic or replaced per linear foot."
+   ],
+   [
+    "Electrical disconnect and panel exclusions",
+    "State whether the 240V whip and disconnect are included and exclude main panel upgrades unless explicitly priced."
+   ],
+   [
+    "Mechanical permit and disposal fees",
+    "List municipal permit fees and old-equipment refrigerant recovery or haul-away on their own rows."
+   ],
+   [
+    "Equipment vs. labor warranty split",
+    "Keep manufacturer compressor and parts coverage distinct from your shop's workmanship warranty and maintenance requirements."
+   ],
+   [
+    "Valid-until expiry and deposit schedule",
+    "Lock distributor equipment pricing to a short validity window and print the exact booking deposit below the quote total."
+   ]
+  ]
+ },
+ "example": {
+  "heading": "Filled example: whole-home air-source heat pump and ductwork quote",
+  "intro_html": "Check a second fixed-price HVAC quote pairing a central air-source heat pump with new supply trunk ductwork and an extended service plan before entering your own figures above.",
+  "items": [
+   {
+    "d": "Install 3.5-ton central air-source heat pump and matched variable air handler",
+    "q": 1,
+    "u": "system",
+    "r": 14800,
+    "k": "L"
+   },
+   {
+    "d": "Fabricate and hang insulated sheet-metal supply trunk ductwork",
+    "q": 30,
+    "u": "linear ft",
+    "r": 52,
+    "k": "L"
+   },
+   {
+    "d": "Optional extended labor protection and annual checkup service plan",
+    "q": 1,
+    "u": "plan",
+    "r": 450,
+    "k": "M"
+   },
+   {
+    "d": "County heat pump mechanical permit and commissioning sign-off",
+    "q": 1,
+    "u": "permit",
+    "r": 195,
+    "k": "M"
+   }
+  ],
+  "total_label": "Quoted installation total",
+  "after_html": "HomeGuide reports $10,000 to $25,000+ installed for an average air-source heat pump and $40 to $65 per linear foot for new ductwork (<a href=\"https://homeguide.com/costs/heat-pump-cost\" rel=\"noopener\">HomeGuide</a>). Compare mobile billing apps on our <a href=\"/for/hvac-billing-app/\">HVAC billing software guide</a>."
+ },
+ "line_items": {
+  "heading": "What line items belong on an HVAC quote?",
+  "intro_html": "Tap <b>Add</b> to insert mini-split, heat pump, ductwork, permit and HVAC labor lines into the quote form above, then adjust every sample rate to your distributor costs.",
+  "items": [
+   {
+    "name": "Single-zone ductless mini-split AC, installed",
+    "unit": "system",
+    "kind": "L",
+    "low": 2500,
+    "high": 6000,
+    "src": "hg-mini-split",
+    "plus": false,
+    "sample": 4200
+   },
+   {
+    "name": "Dual-zone ductless mini-split AC, installed",
+    "unit": "system",
+    "kind": "L",
+    "low": 4500,
+    "high": 8000,
+    "src": "hg-mini-split",
+    "plus": false,
+    "sample": 6200
+   },
+   {
+    "name": "Multi-zone mini-split system, installed",
+    "unit": "system",
+    "kind": "L",
+    "low": 6500,
+    "high": 15000,
+    "src": "hg-mini-split",
+    "plus": true,
+    "sample": 9800
+   },
+   {
+    "name": "Wall-mounted mini-split indoor zone",
+    "unit": "zone",
+    "kind": "L",
+    "low": 2500,
+    "high": 5000,
+    "src": "hg-mini-split",
+    "plus": false,
+    "sample": 3600
+   },
+   {
+    "name": "Ceiling cassette mini-split zone",
+    "unit": "zone",
+    "kind": "L",
+    "low": 3500,
+    "high": 6000,
+    "src": "hg-mini-split",
+    "plus": false,
+    "sample": 4700
+   },
+   {
+    "name": "Air-source heat pump, installed",
+    "unit": "system",
+    "kind": "L",
+    "low": 10000,
+    "high": 25000,
+    "src": "hg-heat-pump",
+    "plus": true,
+    "sample": 15500
+   },
+   {
+    "name": "Geothermal heat pump, installed",
+    "unit": "system",
+    "kind": "L",
+    "low": 20000,
+    "high": 50000,
+    "src": "hg-heat-pump",
+    "plus": true,
+    "sample": 31000
+   },
+   {
+    "name": "New ductwork installation",
+    "unit": "linear ft",
+    "kind": "L",
+    "low": 40,
+    "high": 65,
+    "src": "hg-heat-pump",
+    "plus": false,
+    "sample": 52,
+    "range_unit": "linear ft"
+   },
+   {
+    "name": "Heat pump installation labor",
+    "unit": "hour",
+    "kind": "L",
+    "low": 80,
+    "high": 200,
+    "src": "hg-heat-pump",
+    "plus": true,
+    "sample": 125,
+    "range_unit": "hour"
+   },
+   {
+    "name": "Heat pump installation permit fee",
+    "unit": "permit",
+    "kind": "M",
+    "low": 50,
+    "high": 300,
+    "src": "hg-heat-pump",
+    "plus": true,
+    "sample": 175
+   },
+   {
+    "name": "Extended HVAC warranty and service plan",
+    "unit": "plan",
+    "kind": "M",
+    "low": 200,
+    "high": 800,
+    "src": "hg-heat-pump",
+    "plus": false,
+    "sample": 450
+   },
+   {
+    "name": "HVAC service hourly labor",
+    "unit": "hour",
+    "kind": "L",
+    "low": 71,
+    "high": 157,
+    "src": "hy-hvac",
+    "plus": false,
+    "sample": 105,
+    "range_unit": "hour"
+   }
+  ],
+  "after_html": "For technician pay context, US Bureau of Labor Statistics reports HVAC mechanics and installers earned a median wage of $29.33 per hour in 2025 (<a href=\"https://www.bls.gov/ooh/installation-maintenance-and-repair/heating-air-conditioning-and-refrigeration-mechanics-and-installers.htm\" rel=\"noopener\">BLS</a>). Writing an exploratory replacement bid? Use our <a href=\"/estimate-template/hvac/\">HVAC estimate template</a>, or bill finished service calls on the <a href=\"/invoice-template/hvac/\">HVAC invoice template</a>."
+ },
+ "rules": {
+  "heading": "Refrigerant, sales-tax and contract rules for HVAC quotes",
+  "items": [
+   {
+    "title": "Federal EPA Section 608 technician certification",
+    "html": "EPA requires technicians who maintain, service, repair or dispose of equipment that could release refrigerant into the atmosphere to pass an EPA-approved test for Section 608 certification.",
+    "src": "epa-608"
+   },
+   {
+    "title": "New York: capital improvement certificates vs. repair tax",
+    "html": "New York Tax Bulletin ST-104 explains that receiving a properly completed Form ST-124 relieves a contractor from collecting sales tax on qualifying capital improvements, while repair and maintenance services remain taxable and records must be kept for 3 years.",
+    "src": "ny-st104"
+   },
+   {
+    "title": "Texas: residential repair labor vs. separated materials",
+    "html": "Texas Comptroller Publication 94-116 explains that labor to repair, remodel or restore residential real property is not taxable, and distinguishes lump-sum contracts from separated contracts where materials and labor appear on separate lines.",
+    "src": "tx-94116"
+   },
+   {
+    "title": "Federal quotation baseline: 48 CFR 13.004",
+    "html": "Under 48 CFR 13.004 for US federal simplified acquisitions, a quotation is not an offer and cannot be accepted to form a binding contract until an order is accepted; state rules for residential HVAC bids vary, so attach required contract notices.",
+    "src": "far-13004"
+   }
+  ]
+ },
+ "faq_heading": "Questions about HVAC quote templates",
+ "faq": [
+  {
+   "q": "When should an HVAC contractor send a quote instead of an estimate?",
+   "a": "Send an HVAC quote after completing site measurements and distributor pricing to hold a fixed price until expiry; send an estimate while equipment sizing or duct needs remain provisional."
+  },
+  {
+   "q": "What does a single-zone or dual-zone ductless mini-split typically cost installed?",
+   "a": "HomeGuide reports $2,500 to $6,000 installed for a single-zone mini-split AC and $4,500 to $8,000 installed for a dual-zone ductless mini-split system."
+  },
+  {
+   "q": "Who must hold EPA Section 608 certification on HVAC equipment jobs?",
+   "a": "EPA requires technicians who maintain, service, repair or dispose of equipment that could release refrigerant into the atmosphere to pass an approved test for Section 608 certification."
+  },
+  {
+   "q": "Can I apply sales tax to parts only on this HVAC quote form?",
+   "a": "Yes. Tag equipment rows as Parts / fee and installation rows as Labor, enter your tax percentage and pick Parts only so the form taxes parts rows only."
+  },
+  {
+   "q": "Can I print a blank HVAC quote sheet to fill out at the mechanical room?",
+   "a": "Yes. Click Blank PDF to download a ruled quote form with empty fields and no zero amounts so you can write specs on site without a laptop."
+  }
+ ],
+ "source_ids": [
+  "hg-mini-split",
+  "hg-heat-pump",
+  "hy-hvac",
+  "bls-hvac",
+  "epa-608",
+  "ny-st104",
+  "tx-94116",
+  "far-13004"
+ ]
+}
