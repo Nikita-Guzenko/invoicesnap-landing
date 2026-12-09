@@ -423,7 +423,10 @@ DISCOVER = ["invoice-generator", "estimate-generator", "quote-generator", "recei
             "concrete-quote", "delivery-receipt-template", "contractor-receipt-template",
             "invoice-maker-app", "hvac-estimate-app", "electrical-estimate-app",
             "tree-service-estimate-app", "plumbing-estimate-app",
-            "remodeling-quote", "catering-quote", "simple-receipt-template"]
+            "remodeling-quote", "catering-quote", "simple-receipt-template",
+            # NIK-998 (9 Dec 2026): newly verified free-app and trade-template demand.
+            "free-invoice-app", "estimate-app", "receipt-maker-app", "online-invoice-app",
+            "landscape-invoice-app", "trucking-invoice", "fencing-estimate", "drywall-estimate"]
 
 
 def discover_html(page: dict, ctx) -> str:
