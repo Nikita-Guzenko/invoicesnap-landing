@@ -1,10 +1,12 @@
 {
  "locale": "es-MX",
  "method": "Automated. Each checker model read the fetched source text on its own and did not see the other verdicts. No person reviewed these facts.",
- "updated": "2026-12-05",
+ "updated": "2026-12-13",
  "checkers": [
+  "AGY/gemini-4-carbon-medium",
   "AGY/gemini-4-neon-high",
-  "Claude/claude-sonnet-5-5"
+  "Claude/claude-sonnet-5-5",
+  "Spark/DeepSeek-V4.1-Flash-1017"
  ],
  "statements": {
   "law-268c0ff81f3a": {
@@ -1426,30 +1428,6 @@
     }
    ]
   },
-  "prose-602fae580f58": {
-   "type": "advice",
-   "kind": "prose",
-   "claim": "Todo",
-   "pages": [
-    "data/law/es-MX.json#ui.fields.taxOn_all"
-   ],
-   "checks": [
-    {
-     "checker": "AGY/gemini-4-neon-high",
-     "verdict": "advice",
-     "date": "2026-12-05",
-     "quote": "",
-     "note": "Form option label."
-    },
-    {
-     "checker": "Claude/claude-sonnet-5-5",
-     "verdict": "advice",
-     "date": "2026-12-05",
-     "quote": "",
-     "note": "Form label."
-    }
-   ]
-  },
   "prose-625badbb9831": {
    "type": "advice",
    "kind": "prose",
@@ -1495,6 +1473,30 @@
      "date": "2026-12-05",
      "quote": "",
      "note": "Form label."
+    }
+   ]
+  },
+  "prose-64a42b034e09": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Importe total",
+   "pages": [
+    "data/law/es-MX.json#ui.fields.taxOn_all"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-carbon-medium",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Form label naming the total amount field; states no rule or requirement."
+    },
+    {
+     "checker": "Spark/DeepSeek-V4.1-Flash-1017",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "Importe total",
+     "note": "Form label naming a field; states no rule or amount."
     }
    ]
   },

@@ -1,10 +1,12 @@
 {
  "locale": "ro-RO",
  "method": "Automated. Each checker model read the fetched source text on its own and did not see the other verdicts. No person reviewed these facts.",
- "updated": "2026-12-06",
+ "updated": "2026-12-13",
  "checkers": [
+  "AGY/gemini-4-carbon-medium",
   "AGY/gemini-4-neon-high",
-  "Claude/claude-sonnet-5-5"
+  "Claude/claude-sonnet-5-5",
+  "Spark/DeepSeek-V4.1-Flash-1017"
  ],
  "statements": {
   "law-0ee79db48928": {
@@ -2294,30 +2296,6 @@
      "date": "2026-12-06",
      "quote": "",
      "note": "Source title, states no rule itself."
-    }
-   ]
-  },
-  "prose-53750bb152a4": {
-   "type": "advice",
-   "kind": "prose",
-   "claim": "Cum procedez dacă nu aplic TVA? Lasă câmpul Cotă TVA gol.",
-   "pages": [
-    "ro-freelancer-invoice#faq[2]"
-   ],
-   "checks": [
-    {
-     "checker": "AGY/gemini-4-neon-high",
-     "verdict": "advice",
-     "date": "2026-12-06",
-     "quote": "",
-     "note": "Form instruction telling the user to leave the VAT rate field blank if not applying VAT."
-    },
-    {
-     "checker": "Claude/claude-sonnet-5-5",
-     "verdict": "advice",
-     "date": "2026-12-06",
-     "quote": "",
-     "note": "Form instruction: leave the VAT field empty; no rule stated."
     }
    ]
   },
@@ -5818,6 +5796,30 @@
      "date": "2026-12-06",
      "quote": "",
      "note": "Heading; states no rule or amount."
+    }
+   ]
+  },
+  "prose-f491db5ecc15": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Cum procedez dacă nu aplic TVA? Lasă câmpul Cotă TVA gol în formular și scrie în câmpul Note mențiunea aplicabilă activității tale înainte să descarci fișierul.",
+   "pages": [
+    "ro-freelancer-invoice#faq[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-carbon-medium",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Only gives form instructions on leaving VAT blank and using Notes; states no tax rule or requirement."
+    },
+    {
+     "checker": "Spark/DeepSeek-V4.1-Flash-1017",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "Cum procedez dacă nu aplic TVA? Lasă câmpul Cotă TVA gol în formular și scrie în câmpul Note mențiunea aplicabilă activității tale înainte să descarci fișierul.",
+     "note": "Instructions for filling form fields; no rule or amount stated."
     }
    ]
   },

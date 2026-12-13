@@ -1,10 +1,12 @@
 {
  "locale": "zh-CN",
  "method": "Automated. Each checker model read the fetched source text on its own and did not see the other verdicts. No person reviewed these facts.",
- "updated": "2026-12-05",
+ "updated": "2026-12-13",
  "checkers": [
+  "AGY/gemini-4-carbon-medium",
   "AGY/gemini-4-neon-high",
-  "Claude/claude-sonnet-5-5"
+  "Claude/claude-sonnet-5-5",
+  "Spark/DeepSeek-V4.1-Flash-1017"
  ],
  "statements": {
   "law-13e8f62568e0": {
@@ -1083,6 +1085,30 @@
      "date": "2026-12-05",
      "quote": "人工费",
      "note": "Form label."
+    }
+   ]
+  },
+  "prose-5a9853e40936": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "水电维修报价单模板：免费在线填写并下载文件",
+   "pages": [
+    "zh-Hans-plumbing-estimate#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-carbon-medium",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Describes the quote template page and instructs users to fill and download it."
+    },
+    {
+     "checker": "Spark/DeepSeek-V4.1-Flash-1017",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "水电维修报价单模板：免费在线填写并下载文件",
+     "note": "Describes the template/page and how to use it; no rule or amount."
     }
    ]
   },
@@ -3157,30 +3183,6 @@
      "date": "2026-12-05",
      "quote": "预付款比例 %",
      "note": "Form label."
-    }
-   ]
-  },
-  "prose-ff29a300c6a1": {
-   "type": "advice",
-   "kind": "prose",
-   "claim": "水电维修报价单模板，在线填写",
-   "pages": [
-    "zh-Hans-plumbing-estimate#title"
-   ],
-   "checks": [
-    {
-     "checker": "AGY/gemini-4-neon-high",
-     "verdict": "advice",
-     "date": "2026-12-05",
-     "quote": "",
-     "note": "Page title describing the plumbing and electrical quote template."
-    },
-    {
-     "checker": "Claude/claude-sonnet-5-5",
-     "verdict": "advice",
-     "date": "2026-12-05",
-     "quote": "水电维修报价单模板，在线填写",
-     "note": "Page title."
     }
    ]
   },

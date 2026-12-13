@@ -10,6 +10,14 @@ from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parent.parent
+VISIBLE_SKIP = {'script', 'style', 'template', 'noscript', 'head'}
+PLACEHOLDER_RE = re.compile(
+    r'\{\{[^}]{1,40}\}\}|lorem\s+ipsum|\b(?:tbd|todo)\b|\[(?:phone|city|company|email|телефон|город)\]', re.I
+)
+QUESTION_START_RE = re.compile(
+    r'^(?:как|что|сколько|почему|зачем|где|когда|можно|какой|какая|какие|каков|чем|нужно|'
+    r'how|what|why|where|when|which|can|do|does|is|are|should)\b', re.I
+)
 
 
 class Page(HTMLParser):
@@ -45,6 +53,48 @@ def nodes(node):
 
 def text(node):
     return ''.join(text(x) if isinstance(x, dict) else x for x in node['children'])
+
+
+def _is_hidden_node(node):
+    if node['tag'] in VISIBLE_SKIP:
+        return True
+    attrs = node['attrs']
+    if 'hidden' in attrs or (attrs.get('aria-hidden') or '').lower() == 'true':
+        return True
+    style = attrs.get('style') or ''
+    return bool(re.search(r'display\s*:\s*none|visibility\s*:\s*hidden', style, re.I))
+
+
+def visible_nodes(node):
+    if _is_hidden_node(node):
+        return
+    yield node
+    for child in node['children']:
+        if isinstance(child, dict):
+            yield from visible_nodes(child)
+
+
+def visible_text(node):
+    if _is_hidden_node(node):
+        return ''
+    return ''.join(visible_text(x) if isinstance(x, dict) else x for x in node['children'])
+
+
+def visible_segments(node):
+    if _is_hidden_node(node):
+        return
+    for child in node['children']:
+        if isinstance(child, dict):
+            yield from visible_segments(child)
+        else:
+            chunk = ' '.join(child.split())
+            if chunk:
+                yield chunk
+
+
+def is_question_heading(heading_text):
+    clean = ' '.join(heading_text.split())
+    return clean.endswith('?') or bool(QUESTION_START_RE.match(clean))
 
 
 def check(folder):
@@ -147,6 +197,43 @@ def check(folder):
             assert prop_values['og:description'] == name_values.get('description', ''), (
                 f'{file}: og:description != meta[name="description"]'
             )
+        meta_desc = name_values.get('description', '')
+        assert 15 <= len(page_title) <= 95, (
+            f'{file}: <title> length {len(page_title)} outside 15..95 ({page_title!r}) (NIK-1051)'
+        )
+        assert 40 <= len(meta_desc) <= 240, (
+            f'{file}: meta description length {len(meta_desc)} outside 40..240 (NIK-1051)'
+        )
+        vis_body = ' '.join(visible_segments(tree))
+        for field_name, field_val in (('title', page_title), ('meta description', meta_desc), ('visible body', vis_body)):
+            ph_match = PLACEHOLDER_RE.search(field_val)
+            assert not ph_match, f'{file}: unreplaced placeholder {ph_match.group(0)!r} in {field_name} (NIK-1051)'
+        vis_list = list(visible_nodes(tree))
+        q_headings = []
+        for idx, vnode in enumerate(vis_list):
+            if vnode['tag'] in {'h2', 'h3', 'h4', 'h5', 'h6'}:
+                htxt = ' '.join(visible_text(vnode).split())
+                if htxt and is_question_heading(htxt):
+                    q_headings.append((idx, vnode, htxt))
+        assert q_headings, f'{file}: missing visible buyer-question H2-H6 heading (NIK-1051)'
+        for idx, hnode, htxt in q_headings:
+            desc_ids = {id(d) for d in visible_nodes(hnode)}
+            ans_txt = ''
+            for sib in vis_list[idx + 1:]:
+                if id(sib) in desc_ids:
+                    continue
+                if sib['tag'] in {'h1', 'h2', 'h3', 'h4', 'h5', 'h6'}:
+                    break
+                if sib['tag'] in {'p', 'li', 'div', 'dd', 'span'}:
+                    candidate = ' '.join(visible_text(sib).split())
+                    has_nested = any(d is not sib and d['tag'] in {'p', 'div', 'li'} for d in visible_nodes(sib))
+                    if candidate and not has_nested:
+                        ans_txt = candidate
+                        break
+            ans_words = len(ans_txt.split())
+            assert 12 <= ans_words <= 120, (
+                f'{file}: question heading {htxt!r} has {ans_words}-word answer outside 12..120 (NIK-1051)'
+            )
         for img in (n for n in all_nodes if n['tag'] == 'img'):
             src = img['attrs'].get('src', '')
             assert not src.endswith('/assets/invoicesnap-icon.png'), (
@@ -192,6 +279,13 @@ def check(folder):
         for faq_sec in (n for n in all_nodes if n['tag'] == 'section' and n['attrs'].get('id') == 'faq'):
             faq_text = text(faq_sec)
             assert not re.search(r'</?[a-z][^>]*>', faq_text, re.I), f'{file}: raw HTML tag rendered in #faq text'
+    terms_file = folder / 'terms' / 'index.html'
+    if terms_file.is_file():
+        terms_mains = [n for n in nodes(Page(terms_file.read_text()).root) if n['tag'] == 'main']
+        assert terms_mains and any(
+            n['tag'] == 'a' and (n['attrs'].get('href') or '').startswith('mailto:support@invoicesnap.work')
+            for n in nodes(terms_mains[0])
+        ), f'{terms_file}: <main> missing mailto:support@invoicesnap.work contact link (NIK-1051 S04.c04)'
     for icon_name in ('invoicesnap-icon-128.png', 'invoicesnap-icon-64.png'):
         icon_file = folder / 'assets' / icon_name
         assert icon_file.is_file(), f'missing {icon_file}'
@@ -434,6 +528,112 @@ def test_missing_quickbooks_compare_link_rejected(tmp_path):
         raise AssertionError('Expected check() to fail when /compare/invoicesnap-vs-quickbooks/ falls below word floor')
 
 
+def test_nik1051_meta_and_placeholder_rejected(tmp_path):
+    import shutil
+    shutil.copytree(ROOT / 'dist', tmp_path / 'dist')
+    ko_page = tmp_path / 'dist' / 'ko' / 'estimate-template' / 'plumbing' / 'index.html'
+    ko_orig = ko_page.read_text(encoding='utf-8')
+    short_desc = '배관 공사 견적서를 작성하세요.'
+    poisoned_ko = re.sub(
+        r'(<meta name="description" content=")[^"]*(")',
+        rf'\g<1>{short_desc}\2',
+        ko_orig,
+    )
+    poisoned_ko = re.sub(
+        r'(<meta property="og:description" content=")[^"]*(")',
+        rf'\g<1>{short_desc}\2',
+        poisoned_ko,
+    )
+    poisoned_ko = re.sub(
+        r'(<meta name="twitter:description" content=")[^"]*(")',
+        rf'\g<1>{short_desc}\2',
+        poisoned_ko,
+    )
+    assert poisoned_ko != ko_orig
+    ko_page.write_text(poisoned_ko, encoding='utf-8')
+    try:
+        check(tmp_path / 'dist')
+    except AssertionError as exc:
+        assert 'meta description length' in str(exc) and 'outside 40..240' in str(exc)
+    else:
+        raise AssertionError('Expected check() to fail on < 40-char meta description')
+    ko_page.write_text(ko_orig, encoding='utf-8')
+
+    es_page = tmp_path / 'dist' / 'es' / 'invoice-generator' / 'index.html'
+    es_orig = es_page.read_text(encoding='utf-8')
+    poisoned_es = es_orig.replace('Importe total', 'Todo', 1)
+    assert poisoned_es != es_orig
+    es_page.write_text(poisoned_es, encoding='utf-8')
+    try:
+        check(tmp_path / 'dist')
+    except AssertionError as exc:
+        assert "unreplaced placeholder 'Todo'" in str(exc)
+    else:
+        raise AssertionError('Expected check() to fail when Spanish form exposes raw "Todo" token')
+    es_page.write_text(es_orig, encoding='utf-8')
+
+    zhs_page = tmp_path / 'dist' / 'zh-hans' / 'invoice-generator' / 'index.html'
+    zhs_orig = zhs_page.read_text(encoding='utf-8')
+    short_title = '免费发票生成器'
+    poisoned_zhs = re.sub(r'<title>[^<]*</title>', f'<title>{short_title}</title>', zhs_orig)
+    poisoned_zhs = re.sub(r'(<meta property="og:title" content=")[^"]*(")', rf'\g<1>{short_title}\2', poisoned_zhs)
+    poisoned_zhs = re.sub(r'(<meta name="twitter:title" content=")[^"]*(")', rf'\g<1>{short_title}\2', poisoned_zhs)
+    assert poisoned_zhs != zhs_orig
+    zhs_page.write_text(poisoned_zhs, encoding='utf-8')
+    try:
+        check(tmp_path / 'dist')
+    except AssertionError as exc:
+        assert '<title> length' in str(exc) and 'outside 15..95' in str(exc)
+    else:
+        raise AssertionError('Expected check() to fail on < 15-char <title>')
+    zhs_page.write_text(zhs_orig, encoding='utf-8')
+
+    terms_page = tmp_path / 'dist' / 'terms' / 'index.html'
+    terms_orig = terms_page.read_text(encoding='utf-8')
+    poisoned_terms = terms_orig.replace('href="mailto:support@invoicesnap.work"', 'href="/support/"', 1)
+    assert poisoned_terms != terms_orig
+    terms_page.write_text(poisoned_terms, encoding='utf-8')
+    try:
+        check(tmp_path / 'dist')
+    except AssertionError as exc:
+        assert '<main> missing mailto:support@invoicesnap.work contact link' in str(exc)
+    else:
+        raise AssertionError('Expected check() to fail when /terms/ <main> drops mailto:support@invoicesnap.work')
+
+
+def test_nik1051_question_and_answer_first_rejected(tmp_path):
+    import shutil
+    shutil.copytree(ROOT / 'dist', tmp_path / 'dist')
+    zh_page = tmp_path / 'dist' / 'zh-hant' / 'estimate-generator' / 'index.html'
+    zh_orig = zh_page.read_text(encoding='utf-8')
+    poisoned_zh = zh_orig.replace('InvoiceSnap App 還能做什麼?', 'InvoiceSnap App 還能做什麼', 1)
+    assert poisoned_zh != zh_orig
+    zh_page.write_text(poisoned_zh, encoding='utf-8')
+    try:
+        check(tmp_path / 'dist')
+    except AssertionError as exc:
+        assert 'missing visible buyer-question H2-H6 heading' in str(exc)
+    else:
+        raise AssertionError('Expected check() to fail when a page has zero detected buyer-question headings')
+    zh_page.write_text(zh_orig, encoding='utf-8')
+
+    bk_page = tmp_path / 'dist' / 'compare' / 'invoicesnap-vs-bookipi' / 'index.html'
+    bk_orig = bk_page.read_text(encoding='utf-8')
+    poisoned_bk = bk_orig.replace(
+        '<h2>What are the limits of this page?</h2><p>Before you choose or pay for a plan, open bookipi.com to check the current plan details, limits and terms.</p>',
+        '<h2>What are the limits of this page?</h2><p>Check bookipi.com before paying.</p>',
+        1,
+    )
+    assert poisoned_bk != bk_orig
+    bk_page.write_text(poisoned_bk, encoding='utf-8')
+    try:
+        check(tmp_path / 'dist')
+    except AssertionError as exc:
+        assert 'What are the limits of this page?' in str(exc) and 'outside 12..120' in str(exc)
+    else:
+        raise AssertionError('Expected check() to fail when a question heading is followed by a < 12-word answer')
+
+
 if __name__ == '__main__':
     import tempfile
     target = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / 'dist'
@@ -450,4 +650,6 @@ if __name__ == '__main__':
             test_missing_format_hub_link_rejected(base / 'fmt')
             test_nik1048_guide_word_floor_rejected(base / 'nik1048')
             test_missing_quickbooks_compare_link_rejected(base / 'qb')
-            print('PASS poison controls: missing core FAQPage, missing img width/height, missing GA4 stream, missing footer mailto, missing format hub link, NIK-1048 word floor truncation, and missing QuickBooks compare link rejected')
+            test_nik1051_meta_and_placeholder_rejected(base / 'nik1051_meta')
+            test_nik1051_question_and_answer_first_rejected(base / 'nik1051_qa')
+            print('PASS poison controls: missing core FAQPage, missing img width/height, missing GA4 stream, missing footer mailto, missing format hub link, NIK-1048 word floor truncation, missing QuickBooks compare link, NIK-1051 short meta/Todo placeholder, and NIK-1051 missing question/short answer rejected')
