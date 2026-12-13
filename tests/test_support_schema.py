@@ -57,7 +57,8 @@ def main():
         assert "Open browser support chat" in visible
         assert "automated assistant" in visible
         assert "731labs" in visible
-        assert not any(link and link.startswith("mailto:") for link in page.links)
+        assert "support@invoicesnap.work" in visible
+        assert {link for link in page.links if link and link.startswith("mailto:")} == {"mailto:support@invoicesnap.work"}
         nodes = []
         for raw in re.findall(r'<script type="application/ld\+json">(.*?)</script>', source, re.S):
             record = json.loads(raw)
@@ -72,8 +73,8 @@ def main():
         assert webpage["publisher"] == {"@id": organization["@id"]}
         assert contact["url"] == CHAT
         assert contact["contactType"] == "customer support"
-        assert "email" not in contact and "telephone" not in contact
-        print("PASS support HTTP200, visible browser chat, Organization/ContactPoint parity, no invented email")
+        assert contact["email"] == "support@invoicesnap.work" and "telephone" not in contact
+        print("PASS support HTTP200, visible browser chat + support@invoicesnap.work, Organization/ContactPoint parity")
     finally:
         server.shutdown()
         server.server_close()
