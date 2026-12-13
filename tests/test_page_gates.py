@@ -139,6 +139,11 @@ def check(folder):
             assert not src.endswith('/assets/invoicesnap-icon.png'), (
                 f'{file}: <img> must use /assets/invoicesnap-icon-128.png (or -64.png), not 1.1 MB master ({src})'
             )
+            w = (img['attrs'].get('width') or '').strip()
+            h = (img['attrs'].get('height') or '').strip()
+            assert re.fullmatch(r'[1-9]\d*', w) and re.fullmatch(r'[1-9]\d*', h), (
+                f'{file}: <img> missing explicit positive integer width/height ({src}: width={w!r}, height={h!r})'
+            )
         for link in (n for n in all_nodes if n['tag'] == 'link' and 'icon' in (n['attrs'].get('rel') or '').split()):
             href = link['attrs'].get('href', '')
             assert not href.endswith('/assets/invoicesnap-icon.png'), (
@@ -216,7 +221,26 @@ def check(folder):
         'site.css base h1 must not set unconditional hyphens:auto (causes mid-word breaks on 390px/1440px Safari/Firefox)'
     )
     assert subpages >= 26, f'Expected at least 26 subpages, got {subpages}'
-    print(f'PASS {len(pages)} deferred analytics + social meta parity + lean icon checks; {subpages} semantic/schema breadcrumbs and Updated/dateModified pairs')
+    print(f'PASS {len(pages)} deferred analytics + social meta parity + lean icon + img dimension checks; {subpages} semantic/schema breadcrumbs and Updated/dateModified pairs')
+
+
+def test_built_page_gates():
+    check(ROOT / 'dist')
+
+
+def test_img_missing_dimensions_rejected(tmp_path):
+    import shutil
+    shutil.copytree(ROOT / 'dist', tmp_path / 'dist')
+    home = tmp_path / 'dist' / 'index.html'
+    poisoned = home.read_text(encoding='utf-8').replace('width="540" height="1170"', '', 1)
+    assert poisoned != home.read_text(encoding='utf-8')
+    home.write_text(poisoned, encoding='utf-8')
+    try:
+        check(tmp_path / 'dist')
+    except AssertionError as exc:
+        assert 'missing explicit positive integer width/height' in str(exc)
+    else:
+        raise AssertionError('Expected check() to fail when an <img> lacks width/height')
 
 
 if __name__ == '__main__':
