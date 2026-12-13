@@ -244,6 +244,9 @@ def check(folder):
         'invoice-template/canva': (1400, 800),
         'invoice-template/google-docs': (1500, 900),
         'invoice-template/excel': (1800, 1100),
+        'guides/field-service-management-software': (3175, 2500),
+        'guides/what-is-an-invoice': (1800, 1400),
+        'for/free-billing-software': (1800, 1400),
     }
     hub_raw = (folder / 'invoice-template' / 'index.html').read_text(encoding='utf-8')
     for fmt_href in ('/invoice-template/canva/', '/invoice-template/google-docs/', '/invoice-template/excel/'):
@@ -268,7 +271,7 @@ def check(folder):
         core_schema = [item for data in core_graph for item in data.get('@graph', [data])]
         faq_ld = [n for n in core_schema if n.get('@type') == 'FAQPage' and len(n.get('mainEntity') or []) >= 5]
         assert len(faq_ld) == 1, f'{core_file}: missing FAQPage JSON-LD with >=5 Q&A items (NIK-1046)'
-    print(f'PASS {len(pages)} deferred analytics + social meta parity + lean icon + img dimension + 7 core/format FAQ/word gates; {subpages} semantic/schema breadcrumbs and Updated/dateModified pairs')
+    print(f'PASS {len(pages)} deferred analytics + social meta parity + lean icon + img dimension + 10 core/format/guide FAQ/word gates; {subpages} semantic/schema breadcrumbs and Updated/dateModified pairs')
 
 
 def test_built_page_gates():
@@ -353,6 +356,22 @@ def test_missing_format_hub_link_rejected(tmp_path):
         raise AssertionError('Expected check() to fail when /invoice-template/ drops a format template link')
 
 
+def test_nik1048_guide_word_floor_rejected(tmp_path):
+    import shutil
+    shutil.copytree(ROOT / 'dist', tmp_path / 'dist')
+    fsm = tmp_path / 'dist' / 'guides' / 'field-service-management-software' / 'index.html'
+    original = fsm.read_text(encoding='utf-8')
+    poisoned = re.sub(r'<div class="answer">.*?</div><section id="faq"', '<div class="answer"><p>Short stub.</p></div><section id="faq"', original, count=1, flags=re.S)
+    assert poisoned != original
+    fsm.write_text(poisoned, encoding='utf-8')
+    try:
+        check(tmp_path / 'dist')
+    except AssertionError as exc:
+        assert 'words, expected >= 3175' in str(exc)
+    else:
+        raise AssertionError('Expected check() to fail when /guides/field-service-management-software/ falls below 3175 words')
+
+
 if __name__ == '__main__':
     import tempfile
     target = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / 'dist'
@@ -367,4 +386,5 @@ if __name__ == '__main__':
             test_missing_ga4_stream_rejected(base / 'ga4')
             test_missing_footer_mailto_rejected(base / 'mailto')
             test_missing_format_hub_link_rejected(base / 'fmt')
-            print('PASS poison controls: missing core FAQPage, missing img width/height, missing GA4 stream, missing footer mailto, and missing format hub link rejected')
+            test_nik1048_guide_word_floor_rejected(base / 'nik1048')
+            print('PASS poison controls: missing core FAQPage, missing img width/height, missing GA4 stream, missing footer mailto, missing format hub link, and NIK-1048 word floor truncation rejected')
