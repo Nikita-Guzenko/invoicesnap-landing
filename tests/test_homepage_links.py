@@ -63,6 +63,31 @@ def main():
                 assert page.locator('.hero-cta-row a[href="/invoice-generator/"]').count() == 1
                 assert page.locator('.hero-cta-row a[href="/estimate-generator/"]').count() == 1
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), f'Overflow at {width}'
+                page.wait_for_function('() => [...document.images].every(i => i.complete && i.naturalWidth > 0)')
+                img_boxes = page.evaluate('''() => [...document.querySelectorAll('img')].map(img => {
+                    const r = img.getBoundingClientRect();
+                    return {
+                        src: img.getAttribute('src'),
+                        attrW: img.getAttribute('width'),
+                        attrH: img.getAttribute('height'),
+                        w: r.width,
+                        h: r.height,
+                        natW: img.naturalWidth,
+                        natH: img.naturalHeight,
+                        complete: img.complete,
+                    };
+                })''')
+                assert len(img_boxes) >= 13, f'Expected >=13 homepage images at {width}, got {len(img_boxes)}'
+                for box in img_boxes:
+                    assert box['attrW'] and re.fullmatch(r'[1-9]\d*', box['attrW']), f'Missing width attr at {width}: {box}'
+                    assert box['attrH'] and re.fullmatch(r'[1-9]\d*', box['attrH']), f'Missing height attr at {width}: {box}'
+                    assert box['complete'] and box['natW'] > 0 and box['natH'] > 0, f'Unloaded image at {width}: {box}'
+                    assert box['w'] > 0 and box['h'] > 0, f'Collapsed image box at {width}: {box}'
+                    attr_ratio = int(box['attrW']) / int(box['attrH'])
+                    rendered_ratio = box['w'] / box['h']
+                    natural_ratio = box['natW'] / box['natH']
+                    assert abs(attr_ratio - natural_ratio) < 0.01, f'Mismatched attribute aspect ratio at {width}: {box}'
+                    assert abs(rendered_ratio - natural_ratio) < 0.02, f'Distorted image aspect ratio at {width}: {box}'
                 # NIK-1004, 2026-12-09: shorter generated class names must retain the existing footer's appearance and tap targets.
                 footer_styles = page.evaluate('''() => {
                     // Flex parents blockify inline-flex children; compare appearance independently of that computed display difference.
