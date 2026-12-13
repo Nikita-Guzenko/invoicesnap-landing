@@ -1,7 +1,7 @@
 {
  "locale": "en-US",
  "method": "Automated. Each checker model read the fetched source text on its own and did not see the other verdicts. No person reviewed these facts.",
- "updated": "2026-12-09",
+ "updated": "2026-12-13",
  "checkers": [
   "AGY/claude-sonnet-5-5-high",
   "AGY/gemini-4-carbon-high",
@@ -1420,6 +1420,30 @@
     }
    ]
   },
+  "prose-0187b7f416ee": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Editable Word file Structured document table holding your business header, customer block, and line items Editing notes, adjusting columns, or inserting a company logo file on your computer",
+   "pages": [
+    "invoice-hub#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Describes the Word file and when to use it."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Describes the Word download option and its use cases."
+    }
+   ]
+  },
   "prose-018a1a3a63e6": {
    "type": "advice",
    "kind": "prose",
@@ -1791,6 +1815,30 @@
      "date": "2026-12-09",
      "quote": "",
      "note": "Names the quote total without stating an amount."
+    }
+   ]
+  },
+  "prose-020d93cafb88": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Choose the template that matches the stage of your transaction. Use an invoice or billing template when you have delivered goods or completed work and want to request payment: open our simple invoice template for straightforward service jobs, our itemized invoice template to separate parts from labor, our hourly invoice template for time logs, or our invoice statement template to list multiple open bills over a billing period.",
+   "pages": [
+    "invoice-hub#body[10]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instructions on which template to use at each stage; no rules or amounts."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instructions for choosing among the site's invoice templates."
     }
    ]
   },
@@ -2958,6 +3006,30 @@
     }
    ]
   },
+  "prose-0385cc48485a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Use this form to build one invoice in your browser with no account. Set the tax toggle for parts only or all lines. Pick freelance for hourly work, or start from trade templates in the invoice templates hub such as contractor , plumbing , towing , moving company , pest control , tree service , carpentry , flooring , concrete , pressure washing , remodeling , hourly , or itemized .",
+   "pages": [
+    "invoice-generator#body[33]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Describes the form and suggests templates; no law or amount stated."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Describes form capabilities and directs readers to related site templates."
+    }
+   ]
+  },
   "prose-03877b86a0c5": {
    "type": "advice",
    "kind": "prose",
@@ -3970,30 +4042,6 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "Instruction for haul-away field"
-    }
-   ]
-  },
-  "prose-05022782204d": {
-   "type": "advice",
-   "kind": "prose",
-   "claim": "A blank receipt PDF to fill in by hand.",
-   "pages": [
-    "receipt-generator#body[6]"
-   ],
-   "checks": [
-    {
-     "checker": "AGY/gemini-4-neon-high",
-     "verdict": "advice",
-     "date": "2026-12-08",
-     "quote": "",
-     "note": "Describes the blank receipt PDF download."
-    },
-    {
-     "checker": "Claude/claude-sonnet-5-5",
-     "verdict": "advice",
-     "date": "2026-12-08",
-     "quote": "",
-     "note": "Describes the blank PDF."
     }
    ]
   },
@@ -5531,6 +5579,33 @@
     }
    ]
   },
+  "prose-06bfb88f0295": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Gross receipts records: the IRS page on business records states that supporting documents include sales slips, paid bills, invoices, receipts, and deposit slips, and lists cash register tapes, deposit information, receipt books, invoices, and Forms 1099-MISC among documents for gross receipts.",
+   "pages": [
+    "invoice-generator#body[17]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "confirmed",
+     "date": "2026-12-13",
+     "quote": "Supporting documents include sales slips, paid bills, invoices, receipts, deposit slips, and canceled checks.",
+     "note": "Source lists these supporting documents (plus canceled checks) and gross receipts documents including cash register tapes, deposit information, receipt books, invoices, Forms 1099-MISC."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-13",
+     "quote": "Documents for gross receipts include the following:Cash register tapes Deposit information (cash and credit sales) Receipt books Invoices Forms 1099-MISC",
+     "note": "Source lists all five supporting documents and all five gross receipts documents."
+    }
+   ],
+   "source_url": "https://www.irs.gov/businesses/small-businesses-self-employed/what-kind-of-records-should-i-keep",
+   "source_fetched": "2026-12-08",
+   "source_sha256": "c508df90b741c5a0f767c667c235f50ad56a9e97175f24948aff1b8bc8366cbf"
+  },
   "prose-06bfcd15ea35": {
    "type": "advice",
    "kind": "prose",
@@ -6224,6 +6299,30 @@
     }
    ]
   },
+  "prose-0785830ff86b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Type the payer name in Paid by (name), add their billing address, and include a separate service address when applicable.",
+   "pages": [
+    "receipt-generator#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instruction on filling payer fields."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instruction telling the reader how to fill in payer and address fields."
+    }
+   ]
+  },
   "prose-0786e20629d3": {
    "type": "advice",
    "kind": "prose",
@@ -6325,6 +6424,30 @@
    "source_url": "https://homeguide.com/costs/concrete-footing-cost",
    "source_fetched": "2026-12-08",
    "source_sha256": "00fd1fd9de6747abf8877b7ebe7f06bae035245762bca9a2c0d5599936730c05"
+  },
+  "prose-0793042f579b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "OEM replacement main control board",
+   "pages": [
+    "receipt-generator#example.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Form sample demo line item text; fictional."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Form sample line item with no legal or authority rule."
+    }
+   ]
   },
   "prose-07ab16cc2bc3": {
    "type": "fact",
@@ -6956,7 +7079,7 @@
    "kind": "prose",
    "claim": "How to fill in this proforma invoice",
    "pages": [
-    "proforma-invoice#body[16]"
+    "proforma-invoice#body[20]"
    ],
    "checks": [
     {
@@ -8341,6 +8464,30 @@
      "date": "2026-12-09",
      "quote": "",
      "note": "Pointers to comparison pages and templates."
+    }
+   ]
+  },
+  "prose-0a59223f8add": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "These names and figures are fictional sample values. Use them to see how an upfront parts deposit prints against the full repair total before typing your actual payment received.",
+   "pages": [
+    "receipt-generator#example.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Says the values are fictional sample data."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Explains that sample values are fictional and how to preview them."
     }
    ]
   },
@@ -11120,6 +11267,30 @@
    "source_fetched": "2026-11-09",
    "source_sha256": "4791b71cde428cfdca192e6190b3e55bca85d540294e53b0d011f96c10232661"
   },
+  "prose-0e59363d7171": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Before work starts, prepare a price proposal in the estimate template hub , the quote template , or the proforma invoice template when quoting advance-payment or export terms. After payment arrives, issue dated proof from the receipt template or receipt generator , and read invoice vs. receipt to keep payment requests separate from paid receipts.",
+   "pages": [
+    "invoice-hub#body[11]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instructions on which template to use before and after payment."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instructions on which site templates to use before work and after payment."
+    }
+   ]
+  },
   "prose-0e5e017cb1e7": {
    "type": "advice",
    "kind": "prose",
@@ -12279,7 +12450,7 @@
    "kind": "prose",
    "claim": "Weights and dimensions of the quoted products.",
    "pages": [
-    "proforma-invoice#body[10]"
+    "proforma-invoice#body[14]"
    ],
    "checks": [
     {
@@ -13844,6 +14015,30 @@
     }
    ]
   },
+  "prose-12380ddbbbb4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "What is a payment receipt and when to use this free receipt maker",
+   "pages": [
+    "receipt-generator#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Heading only."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Section heading introducing the free receipt maker page."
+    }
+   ]
+  },
   "prose-123d472fba32": {
    "type": "advice",
    "kind": "prose",
@@ -13922,6 +14117,8 @@
     "hvac-estimate-app#source.isnap-home.name",
     "hvac-invoice-app#source.isnap-home.name",
     "invoice-and-estimate-app#source.isnap-home.name",
+    "invoice-generator#source.isnap-home.name",
+    "invoice-hub#source.isnap-home.name",
     "invoice-maker-app#source.isnap-home.name",
     "iphone-invoice-app#source.isnap-home.name",
     "landscape-invoice-app#source.isnap-home.name",
@@ -13932,6 +14129,7 @@
     "painting-estimate-app#source.isnap-home.name",
     "plumbing-estimate-app#source.isnap-home.name",
     "quote-and-invoice-app#source.isnap-home.name",
+    "receipt-generator#source.isnap-home.name",
     "receipt-maker-app#source.isnap-home.name",
     "roofing-estimate-app#source.isnap-home.name",
     "simple-invoice-app#source.isnap-home.name",
@@ -15394,7 +15592,7 @@
    "kind": "prose",
    "claim": "Terms of payment.",
    "pages": [
-    "proforma-invoice#body[13]"
+    "proforma-invoice#body[17]"
    ],
    "checks": [
     {
@@ -17757,6 +17955,30 @@
     }
    ]
   },
+  "prose-16c8d8000adf": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "How do I choose between an invoice bill template, an estimate and a receipt? Use an estimate or quote template to propose prices before starting work, use an invoice bill template to request payment once work is delivered, and use a receipt template to confirm money already received.",
+   "pages": [
+    "invoice-hub#faq[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instruction on which document to use at each stage."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "FAQ giving instructions on choosing between estimate, invoice, and receipt templates."
+    }
+   ]
+  },
   "prose-16ec8eda4044": {
    "type": "advice",
    "kind": "prose",
@@ -18621,6 +18843,8 @@
     "hvac-billing-app#source.wave-invoicesnap-form.short",
     "hvac-invoice-app#source.wave-invoicesnap-form.short",
     "invoice-and-estimate-app#source.wave-invoicesnap-form.short",
+    "invoice-generator#source.wave-invoicesnap-form.short",
+    "invoice-hub#source.wave-invoicesnap-form.short",
     "invoice-maker-app#source.wave-invoicesnap-form.short",
     "invoicesnap-vs-bookipi#source.wave-invoicesnap-form.short",
     "invoicesnap-vs-freshbooks#source.zoho-fb-invoicesnap-form.short",
@@ -18631,7 +18855,9 @@
     "mobile-invoice-app#source.wave-invoicesnap-form.short",
     "one-time-purchase-invoice-app#source.wave-invoicesnap-form.short",
     "online-invoice-app#source.wave-invoicesnap-form.short",
+    "proforma-invoice#source.wave-invoicesnap-form.short",
     "quote-and-invoice-app#source.wave-invoicesnap-form.short",
+    "receipt-generator#source.wave-invoicesnap-form.short",
     "simple-invoice-app#source.wave-invoicesnap-form.short",
     "simple-invoice#source.wave-invoicesnap-form.short",
     "small-business-invoice-app#source.wave-invoicesnap-form.short",
@@ -20551,6 +20777,30 @@
     }
    ]
   },
+  "prose-1aaaae3cf524": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Enter your business name, street address, tax or license number, phone or email contact, and how the customer pays.",
+   "pages": [
+    "invoice-generator#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instruction on which fields to fill in."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instruction telling the reader which business fields to enter."
+    }
+   ]
+  },
   "prose-1ab23d917cc1": {
    "type": "advice",
    "kind": "prose",
@@ -20601,6 +20851,30 @@
    "source_url": "https://invoicesnap.work/",
    "source_fetched": "2026-12-08",
    "source_sha256": "6ffc854c1e8fc643ae32d8b819b55c5b6172b966a80755200b7fbea05903bda4"
+  },
+  "prose-1abca8768bac": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Excel file with formulas Spreadsheet keeping line extensions, sales tax, and balance math as active formulas Reconciling job folders or checking figures in a spreadsheet",
+   "pages": [
+    "receipt-generator#body[14]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Describes spreadsheet format and use; mentions sales tax only as a formula field."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Describes the Excel export formulas and intended usage."
+    }
+   ]
   },
   "prose-1abf6d9ed43f": {
    "type": "advice",
@@ -22675,6 +22949,30 @@
     }
    ]
   },
+  "prose-1d84029d3c58": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Filled example: service call with labor, materials and deposit credit",
+   "pages": [
+    "invoice-generator#example.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Heading for a filled example."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Heading introducing the filled sample invoice on the page."
+    }
+   ]
+  },
   "prose-1d8444bd5f7e": {
    "type": "advice",
    "kind": "prose",
@@ -22848,6 +23146,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "Section heading."
+    }
+   ]
+  },
+  "prose-1dcab5ee2d26": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Free invoice bill template formats: PDF, Word, Excel and blank printable",
+   "pages": [
+    "invoice-hub#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Heading naming download formats; no rule or fact."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Describes available template download formats on the page."
     }
    ]
   },
@@ -23683,30 +24005,6 @@
     }
    ]
   },
-  "prose-1ef291da851e": {
-   "type": "advice",
-   "kind": "prose",
-   "claim": "If the customer has not paid yet, send an invoice from the invoice generator . When the payment comes in, make the receipt here with the same line items. The receipt template page lists each field and has a printable blank. For specialized payment receipts, open our cash receipt template , deposit receipt template , free rent receipt template , sales receipt template , delivery receipt template , contractor receipt template or simple receipt template .",
-   "pages": [
-    "receipt-generator#body[12]"
-   ],
-   "checks": [
-    {
-     "checker": "AGY/claude-sonnet-5-5-high",
-     "verdict": "advice",
-     "date": "2026-12-09",
-     "quote": "",
-     "note": "Instructions and page description; no rules or amounts."
-    },
-    {
-     "checker": "Codex/gpt-6.1-sol",
-     "verdict": "advice",
-     "date": "2026-12-09",
-     "quote": "",
-     "note": "Gives invoice and receipt instructions and describes available templates."
-    }
-   ]
-  },
   "prose-1efea9b9d9d4": {
    "type": "advice",
    "kind": "prose",
@@ -23973,6 +24271,33 @@
      "note": "Form sample scope text; fiction."
     }
    ]
+  },
+  "prose-1f493bd9514e": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Does the browser form keep my customer or invoice entries? No. What you type stays in your browser and the form makes the files on your device; if you close the page, the form data is gone, so download your file first.",
+   "pages": [
+    "invoice-generator#faq[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "confirmed",
+     "date": "2026-12-13",
+     "quote": "If you close the page, the form data is gone.",
+     "note": "Entries stay in the browser and are lost on close. 'Download first' is instruction."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-13",
+     "quote": "What you type stays in your browser. The form runs in your browser and makes the files on your device. It does not send form values to us.",
+     "note": "Source confirms entries stay in the browser, files generate locally, and form data disappears when closing the page."
+    }
+   ],
+   "source_url": "https://invoicesnap.work/invoice-generator/",
+   "source_fetched": "2026-12-09",
+   "source_sha256": "e73d7754b63211400d913dcd0353fe52e0abd00748e4f7e25f903c275bd7f363"
   },
   "prose-1f4e1692cae1": {
    "type": "advice",
@@ -24476,7 +24801,7 @@
    "kind": "prose",
    "claim": "For importers",
    "pages": [
-    "proforma-invoice#body[32]"
+    "proforma-invoice#body[46]"
    ],
    "checks": [
     {
@@ -26806,6 +27131,30 @@
     }
    ]
   },
+  "prose-233e4e171ff8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Blank receipt PDF Printable empty receipt form with ruled rows and totals boxes Filling in handwritten cash or jobsite receipts in the field",
+   "pages": [
+    "receipt-generator#body[15]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Describes the blank printable form and its use."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Describes the blank printable PDF form and intended usage."
+    }
+   ]
+  },
   "prose-23434669289d": {
    "type": "advice",
    "kind": "prose",
@@ -27453,6 +27802,30 @@
    "source_url": "https://www.irs.gov/businesses/small-businesses-self-employed/what-kind-of-records-should-i-keep",
    "source_fetched": "2026-11-09",
    "source_sha256": "b05faf634719deb9df568c6d32e0f554af7fdc323d69e33cb39e82bdfab9519b"
+  },
+  "prose-23ddee971d42": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Diagnostic visit and control board installation labor",
+   "pages": [
+    "receipt-generator#example.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Form sample demo line item text; fictional."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Form sample line item with no legal or authority rule."
+    }
+   ]
   },
   "prose-23e8ed8c4371": {
    "type": "advice",
@@ -28459,6 +28832,30 @@
     }
    ]
   },
+  "prose-257378818509": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "An editable Word file when you want to adjust layout, wording, or header artwork locally.",
+   "pages": [
+    "invoice-generator#body[11]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Describes the editable Word file output."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Describes the editable Word export produced by the form."
+    }
+   ]
+  },
   "prose-257b9f4daafa": {
    "type": "advice",
    "kind": "prose",
@@ -28923,6 +29320,30 @@
    "source_url": "https://www.housecallpro.com/pricing/",
    "source_fetched": "2026-12-08",
    "source_sha256": "5224f1446c72f3db957d84c1569152f91a962da67ea2b18bf56a15839e1fe1b0"
+  },
+  "prose-260d54b69565": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Type any prior deposit in Already paid, enter your sales tax percentage on Parts only or All lines if applicable, and download your file.",
+   "pages": [
+    "invoice-generator#body[6]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instruction on deposit, tax percentage entry and download."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instruction for entering deposits, sales tax rate, and downloading."
+    }
+   ]
   },
   "prose-260d9c3d2393": {
    "type": "advice",
@@ -30487,6 +30908,30 @@
      "date": "2026-12-09",
      "quote": "",
      "note": "Invented form sample line item with no legal or authority requirement."
+    }
+   ]
+  },
+  "prose-27e4b1f10b5d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "What is included in this template and its free PDF, Word and Excel files",
+   "pages": [
+    "proforma-invoice#body[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Section heading describing the template."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Section heading describing what the template and downloadable files include."
     }
    ]
   },
@@ -32795,6 +33240,30 @@
     }
    ]
   },
+  "prose-2ac16001d19e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Frequently asked questions about proforma invoices",
+   "pages": [
+    "proforma-invoice#faq_heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Heading only."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Page section heading introducing FAQs about proforma invoices."
+    }
+   ]
+  },
   "prose-2ac4b101a04a": {
    "type": "advice",
    "kind": "prose",
@@ -33679,6 +34148,30 @@
     }
    ]
   },
+  "prose-2c28d4737ca1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Invoice vs. bill vs. receipt: picking the right billing template",
+   "pages": [
+    "invoice-hub#body[9]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Heading about choosing a template."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Section heading about choosing a template."
+    }
+   ]
+  },
   "prose-2c29c06230bb": {
    "type": "advice",
    "kind": "prose",
@@ -33924,6 +34417,36 @@
    "source_url": "https://homeguide.com/costs/hvac-cost",
    "source_fetched": "2026-12-08",
    "source_sha256": "05a4ee6d7623210519b9c2a2f85b8b229d9a5bb8f61ef96c653723ebc5290979"
+  },
+  "prose-2c7afe8a5806": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "InvoiceSnap iOS & web app Free Starter includes up to 3 invoices and 3 estimates in total; manual full or partial payment records Saving repeat customers and tracking balances over time (payment records do not collect money)",
+   "pages": [
+    "receipt-generator#body[16]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "confirmed",
+     "date": "2026-12-13",
+     "quote": "Up to 3 invoices and 3 estimates in total ✓Up to 2 AI-estimate uses; internet required ✓PDF export and client records ✓Manual payment records, including partial payments",
+     "note": "Free Starter lists the 3+3 total cap, client records and partial payments. Records do not collect money. Running balances appear in the App Store text."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-13",
+     "quote": "✓Up to 3 invoices and 3 estimates in total ✓Up to 2 AI-estimate uses; internet required ✓PDF export and client records ✓Manual payment records, including partial payments",
+     "note": "Matches Free Starter limits, client records with running balances, and manual payment records not collecting money."
+    }
+   ],
+   "source_url": "https://apps.apple.com/us/app/invoice-snap-estimate-maker/id6759242022",
+   "also_sources": [
+    "https://invoicesnap.work/"
+   ],
+   "source_fetched": "2026-12-08",
+   "source_sha256": "48addec2785d8927d5eaab804ef40caf4594b7c24f360170d72dc877ec14b60f"
   },
   "prose-2c7bdf329a68": {
    "type": "advice",
@@ -37151,30 +37674,6 @@
     }
    ]
   },
-  "prose-306d73109d0e": {
-   "type": "advice",
-   "kind": "prose",
-   "claim": "What to check",
-   "pages": [
-    "invoice-generator#body[10]"
-   ],
-   "checks": [
-    {
-     "checker": "anthropic/claude-sonnet",
-     "verdict": "advice",
-     "date": "2026-11-09",
-     "quote": "",
-     "note": "'What to check' is a heading."
-    },
-    {
-     "checker": "gemini-sub/gemini-3.8-flash-high",
-     "verdict": "advice",
-     "date": "2026-11-09",
-     "quote": "",
-     "note": "Section heading."
-    }
-   ]
-  },
   "prose-306fea1489f4": {
    "type": "advice",
    "kind": "prose",
@@ -37373,7 +37872,7 @@
    "kind": "prose",
    "claim": "Pick the page for the work that you bill most often, because its sample lines and rules are closest to your job. If you do two trades, use one page and change the lines: every form takes any text.",
    "pages": [
-    "invoice-hub#body[3]"
+    "invoice-hub#body[31]"
    ],
    "checks": [
     {
@@ -37606,7 +38105,7 @@
    "kind": "prose",
    "claim": "Keep a copy",
    "pages": [
-    "receipt-generator#body[8]"
+    "receipt-generator#body[19]"
    ],
    "checks": [
     {
@@ -37808,6 +38307,8 @@
     "hvac-estimate-app#source.photo-app-store.name",
     "hvac-invoice-app#source.photo-app-store.name",
     "invoice-and-estimate-app#source.photo-app-store.name",
+    "invoice-generator#source.photo-app-store.name",
+    "invoice-hub#source.photo-app-store.name",
     "invoice-maker-app#source.photo-app-store.name",
     "invoicesnap-vs-invoice2go#source.photo-app-store.name",
     "iphone-invoice-app#source.photo-app-store.name",
@@ -37819,6 +38320,7 @@
     "painting-estimate-app#source.photo-app-store.name",
     "plumbing-estimate-app#source.photo-app-store.name",
     "quote-and-invoice-app#source.photo-app-store.name",
+    "receipt-generator#source.photo-app-store.name",
     "receipt-maker-app#source.photo-app-store.name",
     "roofing-estimate-app#source.photo-app-store.name",
     "simple-invoice-app#source.photo-app-store.name",
@@ -39349,6 +39851,33 @@
     }
    ]
   },
+  "prose-32dea6d2cc71": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Use this online invoice maker to build an invoice in your browser for $0 with no account ( InvoiceSnap invoice generator ). Replace the sample values in the form above and check the live paper preview as you type.",
+   "pages": [
+    "invoice-generator#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "confirmed",
+     "date": "2026-12-13",
+     "quote": "No account. Free browser tools: $0 · PDF, Word and Excel",
+     "note": "Browser form, $0, no account. The preview and sample-value text is instruction."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-13",
+     "quote": "Fill in the form and download the invoice. No account. Free browser tools: $0 · PDF, Word and Excel",
+     "note": "Source confirms building an invoice in the browser for $0 with no account and changing the prefilled sample data."
+    }
+   ],
+   "source_url": "https://invoicesnap.work/invoice-generator/",
+   "source_fetched": "2026-12-09",
+   "source_sha256": "e73d7754b63211400d913dcd0353fe52e0abd00748e4f7e25f903c275bd7f363"
+  },
   "prose-32e8369a9c4f": {
    "type": "advice",
    "kind": "prose",
@@ -39394,6 +39923,30 @@
      "date": "2026-12-09",
      "quote": "",
      "note": "Instruction to compare apps and verify plans."
+    }
+   ]
+  },
+  "prose-32ff16412a93": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "How to create a receipt online in five steps",
+   "pages": [
+    "receipt-generator#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Heading only."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Section heading introducing five steps to create a receipt online."
     }
    ]
   },
@@ -39544,6 +40097,30 @@
      "date": "2026-12-08",
      "quote": "",
      "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-3324d6543519": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "A unique invoice number, the invoice date, the service or delivery date, and the due date for payment.",
+   "pages": [
+    "invoice-hub#body[16]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Lists fields to include; no legal requirement claimed."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Lists suggested invoice number and date fields."
     }
    ]
   },
@@ -40528,6 +41105,30 @@
      "date": "2026-12-09",
      "quote": "",
      "note": "Describes the page's export options."
+    }
+   ]
+  },
+  "prose-340485dec18f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Price quote or estimate Before domestic service or trade work begins Present proposed scope and line-item pricing when you do not need export or shipping fields Turn the agreed scope into a final invoice after completion",
+   "pages": [
+    "proforma-invoice#body[40]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instructions on when to use a quote."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instructions on when and how to use a quote or estimate form."
     }
    ]
   },
@@ -41889,6 +42490,30 @@
     }
    ]
   },
+  "prose-35b474adc05c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Add each labor or material item with quantity, unit, and unit price, then enter a sales tax percentage on Parts only or All lines if tax applies in your state.",
+   "pages": [
+    "receipt-generator#body[6]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Form instruction; states no tax rule or rate."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instruction on entering line items and optional sales tax if state tax applies."
+    }
+   ]
+  },
   "prose-35bc169b72ed": {
    "type": "advice",
    "kind": "prose",
@@ -42066,7 +42691,7 @@
    "claim": "How to choose",
    "pages": [
     "estimate-hub#body[2]",
-    "invoice-hub#body[2]"
+    "invoice-hub#body[30]"
    ],
    "checks": [
     {
@@ -42855,7 +43480,7 @@
    "kind": "prose",
    "claim": "Type how many days the price holds. The paper prints the valid-until date.",
    "pages": [
-    "proforma-invoice#body[20]"
+    "proforma-invoice#body[24]"
    ],
    "checks": [
     {
@@ -43346,6 +43971,37 @@
      "note": "Form sample; invented demo text."
     }
    ]
+  },
+  "prose-3779618ab2bd": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "When you want saved customers, 19 invoice designs, and PDF invoices with your logo and your signature on iPhone or iPad (iOS 16.4 or later), InvoiceSnap Free Starter includes up to 3 invoices and 3 estimates in total (not monthly allowances) plus up to 2 AI-estimate uses, while Pro removes creation caps through weekly, monthly, annual, or one-time lifetime purchase options ( App Store listing ; app note ).",
+   "pages": [
+    "invoice-hub#body[32]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "confirmed",
+     "date": "2026-12-13",
+     "quote": "Create up to 3 invoices and 3 estimates in total, with up to 2 AI-estimate uses. These are total limits, not monthly allowances.",
+     "note": "Every part is covered: 19 designs, saved customers, logo and signature PDFs, iOS 16.4, free limits, and weekly/monthly/annual/lifetime Pro."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-13",
+     "quote": "Create up to 3 invoices and 3 estimates in total, with up to 2 AI-estimate uses. These are total limits, not monthly allowances.",
+     "note": "Features, 19 designs, iOS 16.4+ support, Free Starter limits, and Pro purchase options all match the three sources."
+    }
+   ],
+   "source_url": "https://invoicesnap.work/",
+   "also_sources": [
+    "https://apps.apple.com/us/app/invoice-snap-estimate-maker/id6759242022",
+    "https://invoicesnap.work/invoice-generator/"
+   ],
+   "source_fetched": "2026-12-08",
+   "source_sha256": "6ffc854c1e8fc643ae32d8b819b55c5b6172b966a80755200b7fbea05903bda4"
   },
   "prose-377b252111cf": {
    "type": "fact",
@@ -43895,6 +44551,7 @@
     "hvac-estimate#source.irs-25c.short",
     "hvac-invoice-app#source.irs-25c.short",
     "invoice-generator#source.irs-rec.short",
+    "invoice-generator#source.irs-long.short",
     "invoice-hub#source.irs-rec.short",
     "invoice-hub#source.irs-long.short",
     "invoice-hub#source.irs-keep.short",
@@ -43910,6 +44567,7 @@
     "quote-and-invoice-app#source.irs-rec.short",
     "quote-and-invoice-app#source.irs-long.short",
     "receipt-generator#source.irs-rec.short",
+    "receipt-generator#source.irs-long.short",
     "receipt-template#source.irs-rec.short",
     "remodeling-invoice#source.irs-rec.short",
     "sales-receipt-template#source.irs-rec.short",
@@ -44137,6 +44795,8 @@
     "hvac-estimate-app#source.isnap-home.short",
     "hvac-invoice-app#source.isnap-home.short",
     "invoice-and-estimate-app#source.isnap-home.short",
+    "invoice-generator#source.isnap-home.short",
+    "invoice-hub#source.isnap-home.short",
     "invoice-maker-app#source.isnap-home.short",
     "iphone-invoice-app#source.isnap-home.short",
     "landscape-invoice-app#source.isnap-home.short",
@@ -44147,6 +44807,7 @@
     "painting-estimate-app#source.isnap-home.short",
     "plumbing-estimate-app#source.isnap-home.short",
     "quote-and-invoice-app#source.isnap-home.short",
+    "receipt-generator#source.isnap-home.short",
     "receipt-maker-app#source.isnap-home.short",
     "roofing-estimate-app#source.isnap-home.short",
     "simple-invoice-app#source.isnap-home.short",
@@ -44242,6 +44903,37 @@
     }
    ]
   },
+  "prose-38ba00c0c489": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "InvoiceSnap Pro ( home page & app note ) Weekly, monthly, or annual auto-renewable subscription, or one-time lifetime purchase; plans and prices are in the app Unlimited invoice and estimate creation, unlimited AI estimates and AI logos, and expense logging converted into invoice line items Optional online AI drafting and optional cloud sync require internet access",
+   "pages": [
+    "invoice-generator#body[29]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "confirmed",
+     "date": "2026-12-13",
+     "quote": "Upgrade to Pro for unlimited invoices and estimates, unlimited AI estimates and AI logos — weekly, monthly, annual, or a one-time lifetime purchase.",
+     "note": "All parts are covered across the sources. The home page adds that AI is subject to service limits."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-13",
+     "quote": "Upgrade to Pro for unlimited invoices and estimates, unlimited AI estimates and AI logos — weekly, monthly, annual, or a one-time lifetime purchase.",
+     "note": "App Store, home page, and generator page match all claims; home page also notes AI service limits."
+    }
+   ],
+   "source_url": "https://apps.apple.com/us/app/invoice-snap-estimate-maker/id6759242022",
+   "also_sources": [
+    "https://invoicesnap.work/",
+    "https://invoicesnap.work/invoice-generator/"
+   ],
+   "source_fetched": "2026-12-08",
+   "source_sha256": "48addec2785d8927d5eaab804ef40caf4594b7c24f360170d72dc877ec14b60f"
+  },
   "prose-38cbdaeb1062": {
    "type": "advice",
    "kind": "prose",
@@ -44326,7 +45018,7 @@
    "kind": "prose",
    "claim": "Ask for the advance on the proforma itself, as a percent of the total. Say how the buyer pays it and what happens to it: for example, \"credited on the final invoice\". When the goods ship, make the final invoice for the full total and enter the advance as already paid. The balance then prints on its own line.",
    "pages": [
-    "proforma-invoice#body[27]"
+    "proforma-invoice#body[31]"
    ],
    "checks": [
     {
@@ -45698,31 +46390,6 @@
     }
    ]
   },
-  "prose-3b1df79ff04e": {
-   "type": "advice",
-   "kind": "prose",
-   "claim": "Amount paid",
-   "pages": [
-    "receipt-generator#form.ui.paid_line",
-    "receipt-generator#form.labels.paid"
-   ],
-   "checks": [
-    {
-     "checker": "AGY/gemini-4-neon-high",
-     "verdict": "advice",
-     "date": "2026-12-08",
-     "quote": "",
-     "note": "Form field or column label."
-    },
-    {
-     "checker": "Claude/claude-sonnet-5-5",
-     "verdict": "advice",
-     "date": "2026-12-08",
-     "quote": "",
-     "note": "Field label, no rule stated."
-    }
-   ]
-  },
   "prose-3b2af1eac63a": {
    "type": "advice",
    "kind": "prose",
@@ -45803,6 +46470,33 @@
    "source_url": "https://www.law.cornell.edu/regulations/texas/43-Tex-Admin-Code-SS-218-57",
    "source_fetched": "2026-12-09",
    "source_sha256": "09329c2f4d2c9ac8b851a93dcc217bcc77cefc377521bd5ae4612f223af5645c"
+  },
+  "prose-3b3e35365fe2": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "The browser tools on invoicesnap.work are $0 with no account and make PDF, Word, Excel, and blank PDF files on your device:",
+   "pages": [
+    "receipt-generator#body[10]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "confirmed",
+     "date": "2026-12-13",
+     "quote": "No account. Free browser tools: $0 · PDF, Word and Excel",
+     "note": "$0, no account. Four file types are offered, made on your device."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-13",
+     "quote": "Fill in the form and download the invoice. No account. Free browser tools: $0 · PDF, Word and Excel",
+     "note": "Source confirms $0 browser tools with no account creating PDF, Word, Excel, and blank PDF locally."
+    }
+   ],
+   "source_url": "https://invoicesnap.work/invoice-generator/",
+   "source_fetched": "2026-12-09",
+   "source_sha256": "e73d7754b63211400d913dcd0353fe52e0abd00748e4f7e25f903c275bd7f363"
   },
   "prose-3b46ff182e67": {
    "type": "advice",
@@ -45945,6 +46639,30 @@
      "date": "2026-12-08",
      "quote": "",
      "note": "Heading only."
+    }
+   ]
+  },
+  "prose-3b7898bbc797": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Form or app How to start Files and tools Notes",
+   "pages": [
+    "invoice-generator#body[26]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Table column headings describing page layout; no rule or fact."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Table column headers describing page layout without stating external facts or rules."
     }
    ]
   },
@@ -46608,6 +47326,30 @@
    "source_url": "https://homeguide.com/costs/tree-removal-cost",
    "source_fetched": "2026-12-08",
    "source_sha256": "697d826453b213d7c18b906581ec8e23b7c10034dc9da6e3a828daa0f00bc1dd"
+  },
+  "prose-3c20ceff9583": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Subtotal, any state or local sales tax rate applied to parts only or all lines, any prior deposit entered in Already paid, remaining balance due, and payment instructions.",
+   "pages": [
+    "invoice-hub#body[18]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Lists summary fields to include; mentions tax rate but states no rate or rule."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Lists form summary fields and tax options without stating any tax rule."
+    }
+   ]
   },
   "prose-3c20d66a4af1": {
    "type": "fact",
@@ -47299,30 +48041,6 @@
    "source_fetched": "2026-12-09",
    "source_sha256": "d8e1a3914422c2bb4f141b1e8d314d579a945596e504fa4f910135ee52c6678c"
   },
-  "prose-3d0bd988881d": {
-   "type": "advice",
-   "kind": "prose",
-   "claim": "A Word file that you can edit.",
-   "pages": [
-    "receipt-generator#body[4]"
-   ],
-   "checks": [
-    {
-     "checker": "AGY/gemini-4-neon-high",
-     "verdict": "advice",
-     "date": "2026-12-08",
-     "quote": "",
-     "note": "Describes the Word file output of the form."
-    },
-    {
-     "checker": "Claude/claude-sonnet-5-5",
-     "verdict": "advice",
-     "date": "2026-12-08",
-     "quote": "",
-     "note": "Describes the Word output."
-    }
-   ]
-  },
   "prose-3d16ab3d2a12": {
    "type": "advice",
    "kind": "prose",
@@ -47383,11 +48101,13 @@
     "cash-receipt-template#source.irs-long.name",
     "contractor-receipt-template#source.irs-long.name",
     "freelancer-invoice#source.irs-long.name",
+    "invoice-generator#source.irs-long.name",
     "invoice-hub#source.irs-long.name",
     "invoice-maker-app#source.irs-long.name",
     "invoice-statement-template#source.irs-long.name",
     "mobile-invoice-app#source.irs-long.name",
     "quote-and-invoice-app#source.irs-long.name",
+    "receipt-generator#source.irs-long.name",
     "sales-receipt-template#source.irs-long.name",
     "self-employed-invoice#source.irs-long.name",
     "simple-receipt-template#source.irs-long.name",
@@ -50128,6 +50848,30 @@
     }
    ]
   },
+  "prose-40ecfc137ddd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Use an invoice to request payment for delivered work under your agreement, open the quote generator or estimate generator to price a job before starting, and issue proof of payment received from the receipt generator . Read what to include on an invoice if you are setting up your field list for the first time.",
+   "pages": [
+    "invoice-generator#body[16]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instructions on which tool to use for which purpose."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Gives instructions on which site tools and guides to use."
+    }
+   ]
+  },
   "prose-40f50cd29bc3": {
    "type": "advice",
    "kind": "prose",
@@ -51073,6 +51817,30 @@
    "source_fetched": "2026-12-08",
    "source_sha256": "a03415c386a25a90f14decaede18bfe25064b2c882cc42554921fa25a396b986"
   },
+  "prose-41ee803621c1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "When a customer pays upfront to order the replacement part, enter that payment figure in Amount paid so the receipt records the money received today and leaves the remaining labor balance visible.",
+   "pages": [
+    "receipt-generator#example.after_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instruction on filling the Amount paid field."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instruction explaining how to enter upfront payment in the Amount paid field."
+    }
+   ]
+  },
   "prose-41ef30180b2d": {
    "type": "advice",
    "kind": "prose",
@@ -51541,6 +52309,30 @@
      "date": "2026-12-08",
      "quote": "",
      "note": "Instructions to the reader; no law or rate stated."
+    }
+   ]
+  },
+  "prose-4269bc31621f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Enter your business name, street address, phone or email contact, and tax or license number.",
+   "pages": [
+    "receipt-generator#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instruction to enter business details."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instruction telling the reader which business details to enter in the form."
     }
    ]
   },
@@ -52111,6 +52903,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "form sample text"
+    }
+   ]
+  },
+  "prose-434b89d792d0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Editable Word file Structured table holding your business header, payer block, and itemized charges Editing text, adding signature lines, or placing a company logo locally on your computer",
+   "pages": [
+    "receipt-generator#body[13]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Describes the Word file and what it is used for; no rule stated."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Describes the Word file export format and intended usage."
     }
    ]
   },
@@ -53272,30 +54088,6 @@
     }
    ]
   },
-  "prose-4555d33c0e2e": {
-   "type": "advice",
-   "kind": "prose",
-   "claim": "A receipt PDF on US Letter paper, ready to email or print.",
-   "pages": [
-    "receipt-generator#body[3]"
-   ],
-   "checks": [
-    {
-     "checker": "AGY/gemini-4-neon-high",
-     "verdict": "advice",
-     "date": "2026-12-08",
-     "quote": "",
-     "note": "Describes the PDF output of the form."
-    },
-    {
-     "checker": "Claude/claude-sonnet-5-5",
-     "verdict": "advice",
-     "date": "2026-12-08",
-     "quote": "",
-     "note": "Describes the PDF output."
-    }
-   ]
-  },
   "prose-455b6bcd970d": {
    "type": "advice",
    "kind": "prose",
@@ -54264,6 +55056,30 @@
      "date": "2026-12-09",
      "quote": "",
      "note": "Explains form controls and instructs readers to replace sample figures."
+    }
+   ]
+  },
+  "prose-466587e5bb9f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Download option File structure When to choose this download",
+   "pages": [
+    "invoice-hub#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Table header describing download options."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Table column headings describing download options."
     }
    ]
   },
@@ -56166,7 +56982,7 @@
    "kind": "prose",
    "claim": "US rules that apply to each page",
    "pages": [
-    "invoice-hub#body[0]"
+    "invoice-hub#body[27]"
    ],
    "checks": [
     {
@@ -56269,7 +57085,7 @@
    "kind": "prose",
    "claim": "Buyer's reference.",
    "pages": [
-    "proforma-invoice#body[8]"
+    "proforma-invoice#body[12]"
    ],
    "checks": [
     {
@@ -57354,6 +58170,30 @@
     }
    ]
   },
+  "prose-4b128a86a9c2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "What every billing invoice template should include",
+   "pages": [
+    "invoice-hub#body[12]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Section heading."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Section heading introducing recommended invoice fields."
+    }
+   ]
+  },
   "prose-4b14a13680a1": {
    "type": "advice",
    "kind": "prose",
@@ -57399,6 +58239,30 @@
      "date": "2026-12-08",
      "quote": "",
      "note": "Question plus step-by-step instructions for using the template."
+    }
+   ]
+  },
+  "prose-4b25bc48fd66": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Illustrative pre-tax job total",
+   "pages": [
+    "receipt-generator#example.total_label"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Label for an illustrative example total; no stated amount or rule."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Label describing an illustrative example field on the page."
     }
    ]
   },
@@ -60418,31 +61282,6 @@
     }
    ]
   },
-  "prose-4ee939a74e80": {
-   "type": "advice",
-   "kind": "prose",
-   "claim": "Payment method",
-   "pages": [
-    "receipt-generator#form.ui.pay_method",
-    "receipt-generator#form.labels.pay"
-   ],
-   "checks": [
-    {
-     "checker": "AGY/gemini-4-neon-high",
-     "verdict": "advice",
-     "date": "2026-12-08",
-     "quote": "",
-     "note": "Form field label for payment method."
-    },
-    {
-     "checker": "Claude/claude-sonnet-5-5",
-     "verdict": "advice",
-     "date": "2026-12-08",
-     "quote": "",
-     "note": "Field label."
-    }
-   ]
-  },
   "prose-4eec72725518": {
    "type": "advice",
    "kind": "prose",
@@ -61437,6 +62276,30 @@
     }
    ]
   },
+  "prose-5061cd545259": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "How to choose between a proforma invoice, commercial invoice, regular invoice and quote",
+   "pages": [
+    "proforma-invoice#body[34]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Heading about choosing a document type; no rule or amount stated."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Heading introducing guidance on choosing invoice types; states no rules or facts."
+    }
+   ]
+  },
   "prose-5067f30e05bc": {
    "type": "advice",
    "kind": "prose",
@@ -61810,8 +62673,7 @@
    "kind": "prose",
    "claim": "Tax ID or EIN",
    "pages": [
-    "commercial-invoice#form.labels.bizId",
-    "proforma-invoice#form.labels.bizId"
+    "commercial-invoice#form.labels.bizId"
    ],
    "checks": [
     {
@@ -61955,6 +62817,33 @@
      "note": "Form label."
     }
    ]
+  },
+  "prose-5126786787f4": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "The browser forms on invoicesnap.work are free ($0) with no account, and make PDF, Word, Excel, and blank PDF files on your device. Compare the four file buttons beside each template preview before downloading:",
+   "pages": [
+    "invoice-hub#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "confirmed",
+     "date": "2026-12-13",
+     "quote": "No account. Free browser tools: $0 · PDF, Word and Excel",
+     "note": "$0, no account. The page shows four download buttons: PDF, Word, Excel and Blank PDF."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-13",
+     "quote": "Fill in the form and download the invoice. No account. Free browser tools: $0 · PDF, Word and Excel",
+     "note": "Source confirms $0 browser tools with no account making PDF, Word, Excel, and blank PDF locally."
+    }
+   ],
+   "source_url": "https://invoicesnap.work/invoice-generator/",
+   "source_fetched": "2026-12-09",
+   "source_sha256": "e73d7754b63211400d913dcd0353fe52e0abd00748e4f7e25f903c275bd7f363"
   },
   "prose-512fb3aa8776": {
    "type": "advice",
@@ -62462,6 +63351,8 @@
     "hvac-estimate-app#source.photo-app-store.short",
     "hvac-invoice-app#source.photo-app-store.short",
     "invoice-and-estimate-app#source.photo-app-store.short",
+    "invoice-generator#source.photo-app-store.short",
+    "invoice-hub#source.photo-app-store.short",
     "invoice-maker-app#source.photo-app-store.short",
     "invoicesnap-vs-invoice2go#source.photo-app-store.short",
     "iphone-invoice-app#source.photo-app-store.short",
@@ -62473,6 +63364,7 @@
     "painting-estimate-app#source.photo-app-store.short",
     "plumbing-estimate-app#source.photo-app-store.short",
     "quote-and-invoice-app#source.photo-app-store.short",
+    "receipt-generator#source.photo-app-store.short",
     "receipt-maker-app#source.photo-app-store.short",
     "roofing-estimate-app#source.photo-app-store.short",
     "simple-invoice-app#source.photo-app-store.short",
@@ -63676,6 +64568,33 @@
     }
    ]
   },
+  "prose-5380fd7986fc": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "InvoiceSnap browser form $0 with no account PDF on US Letter paper, editable Word file, Excel file with formulas, and blank PDF Runs in your browser on your device; closing the page clears the form data",
+   "pages": [
+    "invoice-generator#body[27]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "confirmed",
+     "date": "2026-12-13",
+     "quote": "What you type stays in your browser. The form runs in your browser and makes the files on your device.",
+     "note": "Matches the US Letter PDF, Word, Excel formulas, blank PDF, device-local use and data cleared on close."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-13",
+     "quote": "A PDF on US Letter paper. An editable Word file. An Excel file with line totals and sales tax as formulas. A blank PDF to print and fill in by hand.",
+     "note": "Source confirms $0, no account, all four formats with formulas, local execution, and clearing on close."
+    }
+   ],
+   "source_url": "https://invoicesnap.work/invoice-generator/",
+   "source_fetched": "2026-12-09",
+   "source_sha256": "e73d7754b63211400d913dcd0353fe52e0abd00748e4f7e25f903c275bd7f363"
+  },
   "prose-538163287a5b": {
    "type": "advice",
    "kind": "prose",
@@ -63895,6 +64814,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "Advice on handling cleaning supply costs."
+    }
+   ]
+  },
+  "prose-53d45af6b422": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Your business name, street address, phone or email contact, and any applicable license or tax identification number.",
+   "pages": [
+    "invoice-hub#body[14]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Lists fields to include; states no legal requirement."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Lists suggested business contact and optional ID fields without stating any rule."
     }
    ]
   },
@@ -64243,6 +65186,36 @@
     }
    ]
   },
+  "prose-54527ccdc5b6": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "InvoiceSnap Free Starter ( App Store & Web) Free start with no account and no card; up to 3 invoices and 3 estimates in total, plus up to 2 AI-estimate uses PDF export, saved clients, and manual payment records for full or partial payments Total limits do not reset monthly; payment records do not collect money",
+   "pages": [
+    "invoice-generator#body[28]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "confirmed",
+     "date": "2026-12-13",
+     "quote": "Create up to 3 invoices and 3 estimates in total, with up to 2 AI-estimate uses. These are total limits, not monthly allowances.",
+     "note": "Free Starter limits, no account or card, PDF export, client records, manual full or partial payments, and no money collected all match."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-13",
+     "quote": "Create up to 3 invoices and 3 estimates in total, with up to 2 AI-estimate uses. These are total limits, not monthly allowances. Manual payment records and PDF export are available on the free plan.",
+     "note": "Matches Free Starter limits, no-account/no-card start, PDF export, client records, partial manual payment records, and non-collection note."
+    }
+   ],
+   "source_url": "https://invoicesnap.work/",
+   "also_sources": [
+    "https://apps.apple.com/us/app/invoice-snap-estimate-maker/id6759242022"
+   ],
+   "source_fetched": "2026-12-08",
+   "source_sha256": "6ffc854c1e8fc643ae32d8b819b55c5b6172b966a80755200b7fbea05903bda4"
+  },
   "prose-546263dd0263": {
    "type": "advice",
    "kind": "prose",
@@ -64429,7 +65402,7 @@
    "kind": "prose",
    "claim": "The IRS says that, except in a few cases, the law does not require any special kind of records. Each trade page links the state examples that it uses. What to include on an invoice has the general field list.",
    "pages": [
-    "invoice-hub#body[1]"
+    "invoice-hub#body[28]"
    ],
    "checks": [
     {
@@ -65612,6 +66585,30 @@
     }
    ]
   },
+  "prose-5622fb1d196c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Type any deposit already received into Already paid so the paper preview displays the remaining balance.",
+   "pages": [
+    "invoice-hub#body[24]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instruction about entering a deposit."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instruction on using the Already paid field and how the preview updates."
+    }
+   ]
+  },
   "prose-562842a902ff": {
    "type": "fact",
    "kind": "prose",
@@ -65638,30 +66635,6 @@
    "source_url": "https://invoicesnap.work/",
    "source_fetched": "2026-12-08",
    "source_sha256": "716ccc721dd55fcf84c16210884fecc6136ca74175b17c9209d5be5f45974731"
-  },
-  "prose-562ca36b00d6": {
-   "type": "advice",
-   "kind": "prose",
-   "claim": "Need a dedicated time or line-item layout? Try our hourly invoice template or itemized invoice template , or compare small business billing software and freelance invoice apps .",
-   "pages": [
-    "invoice-generator#body[12]"
-   ],
-   "checks": [
-    {
-     "checker": "AGY/gemini-4-neon-high",
-     "verdict": "advice",
-     "date": "2026-12-09",
-     "quote": "",
-     "note": "Suggests other templates and guides on the website."
-    },
-    {
-     "checker": "Claude/claude-sonnet-5-5",
-     "verdict": "advice",
-     "date": "2026-12-09",
-     "quote": "",
-     "note": "Links to templates and guides; no claim."
-    }
-   ]
   },
   "prose-5633a84d9e90": {
    "type": "fact",
@@ -65746,7 +66719,7 @@
    "kind": "prose",
    "claim": "Trade.gov lists these points for a pro forma invoice ( trade.gov ):",
    "pages": [
-    "proforma-invoice#body[6]"
+    "proforma-invoice#body[10]"
    ],
    "checks": [
     {
@@ -66612,6 +67585,30 @@
     }
    ]
   },
+  "prose-5732e42b852a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Open the trade or freelance row in the directory above that matches your work, or start from the general invoice generator .",
+   "pages": [
+    "invoice-hub#body[21]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instruction on where to start."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instruction on navigating the website's directory and generator."
+    }
+   ]
+  },
   "prose-5739a0e101ec": {
    "type": "advice",
    "kind": "prose",
@@ -66713,6 +67710,36 @@
      "note": "Form sample: invented demo text."
     }
    ]
+  },
+  "prose-57603e19acae": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Can I add my business logo to an invoice? This browser form prints your business name, address, tax or license number, and phone or email, and downloads an editable Word file, Excel file, or PDF. On iPhone and iPad (iOS 16.4 or later), Invoice Snap: Estimate Maker on the Apple App Store creates PDF invoices with your logo, your signature, and your branding, and can generate a business logo with AI.",
+   "pages": [
+    "invoice-generator#faq[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "confirmed",
+     "date": "2026-12-13",
+     "quote": "Professional PDF invoices with your logo, your signature and your branding",
+     "note": "The form fields, Word, Excel and PDF files, iOS 16.4 requirement, logo, signature and AI logo generation all appear in the source."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-13",
+     "quote": "Generate a business logo with AI — no designer, no upload INVOICES THAT GET PAID • Professional PDF invoices with your logo, your signature and your branding",
+     "note": "Sources confirm the browser form fields and downloads, and the iOS 16.4+ app's logo, signature, branding, and AI logo."
+    }
+   ],
+   "source_url": "https://invoicesnap.work/invoice-generator/",
+   "also_sources": [
+    "https://apps.apple.com/us/app/invoice-snap-estimate-maker/id6759242022"
+   ],
+   "source_fetched": "2026-12-09",
+   "source_sha256": "e73d7754b63211400d913dcd0353fe52e0abd00748e4f7e25f903c275bd7f363"
   },
   "prose-5779805ed292": {
    "type": "fact",
@@ -66940,7 +67967,7 @@
    "kind": "prose",
    "claim": "Seller's name and address, and buyer's name and address.",
    "pages": [
-    "proforma-invoice#body[7]"
+    "proforma-invoice#body[11]"
    ],
    "checks": [
     {
@@ -70350,6 +71377,36 @@
     }
    ]
   },
+  "prose-5c67c758e60c": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "On its business records page , the IRS lists sales slips, paid bills, invoices, receipts, and deposit slips among supporting documents, and lists cash register tapes, deposit information, receipt books, invoices, and Forms 1099-MISC among documents for gross receipts. General IRS record retention guidance instructs keeping tax records for 3 years from filing when special situations do not apply, 6 years if unreported income is more than 25% of the gross income shown on your return, and at least 4 years for employment tax records.",
+   "pages": [
+    "invoice-hub#body[29]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "confirmed",
+     "date": "2026-12-13",
+     "quote": "Keep records for 6 years if you do not report income that you should report, and it is more than 25% of the gross income shown on your return.",
+     "note": "All parts match: document lists, 3-year rule, 6-year/25% rule, and 4-year employment records. Years count from filing."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-13",
+     "quote": "Keep records for 6 years if you do not report income that you should report, and it is more than 25% of the gross income shown on your return.",
+     "note": "Both IRS pages confirm the listed supporting and gross-receipts documents and the 3-, 6-, and 4-year retention rules."
+    }
+   ],
+   "source_url": "https://www.irs.gov/businesses/small-businesses-self-employed/what-kind-of-records-should-i-keep",
+   "also_sources": [
+    "https://www.irs.gov/businesses/small-businesses-self-employed/how-long-should-i-keep-records"
+   ],
+   "source_fetched": "2026-12-08",
+   "source_sha256": "c508df90b741c5a0f767c667c235f50ad56a9e97175f24948aff1b8bc8366cbf"
+  },
   "prose-5c6ba526404b": {
    "type": "advice",
    "kind": "prose",
@@ -71262,7 +72319,7 @@
    "kind": "prose",
    "claim": "Use this proforma to agree on the deal and collect the advance. When the goods leave, send a commercial invoice for an export, or a regular invoice from the invoice generator for a sale inside the US. Keep the line descriptions the same on both papers, so that the buyer can match them.",
    "pages": [
-    "proforma-invoice#body[31]"
+    "proforma-invoice#body[44]"
    ],
    "checks": [
     {
@@ -72203,7 +73260,7 @@
    "kind": "prose",
    "claim": "A blank PDF to print and fill in by hand.",
    "pages": [
-    "invoice-generator#body[6]"
+    "invoice-generator#body[13]"
    ],
    "checks": [
     {
@@ -72291,6 +73348,30 @@
      "date": "2026-12-09",
      "quote": "",
      "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-5ed7861ec1bc": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Assign a sequential receipt number, select the date paid and the date of sale or service, and state the payment method (such as cash, check, bank transfer, or card).",
+   "pages": [
+    "receipt-generator#body[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instruction on filling receipt fields."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instruction on entering receipt number, dates, and payment method fields."
     }
    ]
   },
@@ -73364,6 +74445,30 @@
      "date": "2026-12-09",
      "quote": "",
      "note": "Heading question, no rule stated."
+    }
+   ]
+  },
+  "prose-608b65a3d5b8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Proforma invoice (this page) Before shipping goods or starting custom production State quoted items, package weights, Incoterm, ship date, validity date, and any advance payment percentage Record any advance received, then prepare a final invoice when the order ships",
+   "pages": [
+    "proforma-invoice#body[37]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Usage guidance for the form; no law or amount."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instructions on when and how to use the proforma invoice form."
     }
    ]
   },
@@ -74753,6 +75858,36 @@
     }
    ]
   },
+  "prose-62c8a7fea41b": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "How does the browser form differ from InvoiceSnap Free Starter? The browser form is $0 with no account and clears when you close the page. InvoiceSnap Free Starter saves clients and includes up to 3 invoices and 3 estimates in total (not monthly allowances), up to 2 AI-estimate uses, manual payment records, and PDF export.",
+   "pages": [
+    "invoice-generator#faq[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "confirmed",
+     "date": "2026-12-13",
+     "quote": "Create up to 3 invoices and 3 estimates in total, with up to 2 AI-estimate uses. These are total limits, not monthly allowances.",
+     "note": "Every part is covered. The form is free and needs no account, and its data is gone when you close the page. Free Starter lists client records, PDF export and manual payments."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-13",
+     "quote": "Create up to 3 invoices and 3 estimates in total, with up to 2 AI-estimate uses. These are total limits, not monthly allowances. Manual payment records and PDF export are available on the free plan.",
+     "note": "Confirmed across both sources: browser form is $0, no account, clears on close; Free Starter includes client records and limits."
+    }
+   ],
+   "source_url": "https://invoicesnap.work/invoice-generator/",
+   "also_sources": [
+    "https://invoicesnap.work/"
+   ],
+   "source_fetched": "2026-12-09",
+   "source_sha256": "e73d7754b63211400d913dcd0353fe52e0abd00748e4f7e25f903c275bd7f363"
+  },
   "prose-62ce20a0a656": {
    "type": "advice",
    "kind": "prose",
@@ -75698,6 +76833,30 @@
      "date": "2026-12-08",
      "quote": "",
      "note": "Page title; no claim about law or money."
+    }
+   ]
+  },
+  "prose-63f03b56a460": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Decide whether you need a company logo on one file right now or saved branding for repeat jobs. To add an image logo to a single document without installing an app, download the editable Word or Excel file from the form above and place your logo file into the header on your computer before saving or printing.",
+   "pages": [
+    "invoice-generator#body[22]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instruction on adding a logo via the Word or Excel file."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Gives instructions for adding a logo via exported files."
     }
    ]
   },
@@ -77258,6 +78417,30 @@
     }
    ]
   },
+  "prose-65fb2a8049f3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Receipt PDF on US Letter paper Fixed payment slip showing Receipt no., Date paid, Payment method, Amount paid, and remaining balance Emailing, messaging, or printing a finished receipt copy for the payer",
+   "pages": [
+    "receipt-generator#body[12]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Describes the PDF format and its use; no law, rate or amount."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Describes the PDF export format, fields shown, and usage."
+    }
+   ]
+  },
   "prose-65ff5bfc1590": {
    "type": "advice",
    "kind": "prose",
@@ -78646,7 +79829,7 @@
    "kind": "prose",
    "claim": "Comparing mobile billing apps instead of browser forms? Read our guides for small business invoice apps , contractor invoicing software , construction billing software , freelance billing software , mobile invoice apps , iPhone invoice apps , handyman invoice apps , HVAC invoice apps , auto repair invoice apps , business invoice apps , electrician invoice apps , quote and invoice apps and invoice maker apps .",
    "pages": [
-    "invoice-hub#body[4]"
+    "invoice-hub#body[33]"
    ],
    "checks": [
     {
@@ -78814,7 +79997,7 @@
    "kind": "prose",
    "claim": "The points to put on a proforma",
    "pages": [
-    "proforma-invoice#body[5]"
+    "proforma-invoice#body[9]"
    ],
    "checks": [
     {
@@ -79056,30 +80239,6 @@
    "source_fetched": "2026-12-08",
    "source_sha256": "1fd7fd1952bbc7aa2e1f63eb2b32a7fdcf0fd1fb93c42247e4eac2e818c83054"
   },
-  "prose-68cbe7ae6abe": {
-   "type": "advice",
-   "kind": "prose",
-   "claim": "When to use this form",
-   "pages": [
-    "receipt-generator#body[0]"
-   ],
-   "checks": [
-    {
-     "checker": "AGY/gemini-4-neon-high",
-     "verdict": "advice",
-     "date": "2026-12-08",
-     "quote": "",
-     "note": "Heading introducing form usage instructions."
-    },
-    {
-     "checker": "Claude/claude-sonnet-5-5",
-     "verdict": "advice",
-     "date": "2026-12-08",
-     "quote": "",
-     "note": "Heading."
-    }
-   ]
-  },
   "prose-68d1970c3697": {
    "type": "advice",
    "kind": "prose",
@@ -79179,30 +80338,6 @@
      "date": "2026-12-08",
      "quote": "",
      "note": "Form label naming a field; states no rule."
-    }
-   ]
-  },
-  "prose-68e308a1d046": {
-   "type": "advice",
-   "kind": "prose",
-   "claim": "Save each receipt you give with the invoice for the same job. Use the next number for each new receipt, so that you can find each payment later.",
-   "pages": [
-    "receipt-generator#body[10]"
-   ],
-   "checks": [
-    {
-     "checker": "AGY/gemini-4-neon-high",
-     "verdict": "advice",
-     "date": "2026-12-08",
-     "quote": "",
-     "note": "Gives record-keeping and numbering instructions to the reader."
-    },
-    {
-     "checker": "Claude/claude-sonnet-5-5",
-     "verdict": "advice",
-     "date": "2026-12-08",
-     "quote": "",
-     "note": "Instruction to save and number receipts so payments can be found later."
     }
    ]
   },
@@ -79479,7 +80614,7 @@
    "kind": "prose",
    "claim": "Pick the estimated ship date.",
    "pages": [
-    "proforma-invoice#body[21]"
+    "proforma-invoice#body[25]"
    ],
    "checks": [
     {
@@ -79815,6 +80950,30 @@
      "date": "2026-12-09",
      "quote": "",
      "note": "Directs readers to related guides and a template."
+    }
+   ]
+  },
+  "prose-69c445eaaf74": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Edit, add, or remove line rows and select whether sales tax applies to Parts only or All lines according to your state rules.",
+   "pages": [
+    "invoice-hub#body[23]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instruction; defers to the reader's state rules without stating any."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instruction for editing rows and selecting the form's tax setting; states no rule."
     }
    ]
   },
@@ -82722,6 +83881,31 @@
     }
    ]
   },
+  "prose-6de98c8dfed3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Frequently asked questions",
+   "pages": [
+    "invoice-generator#faq_heading",
+    "invoice-hub#faq_heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Section heading only."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Page section heading only."
+    }
+   ]
+  },
   "prose-6decb0592f83": {
    "type": "advice",
    "kind": "prose",
@@ -83972,6 +85156,33 @@
    "source_fetched": "2026-12-08",
    "source_sha256": "2ee9e4d89589fd2e745b7886d4b521799b2b4f05677ef99ee1e9ace4d0739b7c"
   },
+  "prose-6f43597e0257": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Is this online invoice generator free with no sign-up? Yes. The browser invoice generator on invoicesnap.work is $0 with no account, and makes PDF, Word, Excel, and blank PDF files on your device.",
+   "pages": [
+    "invoice-generator#faq[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "confirmed",
+     "date": "2026-12-13",
+     "quote": "No account. Free browser tools: $0 · PDF, Word and Excel",
+     "note": "Free with no account. The form makes the files on your device."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-13",
+     "quote": "Fill in the form and download the invoice. No account. Free browser tools: $0 · PDF, Word and Excel",
+     "note": "Source confirms the browser generator is $0, requires no account, and creates all four formats locally."
+    }
+   ],
+   "source_url": "https://invoicesnap.work/invoice-generator/",
+   "source_fetched": "2026-12-09",
+   "source_sha256": "e73d7754b63211400d913dcd0353fe52e0abd00748e4f7e25f903c275bd7f363"
+  },
   "prose-6f443091eee1": {
    "type": "fact",
    "kind": "prose",
@@ -84994,9 +86205,7 @@
    "kind": "prose",
    "claim": "What you get",
    "pages": [
-    "estimate-generator#body[2]",
-    "invoice-generator#body[2]",
-    "receipt-generator#body[2]"
+    "estimate-generator#body[2]"
    ],
    "checks": [
     {
@@ -87351,7 +88560,7 @@
    "kind": "prose",
    "claim": "Items quoted, with prices per unit and extended totals.",
    "pages": [
-    "proforma-invoice#body[9]"
+    "proforma-invoice#body[13]"
    ],
    "checks": [
     {
@@ -89710,6 +90919,33 @@
     }
    ]
   },
+  "prose-774b055f5ae1": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "The browser tools on invoicesnap.work are $0 with no account and make PDF, Word, Excel, and blank PDF files on your device.",
+   "pages": [
+    "proforma-invoice#body[6]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "confirmed",
+     "date": "2026-12-13",
+     "quote": "No account. Free browser tools: $0 · PDF, Word and Excel",
+     "note": "$0, no account. Blank PDF is a download option, and files are made on your device."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-13",
+     "quote": "Fill in the form and download the invoice. No account. Free browser tools: $0 · PDF, Word and Excel",
+     "note": "Source confirms $0 browser tools with no account creating PDF, Word, Excel, and blank PDF locally."
+    }
+   ],
+   "source_url": "https://invoicesnap.work/invoice-generator/",
+   "source_fetched": "2026-12-09",
+   "source_sha256": "e73d7754b63211400d913dcd0353fe52e0abd00748e4f7e25f903c275bd7f363"
+  },
   "prose-775d6b33d20f": {
    "type": "advice",
    "kind": "prose",
@@ -90349,6 +91585,30 @@
      "date": "2026-12-08",
      "quote": "",
      "note": "Heading question."
+    }
+   ]
+  },
+  "prose-77f54a8ca6fe": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Can I download this template in Excel, Word or a blank PDF? Yes. Fill in the form fields above or click Clear the form, then use the Download PDF, Word, Excel or Blank PDF buttons beside the live preview to save your file.",
+   "pages": [
+    "proforma-invoice#faq[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instructions for using the form and download buttons; no law, rate or amount."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Describes form download options and gives usage instructions; makes no factual claims."
     }
    ]
   },
@@ -93272,6 +94532,30 @@
    "source_fetched": "2026-12-09",
    "source_sha256": "fb57481bef9f6b7c17a08e440365d07087260dbdd12638079861fe28ae18d6f7"
   },
+  "prose-7b9e966d49a1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Add the customer billing name and address, plus a separate service address if you performed the job at another site.",
+   "pages": [
+    "invoice-generator#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instruction on entering customer and service address."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instruction telling the reader to add billing and service addresses."
+    }
+   ]
+  },
   "prose-7bb1817ea7b4": {
    "type": "advice",
    "kind": "prose",
@@ -94830,7 +96114,7 @@
    "kind": "prose",
    "claim": "Proforma or commercial invoice?",
    "pages": [
-    "proforma-invoice#body[30]"
+    "proforma-invoice#body[43]"
    ],
    "checks": [
     {
@@ -95879,6 +97163,30 @@
      "date": "2026-12-09",
      "quote": "",
      "note": "Form sample: invented demo text."
+    }
+   ]
+  },
+  "prose-7ef5e2006cd0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Click Clear the form or replace the sample values with your own business and customer details.",
+   "pages": [
+    "invoice-hub#body[22]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instruction to clear or replace sample values."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instruction on clearing or replacing sample values in the form."
     }
    ]
   },
@@ -96986,6 +98294,30 @@
     }
    ]
   },
+  "prose-8094e7cf6ed3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "When do I send a final invoice after sending a proforma invoice? Send the proforma first to state your quoted items, terms, validity date and any advance payment; once the goods ship or work is finished, prepare a commercial invoice for an export or a regular invoice crediting any advance already paid.",
+   "pages": [
+    "proforma-invoice#faq[6]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instructional sequence for sending documents."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instruction to the reader on sequencing proforma and final invoice forms."
+    }
+   ]
+  },
   "prose-8094ff9f859b": {
    "type": "fact",
    "kind": "prose",
@@ -97018,7 +98350,7 @@
    "kind": "prose",
    "claim": "Advance payment on a proforma",
    "pages": [
-    "proforma-invoice#body[26]"
+    "proforma-invoice#body[30]"
    ],
    "checks": [
     {
@@ -97635,6 +98967,30 @@
    ],
    "source_fetched": "2026-12-08",
    "source_sha256": "1a8410b39486560e93f399cbe09b6c0afc3081c7c0b47e7716196068ce575402"
+  },
+  "prose-8171404a7cb1": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Blank PDF form Clean empty billing layout with ruled columns and summary boxes Printing paper copies for a clipboard when you fill in bills by hand on site",
+   "pages": [
+    "invoice-hub#body[6]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Describes the blank PDF form and its use."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Describes the blank PDF download option and when to print it."
+    }
+   ]
   },
   "prose-8174063f7c2c": {
    "type": "advice",
@@ -98425,6 +99781,30 @@
      "date": "2026-12-09",
      "quote": "",
      "note": "Explains the guide's limitations and instructs the reader to check evidence and applicable rules."
+    }
+   ]
+  },
+  "prose-82554400fdd9": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "When to send an invoice and what records to keep",
+   "pages": [
+    "invoice-generator#body[15]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Heading naming a topic; states no rule, amount or fact."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Section heading describing page content with no legal, tax, or factual claim."
     }
    ]
   },
@@ -100365,6 +101745,30 @@
    "source_fetched": "2026-12-08",
    "source_sha256": "48addec2785d8927d5eaab804ef40caf4594b7c24f360170d72dc877ec14b60f"
   },
+  "prose-8526680517d6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Download your PDF, Word, Excel, or Blank PDF copy before closing the browser tab, because typed entries stay in browser memory.",
+   "pages": [
+    "invoice-hub#body[25]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instruction to download before closing; describes how the tool works."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instruction to download files and description of how the page stores entries."
+    }
+   ]
+  },
   "prose-85269dd3a274": {
    "type": "fact",
    "kind": "prose",
@@ -101252,6 +102656,30 @@
      "date": "2026-12-09",
      "quote": "",
      "note": "Instructions for itemizing another booking bill and explaining its usefulness."
+    }
+   ]
+  },
+  "prose-8614c1f536de": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Adding a business logo: browser exports vs. the InvoiceSnap app",
+   "pages": [
+    "invoice-generator#body[21]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Heading about logo options, no rule stated."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Section heading comparing browser exports and app logo options."
     }
    ]
   },
@@ -102812,30 +104240,6 @@
      "date": "2026-12-09",
      "quote": "",
      "note": "Instructs readers to distinguish service formats and explains why."
-    }
-   ]
-  },
-  "prose-883af7c58059": {
-   "type": "advice",
-   "kind": "prose",
-   "claim": "An Excel file with the line totals, sales tax and balance as formulas.",
-   "pages": [
-    "receipt-generator#body[5]"
-   ],
-   "checks": [
-    {
-     "checker": "AGY/gemini-4-neon-high",
-     "verdict": "advice",
-     "date": "2026-12-08",
-     "quote": "",
-     "note": "Describes the Excel file output and its formulas."
-    },
-    {
-     "checker": "Claude/claude-sonnet-5-5",
-     "verdict": "advice",
-     "date": "2026-12-08",
-     "quote": "",
-     "note": "Describes the Excel output."
     }
    ]
   },
@@ -104559,6 +105963,30 @@
    "source_fetched": "2026-12-08",
    "source_sha256": "6ffc854c1e8fc643ae32d8b819b55c5b6172b966a80755200b7fbea05903bda4"
   },
+  "prose-8a64bc97d36b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Who this form is for and related templates",
+   "pages": [
+    "invoice-generator#body[32]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Heading only."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Section heading describing the form's audience and related templates."
+    }
+   ]
+  },
   "prose-8a69f3360bd8": {
    "type": "advice",
    "kind": "prose",
@@ -104974,6 +106402,30 @@
      "date": "2026-12-08",
      "quote": "",
      "note": "Form sample text; invented demo line item."
+    }
+   ]
+  },
+  "prose-8ad5eb0aa348": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "List each labor or materials line on its own row with quantity, unit, unit price, and line type, or click Add a line for extra items.",
+   "pages": [
+    "invoice-generator#body[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instruction on listing line items."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instruction for entering line items and using the form button."
     }
    ]
   },
@@ -108438,7 +109890,7 @@
    "kind": "prose",
    "claim": "Second filled example: a deposit before custom work",
    "pages": [
-    "proforma-invoice#body[28]"
+    "proforma-invoice#body[32]"
    ],
    "checks": [
     {
@@ -108551,30 +110003,6 @@
      "date": "2026-12-08",
      "quote": "",
      "note": "Source citation only."
-    }
-   ]
-  },
-  "prose-8fd8f77f4afb": {
-   "type": "advice",
-   "kind": "prose",
-   "claim": "A PDF on US Letter paper.",
-   "pages": [
-    "invoice-generator#body[3]"
-   ],
-   "checks": [
-    {
-     "checker": "anthropic/claude-sonnet",
-     "verdict": "advice",
-     "date": "2026-11-09",
-     "quote": "",
-     "note": "'US Letter paper' describes the PDF output format."
-    },
-    {
-     "checker": "gemini-sub/gemini-3.8-flash-high",
-     "verdict": "advice",
-     "date": "2026-11-09",
-     "quote": "",
-     "note": "Describes download format."
     }
    ]
   },
@@ -109545,6 +110973,30 @@
    "source_fetched": "2026-12-09",
    "source_sha256": "c99ed5d42d1190af022869c977c2195d3488b01248ef80a5bf79835875578b8c"
   },
+  "prose-91284036354c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Document and template link When to prepare it How to use the form Next step after buyer agreement",
+   "pages": [
+    "proforma-invoice#body[36]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Table column headers."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Table column headers describing the form comparison layout."
+    }
+   ]
+  },
   "prose-913d613b0346": {
    "type": "advice",
    "kind": "prose",
@@ -109645,6 +111097,30 @@
     }
    ]
   },
+  "prose-916c203f4709": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Enter the amount received in Amount paid to check any remaining balance on the live preview, then download your receipt before closing the browser tab.",
+   "pages": [
+    "receipt-generator#body[7]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instruction to enter the amount and download."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instruction on checking remaining balance in the preview and downloading the receipt."
+    }
+   ]
+  },
   "prose-9171418f9a8c": {
    "type": "advice",
    "kind": "prose",
@@ -109668,6 +111144,33 @@
      "note": "Instruction to list charges; no amount or rule."
     }
    ]
+  },
+  "prose-91724af13eff": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Federal 30-day prompt-payment rule: under 5 CFR 1315.4 , federal agency payment due dates default to 30 days after the start of the payment period upon receipt of a proper invoice if not specified in the contract, if discounts are not taken, and if accelerated payment methods are not used, and agencies must return an improper invoice no later than 7 days after receipt. Set Days to pay to match your own private contract terms.",
+   "pages": [
+    "invoice-generator#body[18]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "confirmed",
+     "date": "2026-12-13",
+     "quote": "30 days after the start of the payment period as specified in paragraph (f) of this section, if not specified in the contract, if discounts are not taken",
+     "note": "§1315.4(g)(1)(iv) sets the 30-day default with these conditions. §1315.4(c)(2) requires returning an improper invoice within 7 days of receipt."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-13",
+     "quote": "30 days after the start of the payment period as specified in paragraph (f) of this section, if not specified in the contract, if discounts are not taken",
+     "note": "Confirmed by § 1315.4(f), (g)(1)(iv) for 30-day default due date and (c)(2) for 7-day improper invoice return."
+    }
+   ],
+   "source_url": "https://www.law.cornell.edu/cfr/text/5/1315.4",
+   "source_fetched": "2026-12-09",
+   "source_sha256": "bc3460dbbcd5d424f8ef8ba91a29807bf9705a2326d1f15dbf8a43a9a2460e35"
   },
   "prose-9174bf945808": {
    "type": "advice",
@@ -109776,8 +111279,7 @@
    "kind": "prose",
    "claim": "Who this form is for",
    "pages": [
-    "estimate-generator#body[0]",
-    "invoice-generator#body[0]"
+    "estimate-generator#body[0]"
    ],
    "checks": [
     {
@@ -110043,6 +111545,30 @@
      "date": "2026-12-08",
      "quote": "",
      "note": "Instruction on which template to use."
+    }
+   ]
+  },
+  "prose-91e7533672e5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Excel file with formulas Spreadsheet where line totals and sales tax remain active formulas Checking multi-line material sheets or auditing calculations in a spreadsheet",
+   "pages": [
+    "invoice-hub#body[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Describes the Excel file and when to use it."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Describes the Excel download option and its use cases."
     }
    ]
   },
@@ -111677,6 +113203,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "Describes when to use a plumbing template."
+    }
+   ]
+  },
+  "prose-9402e854ecc3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Where can I download a blank printable invoice template? Open any trade or freelance template in the table above or the general invoice generator and click Blank PDF beside the preview to download an empty form to print and fill in by hand.",
+   "pages": [
+    "invoice-hub#faq[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instructions for downloading a blank template."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instructions for downloading a blank printable PDF from the site."
     }
    ]
   },
@@ -114282,6 +115832,33 @@
     }
    ]
   },
+  "prose-96febb586aca": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "How long does the IRS say to keep sales invoices? IRS retention guidance instructs keeping records for 3 years from filing when special situations do not apply, 6 years if unreported income is more than 25% of the gross income shown on your return, and at least 4 years for employment tax records.",
+   "pages": [
+    "invoice-generator#faq[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "confirmed",
+     "date": "2026-12-13",
+     "quote": "Keep records for 6 years if you do not report income that you should report, and it is more than 25% of the gross income shown on your return.",
+     "note": "The periods match. Invoices are never named, but they fall under records that support income."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-13",
+     "quote": "Keep records for 6 years if you do not report income that you should report, and it is more than 25% of the gross income shown on your return.",
+     "note": "Matches source: 3 years after filing normally, 6 years if >25% unreported, and at least 4 years employment tax."
+    }
+   ],
+   "source_url": "https://www.irs.gov/businesses/small-businesses-self-employed/how-long-should-i-keep-records",
+   "source_fetched": "2026-12-08",
+   "source_sha256": "209efe98fd471bff5fd9211ab55bdf6dfbc8951326fccedd3daa76a83808145d"
+  },
   "prose-96ff7dad06f7": {
    "type": "fact",
    "kind": "prose",
@@ -115000,7 +116577,7 @@
    "kind": "prose",
    "claim": "Write what the price leaves out, so that the buyer can plan for it.",
    "pages": [
-    "proforma-invoice#body[23]"
+    "proforma-invoice#body[27]"
    ],
    "checks": [
     {
@@ -116886,6 +118463,30 @@
     }
    ]
   },
+  "prose-99e8e098ab85": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Need an invoice first or a specialized receipt template?",
+   "pages": [
+    "receipt-generator#body[22]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Heading question pointing to other templates; no factual claim."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Navigation heading asking if the reader needs other templates."
+    }
+   ]
+  },
   "prose-99fbea70cfde": {
    "type": "advice",
    "kind": "prose",
@@ -117075,6 +118676,30 @@
      "date": "2026-12-08",
      "quote": "",
      "note": "Describes the template and its fields; no legal or money claim."
+    }
+   ]
+  },
+  "prose-9a45e8771973": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "When should I pick PDF versus Word or Excel for my invoice template? Choose PDF when sending a finished bill so the layout stays fixed. Choose the editable Word file to adjust wording or insert a logo locally, and choose the Excel file when you want line totals and sales tax as formulas.",
+   "pages": [
+    "invoice-hub#faq[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Tells the reader which file format to choose."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instructions explaining when to choose PDF, Word, or Excel template files."
     }
    ]
   },
@@ -117744,6 +119369,30 @@
      "date": "2026-12-08",
      "quote": "",
      "note": "Describes the free form and tells the reader to decide what they need. No rule or amount."
+    }
+   ]
+  },
+  "prose-9b71a761c02f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Illustrative pre-tax subtotal",
+   "pages": [
+    "invoice-generator#example.total_label"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Label for a demo subtotal; no rule or fact asserted."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Label describing an example form subtotal."
     }
    ]
   },
@@ -119021,6 +120670,30 @@
     }
    ]
   },
+  "prose-9d2d9bddd8c3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "PDF on US Letter paper Fixed, print-ready document built from your form entries Sending a finished bill by email or message so the figures and layout stay locked",
+   "pages": [
+    "invoice-hub#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Describes the PDF format and when to use it."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Describes the PDF download option and when to choose it."
+    }
+   ]
+  },
   "prose-9d328a678b40": {
    "type": "advice",
    "kind": "prose",
@@ -119590,30 +121263,6 @@
     }
    ]
   },
-  "prose-9dc335f5bc2e": {
-   "type": "advice",
-   "kind": "prose",
-   "claim": "Use it when a customer has already paid you and asks for proof. Pick the payment method, type the receipt number and enter the amount paid. The paper shows the total, the amount paid and the balance. If the customer paid only part, the balance shows what is still open.",
-   "pages": [
-    "receipt-generator#body[1]"
-   ],
-   "checks": [
-    {
-     "checker": "AGY/gemini-4-neon-high",
-     "verdict": "advice",
-     "date": "2026-12-08",
-     "quote": "",
-     "note": "Instructions on when and how to use the form and what it displays."
-    },
-    {
-     "checker": "Claude/claude-sonnet-5-5",
-     "verdict": "advice",
-     "date": "2026-12-08",
-     "quote": "",
-     "note": "Describes when and how to use the form."
-    }
-   ]
-  },
   "prose-9dc6706387b1": {
    "type": "fact",
    "kind": "prose",
@@ -119842,6 +121491,30 @@
    "source_fetched": "2026-12-08",
    "source_sha256": "d4005930a6b93b0b9a9130c2ea2c01460be3e50e58011e2d8f4d4710eedf9322"
   },
+  "prose-9e125e4c69c3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Download the PDF on US Letter paper to send a fixed offer, the editable Word file to customize clauses or place a company logo locally, the Excel file with formulas to check line totals, or the blank PDF to fill in by hand.",
+   "pages": [
+    "proforma-invoice#body[7]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instructions on which file to download."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instructions describing the downloadable PDF, Word, Excel, and blank PDF files."
+    }
+   ]
+  },
   "prose-9e1ec81a0966": {
    "type": "advice",
    "kind": "prose",
@@ -120055,6 +121728,30 @@
      "date": "2026-12-09",
      "quote": "",
      "note": "Instructions for specifying work and helping customers compare the proposal with delivery."
+    }
+   ]
+  },
+  "prose-9e6d68b26d6a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "When you collect an upfront deposit before work starts, type that figure in Already paid so the exported invoice prints both the amount credited and the remaining balance.",
+   "pages": [
+    "invoice-generator#example.after_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instruction on using the Already paid field and what the invoice prints."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Gives instructions for entering a deposit and describes form output."
     }
    ]
   },
@@ -120350,31 +122047,6 @@
     }
    ]
   },
-  "prose-9f0374cc6c9e": {
-   "type": "advice",
-   "kind": "prose",
-   "claim": "Date paid",
-   "pages": [
-    "receipt-generator#form.ui.paid_date",
-    "receipt-generator#form.labels.date"
-   ],
-   "checks": [
-    {
-     "checker": "AGY/gemini-4-neon-high",
-     "verdict": "advice",
-     "date": "2026-12-08",
-     "quote": "",
-     "note": "Form field label for date paid."
-    },
-    {
-     "checker": "Claude/claude-sonnet-5-5",
-     "verdict": "advice",
-     "date": "2026-12-08",
-     "quote": "",
-     "note": "Field label."
-    }
-   ]
-  },
   "prose-9f0636cd46e1": {
    "type": "advice",
    "kind": "prose",
@@ -120468,6 +122140,30 @@
      "date": "2026-12-09",
      "quote": "",
      "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-9f2a150b580c": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "If the customer has not paid yet, send an invoice from the invoice generator , or compare both documents in invoice vs. receipt . When the payment comes in, make the receipt here with the same line items. The receipt template page lists each field and has a printable blank. For specialized payment receipts, open our cash receipt template , deposit receipt template , free rent receipt template , sales receipt template , delivery receipt template , contractor receipt template , simple receipt template , or our receipt maker app guide .",
+   "pages": [
+    "receipt-generator#body[23]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instructions and links to other pages; no law, rate or amount."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instructions for using the site tools and links to templates."
     }
    ]
   },
@@ -121001,7 +122697,7 @@
    "kind": "prose",
    "claim": "Discounts, if applicable.",
    "pages": [
-    "proforma-invoice#body[11]"
+    "proforma-invoice#body[15]"
    ],
    "checks": [
     {
@@ -123693,7 +125389,6 @@
    "kind": "prose",
    "claim": "Receipt no.",
    "pages": [
-    "receipt-generator#form.ui.rcpt_no",
     "receipt-template#form.ui.rcpt_no"
    ],
    "checks": [
@@ -123758,6 +125453,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "Describes features and availability of the estimate tool."
+    }
+   ]
+  },
+  "prose-a3dc021825b6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Clear line-item descriptions showing quantities, units, unit prices, and separate labor versus material amounts.",
+   "pages": [
+    "invoice-hub#body[17]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Describes line-item content to include."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Lists suggested line-item fields for the invoice."
     }
    ]
   },
@@ -126388,6 +128107,33 @@
     }
    ]
   },
+  "prose-a73d2a9ae6da": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Use this online receipt maker when a customer has already paid you and asks for written proof. Pick the payment method, enter the receipt number, and type the amount paid so the paper prints the total, the amount received, and any remaining open balance. Under California Civil Code 1499 , a debtor has a right to require from his creditor a written receipt for any property delivered in performance of his obligation.",
+   "pages": [
+    "receipt-generator#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "confirmed",
+     "date": "2026-12-13",
+     "quote": "A debtor has a right to require from his creditor a written receipt for any property delivered in performance of his obligation.",
+     "note": "Source states the rule exactly; the receipt-maker instructions are plain guidance, not facts to judge."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-13",
+     "quote": "1499. A debtor has a right to require from his creditor a written receipt for any property delivered in performance of his obligation.",
+     "note": "California Civil Code 1499 states this exact right verbatim."
+    }
+   ],
+   "source_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1499.",
+   "source_fetched": "2026-12-09",
+   "source_sha256": "f83a8a52c0ae9d6e8c432476d3c6bc3223db108ca5fc0a043472d29a71ef8aea"
+  },
   "prose-a744256e66dd": {
    "type": "advice",
    "kind": "prose",
@@ -127219,6 +128965,33 @@
    "source_url": "https://www.joist.com/features/",
    "source_fetched": "2026-11-09",
    "source_sha256": "c9d0263152433e763401f82bcab1dc895aeb57befc10a52d911fb7f382507245"
+  },
+  "prose-a89930378ee2": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "IRS retention periods: IRS record retention guidance instructs keeping tax records for 3 years from filing when special situations do not apply, 6 years if you do not report income that is more than 25% of the gross income shown on your return, and at least 4 years for employment tax records.",
+   "pages": [
+    "invoice-generator#body[19]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "confirmed",
+     "date": "2026-12-13",
+     "quote": "Keep records for 6 years if you do not report income that you should report, and it is more than 25% of the gross income shown on your return.",
+     "note": "The page also gives 3 years when situations (4)-(6) don't apply, and at least 4 years for employment tax records."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-13",
+     "quote": "Keep records for 6 years if you do not report income that you should report, and it is more than 25% of the gross income shown on your return.",
+     "note": "Matches source: 3 years after filing normally, 6 years if >25% unreported, and at least 4 years employment tax."
+    }
+   ],
+   "source_url": "https://www.irs.gov/businesses/small-businesses-self-employed/how-long-should-i-keep-records",
+   "source_fetched": "2026-12-08",
+   "source_sha256": "209efe98fd471bff5fd9211ab55bdf6dfbc8951326fccedd3daa76a83808145d"
   },
   "prose-a89ebf59e73f": {
    "type": "advice",
@@ -128072,30 +129845,6 @@
     }
    ]
   },
-  "prose-a9a110514e9d": {
-   "type": "advice",
-   "kind": "prose",
-   "claim": "Need to price the job before work begins? Open the free quote generator . Billing on the road? Follow how to send an invoice from an iPhone , compare invoice apps for iPhone or read one-time purchase vs subscription invoice apps .",
-   "pages": [
-    "invoice-generator#body[9]"
-   ],
-   "checks": [
-    {
-     "checker": "AGY/gemini-4-neon-high",
-     "verdict": "advice",
-     "date": "2026-12-08",
-     "quote": "",
-     "note": "Navigation instructions linking to other tools and guides on the site."
-    },
-    {
-     "checker": "Claude/claude-sonnet-5-5",
-     "verdict": "advice",
-     "date": "2026-12-08",
-     "quote": "",
-     "note": "Instruction and pointers to tools and pages."
-    }
-   ]
-  },
   "prose-a9a1d405a193": {
    "type": "advice",
    "kind": "prose",
@@ -128333,7 +130082,7 @@
    "kind": "prose",
    "claim": "If you want money before you make or ship the goods, type the advance in percent. The form prints the amount under the total.",
    "pages": [
-    "proforma-invoice#body[22]"
+    "proforma-invoice#body[26]"
    ],
    "checks": [
     {
@@ -129311,7 +131060,7 @@
    "kind": "prose",
    "claim": "For an import into the US, a commercial invoice is filed for each shipment that is not exempt. For some goods it is not required, for example goods not intended for sale or any commercial use. For those goods, if no invoice or bill is available, a pro forma invoice as provided for in § 141.85 is filed ( 19 CFR 141.83 ).",
    "pages": [
-    "proforma-invoice#body[33]"
+    "proforma-invoice#body[47]"
    ],
    "checks": [
     {
@@ -132496,6 +134245,30 @@
     }
    ]
   },
+  "prose-af76ea097d44": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Set a unique invoice number, the invoice date, the service date, and the days to pay so the due date prints on the preview.",
+   "pages": [
+    "invoice-generator#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instruction on invoice number, dates and due date field."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instruction for date and invoice fields and how preview behaves."
+    }
+   ]
+  },
   "prose-af8d8a69b17c": {
    "type": "advice",
    "kind": "prose",
@@ -132597,7 +134370,7 @@
    "kind": "prose",
    "claim": "The CBP pro forma form is titled \"Importers Statement Of Value Or The Price Paid In The Form Of An Invoice\". It names the shipper, seller, consignee and purchaser. It asks which charges, such as packing, inland freight, ocean freight and U.S. duties, are included in the prices, and it asks for the country of origin ( 19 CFR 141.85 ).",
    "pages": [
-    "proforma-invoice#body[35]"
+    "proforma-invoice#body[49]"
    ],
    "checks": [
     {
@@ -134246,7 +136019,7 @@
    "kind": "prose",
    "claim": "Add one line for each item quoted, with the quantity and the unit price. The form multiplies them and adds the total.",
    "pages": [
-    "proforma-invoice#body[18]"
+    "proforma-invoice#body[22]"
    ],
    "checks": [
     {
@@ -135837,30 +137610,6 @@
     }
    ]
   },
-  "prose-b3d90ef090e1": {
-   "type": "advice",
-   "kind": "prose",
-   "claim": "Use this form to build one invoice in your browser with no account. Set the tax toggle for parts only or all lines. Pick freelance for hourly work, or start from trade templates such as contractor , plumbing , towing , moving company , pest control , tree service , carpentry , flooring , concrete , pressure washing or remodeling .",
-   "pages": [
-    "invoice-generator#body[1]"
-   ],
-   "checks": [
-    {
-     "checker": "AGY/gemini-4-neon-high",
-     "verdict": "advice",
-     "date": "2026-12-08",
-     "quote": "",
-     "note": "Describes the browser invoice form, tax toggle, and available templates."
-    },
-    {
-     "checker": "Claude/claude-sonnet-5-5",
-     "verdict": "advice",
-     "date": "2026-12-08",
-     "quote": "",
-     "note": "Describes the form and templates."
-    }
-   ]
-  },
   "prose-b3e117447182": {
    "type": "advice",
    "kind": "prose",
@@ -137277,6 +139026,30 @@
     }
    ]
   },
+  "prose-b5f2c753b27d": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "A PDF on US Letter paper, ready to email, message, or print.",
+   "pages": [
+    "invoice-generator#body[10]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Describes the PDF output format of the form."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Describes the PDF export produced by the form."
+    }
+   ]
+  },
   "prose-b60001c35b5d": {
    "type": "advice",
    "kind": "prose",
@@ -137552,7 +139325,7 @@
    "kind": "prose",
    "claim": "Terms of sale or the Incoterm used, with the delivery point.",
    "pages": [
-    "proforma-invoice#body[12]"
+    "proforma-invoice#body[16]"
    ],
    "checks": [
     {
@@ -137687,7 +139460,7 @@
    "kind": "prose",
    "claim": "An Excel file with line totals and sales tax as formulas.",
    "pages": [
-    "invoice-generator#body[5]"
+    "invoice-generator#body[12]"
    ],
    "checks": [
     {
@@ -138273,6 +140046,30 @@
      "date": "2026-12-09",
      "quote": "",
      "note": "Form label naming the target start date field."
+    }
+   ]
+  },
+  "prose-b74f4bf5a6f6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "How to use a free template online without an account",
+   "pages": [
+    "invoice-hub#body[20]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Section heading about using the tool."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Section heading introducing tool usage steps."
     }
    ]
   },
@@ -139653,6 +141450,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "describes file formats and gives instruction"
+    }
+   ]
+  },
+  "prose-b8ffad900e8b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "On-site diagnostic and fixture installation labor",
+   "pages": [
+    "invoice-generator#example.items[0].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Form sample demo line text, no requirement stated."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Fictional form sample text with no legal or authority claim."
     }
    ]
   },
@@ -141958,6 +143779,30 @@
     }
    ]
   },
+  "prose-bc19d33b2f9e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "When should I use a receipt maker instead of an invoice generator? Use an invoice generator before payment to request money owed and state a due date. Use this receipt maker after you receive money to record the payment method, date paid, amount paid, and any remaining balance.",
+   "pages": [
+    "receipt-generator#faq[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instructs when to use each tool; no law or rule stated."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instructions on when to use the invoice generator versus receipt maker."
+    }
+   ]
+  },
   "prose-bc1c4e83c943": {
    "type": "advice",
    "kind": "prose",
@@ -142853,6 +144698,30 @@
    ],
    "source_fetched": "2026-12-08",
    "source_sha256": "342fed0edac9fc8b48ea3798247eeae2f6cbb48d18b650318526f63ab45f8901"
+  },
+  "prose-bd934567310f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "The names and figures below are fictional sample inputs. Use them to check how separate labor and material rows combine before typing a prior deposit into Already paid.",
+   "pages": [
+    "invoice-generator#example.intro_html"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Describes fictional sample inputs and instructs how to use them."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Explains fictional sample inputs and gives form usage instructions."
+    }
+   ]
   },
   "prose-bd941167ffa7": {
    "type": "advice",
@@ -144075,6 +145944,30 @@
      "date": "2026-12-08",
      "quote": "",
      "note": "Form sample demo text."
+    }
+   ]
+  },
+  "prose-bf361e437023": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "What you get in each download",
+   "pages": [
+    "invoice-generator#body[8]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Heading describing downloads."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Section heading describing the form's downloadable files."
     }
    ]
   },
@@ -147100,7 +148993,7 @@
    "kind": "prose",
    "claim": "Download the PDF and send it. Ask the buyer to sign the accept line and send it back.",
    "pages": [
-    "proforma-invoice#body[24]"
+    "proforma-invoice#body[28]"
    ],
    "checks": [
     {
@@ -147188,6 +149081,30 @@
      "date": "2026-12-09",
      "quote": "",
      "note": "Instruction to state tinting policy and change charges."
+    }
+   ]
+  },
+  "prose-c38ba3dcd8f4": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Need to price the job before work begins? Open the free quote generator . Billing on the road? Follow how to send an invoice from an iPhone , compare invoice apps for iPhone , or inspect free invoice apps , invoice maker apps , small business billing software , freelance invoice apps , and one-time purchase vs subscription invoice apps . The form does the math and prints your text; check the tax rates and billing rules for your own state before sending.",
+   "pages": [
+    "invoice-generator#body[34]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Links and instruction to check your own state's tax rules; states no rule."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Links to site guides, describes form behavior, and advises checking rules."
     }
    ]
   },
@@ -148276,6 +150193,30 @@
     }
    ]
   },
+  "prose-c4c3a4617c80": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Receipt export or option Included fields and math When to use this option",
+   "pages": [
+    "receipt-generator#body[11]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Table header row describing columns; no legal or factual claim."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Table headers describing receipt export options on the page."
+    }
+   ]
+  },
   "prose-c4e224a67438": {
    "type": "advice",
    "kind": "prose",
@@ -148384,6 +150325,7 @@
     "contractor-receipt-template#source.ca-civ-1499.name",
     "delivery-receipt-template#source.ca-civ-1499.name",
     "deposit-receipt-template#source.ca-civ-1499.name",
+    "receipt-generator#source.ca-civ-1499.name",
     "rent-receipt-template#source.ca-civ-1499.name",
     "simple-receipt-template#source.ca-civ-1499.name"
    ],
@@ -149104,7 +151046,6 @@
    "kind": "prose",
    "claim": "Paid by (name)",
    "pages": [
-    "receipt-generator#form.labels.custName",
     "receipt-template#form.labels.custName"
    ],
    "checks": [
@@ -150193,6 +152134,33 @@
      "note": "form sample text"
     }
    ]
+  },
+  "prose-c75df2ffbf9a": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Can the InvoiceSnap app record partial payments across repeat customers? Yes. InvoiceSnap saves clients and lets you manually record full or partial payments received outside the app and track the remaining balance; those records do not collect money.",
+   "pages": [
+    "receipt-generator#faq[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "confirmed",
+     "date": "2026-12-13",
+     "quote": "Payment records are manual bookkeeping entries for money received outside the app. They help you track full or partial payments and the remaining balance.",
+     "note": "Client records, manual full or partial payments, remaining balance and 'Records do not collect money' are all stated."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-13",
+     "quote": "Payment records Manually record full or partial payments received outside the app. Records do not collect money.",
+     "note": "Confirms client records, manual full or partial payments outside the app, remaining balance tracking, and no payment collection."
+    }
+   ],
+   "source_url": "https://invoicesnap.work/",
+   "source_fetched": "2026-12-08",
+   "source_sha256": "6ffc854c1e8fc643ae32d8b819b55c5b6172b966a80755200b7fbea05903bda4"
   },
   "prose-c76bf86364b8": {
    "type": "advice",
@@ -151441,6 +153409,30 @@
      "date": "2026-12-08",
      "quote": "",
      "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-c9008440182e": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "How do I calculate sales tax on parts only in this free invoice maker? Type your percentage in Rate in % and select Parts only or All so the calculator applies tax either to material lines alone or to all lines.",
+   "pages": [
+    "invoice-generator#faq[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Explains how to use the tax fields in the form."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instructions for using the form's tax toggle and rate field."
     }
    ]
   },
@@ -154094,6 +156086,37 @@
     }
    ]
   },
+  "prose-cc4b818a0645": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "When should I use the InvoiceSnap app instead of a browser template? Use a browser template for single downloads with no account. Use the InvoiceSnap app when you want saved clients, 19 invoice designs, PDF invoices with your logo and your signature on iOS 16.4 or later, and manual payment records.",
+   "pages": [
+    "invoice-hub#faq[5]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "confirmed",
+     "date": "2026-12-13",
+     "quote": "The app has 19 invoice designs.",
+     "note": "Page: form needs no account; app saves customers, has 19 designs, records outside payments. App Store: logo and signature PDFs, iOS 16.4 or later."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-13",
+     "quote": "The InvoiceSnap app saves customers and past invoices. It records payments that you get outside the app.",
+     "note": "Confirmed across sources: no-account browser form, saved clients, 19 designs, logo and signature PDFs, iOS 16.4+, manual payment records."
+    }
+   ],
+   "source_url": "https://invoicesnap.work/invoice-generator/",
+   "also_sources": [
+    "https://apps.apple.com/us/app/invoice-snap-estimate-maker/id6759242022",
+    "https://invoicesnap.work/"
+   ],
+   "source_fetched": "2026-12-09",
+   "source_sha256": "e73d7754b63211400d913dcd0353fe52e0abd00748e4f7e25f903c275bd7f363"
+  },
   "prose-cc51a065c7ad": {
    "type": "advice",
    "kind": "prose",
@@ -155428,30 +157451,6 @@
     }
    ]
   },
-  "prose-cddf5ec66062": {
-   "type": "advice",
-   "kind": "prose",
-   "claim": "Proforma invoice questions",
-   "pages": [
-    "proforma-invoice#faq_heading"
-   ],
-   "checks": [
-    {
-     "checker": "AGY/gemini-4-neon-high",
-     "verdict": "advice",
-     "date": "2026-12-08",
-     "quote": "",
-     "note": "Page section heading describing FAQ content; makes no factual or legal claim."
-    },
-    {
-     "checker": "Claude/claude-sonnet-5-5",
-     "verdict": "advice",
-     "date": "2026-12-08",
-     "quote": "",
-     "note": "Section heading; states no rule or fact."
-    }
-   ]
-  },
   "prose-cdf3b4dd3a54": {
    "type": "advice",
    "kind": "prose",
@@ -155546,6 +157545,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "Form sample text"
+    }
+   ]
+  },
+  "prose-ce259f22f437": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Regular invoice After goods ship or domestic work is completed Request final payment, credit any prior advance in Already paid, and show the balance due date Issue a payment receipt from the receipt generator once paid",
+   "pages": [
+    "proforma-invoice#body[39]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instructions on using a regular invoice."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instructions on using the regular invoice form and receipt generator."
     }
    ]
   },
@@ -157130,6 +159153,30 @@
      "date": "2026-12-09",
      "quote": "",
      "note": "Question introducing estimate guidance; states no rule."
+    }
+   ]
+  },
+  "prose-d0363bebf3d8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Check that these core details appear on your preview so the customer can reconcile the charge quickly:",
+   "pages": [
+    "invoice-hub#body[13]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instruction to check preview details."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instruction to check preview details and why those fields are useful."
     }
    ]
   },
@@ -161152,6 +163199,33 @@
     }
    ]
   },
+  "prose-d6087312dfe2": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "The browser tool is $0 with no account and creates PDF, Word, Excel, and blank PDF files on your device ( InvoiceSnap invoice generator ):",
+   "pages": [
+    "invoice-generator#body[9]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "confirmed",
+     "date": "2026-12-13",
+     "quote": "No account. Free browser tools: $0 · PDF, Word and Excel",
+     "note": "$0, no account. The page lists PDF, Word, Excel and Blank PDF buttons, with files made on your device."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-13",
+     "quote": "Fill in the form and download the invoice. No account. Free browser tools: $0 · PDF, Word and Excel",
+     "note": "Source confirms $0, no account, and creating PDF, Word, Excel, and blank PDF files on your device."
+    }
+   ],
+   "source_url": "https://invoicesnap.work/invoice-generator/",
+   "source_fetched": "2026-12-09",
+   "source_sha256": "e73d7754b63211400d913dcd0353fe52e0abd00748e4f7e25f903c275bd7f363"
+  },
   "prose-d60e83b84cdd": {
    "type": "advice",
    "kind": "prose",
@@ -162263,6 +164337,33 @@
     }
    ]
   },
+  "prose-d7619f9b9f8f": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Save each receipt you give with the invoice for the same job, and use the next number for each new receipt so you can trace every payment. General IRS record retention guidance instructs keeping tax records for 3 years from filing when special situations do not apply, 6 years if unreported income is more than 25% of the gross income shown on your return, and at least 4 years for employment tax records.",
+   "pages": [
+    "receipt-generator#body[21]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "confirmed",
+     "date": "2026-12-13",
+     "quote": "Keep records for 6 years if you do not report income that you should report, and it is more than 25% of the gross income shown on your return.",
+     "note": "Judged on the IRS retention fact only. The receipt numbering advice is a plain instruction."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-13",
+     "quote": "Keep records for 6 years if you do not report income that you should report, and it is more than 25% of the gross income shown on your return.",
+     "note": "Fact matches source: 3 years after filing normally, 6 years if >25% unreported, at least 4 years employment tax."
+    }
+   ],
+   "source_url": "https://www.irs.gov/businesses/small-businesses-self-employed/how-long-should-i-keep-records",
+   "source_fetched": "2026-12-08",
+   "source_sha256": "209efe98fd471bff5fd9211ab55bdf6dfbc8951326fccedd3daa76a83808145d"
+  },
   "prose-d76e556f48e9": {
    "type": "advice",
    "kind": "prose",
@@ -163179,6 +165280,33 @@
      "note": "Instruction to correct a price."
     }
    ]
+  },
+  "prose-d84a3cea55bb": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Is every invoice template on this page free to download? Yes. The browser tools on invoicesnap.work are $0 with no account, and make PDF, Word, Excel, and blank PDF files on your device.",
+   "pages": [
+    "invoice-hub#faq[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "confirmed",
+     "date": "2026-12-13",
+     "quote": "Free browser tools: $0 · PDF, Word and Excel",
+     "note": "The page says the browser tools are $0 with no account. The form makes the files, including a blank PDF, on your device."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-13",
+     "quote": "Fill in the form and download the invoice. No account. Free browser tools: $0 · PDF, Word and Excel",
+     "note": "Source confirms $0 browser tools, no account, and device-side PDF, Word, Excel, and blank PDF files."
+    }
+   ],
+   "source_url": "https://invoicesnap.work/invoice-generator/",
+   "source_fetched": "2026-12-09",
+   "source_sha256": "e73d7754b63211400d913dcd0353fe52e0abd00748e4f7e25f903c275bd7f363"
   },
   "prose-d861a1f519bc": {
    "type": "fact",
@@ -164147,6 +166275,30 @@
     }
    ]
   },
+  "prose-d935dd2fd14a": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Browser invoice form vs. InvoiceSnap Free Starter and Pro",
+   "pages": [
+    "invoice-generator#body[24]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Heading comparing form and app plans."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Heading introducing a page comparison of form and app plans."
+    }
+   ]
+  },
   "prose-d940159f07a6": {
    "type": "advice",
    "kind": "prose",
@@ -164547,30 +166699,6 @@
      "date": "2026-12-09",
      "quote": "",
      "note": "Source title line; states no rule."
-    }
-   ]
-  },
-  "prose-d9c1f8c3d392": {
-   "type": "advice",
-   "kind": "prose",
-   "claim": "Billing from an iPhone or quoting a job first",
-   "pages": [
-    "invoice-generator#body[8]"
-   ],
-   "checks": [
-    {
-     "checker": "AGY/gemini-4-neon-high",
-     "verdict": "advice",
-     "date": "2026-12-08",
-     "quote": "",
-     "note": "Section heading only."
-    },
-    {
-     "checker": "Claude/claude-sonnet-5-5",
-     "verdict": "advice",
-     "date": "2026-12-08",
-     "quote": "",
-     "note": "Heading only."
     }
    ]
   },
@@ -165449,6 +167577,7 @@
    "kind": "prose",
    "claim": "5 CFR 1315.4",
    "pages": [
+    "invoice-generator#source.cfr-1315-4.short",
     "invoice-maker-app#source.cfr-1315-4.short",
     "invoice-statement-template#source.cfr-1315-4.short"
    ],
@@ -165613,6 +167742,30 @@
      "date": "2026-12-09",
      "quote": "",
      "note": "Gives testing instructions without stating a tax rule."
+    }
+   ]
+  },
+  "prose-db34d8256449": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Commercial invoice When shipping an export order across a border Open the commercial invoice template to fill in final shipment lines for cross-border delivery Keep a copy with your shipment packet and payment records",
+   "pages": [
+    "proforma-invoice#body[38]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Usage guidance; no stated legal requirement."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instructions on when to open and use the commercial invoice template."
     }
    ]
   },
@@ -166130,7 +168283,7 @@
    "kind": "prose",
    "claim": "In the goods box, write the Incoterm, the delivery point, and the weight and size of each package.",
    "pages": [
-    "proforma-invoice#body[19]"
+    "proforma-invoice#body[23]"
    ],
    "checks": [
     {
@@ -166418,6 +168571,30 @@
      "date": "2026-12-09",
      "quote": "",
      "note": "Navigation pointer to other pages."
+    }
+   ]
+  },
+  "prose-dc502ea92a5f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "This template of a proforma invoice provides dedicated boxes for seller name, address, and Tax ID or EIN, buyer billing address and separate delivery address, proforma number, issue date, validity window in days, estimated ship date, itemized quoted lines, goods and Incoterm package notes, excluded charges, advance payment percentage, buyer PO reference, and a buyer acceptance line.",
+   "pages": [
+    "proforma-invoice#body[8]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Describes the form's fields only."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Describes the fields included in the proforma invoice template."
     }
    ]
   },
@@ -167486,6 +169663,30 @@
     }
    ]
   },
+  "prose-dd9c1ff50c47": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Filled example: partial deposit receipt for an appliance repair job",
+   "pages": [
+    "receipt-generator#example.heading"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Heading for a demo example; no rule or figure."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Heading introducing a filled example on the page."
+    }
+   ]
+  },
   "prose-dda1bdce9b38": {
    "type": "advice",
    "kind": "prose",
@@ -167747,6 +169948,30 @@
      "date": "2026-12-09",
      "quote": "",
      "note": "Form usage instructions."
+    }
+   ]
+  },
+  "prose-de093df151a7": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Compare these four forms before sending preliminary terms or final billing paperwork:",
+   "pages": [
+    "proforma-invoice#body[35]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Introduces a comparison; states no rule."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instruction telling the reader to compare the four forms listed below."
     }
    ]
   },
@@ -168098,6 +170323,30 @@
      "date": "2026-12-08",
      "quote": "",
      "note": "Form sample line item."
+    }
+   ]
+  },
+  "prose-deaaaf9cb2d6": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "How to make an invoice online for free",
+   "pages": [
+    "invoice-generator#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Page heading, no rule or fact stated."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Page heading introducing instructions for using the online invoice form."
     }
    ]
   },
@@ -169574,7 +171823,7 @@
    "kind": "prose",
    "claim": "A sample with invented names and numbers. Seller: a furniture workshop in Asheville, North Carolina. Buyer: a small hotel in Charleston, South Carolina. The workshop sends a proforma before it cuts any wood. Item 1: walnut headboards, queen size, 24 at $540.00 = $12,960.00. Item 2: finish sample panel for approval, $85.00. Item 3: crating for 24 headboards, $640.00. Item 4: truck delivery to the hotel dock, $780.00. Proforma total: $14,465.00. Advance 40% to start: $5,786.00. Price holds for 21 days. Estimated ship date: 8 weeks after the advance arrives.",
    "pages": [
-    "proforma-invoice#body[29]"
+    "proforma-invoice#body[33]"
    ],
    "checks": [
     {
@@ -169791,6 +172040,33 @@
      "note": "Describes what a tool does; no legal or money claim."
     }
    ]
+  },
+  "prose-e0aebcf6ae5d": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Which supporting documents does the IRS list for business gross receipts? The IRS page on business records lists sales slips, paid bills, invoices, receipts, and deposit slips among supporting documents, and lists cash register tapes, deposit information, receipt books, invoices, and Forms 1099-MISC among documents for gross receipts.",
+   "pages": [
+    "invoice-hub#faq[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "confirmed",
+     "date": "2026-12-13",
+     "quote": "Supporting documents include sales slips, paid bills, invoices, receipts, deposit slips, and canceled checks.",
+     "note": "Source lists these supporting documents (plus canceled checks) and gross receipts documents including cash register tapes, deposit information, receipt books, invoices, Forms 1099-MISC."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-13",
+     "quote": "Supporting documents include sales slips, paid bills, invoices, receipts, deposit slips, and canceled checks.",
+     "note": "Matches both the supporting documents list and the gross receipts documents list."
+    }
+   ],
+   "source_url": "https://www.irs.gov/businesses/small-businesses-self-employed/what-kind-of-records-should-i-keep",
+   "source_fetched": "2026-12-08",
+   "source_sha256": "c508df90b741c5a0f767c667c235f50ad56a9e97175f24948aff1b8bc8366cbf"
   },
   "prose-e0b3861b6461": {
    "type": "advice",
@@ -170475,6 +172751,30 @@
      "date": "2026-12-09",
      "quote": "",
      "note": "Invented reimbursement description in a form sample."
+    }
+   ]
+  },
+  "prose-e1702bc5cdbd": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Compare the single-document browser form against the saved-client app plans before choosing a workflow for repeat billing.",
+   "pages": [
+    "invoice-generator#body[25]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instruction to compare options before choosing a workflow."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instruction telling the reader to compare form and app workflows."
     }
    ]
   },
@@ -174085,7 +176385,7 @@
    "kind": "prose",
    "claim": "Type your business as the seller, and the buyer with the full address. Put the buyer's reference or PO number in the payment terms.",
    "pages": [
-    "proforma-invoice#body[17]"
+    "proforma-invoice#body[21]"
    ],
    "checks": [
     {
@@ -174157,6 +176457,7 @@
    "kind": "prose",
    "claim": "5 CFR 1315.4, Prompt payment standards and required notices",
    "pages": [
+    "invoice-generator#source.cfr-1315-4.name",
     "invoice-maker-app#source.cfr-1315-4.name",
     "invoice-statement-template#source.cfr-1315-4.name"
    ],
@@ -174449,6 +176750,33 @@
      "note": "Form sample text"
     }
    ]
+  },
+  "prose-e67f7a0a7a63": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "For built-in mobile logo and signature support, Invoice Snap: Estimate Maker on the Apple App Store (requiring iOS 16.4 or later on iPhone and iPadOS 16.4 or later on iPad) creates PDF invoices with your logo, your signature, and your branding, includes an AI business logo option, and lets you send PDFs by email, message, or any app on your phone.",
+   "pages": [
+    "invoice-generator#body[23]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "confirmed",
+     "date": "2026-12-13",
+     "quote": "Professional PDF invoices with your logo, your signature and your branding",
+     "note": "The listing also has the AI logo option, send by email, message or any app, and iOS/iPadOS 16.4 requirements."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "confirmed",
+     "date": "2026-12-13",
+     "quote": "Professional PDF invoices with your logo, your signature and your branding • Pick a template, add custom columns, write your own notes and terms • Send by email, message, or any app on your phone",
+     "note": "Confirmed: iOS/iPadOS 16.4+, AI business logo, PDF invoices with logo, signature, branding, sent by email, message, or any app."
+    }
+   ],
+   "source_url": "https://apps.apple.com/us/app/invoice-snap-estimate-maker/id6759242022",
+   "source_fetched": "2026-12-08",
+   "source_sha256": "48addec2785d8927d5eaab804ef40caf4594b7c24f360170d72dc877ec14b60f"
   },
   "prose-e680ae876bfa": {
    "type": "advice",
@@ -177841,30 +180169,6 @@
     }
    ]
   },
-  "prose-eb064af0f4a4": {
-   "type": "advice",
-   "kind": "prose",
-   "claim": "The form does the math and prints your text. It does not check tax rates or decide what a state asks for. Read what to include on an invoice if this is your first one.",
-   "pages": [
-    "invoice-generator#body[11]"
-   ],
-   "checks": [
-    {
-     "checker": "anthropic/claude-sonnet",
-     "verdict": "advice",
-     "date": "2026-11-09",
-     "quote": "",
-     "note": "Describes the form."
-    },
-    {
-     "checker": "gemini-sub/gemini-3.8-flash-high",
-     "verdict": "advice",
-     "date": "2026-11-09",
-     "quote": "",
-     "note": "Explains form capabilities and points to invoice guide."
-    }
-   ]
-  },
   "prose-eb09f4050983": {
    "type": "advice",
    "kind": "prose",
@@ -179259,30 +181563,6 @@
      "date": "2026-12-09",
      "quote": "",
      "note": "Gives instructions for matching and preserving payment records."
-    }
-   ]
-  },
-  "prose-ed1fb89821f9": {
-   "type": "advice",
-   "kind": "prose",
-   "claim": "Need an invoice first?",
-   "pages": [
-    "receipt-generator#body[11]"
-   ],
-   "checks": [
-    {
-     "checker": "AGY/gemini-4-neon-high",
-     "verdict": "advice",
-     "date": "2026-12-08",
-     "quote": "",
-     "note": "Section heading prompting the user about invoices."
-    },
-    {
-     "checker": "Claude/claude-sonnet-5-5",
-     "verdict": "advice",
-     "date": "2026-12-08",
-     "quote": "",
-     "note": "Heading."
     }
    ]
   },
@@ -181277,30 +183557,6 @@
     }
    ]
   },
-  "prose-efbcac586ed2": {
-   "type": "advice",
-   "kind": "prose",
-   "claim": "An editable Word file.",
-   "pages": [
-    "invoice-generator#body[4]"
-   ],
-   "checks": [
-    {
-     "checker": "anthropic/claude-sonnet",
-     "verdict": "advice",
-     "date": "2026-11-09",
-     "quote": "",
-     "note": "'An editable Word file' describes a download."
-    },
-    {
-     "checker": "gemini-sub/gemini-3.8-flash-high",
-     "verdict": "advice",
-     "date": "2026-11-09",
-     "quote": "",
-     "note": "Describes download format."
-    }
-   ]
-  },
   "prose-efdad8272580": {
    "type": "advice",
    "kind": "prose",
@@ -181529,7 +183785,7 @@
    "kind": "prose",
    "claim": "If a required invoice is not available at entry and no waiver is granted, the entry is accepted only under conditions. CBP must be satisfied that the cause is beyond the importer's control. The importer files a written declaration, any seller's or shipper's invoices or, if none are available, a pro forma invoice, and a bond of one and one-half the invoice value. The invoice must then be produced within 120 days after the entry summary is filed, or within 50 days when it is needed for statistical purposes ( 19 CFR 141.91 ).",
    "pages": [
-    "proforma-invoice#body[34]"
+    "proforma-invoice#body[48]"
    ],
    "checks": [
     {
@@ -182665,7 +184921,7 @@
    "kind": "prose",
    "claim": "Estimated shipping date and validity date.",
    "pages": [
-    "proforma-invoice#body[14]"
+    "proforma-invoice#body[18]"
    ],
    "checks": [
     {
@@ -184560,6 +186816,8 @@
     "hvac-billing-app#source.wave-invoicesnap-form.name",
     "hvac-invoice-app#source.wave-invoicesnap-form.name",
     "invoice-and-estimate-app#source.wave-invoicesnap-form.name",
+    "invoice-generator#source.wave-invoicesnap-form.name",
+    "invoice-hub#source.wave-invoicesnap-form.name",
     "invoice-maker-app#source.wave-invoicesnap-form.name",
     "invoicesnap-vs-bookipi#source.wave-invoicesnap-form.name",
     "invoicesnap-vs-freshbooks#source.zoho-fb-invoicesnap-form.name",
@@ -184570,7 +186828,9 @@
     "mobile-invoice-app#source.wave-invoicesnap-form.name",
     "one-time-purchase-invoice-app#source.wave-invoicesnap-form.name",
     "online-invoice-app#source.wave-invoicesnap-form.name",
+    "proforma-invoice#source.wave-invoicesnap-form.name",
     "quote-and-invoice-app#source.wave-invoicesnap-form.name",
+    "receipt-generator#source.wave-invoicesnap-form.name",
     "simple-invoice-app#source.wave-invoicesnap-form.name",
     "simple-invoice#source.wave-invoicesnap-form.name",
     "small-business-invoice-app#source.wave-invoicesnap-form.name",
@@ -185571,6 +187831,7 @@
     "contractor-receipt-template#source.ca-civ-1499.short",
     "delivery-receipt-template#source.ca-civ-1499.short",
     "deposit-receipt-template#source.ca-civ-1499.short",
+    "receipt-generator#source.ca-civ-1499.short",
     "rent-receipt-template#source.ca-civ-1499.short",
     "simple-receipt-template#source.ca-civ-1499.short"
    ],
@@ -185807,6 +188068,30 @@
      "date": "2026-12-08",
      "quote": "",
      "note": "Form sample, fictional name."
+    }
+   ]
+  },
+  "prose-f5e164ef21eb": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "What you get and how receipt formats compare",
+   "pages": [
+    "receipt-generator#body[9]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Section heading describing page content; states no rule or figure."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Section heading describing page content comparing receipt formats."
     }
    ]
   },
@@ -189148,6 +191433,30 @@
     }
    ]
   },
+  "prose-fa81b39eed73": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Looking for related templates? Browse all trade layouts in our invoice templates directory , confirm upfront payments on the deposit receipt template , or compare pre-work documents in estimate vs. invoice .",
+   "pages": [
+    "proforma-invoice#body[45]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Navigation links and suggestions."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Navigation links pointing to related template pages on the site."
+    }
+   ]
+  },
   "prose-fa8c0288a1b6": {
    "type": "advice",
    "kind": "prose",
@@ -189469,6 +191778,30 @@
      "date": "2026-11-09",
      "quote": "",
      "note": "Form label naming a field."
+    }
+   ]
+  },
+  "prose-faf70a696e28": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "The customer billing name and address, plus the separate service address when field work happened at another property.",
+   "pages": [
+    "invoice-hub#body[15]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Lists fields to include; no rule stated."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Lists suggested customer billing and service address fields."
     }
    ]
   },
@@ -190149,6 +192482,30 @@
      "date": "2026-12-09",
      "quote": "",
      "note": "Heading."
+    }
+   ]
+  },
+  "prose-fc116fd0edac": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Supply valve kit and braided stainless connectors",
+   "pages": [
+    "invoice-generator#example.items[1].d"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Form sample demo line text, no requirement stated."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Fictional form sample text with no legal or authority claim."
     }
    ]
   },
@@ -192050,7 +194407,7 @@
    "kind": "prose",
    "claim": "The IRS page on business records lists receipt books and invoices among the documents for gross receipts.",
    "pages": [
-    "receipt-generator#body[9]"
+    "receipt-generator#body[20]"
    ],
    "checks": [
     {

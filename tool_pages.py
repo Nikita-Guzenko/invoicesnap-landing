@@ -550,7 +550,7 @@ def render_body(page: dict, ctx, law: dict) -> tuple[str, str, list[tuple[str, s
                 rows.append([f'<a href="{ctx.url_path(target)}">{e(target.get("link_text") or target["h1"])}</a>', row["html"]])
         out.append('<section id="pages">' + f'<h2>{e(page["table_heading"])}</h2>' + table_html(page["table_headers"], rows, "hub") + "</section>")
         out.append(f'<section class="prose">{page["body_html"]}</section>')
-        out += [related_html(page, ctx), discover_html(page, ctx), sources_html(page, ctx, law)]
+        out += [faq_html(page), related_html(page, ctx), discover_html(page, ctx), sources_html(page, ctx, law)]
     elif typ == "answer":
         out.append(f'<div class="answer">{page["body_html"]}</div>')
         out += [faq_html(page), related_html(page, ctx), discover_html(page, ctx), sources_html(page, ctx, law)]
