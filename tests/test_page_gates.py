@@ -241,7 +241,13 @@ def check(folder):
         'invoice-template': (1800, 1137),
         'receipt-generator': (1350, 600),
         'invoice-template/proforma': (2000, 1250),
+        'invoice-template/canva': (1400, 800),
+        'invoice-template/google-docs': (1500, 900),
+        'invoice-template/excel': (1800, 1100),
     }
+    hub_raw = (folder / 'invoice-template' / 'index.html').read_text(encoding='utf-8')
+    for fmt_href in ('/invoice-template/canva/', '/invoice-template/google-docs/', '/invoice-template/excel/'):
+        assert f'href="{fmt_href}"' in hub_raw, f'invoice-template hub missing link to {fmt_href} (NIK-1047)'
     for rel_slug, (min_words, min_unique) in core_floors.items():
         core_file = folder / rel_slug / 'index.html'
         assert core_file.is_file(), f'missing core page {core_file}'
@@ -262,7 +268,7 @@ def check(folder):
         core_schema = [item for data in core_graph for item in data.get('@graph', [data])]
         faq_ld = [n for n in core_schema if n.get('@type') == 'FAQPage' and len(n.get('mainEntity') or []) >= 5]
         assert len(faq_ld) == 1, f'{core_file}: missing FAQPage JSON-LD with >=5 Q&A items (NIK-1046)'
-    print(f'PASS {len(pages)} deferred analytics + social meta parity + lean icon + img dimension + 4 core FAQ/word gates; {subpages} semantic/schema breadcrumbs and Updated/dateModified pairs')
+    print(f'PASS {len(pages)} deferred analytics + social meta parity + lean icon + img dimension + 7 core/format FAQ/word gates; {subpages} semantic/schema breadcrumbs and Updated/dateModified pairs')
 
 
 def test_built_page_gates():
@@ -331,6 +337,22 @@ def test_missing_footer_mailto_rejected(tmp_path):
         raise AssertionError('Expected check() to fail when a built page lacks footer mailto:support@invoicesnap.work')
 
 
+def test_missing_format_hub_link_rejected(tmp_path):
+    import shutil
+    shutil.copytree(ROOT / 'dist', tmp_path / 'dist')
+    hub = tmp_path / 'dist' / 'invoice-template' / 'index.html'
+    original = hub.read_text(encoding='utf-8')
+    poisoned = original.replace('href="/invoice-template/canva/"', 'href="/invoice-template/"')
+    assert poisoned != original
+    hub.write_text(poisoned, encoding='utf-8')
+    try:
+        check(tmp_path / 'dist')
+    except AssertionError as exc:
+        assert 'invoice-template hub missing link to /invoice-template/canva/' in str(exc)
+    else:
+        raise AssertionError('Expected check() to fail when /invoice-template/ drops a format template link')
+
+
 if __name__ == '__main__':
     import tempfile
     target = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / 'dist'
@@ -344,4 +366,5 @@ if __name__ == '__main__':
             test_img_missing_dimensions_rejected(base / 'img')
             test_missing_ga4_stream_rejected(base / 'ga4')
             test_missing_footer_mailto_rejected(base / 'mailto')
-            print('PASS poison controls: missing core FAQPage, missing img width/height, missing GA4 stream, and missing footer mailto rejected')
+            test_missing_format_hub_link_rejected(base / 'fmt')
+            print('PASS poison controls: missing core FAQPage, missing img width/height, missing GA4 stream, missing footer mailto, and missing format hub link rejected')

@@ -432,7 +432,9 @@ DISCOVER = ["invoice-generator", "estimate-generator", "quote-generator", "recei
             "simple-invoice", "dj-invoice", "moving-estimate", "carpentry-estimate",
             # NIK-1013, 2026-12-09: graphic design invoice, pressure washing estimate and 6 trade quotes.
             "graphic-design-invoice", "pressure-washing-estimate", "pressure-washing-quote", "lawn-care-quote",
-            "photography-quote", "carpentry-quote", "tree-service-quote", "moving-quote"]
+            "photography-quote", "carpentry-quote", "tree-service-quote", "moving-quote",
+            # NIK-1047, 2026-12-13: format-specific invoice templates (Canva, Google Docs, Excel).
+            "canva-invoice", "google-docs-invoice", "excel-invoice"]
 
 
 def discover_html(page: dict, ctx) -> str:
