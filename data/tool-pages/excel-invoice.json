@@ -1,0 +1,162 @@
+{
+ "id": "excel-invoice",
+ "checked": "2026-12-13",
+ "locale": "en",
+ "law": "en-US",
+ "type": "tool",
+ "slug": "invoice-template/excel",
+ "title": "Excel Billing Invoice Template: Free Spreadsheet & PDF Maker",
+ "description": "Free Excel billing invoice template with no sign-up. Edit line items in your browser and download a spreadsheet with tax formulas or a PDF copy.",
+ "h1": "Excel billing invoice template",
+ "crumb": "Excel invoice template",
+ "link_text": "Excel invoice template",
+ "lede_html": "Enter your billing rows below with no account and click Excel to download a spreadsheet workbook with active line-item and sales-tax formulas, or download a US Letter PDF.",
+ "demand": [
+  "excel billing invoice template",
+  "excel invoice template",
+  "excel spreadsheet invoice template",
+  "microsoft excel invoice template",
+  "invoice format template excel",
+  "invoice sample template excel",
+  "free excel invoice template",
+  "invoice template excel free download"
+ ],
+ "parent": "invoice-hub",
+ "related": [
+  "invoice-hub",
+  "invoice-generator",
+  "google-docs-invoice",
+  "canva-invoice",
+  "itemized-invoice",
+  "hourly-invoice",
+  "commercial-invoice",
+  "contractor-invoice",
+  "invoice-statement-template"
+ ],
+ "form": {
+  "kind": "invoice",
+  "labels": {
+   "bizId": "EIN or contractor license number",
+   "terms": "Purchase order reference, payment terms and remittance notes"
+  },
+  "sample": {
+   "bizName": "Apex Mechanical & Supply LLC",
+   "bizAddr": "1420 Example Industrial Pkwy, Columbus, OH 43215",
+   "bizId": "EIN 00-0000000",
+   "bizContact": "(614) 555-0184",
+   "pay": "ACH transfer or company check referencing invoice AMS-2026-412",
+   "custName": "Midwest Cold Storage Inc.",
+   "custAddr": "605 Sample Distribution Dr, Columbus, OH 43228",
+   "siteAddr": "Bay 4 Loading Dock, 605 Sample Distribution Dr, Columbus, OH 43228",
+   "no": "AMS-2026-412",
+   "date": "2026-12-13",
+   "svc": "2026-12-12",
+   "dueDays": "30",
+   "paid": "300",
+   "rate": "7.5",
+   "taxOn": "parts",
+   "terms": "Fictional sample figures, not market rates. PO #MCS-8841. Parts-only tax example shown; verify your state and local tax rules before billing. Balance due Net 30.",
+   "items": [
+    {
+     "d": "Commercial evaporator fan motor diagnosis and replacement labor",
+     "q": 3.5,
+     "u": "hour",
+     "r": 110,
+     "k": "L"
+    },
+    {
+     "d": "OEM 1/3 HP sealed condenser fan motor assembly",
+     "q": 2,
+     "u": "unit",
+     "r": 165,
+     "k": "M"
+    },
+    {
+     "d": "Copper vibration isolator mounts and weatherproof whip kit",
+     "q": 2,
+     "u": "kit",
+     "r": 38.5,
+     "k": "M"
+    },
+    {
+     "d": "Scheduled preventative coil wash and drain pan test",
+     "q": 1,
+     "u": "visit",
+     "r": 140,
+     "k": "L"
+    }
+   ]
+  }
+ },
+ "body_html": "<h2>What is a free invoice template in Excel and how is this .xlsx file built?</h2><p>Use a spreadsheet invoice template to organize seller and customer headers, invoice metadata, itemized quantities and unit prices, tax rates, and balance formulas in worksheet cells so editing a quantity or price recalculates the bill total. Start with this Excel invoice template, Microsoft Excel invoice template, and sample invoice template in Excel to avoid broken cell references, rounding drift on fractional hours, or taxing nontaxable labor lines by mistake.</p><p>The browser generator above runs on your device for $0 with no account (<a href=\"https://invoicesnap.work/invoice-generator/\">InvoiceSnap invoice generator</a>).</p><p>Clicking the Excel button assembles an OpenXML <code>.xlsx</code> workbook in your browser, pads the item table to at least 12 rows (<code>while(rs.length&lt;12)</code>), sets <code>fullCalcOnLoad=\"1\"</code>, and stores a cached value alongside every formula cell so iPhone Quick Look and other previews show the cached totals (<a href=\"https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/038183491b24aeffa19eb5b48fd891b5c0828610/src/static/assets/tool.js\" rel=\"noopener\">InvoiceSnap export code</a>).</p><h2>Inside the exported .xlsx worksheet: columns and active Excel formulas</h2><p>Review the columns and summary formulas inside the downloaded workbook:</p><div class=\"scroll\"><table class=\"data\"><tr><th>Worksheet area</th><th>Cell structure or formula</th><th>Why the workbook uses this formula</th></tr><tr><td>Columns A to D (Item inputs)</td><td>Column A: Description (width 48); Column B: Qty; Column C: Unit; Column D: Unit price (<a href=\"https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/038183491b24aeffa19eb5b48fd891b5c0828610/src/static/assets/tool.js\" rel=\"noopener\">InvoiceSnap export code</a>)</td><td>Separates numeric quantities and rates from unit labels (such as hour, sq ft, or kit) so math formulas never hit text errors</td></tr><tr><td>Column E (Line amount)</td><td><code>=ROUND(B*D, 2)</code> on every line row (<a href=\"https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/038183491b24aeffa19eb5b48fd891b5c0828610/src/static/assets/tool.js\" rel=\"noopener\">InvoiceSnap export code</a>)</td><td>In <a href=\"https://support.microsoft.com/en-us/office/round-function-c018c5d8-40fb-4053-90b1-b3e7f61a213c\" rel=\"noopener\">Microsoft Support documentation for ROUND</a>, <code>ROUND(number, num_digits)</code> rounds a number to a specified number of digits, such as two decimal places</td></tr><tr><td>Column F (Taxed flag)</td><td><code>1</code> for taxed rows, or <code>0</code> on labor rows when Parts only tax is selected (<a href=\"https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/038183491b24aeffa19eb5b48fd891b5c0828610/src/static/assets/tool.js\" rel=\"noopener\">InvoiceSnap export code</a>)</td><td>Lets you toggle taxability row by row inside Excel simply by switching a cell between <code>1</code> and <code>0</code></td></tr><tr><td>Subtotal row</td><td><code>SUM(E'+first+':E'+last+')</code> across the item rows in Column E (<a href=\"https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/038183491b24aeffa19eb5b48fd891b5c0828610/src/static/assets/tool.js\" rel=\"noopener\">InvoiceSnap export code</a>)</td><td>As noted in <a href=\"https://support.microsoft.com/en-us/office/sum-function-043e1c7d-7726-4e80-8f32-07b23e057f89\" rel=\"noopener\">Microsoft Support for the SUM function</a>, <code>SUM</code> adds values across ranges and avoids error-prone manual <code>=A1+B1+C2</code> chains</td></tr><tr><td>Sales tax row</td><td><code>=ROUND(SUMPRODUCT(Efirst:Elast, Ffirst:Flast)*Erate/100, 2)</code> (<a href=\"https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/038183491b24aeffa19eb5b48fd891b5c0828610/src/static/assets/tool.js\" rel=\"noopener\">InvoiceSnap export code</a>)</td><td>In <a href=\"https://support.microsoft.com/en-us/office/sumproduct-function-16753e75-9f68-4874-94ac-4d2145a2fd2e\" rel=\"noopener\">Microsoft Support for SUMPRODUCT</a>, <code>SUMPRODUCT</code> returns the sum of the products of corresponding ranges or arrays, multiplying each line amount in Column E by its <code>0</code> or <code>1</code> flag in Column F</td></tr><tr><td>Total, Already paid &amp; Balance</td><td><code>=Enet+Etax</code>, and when a prior payment is entered, <code>=Egross-Epaid</code> (<a href=\"https://raw.githubusercontent.com/Nikita-Guzenko/invoicesnap-landing/038183491b24aeffa19eb5b48fd891b5c0828610/src/static/assets/tool.js\" rel=\"noopener\">InvoiceSnap export code</a>)</td><td>Shows full contract gross total, deposit or progress draw received, and remaining balance due on separate summary cells</td></tr></table></div><h2>What should be included on an invoice for Excel?</h2><p>Before downloading your <code>.xlsx</code> workbook or converting it for a customer, verify that every required billing element is filled in clearly:</p><ul><li><strong>Seller header and tax ID:</strong> your legal business name, street address, phone or email contact, and EIN or state trade license number where applicable.</li><li><strong>Customer and jobsite addresses:</strong> the client billing office under Bill to, plus the separate service or delivery address when field work or freight delivery occurred at another location.</li><li><strong>Invoice metadata block:</strong> a unique invoice number, the invoice issue date, the service or shipment date, and the net payment due date (or PO number in the notes).</li><li><strong>Separated labor and material rows:</strong> enter item descriptions, decimal quantities, clear units, unit prices, and choose Labor or Material on each row when using the Parts only or All lines tax option.</li><li><strong>Tax, credits and remittance instructions:</strong> subtotal, applicable sales tax percentage, deposits recorded in Already paid, remaining balance due, and exact bank, check, or payment instructions.</li></ul><h2>Five Excel billing layouts you can export from this form</h2><p>Instead of juggling separate spreadsheet files, configure the calculator above to generate five common Excel invoice structures:</p><ol><li><strong>Itemized parts-and-labor trade workbook:</strong> keep Labor and Material tags active and select Parts only under sales tax so Column F marks labor rows <code>0</code> and material rows <code>1</code>; see our <a href=\"/invoice-template/itemized/\">itemized invoice template</a> and <a href=\"/invoice-template/contractor/\">contractor invoice template</a> for trade line lists.</li><li><strong>Hourly consulting or time-log sheet:</strong> enter decimal hours in Qty on the form above, or open our dedicated <a href=\"/invoice-template/hourly/\">hourly invoice template</a>.</li><li><strong>Progress-draw or retainer-deduction sheet:</strong> enter prior customer payments in Already paid so the exported worksheet appends the paid line and remaining balance formula automatically.</li><li><strong>Simple sheet with no tax line:</strong> leave the tax rate field blank when you do not want a sales tax row added; for cross-border customs fields, switch to our <a href=\"/invoice-template/commercial/\">commercial invoice template</a> or <a href=\"/invoice-template/simple/\">simple invoice template</a>.</li><li><strong>Multi-invoice account summary companion:</strong> pair individual <code>.xlsx</code> job bills with our <a href=\"/invoice-template/\">invoice templates hub</a> and <a href=\"/invoice-statement-template/\">invoice statement template</a> when summarizing open monthly balances.</li></ol><h2>How to convert an Excel billing workbook to PDF for your client</h2><p>Keep the <code>.xlsx</code> workbook for your own accounting audit trail, and send a fixed PDF to your customer so cell formulas, column widths, and totals are not accidentally altered. You have two straightforward ways to create that PDF:</p><ul><li><strong>One-click browser PDF on this page:</strong> click <strong>Download PDF</strong> beside the Excel button above to save a formatted US Letter PDF immediately from the same entries ($0, no account, <a href=\"https://invoicesnap.work/invoice-generator/\">InvoiceSnap invoice generator</a>).</li><li><strong>Save as PDF inside desktop Excel:</strong> after customizing rows or adding a logo in Microsoft Excel, <a href=\"https://support.microsoft.com/en-us/office/save-or-convert-to-pdf-or-xps-in-office-desktop-apps-d85416c5-7d77-4fd6-a216-6f4bf7c7c110\" rel=\"noopener\">Microsoft Support on saving or converting to PDF</a> confirms that you can use Office programs to save or convert your files to PDFs without needing any other software or add-ins, producing a file that looks the same on most computers.</li></ul><p>If you collaborate in Google Workspace instead of desktop Office, you can also upload the exported <code>.xlsx</code> file to Google Drive to edit in Google Sheets (<a href=\"https://support.google.com/docs/answer/6055139?hl=en\" rel=\"noopener\">Google Docs Help</a>) or use our <a href=\"/invoice-template/google-docs/\">Google Docs invoice template</a> and <a href=\"/invoice-template/canva/\">Canva invoice template</a> guides.</p><h2>IRS recordkeeping rules and when to move from Excel sheets to InvoiceSnap</h2><p>Store both your working <code>.xlsx</code> ledger and final sent PDFs with bank deposit proofs. On its <a href=\"https://www.irs.gov/businesses/small-businesses-self-employed/recordkeeping\" rel=\"noopener\">recordkeeping guidance page</a>, the IRS explains that, except in a few cases, the law does not require any special kind of records, and you may choose any recordkeeping system suited to your business that clearly shows your income and expenses. The <a href=\"https://www.irs.gov/businesses/small-businesses-self-employed/what-kind-of-records-should-i-keep\" rel=\"noopener\">IRS page on what records to keep</a> lists sales slips, paid bills, invoices, receipts, and deposit slips among supporting documents, and lists cash register tapes, deposit information, receipt books, invoices, and Forms 1099-MISC among documents for gross receipts. Under <a href=\"https://www.irs.gov/businesses/small-businesses-self-employed/how-long-should-i-keep-records\" rel=\"noopener\">IRS record retention rules</a>, keep tax records for 3 years from filing when special situations do not apply, 6 years if unreported income is more than 25% of the gross income shown on your return, and at least 4 years for employment tax records.</p><p>Use a spreadsheet for desktop line-item checks, or switch to mobile billing when you do not want to manage separate <code>.xlsx</code> files on a jobsite phone. <a href=\"https://invoicesnap.work/\">InvoiceSnap Free Starter</a> starts free with no account and no card for up to 3 invoices and 3 estimates in total (limits do not reset monthly) plus up to 2 AI-estimate uses, while <a href=\"https://apps.apple.com/us/app/invoice-snap-estimate-maker/id6759242022\">Invoice Snap: Estimate Maker on the App Store</a> (iOS 16.4 or iPadOS 16.4 or later) and the <a href=\"https://invoicesnap.work/invoice-generator/\">InvoiceSnap app note</a> add saved customers, 19 invoice designs, PDF invoices with your logo and your signature, manual payment records, and Pro options for unlimited billing and expense-to-invoice line items.</p>",
+ "example": {
+  "heading": "Filled example: warehouse lighting retrofit with parts-only tax check",
+  "intro_html": "All company names and amounts in this second sample are fictional. Use these rows to verify how labor lines and taxable material lines separate inside the exported Excel workbook.",
+  "items": [
+   {
+    "d": "Scissor-lift bay fixture removal and LED high-bay installation labor",
+    "q": 8,
+    "u": "hour",
+    "r": 92,
+    "k": "L"
+   },
+   {
+    "d": "150W DLC commercial LED high-bay fixtures with motion sensors",
+    "q": 12,
+    "u": "fixture",
+    "r": 118,
+    "k": "M"
+   },
+   {
+    "d": "Aircraft safety cables, twist-lock plugs and junction hardware",
+    "q": 12,
+    "u": "set",
+    "r": 14.5,
+    "k": "M"
+   }
+  ],
+  "after_html": "Click Excel above to inspect these lines in spreadsheet rows with active ROUND, SUM, and SUMPRODUCT formulas, or click Download PDF to save a PDF copy before sending the bill to your customer.",
+  "total_label": "Illustrative pre-tax subtotal"
+ },
+ "faq_heading": "Excel billing invoice template questions",
+ "faq": [
+  {
+   "q": "Does the Excel download on this page include working formulas or plain text?",
+   "a": "The exported .xlsx file includes active Excel formulas: ROUND(B*D, 2) on each line amount, SUM across the item range for the net subtotal, ROUND(SUMPRODUCT(E, F)*rate/100, 2) for sales tax, and balance subtraction when Already paid is used."
+  },
+  {
+   "q": "Is this Excel billing invoice template free with no sign-up?",
+   "a": "Yes. The browser invoice form on invoicesnap.work is $0 with no account and generates .xlsx Excel spreadsheets, .docx Word documents, US Letter PDFs, and blank printable PDFs locally on your device."
+  },
+  {
+   "q": "How do I tax parts without taxing labor in the Excel invoice?",
+   "a": "When Parts only tax is active, the exported .xlsx sheet writes 0 in Column F on labor rows and 1 on other rows, and uses ROUND(SUMPRODUCT(E, F)*rate/100, 2) to calculate the sales tax row."
+  },
+  {
+   "q": "Can I add more than four or five line items in the downloaded Excel file?",
+   "a": "Yes. Add as many rows as you need directly in the browser form before exporting, or type additional items into the empty pre-formatted formula rows included in the 12-row minimum .xlsx table."
+  },
+  {
+   "q": "Should I email the .xlsx spreadsheet or a PDF to my customer?",
+   "a": "Download a US Letter PDF directly from this page or use desktop Excel to save or convert your file to a PDF without any other software or add-ins when you want a file that looks the same on most computers."
+  },
+  {
+   "q": "Can I open the downloaded .xlsx invoice in Google Sheets?",
+   "a": "Yes. Google Docs Editors Help confirms that you can upload and double-click Microsoft Office .xlsx files in Google Drive to open, edit, download, or convert them in Google Sheets."
+  }
+ ],
+ "source_ids": [
+  "wave-invoicesnap-form",
+  "product-browser-exports",
+  "ms-excel-round",
+  "ms-excel-sum",
+  "ms-excel-sumproduct",
+  "ms-office-pdf",
+  "gdocs-office",
+  "isnap-home",
+  "photo-app-store",
+  "irs-keep",
+  "irs-rec",
+  "irs-long"
+ ]
+}
