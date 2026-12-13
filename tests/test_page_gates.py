@@ -247,7 +247,30 @@ def check(folder):
         'guides/field-service-management-software': (3175, 2500),
         'guides/what-is-an-invoice': (1800, 1400),
         'for/free-billing-software': (1800, 1400),
+        'compare/invoicesnap-vs-quickbooks': (2000, 1850),
+        'compare/invoicesnap-vs-housecall-pro': (1300, 850),
+        'compare/invoicesnap-vs-invoice-simple': (1300, 850),
+        'compare/invoicesnap-vs-freshbooks': (1600, 1150),
+        'compare/invoicesnap-vs-wave': (1650, 1200),
+        'compare/invoicesnap-vs-zoho-invoice': (1650, 1200),
     }
+    compare_slugs = (
+        'compare/invoicesnap-vs-quickbooks',
+        'compare/invoicesnap-vs-housecall-pro',
+        'compare/invoicesnap-vs-invoice-simple',
+        'compare/invoicesnap-vs-freshbooks',
+        'compare/invoicesnap-vs-wave',
+        'compare/invoicesnap-vs-zoho-invoice',
+    )
+    qb_non_discover = (folder / 'compare/invoicesnap-vs-quickbooks/index.html').read_text(encoding='utf-8').split('<nav id="more-tools"', 1)[0]
+    for cmp_slug in compare_slugs[1:]:
+        cmp_non_discover = (folder / cmp_slug / 'index.html').read_text(encoding='utf-8').split('<nav id="more-tools"', 1)[0]
+        assert 'href="/compare/invoicesnap-vs-quickbooks/"' in cmp_non_discover, (
+            f'{cmp_slug} missing reciprocal link to /compare/invoicesnap-vs-quickbooks/ outside #more-tools (NIK-1049)'
+        )
+        assert f'href="/{cmp_slug}/"' in qb_non_discover, (
+            f'compare/invoicesnap-vs-quickbooks missing reciprocal link to /{cmp_slug}/ outside #more-tools (NIK-1049)'
+        )
     hub_raw = (folder / 'invoice-template' / 'index.html').read_text(encoding='utf-8')
     for fmt_href in ('/invoice-template/canva/', '/invoice-template/google-docs/', '/invoice-template/excel/'):
         assert f'href="{fmt_href}"' in hub_raw, f'invoice-template hub missing link to {fmt_href} (NIK-1047)'
@@ -269,9 +292,10 @@ def check(folder):
         assert data_tables, f'{core_file}: missing structured <table class="data"> block (NIK-1046)'
         core_graph = [json.loads(text(n)) for n in core_nodes if n['tag'] == 'script' and n['attrs'].get('type') == 'application/ld+json']
         core_schema = [item for data in core_graph for item in data.get('@graph', [data])]
-        faq_ld = [n for n in core_schema if n.get('@type') == 'FAQPage' and len(n.get('mainEntity') or []) >= 5]
-        assert len(faq_ld) == 1, f'{core_file}: missing FAQPage JSON-LD with >=5 Q&A items (NIK-1046)'
-    print(f'PASS {len(pages)} deferred analytics + social meta parity + lean icon + img dimension + 10 core/format/guide FAQ/word gates; {subpages} semantic/schema breadcrumbs and Updated/dateModified pairs')
+        min_faqs = 7 if rel_slug == 'compare/invoicesnap-vs-quickbooks' else (6 if rel_slug in compare_slugs else 5)
+        faq_ld = [n for n in core_schema if n.get('@type') == 'FAQPage' and len(n.get('mainEntity') or []) >= min_faqs]
+        assert len(faq_ld) == 1, f'{core_file}: missing FAQPage JSON-LD with >={min_faqs} Q&A items (NIK-1046/NIK-1049)'
+    print(f'PASS {len(pages)} deferred analytics + social meta parity + lean icon + img dimension + 16 core/format/guide/compare FAQ/word gates; {subpages} semantic/schema breadcrumbs and Updated/dateModified pairs')
 
 
 def test_built_page_gates():
@@ -372,6 +396,44 @@ def test_nik1048_guide_word_floor_rejected(tmp_path):
         raise AssertionError('Expected check() to fail when /guides/field-service-management-software/ falls below 3175 words')
 
 
+def test_missing_quickbooks_compare_link_rejected(tmp_path):
+    import shutil
+    shutil.copytree(ROOT / 'dist', tmp_path / 'dist')
+    cmp_file = tmp_path / 'dist' / 'compare' / 'invoicesnap-vs-freshbooks' / 'index.html'
+    original = cmp_file.read_text(encoding='utf-8')
+    head, sep, tail = original.partition('<nav id="more-tools"')
+    assert sep, 'Expected #more-tools nav on English compare page'
+    # Leave an injected QuickBooks link inside #more-tools while stripping non-shared body/related links: must still fail closed.
+    poisoned_head = head.replace('href="/compare/invoicesnap-vs-quickbooks/"', 'href="/compare/invoicesnap-vs-wave/"')
+    assert poisoned_head != head
+    injected_tail = tail.replace('</ul>', '<li><a href="/compare/invoicesnap-vs-quickbooks/">QuickBooks</a></li></ul>', 1)
+    cmp_file.write_text(poisoned_head + sep + injected_tail, encoding='utf-8')
+    try:
+        check(tmp_path / 'dist')
+    except AssertionError as exc:
+        assert 'missing reciprocal link to /compare/invoicesnap-vs-quickbooks/ outside #more-tools' in str(exc)
+    else:
+        raise AssertionError('Expected check() to fail when a rival compare page only links QuickBooks inside #more-tools')
+    cmp_file.write_text(original, encoding='utf-8')
+    qb_file = tmp_path / 'dist' / 'compare' / 'invoicesnap-vs-quickbooks' / 'index.html'
+    qb_orig = qb_file.read_text(encoding='utf-8')
+    q_head, q_sep, q_tail = qb_orig.partition('<nav id="more-tools"')
+    qb_file.write_text(q_head.replace('href="/compare/invoicesnap-vs-invoice-simple/"', 'href="/invoice-generator/"') + q_sep + q_tail, encoding='utf-8')
+    try:
+        check(tmp_path / 'dist')
+    except AssertionError as exc:
+        assert 'compare/invoicesnap-vs-quickbooks missing reciprocal link to /compare/invoicesnap-vs-invoice-simple/ outside #more-tools' in str(exc)
+    else:
+        raise AssertionError('Expected check() to fail when QuickBooks compare page drops a rival link outside #more-tools')
+    qb_file.write_text(re.sub(r'<div class="answer">.*?</div><section id="faq"', '<div class="answer"><p>Short stub.</p></div><section id="faq"', qb_orig, count=1, flags=re.S), encoding='utf-8')
+    try:
+        check(tmp_path / 'dist')
+    except AssertionError as exc:
+        assert 'words, expected >= 2000' in str(exc)
+    else:
+        raise AssertionError('Expected check() to fail when /compare/invoicesnap-vs-quickbooks/ falls below word floor')
+
+
 if __name__ == '__main__':
     import tempfile
     target = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / 'dist'
@@ -387,4 +449,5 @@ if __name__ == '__main__':
             test_missing_footer_mailto_rejected(base / 'mailto')
             test_missing_format_hub_link_rejected(base / 'fmt')
             test_nik1048_guide_word_floor_rejected(base / 'nik1048')
-            print('PASS poison controls: missing core FAQPage, missing img width/height, missing GA4 stream, missing footer mailto, missing format hub link, and NIK-1048 word floor truncation rejected')
+            test_missing_quickbooks_compare_link_rejected(base / 'qb')
+            print('PASS poison controls: missing core FAQPage, missing img width/height, missing GA4 stream, missing footer mailto, missing format hub link, NIK-1048 word floor truncation, and missing QuickBooks compare link rejected')

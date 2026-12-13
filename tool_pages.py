@@ -436,7 +436,9 @@ DISCOVER = ["invoice-generator", "estimate-generator", "quote-generator", "recei
             # NIK-1047, 2026-12-13: format-specific invoice templates (Canva, Google Docs, Excel).
             "canva-invoice", "google-docs-invoice", "excel-invoice",
             # NIK-1048, 2026-12-13: Wave 7 high-intent guides & free billing software.
-            "field-service-management-software", "what-is-an-invoice", "free-billing-software"]
+            "field-service-management-software", "what-is-an-invoice", "free-billing-software",
+            # NIK-1049, 2026-12-13: QuickBooks Online comparison page.
+            "invoicesnap-vs-quickbooks"]
 
 
 def discover_html(page: dict, ctx) -> str:
