@@ -1,10 +1,12 @@
 {
  "locale": "ja-JP",
  "method": "Automated. Each checker model read the fetched source text on its own and did not see the other verdicts. No person reviewed these facts.",
- "updated": "2026-12-05",
+ "updated": "2026-12-13",
  "checkers": [
+  "AGY/gemini-4-carbon-medium",
   "AGY/gemini-4-neon-high",
-  "Claude/claude-sonnet-5-5"
+  "Claude/claude-sonnet-5-5",
+  "Spark/DeepSeek-V4.1-Flash-1017"
  ],
  "statements": {
   "law-3297262d1aac": {
@@ -1158,27 +1160,27 @@
     }
    ]
   },
-  "prose-53fef51b9286": {
+  "prose-5577e0899346": {
    "type": "advice",
    "kind": "prose",
-   "claim": "終わった作業と金額を入力して、お客様に送る請求書を作成しましょう。",
+   "claim": "完了した作業内容や材料費、支払期日と金額を明細に入力して、お客様へ送る請求書をブラウザで作成しましょう。",
    "pages": [
     "ja-invoice-generator#description"
    ],
    "checks": [
     {
-     "checker": "AGY/gemini-4-neon-high",
+     "checker": "AGY/gemini-4-carbon-medium",
      "verdict": "advice",
-     "date": "2026-12-05",
+     "date": "2026-12-13",
      "quote": "",
-     "note": "Instruction to enter completed work and amounts to create an invoice."
+     "note": "Instruction to enter completed work, costs, and due date to create an invoice in the browser."
     },
     {
-     "checker": "Claude/claude-sonnet-5-5",
+     "checker": "Spark/DeepSeek-V4.1-Flash-1017",
      "verdict": "advice",
-     "date": "2026-12-05",
-     "quote": "",
-     "note": "Instruction to create an invoice; no rule stated."
+     "date": "2026-12-13",
+     "quote": "完了した作業内容や材料費、支払期日と金額を明細に入力して、お客様へ送る請求書をブラウザで作成しましょう。",
+     "note": "Instruction to enter line items and create an invoice; no specific rule or amount."
     }
    ]
   },
@@ -1251,30 +1253,6 @@
      "date": "2026-12-05",
      "quote": "数量",
      "note": "Form label."
-    }
-   ]
-  },
-  "prose-5e854ba9511a": {
-   "type": "advice",
-   "kind": "prose",
-   "claim": "作業内容と金額を入力して、着工前にお客様へ渡す見積書を作成しましょう。",
-   "pages": [
-    "ja-estimate-generator#description"
-   ],
-   "checks": [
-    {
-     "checker": "AGY/gemini-4-neon-high",
-     "verdict": "advice",
-     "date": "2026-12-05",
-     "quote": "",
-     "note": "Instruction to enter work details and amounts to create a pre-work estimate."
-    },
-    {
-     "checker": "Claude/claude-sonnet-5-5",
-     "verdict": "advice",
-     "date": "2026-12-05",
-     "quote": "",
-     "note": "Instruction to create an estimate before starting work; no rule or amount stated."
     }
    ]
   },
@@ -1491,6 +1469,30 @@
      "date": "2026-12-05",
      "quote": "内容",
      "note": "Form label."
+    }
+   ]
+  },
+  "prose-7b1bfd1f9153": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "作業範囲や除外項目、有効期限と金額を項目別に入力して、着工前にお客様へ渡す見積書をブラウザで作成しましょう。",
+   "pages": [
+    "ja-estimate-generator#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-carbon-medium",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instruction to enter fields and create a pre-work estimate in the browser."
+    },
+    {
+     "checker": "Spark/DeepSeek-V4.1-Flash-1017",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "作業範囲や除外項目、有効期限と金額を項目別に入力して、着工前にお客様へ渡す見積書をブラウザで作成しましょう。",
+     "note": "Instruction to enter fields and create an estimate; no specific rule or amount."
     }
    ]
   },

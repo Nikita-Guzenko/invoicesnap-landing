@@ -5,11 +5,13 @@
  "checkers": [
   "AGY/claude-sonnet-5-5-high",
   "AGY/gemini-4-carbon-high",
+  "AGY/gemini-4-carbon-medium",
   "AGY/gemini-4-neon-high",
   "Claude Sonnet (claude --model sonnet)",
   "Claude/claude-sonnet-5-5",
   "Codex GPT-6 current session",
   "Codex/gpt-6.1-sol",
+  "Spark/DeepSeek-V4.1-Flash-1017",
   "anthropic/claude-sonnet",
   "gemini-sub/gemini-3.8-flash-high"
  ],
@@ -5955,36 +5957,6 @@
    "source_fetched": "2026-12-09",
    "source_sha256": "96dc89d91117e8246085779aaae203abbc902e5acdc254cdbc8d2f35d00f867d"
   },
-  "prose-06a87436e038": {
-   "type": "fact",
-   "kind": "prose",
-   "claim": "Do both connect to QuickBooks? Yes. Both features pages name a QuickBooks connection.",
-   "pages": [
-    "jobber-vs-housecall-pro#faq[2]"
-   ],
-   "checks": [
-    {
-     "checker": "AGY/gemini-4-neon-high",
-     "verdict": "confirmed",
-     "date": "2026-12-08",
-     "quote": "QuickBooks Online Sync Jobber pairs with QuickBooks Online to keep your customer, invoice, and payment information accurate without any double entry.",
-     "note": "Jobber lists QuickBooks Online Sync and Housecall Pro lists QuickBooks Integration on their features pages."
-    },
-    {
-     "checker": "Claude/claude-sonnet-5-5",
-     "verdict": "confirmed",
-     "date": "2026-12-08",
-     "quote": "Jobber pairs with QuickBooks Online to keep your customer, invoice, and payment information accurate without any double entry.",
-     "note": "Jobber names QuickBooks Online sync; Housecall Pro lists a QuickBooks Integration feature."
-    }
-   ],
-   "source_url": "https://www.getjobber.com/features/",
-   "also_sources": [
-    "https://www.housecallpro.com/features/"
-   ],
-   "source_fetched": "2026-12-08",
-   "source_sha256": "319e24f0acd81b005a61a62c607b90d0c962d8b0c3fe4f68bb1c32365e147bfe"
-  },
   "prose-06b116807b6d": {
    "type": "fact",
    "kind": "prose",
@@ -10881,7 +10853,7 @@
    "kind": "prose",
    "claim": "Keep both for your records",
    "pages": [
-    "invoice-vs-receipt#body[28]"
+    "invoice-vs-receipt#body[30]"
    ],
    "checks": [
     {
@@ -11806,7 +11778,7 @@
     "invoicesnap-vs-housecall-pro#body[33]",
     "invoicesnap-vs-invoice-simple#body[36]",
     "invoicesnap-vs-jobber#body[18]",
-    "jobber-vs-housecall-pro#body[28]"
+    "jobber-vs-housecall-pro#body[29]"
    ],
    "checks": [
     {
@@ -14969,7 +14941,7 @@
    "kind": "prose",
    "claim": "To ask for money, open the invoice generator . When the money arrives, fill in the receipt generator with the same lines. For a blank paper to fill in by hand, print the receipt template .",
    "pages": [
-    "invoice-vs-receipt#body[34]"
+    "invoice-vs-receipt#body[36]"
    ],
    "checks": [
     {
@@ -16154,6 +16126,30 @@
    "source_url": "https://www.irs.gov/businesses/small-businesses-self-employed/tip-recordkeeping-and-reporting",
    "source_fetched": "2026-12-08",
    "source_sha256": "d4c1d1578a3e9a2bb9c28493d094f4e8f41ec85e72ce747f6878b4d6d1fa8979"
+  },
+  "prose-134a434d57a5": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Include your business and customer details, a unique invoice number, itemized charges, tax, due date and payment instructions:",
+   "pages": [
+    "invoice-vs-receipt#body[13]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-carbon-medium",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instruction listing fields to include on an invoice."
+    },
+    {
+     "checker": "Spark/DeepSeek-V4.1-Flash-1017",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "Include your business and customer details, a unique invoice number, itemized charges, tax, due date and payment instructions:",
+     "note": "Instruction listing invoice fields; tax is just a field."
+    }
+   ]
   },
   "prose-134d2e8a7dae": {
    "type": "advice",
@@ -20685,7 +20681,7 @@
    "kind": "prose",
    "claim": "A line for the customer to accept and date it.",
    "pages": [
-    "quote-template#body[9]"
+    "quote-template#body[10]"
    ],
    "checks": [
     {
@@ -24290,7 +24286,7 @@
    "kind": "prose",
    "claim": "Free trial Jobber: 14 days of full access to its features, except paid add-ons. No credit card required. Housecall Pro: try 14 days free. No credit card required.",
    "pages": [
-    "jobber-vs-housecall-pro#body[17]"
+    "jobber-vs-housecall-pro#body[18]"
    ],
    "checks": [
     {
@@ -25216,7 +25212,7 @@
    "kind": "prose",
    "claim": "An invoice number that you never reuse, and the issue date.",
    "pages": [
-    "invoice-vs-receipt#body[14]"
+    "invoice-vs-receipt#body[15]"
    ],
    "checks": [
     {
@@ -25312,7 +25308,7 @@
    "kind": "prose",
    "claim": "Plans and trials",
    "pages": [
-    "jobber-vs-housecall-pro#body[15]"
+    "jobber-vs-housecall-pro#body[16]"
    ],
    "checks": [
     {
@@ -26522,6 +26518,36 @@
      "note": "Instruction to check sources; states no specific rule."
     }
    ]
+  },
+  "prose-1fcbffab3e4d": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "Do both connect to QuickBooks? Yes. The Jobber features page lists QuickBooks Online sync for customer, invoice and payment information, and the Housecall Pro features page lists an integration with QuickBooks.",
+   "pages": [
+    "jobber-vs-housecall-pro#faq[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-carbon-medium",
+     "verdict": "confirmed",
+     "date": "2026-12-13",
+     "quote": "QuickBooks Online Sync Jobber pairs with QuickBooks Online to keep your customer, invoice, and payment information accurate without any double entry.",
+     "note": "Jobber lists QuickBooks Online sync; Housecall Pro also lists an integration with QuickBooks."
+    },
+    {
+     "checker": "Spark/DeepSeek-V4.1-Flash-1017",
+     "verdict": "confirmed",
+     "date": "2026-12-13",
+     "quote": "Easily sync customer, invoice, and payment information between Jobber and QuickBooks Online.",
+     "note": "Jobber syncs customer, invoice, payment with QuickBooks Online; Housecall Pro lists QuickBooks integration."
+    }
+   ],
+   "source_url": "https://www.getjobber.com/features/",
+   "also_sources": [
+    "https://www.housecallpro.com/features/"
+   ],
+   "source_fetched": "2026-12-09",
+   "source_sha256": "319e24f0acd81b005a61a62c607b90d0c962d8b0c3fe4f68bb1c32365e147bfe"
   },
   "prose-1fdfe5c5ed96": {
    "type": "advice",
@@ -31636,7 +31662,7 @@
    "kind": "prose",
    "claim": "After the customer says yes",
    "pages": [
-    "estimate-generator#body[9]"
+    "estimate-generator#body[10]"
    ],
    "checks": [
     {
@@ -37101,7 +37127,7 @@
    "kind": "prose",
    "claim": "This page copies no prices. Open each pricing page and read the price for the billing period you want.",
    "pages": [
-    "jobber-vs-housecall-pro#body[20]"
+    "jobber-vs-housecall-pro#body[21]"
    ],
    "checks": [
     {
@@ -38037,7 +38063,7 @@
    "kind": "prose",
    "claim": "The scheduled date.",
    "pages": [
-    "work-order-template#body[3]"
+    "work-order-template#body[4]"
    ],
    "checks": [
     {
@@ -40169,7 +40195,7 @@
    "kind": "prose",
    "claim": "The same IRS page suggests that you organize supporting documents by year and by type of income or expense.",
    "pages": [
-    "invoice-vs-receipt#body[31]"
+    "invoice-vs-receipt#body[33]"
    ],
    "checks": [
     {
@@ -43313,7 +43339,7 @@
    "kind": "prose",
    "claim": "A work order number that you use only once.",
    "pages": [
-    "work-order-template#body[1]"
+    "work-order-template#body[2]"
    ],
    "checks": [
     {
@@ -45741,7 +45767,7 @@
    "kind": "prose",
    "claim": "A filled example",
    "pages": [
-    "invoice-vs-receipt#body[25]"
+    "invoice-vs-receipt#body[27]"
    ],
    "checks": [
     {
@@ -47332,7 +47358,7 @@
    "kind": "prose",
    "claim": "Write down how many people will log in. Then check how many users each plan includes, and the cost of one more user.",
    "pages": [
-    "jobber-vs-housecall-pro#body[22]"
+    "jobber-vs-housecall-pro#body[23]"
    ],
    "checks": [
     {
@@ -49514,7 +49540,7 @@
    "kind": "prose",
    "claim": "List the three jobs you repeat most: quoting, booking or getting paid. Ask each company which plan has those three.",
    "pages": [
-    "jobber-vs-housecall-pro#body[23]"
+    "jobber-vs-housecall-pro#body[24]"
    ],
    "checks": [
     {
@@ -51613,6 +51639,30 @@
    "source_fetched": "2026-12-09",
    "source_sha256": "d8e1a3914422c2bb4f141b1e8d314d579a945596e504fa4f910135ee52c6678c"
   },
+  "prose-3d01fcf181c2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Include the scope, exclusions, validity window, deposit terms and acceptance line below so your written quote stays clear:",
+   "pages": [
+    "quote-template#body[4]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-carbon-medium",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instruction on fields to include so a written quote stays clear."
+    },
+    {
+     "checker": "Spark/DeepSeek-V4.1-Flash-1017",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "Include the scope, exclusions, validity window, deposit terms and acceptance line below so your written quote stays clear:",
+     "note": "Instruction listing quote fields for clarity."
+    }
+   ]
+  },
   "prose-3d16ab3d2a12": {
    "type": "advice",
    "kind": "prose",
@@ -52612,7 +52662,7 @@
    "kind": "prose",
    "claim": "Your business name and contact details, and the customer's name.",
    "pages": [
-    "invoice-vs-receipt#body[13]"
+    "invoice-vs-receipt#body[14]"
    ],
    "checks": [
     {
@@ -52977,6 +53027,30 @@
      "date": "2026-12-09",
      "quote": "",
      "note": "Workflow instruction to the reader."
+    }
+   ]
+  },
+  "prose-3e94875b53fa": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Count how many invoices you send each month and check which payment options your jobs require before picking:",
+   "pages": [
+    "invoicesnap-vs-invoice-simple#body[30]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-carbon-medium",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instruction to count monthly invoices and check required payment options before choosing."
+    },
+    {
+     "checker": "Spark/DeepSeek-V4.1-Flash-1017",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "Count how many invoices you send each month and check which payment options your jobs require before picking:",
+     "note": "Instruction to count and check before choosing."
     }
    ]
   },
@@ -55874,7 +55948,7 @@
    "kind": "prose",
    "claim": "Sales tax, if you charge it, and the total.",
    "pages": [
-    "invoice-vs-receipt#body[16]"
+    "invoice-vs-receipt#body[17]"
    ],
    "checks": [
     {
@@ -58765,7 +58839,7 @@
    "kind": "prose",
    "claim": "Press the blank PDF button for an empty work order with ruled lines. The crew can fill it in by hand at the job site.",
    "pages": [
-    "work-order-template#body[12]"
+    "work-order-template#body[13]"
    ],
    "checks": [
     {
@@ -61698,7 +61772,7 @@
    "kind": "prose",
    "claim": "The scope: what you will do, where, and with what materials.",
    "pages": [
-    "quote-template#body[5]"
+    "quote-template#body[6]"
    ],
    "checks": [
     {
@@ -62042,6 +62116,30 @@
      "date": "2026-12-08",
      "quote": "",
      "note": "Question heading; states no fact."
+    }
+   ]
+  },
+  "prose-4b1214d254e0": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Compare how each vendor describes its own field service product on its features page below:",
+   "pages": [
+    "jobber-vs-housecall-pro#body[2]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-carbon-medium",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instruction introducing the vendor comparison section below on the page."
+    },
+    {
+     "checker": "Spark/DeepSeek-V4.1-Flash-1017",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "Compare how each vendor describes its own field service product on its features page below:",
+     "note": "Instruction to compare vendor descriptions."
     }
    ]
   },
@@ -65517,7 +65615,7 @@
    "kind": "prose",
    "claim": "Parts and hours, so that the invoice matches the work.",
    "pages": [
-    "work-order-template#body[6]"
+    "work-order-template#body[7]"
    ],
    "checks": [
     {
@@ -68071,7 +68169,7 @@
    "kind": "prose",
    "claim": "The due date and the ways the customer can pay you.",
    "pages": [
-    "invoice-vs-receipt#body[17]"
+    "invoice-vs-receipt#body[18]"
    ],
    "checks": [
     {
@@ -68539,7 +68637,7 @@
    "kind": "prose",
    "claim": "The amount received and the method: cash, check number, card ending, or bank transfer.",
    "pages": [
-    "invoice-vs-receipt#body[22]"
+    "invoice-vs-receipt#body[24]"
    ],
    "checks": [
     {
@@ -73987,7 +74085,7 @@
    "kind": "prose",
    "claim": "Invoice reminders Automatic email or text follow-ups about an unpaid invoice Auto reminders to customers as part of one-click digital invoicing",
    "pages": [
-    "jobber-vs-housecall-pro#body[7]"
+    "jobber-vs-housecall-pro#body[8]"
    ],
    "checks": [
     {
@@ -74212,7 +74310,7 @@
    "kind": "prose",
    "claim": "If the customer had paid $300 first, the receipt would say \"Received $300.00, balance $340.00\", and a second receipt would follow the next payment.",
    "pages": [
-    "invoice-vs-receipt#body[27]"
+    "invoice-vs-receipt#body[29]"
    ],
    "checks": [
     {
@@ -80864,7 +80962,7 @@
    "kind": "prose",
    "claim": "The receipt number and the date that the payment arrived.",
    "pages": [
-    "invoice-vs-receipt#body[20]"
+    "invoice-vs-receipt#body[22]"
    ],
    "checks": [
     {
@@ -82267,6 +82365,30 @@
     }
    ]
   },
+  "prose-6455d6b1cc1f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Include the ticket number, job site address, scheduled date, task steps, access notes, parts and sign-off line below:",
+   "pages": [
+    "work-order-template#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-carbon-medium",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instruction listing work ticket fields to include below."
+    },
+    {
+     "checker": "Spark/DeepSeek-V4.1-Flash-1017",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "Include the ticket number, job site address, scheduled date, task steps, access notes, parts and sign-off line below:",
+     "note": "Instruction listing job ticket fields."
+    }
+   ]
+  },
   "prose-646c30dedd00": {
    "type": "advice",
    "kind": "prose",
@@ -83333,7 +83455,7 @@
    "kind": "prose",
    "claim": "Capability Jobber (features page) Housecall Pro (features page)",
    "pages": [
-    "jobber-vs-housecall-pro#body[5]"
+    "jobber-vs-housecall-pro#body[6]"
    ],
    "checks": [
     {
@@ -83817,7 +83939,7 @@
    "kind": "prose",
    "claim": "Copy the same lines into the invoice generator when the work is done. Estimate or invoice explains when you send each one.",
    "pages": [
-    "estimate-generator#body[10]"
+    "estimate-generator#body[11]"
    ],
    "checks": [
     {
@@ -87557,7 +87679,7 @@
    "kind": "prose",
    "claim": "If you want a document titled QUOTE for a fixed price, use the free quote generator . Comparing faster mobile quoting and proposal tools? See automatic quote software and AI proposal software compared .",
    "pages": [
-    "estimate-generator#body[8]"
+    "estimate-generator#body[9]"
    ],
    "checks": [
     {
@@ -88440,7 +88562,7 @@
    "kind": "prose",
    "claim": "The names and numbers here are invented. A painter finishes a bedroom on 3 March. She sends invoice INV-0142 for $640, due in 14 days. The customer pays $640 by check no. 2215 on 10 March. The painter gives receipt R-0142 dated 10 March: \"Received $640.00 by check no. 2215 for INV-0142. Paid in full.\"",
    "pages": [
-    "invoice-vs-receipt#body[26]"
+    "invoice-vs-receipt#body[28]"
    ],
    "checks": [
     {
@@ -89707,7 +89829,7 @@
    "kind": "prose",
    "claim": "The deposit to start, if you ask for one.",
    "pages": [
-    "quote-template#body[8]"
+    "quote-template#body[9]"
    ],
    "checks": [
     {
@@ -90263,7 +90385,7 @@
    "kind": "prose",
    "claim": "Who paid, and what the payment was for. Add the invoice number when there is one.",
    "pages": [
-    "invoice-vs-receipt#body[21]"
+    "invoice-vs-receipt#body[23]"
    ],
    "checks": [
     {
@@ -94529,7 +94651,7 @@
    "kind": "prose",
    "claim": "Item Jobber (pricing page) Housecall Pro (pricing page)",
    "pages": [
-    "jobber-vs-housecall-pro#body[16]"
+    "jobber-vs-housecall-pro#body[17]"
    ],
    "checks": [
     {
@@ -98827,7 +98949,7 @@
    "kind": "prose",
    "claim": "An Excel file that recalculates when you change a price.",
    "pages": [
-    "estimate-generator#body[5]"
+    "estimate-generator#body[6]"
    ],
    "checks": [
     {
@@ -100016,7 +100138,7 @@
    "kind": "prose",
    "claim": "A quote number and the date.",
    "pages": [
-    "quote-template#body[4]"
+    "quote-template#body[5]"
    ],
    "checks": [
     {
@@ -102693,6 +102815,30 @@
      "date": "2026-12-09",
      "quote": "",
      "note": "Recommends documenting containment and certification without asserting a legal requirement."
+    }
+   ]
+  },
+  "prose-7de985219df3": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Include a separate receipt number, payment date, payer name, linked invoice number, amount paid, payment method and remaining balance:",
+   "pages": [
+    "invoice-vs-receipt#body[21]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-carbon-medium",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instruction listing fields to include on a receipt."
+    },
+    {
+     "checker": "Spark/DeepSeek-V4.1-Flash-1017",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "Include a separate receipt number, payment date, payer name, linked invoice number, amount paid, payment method and remaining balance:",
+     "note": "Instruction listing receipt fields; no rule or rate."
     }
    ]
   },
@@ -105919,6 +106065,30 @@
     }
    ]
   },
+  "prose-81b03c4dde1b": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Fill in the form fields above to download your job estimate in the file format that fits your workflow:",
+   "pages": [
+    "estimate-generator#body[3]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-carbon-medium",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instruction on filling form fields to download a job estimate."
+    },
+    {
+     "checker": "Spark/DeepSeek-V4.1-Flash-1017",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "Fill in the form fields above to download your job estimate in the file format that fits your workflow:",
+     "note": "Instruction about using form fields; no rule or amount."
+    }
+   ]
+  },
   "prose-81b63d987cee": {
    "type": "advice",
    "kind": "prose",
@@ -106880,7 +107050,7 @@
    "kind": "prose",
    "claim": "The work to do, in short steps the crew can follow.",
    "pages": [
-    "work-order-template#body[4]"
+    "work-order-template#body[5]"
    ],
    "checks": [
     {
@@ -109406,7 +109576,7 @@
    "kind": "prose",
    "claim": "Questions to ask before a trial",
    "pages": [
-    "jobber-vs-housecall-pro#body[21]"
+    "jobber-vs-housecall-pro#body[22]"
    ],
    "checks": [
     {
@@ -109946,7 +110116,7 @@
    "kind": "prose",
    "claim": "Run one past job through each trial from quote to payment, and look at what the customer receives.",
    "pages": [
-    "jobber-vs-housecall-pro#body[24]"
+    "jobber-vs-housecall-pro#body[25]"
    ],
    "checks": [
     {
@@ -113112,7 +113282,7 @@
    "kind": "prose",
    "claim": "If you only need documents",
    "pages": [
-    "jobber-vs-housecall-pro#body[26]"
+    "jobber-vs-housecall-pro#body[27]"
    ],
    "checks": [
     {
@@ -113340,7 +113510,7 @@
    "kind": "prose",
    "claim": "The job site address, if it is not the billing address.",
    "pages": [
-    "work-order-template#body[2]"
+    "work-order-template#body[3]"
    ],
    "checks": [
     {
@@ -114407,7 +114577,7 @@
    "kind": "prose",
    "claim": "How many days the price holds.",
    "pages": [
-    "quote-template#body[7]"
+    "quote-template#body[8]"
    ],
    "checks": [
     {
@@ -115916,7 +116086,7 @@
    "kind": "prose",
    "claim": "Are you a buyer asking several suppliers for prices before issuing a purchase order? Use our free request for quote template instead. For trade-specific fixed bids, open our roofing quote template , contractor quote template , construction quote template , HVAC quote template , landscaping quote template , electrical quote template , painting quote template , cleaning quote template , plumbing quote template , handyman quote template , auto repair quote template , concrete quote template , remodeling quote template or catering quote template .",
    "pages": [
-    "quote-template#body[13]"
+    "quote-template#body[14]"
    ],
    "checks": [
     {
@@ -117353,7 +117523,7 @@
    "kind": "prose",
    "claim": "Housecall Pro says it is field service software that covers scheduling, dispatching, estimates, invoicing, and payments in one place.",
    "pages": [
-    "jobber-vs-housecall-pro#body[3]"
+    "jobber-vs-housecall-pro#body[4]"
    ],
    "checks": [
     {
@@ -123411,7 +123581,7 @@
    "kind": "prose",
    "claim": "A line for the customer to sign when the work is done.",
    "pages": [
-    "work-order-template#body[7]"
+    "work-order-template#body[8]"
    ],
    "checks": [
     {
@@ -124185,7 +124355,7 @@
    "kind": "prose",
    "claim": "Need a fixed-price quote or faster quoting?",
    "pages": [
-    "estimate-generator#body[7]"
+    "estimate-generator#body[8]"
    ],
    "checks": [
     {
@@ -130320,6 +130490,33 @@
     }
    ]
   },
+  "prose-9ed75205ca01": {
+   "type": "fact",
+   "kind": "prose",
+   "claim": "The FreshBooks pricing page lists Team Members, Advanced Payments and FreshBooks Payroll as optional add-ons alongside online card and bank payments:",
+   "pages": [
+    "invoicesnap-vs-freshbooks#body[13]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-carbon-medium",
+     "verdict": "confirmed",
+     "date": "2026-12-13",
+     "quote": "For extra value, add: Team Members ($11/mo per user) Advanced Payments ($20/mo) FreshBooks Payroll ($40/mo plus $6/mo per user)",
+     "note": "Lists all three add-ons alongside online card and ACH bank transfer payment options."
+    },
+    {
+     "checker": "Spark/DeepSeek-V4.1-Flash-1017",
+     "verdict": "confirmed",
+     "date": "2026-12-13",
+     "quote": "For extra value, add: Team Members ($11/mo per user) Advanced Payments ($20/mo) FreshBooks Payroll ($40/mo plus $6/mo per user)",
+     "note": "Add-ons listed; page also lists online card and ACH payments."
+    }
+   ],
+   "source_url": "https://www.freshbooks.com/pricing",
+   "source_fetched": "2026-12-09",
+   "source_sha256": "cef627f012a97e51c5e38ef1982a2938bded3a3c73b8672bbdb587fd846914f4"
+  },
   "prose-9edeb9b2d65b": {
    "type": "fact",
    "kind": "prose",
@@ -133623,7 +133820,7 @@
    "kind": "prose",
    "claim": "In practice, staple or save each receipt next to the invoice it settles, under the same job name.",
    "pages": [
-    "invoice-vs-receipt#body[32]"
+    "invoice-vs-receipt#body[34]"
    ],
    "checks": [
     {
@@ -136126,7 +136323,7 @@
    "kind": "prose",
    "claim": "A PDF that is ready to send.",
    "pages": [
-    "estimate-generator#body[3]"
+    "estimate-generator#body[4]"
    ],
    "checks": [
     {
@@ -138362,7 +138559,7 @@
    "kind": "prose",
    "claim": "Customer portal Customers pay invoices or deposits online in client hub A hub where customers see past jobs, approve estimates and pay invoices",
    "pages": [
-    "jobber-vs-housecall-pro#body[11]"
+    "jobber-vs-housecall-pro#body[12]"
    ],
    "checks": [
     {
@@ -140720,7 +140917,7 @@
    "kind": "prose",
    "claim": "Feature table",
    "pages": [
-    "jobber-vs-housecall-pro#body[4]"
+    "jobber-vs-housecall-pro#body[5]"
    ],
    "checks": [
     {
@@ -143448,7 +143645,7 @@
    "kind": "prose",
    "claim": "What is not included.",
    "pages": [
-    "quote-template#body[6]"
+    "quote-template#body[7]"
    ],
    "checks": [
     {
@@ -143873,7 +144070,7 @@
    "kind": "prose",
    "claim": "QuickBooks Pairs with QuickBooks Online Invoices, customers, line items and payments go into QuickBooks",
    "pages": [
-    "jobber-vs-housecall-pro#body[12]"
+    "jobber-vs-housecall-pro#body[13]"
    ],
    "checks": [
     {
@@ -148622,7 +148819,7 @@
    "kind": "prose",
    "claim": "What to put on a receipt",
    "pages": [
-    "invoice-vs-receipt#body[19]"
+    "invoice-vs-receipt#body[20]"
    ],
    "checks": [
     {
@@ -150285,7 +150482,7 @@
    "kind": "prose",
    "claim": "Access notes: keys, parking, pets, when someone is home.",
    "pages": [
-    "work-order-template#body[5]"
+    "work-order-template#body[6]"
    ],
    "checks": [
     {
@@ -150309,7 +150506,7 @@
    "kind": "prose",
    "claim": "Print it for the truck",
    "pages": [
-    "work-order-template#body[11]"
+    "work-order-template#body[12]"
    ],
    "checks": [
     {
@@ -153386,7 +153583,7 @@
    "kind": "prose",
    "claim": "One line for each service or part, with quantity and price.",
    "pages": [
-    "invoice-vs-receipt#body[15]"
+    "invoice-vs-receipt#body[16]"
    ],
    "checks": [
     {
@@ -154077,7 +154274,7 @@
    "kind": "prose",
    "claim": "From quote to work order to invoice",
    "pages": [
-    "work-order-template#body[9]"
+    "work-order-template#body[10]"
    ],
    "checks": [
     {
@@ -154915,7 +155112,7 @@
    "kind": "prose",
    "claim": "Copy the scope from the accepted quote into the work order. The crew adds the real hours and parts. After the sign-off, put the same lines on the invoice. If the customer asks for more work on site, write a change order first.",
    "pages": [
-    "work-order-template#body[10]"
+    "work-order-template#body[11]"
    ],
    "checks": [
     {
@@ -157282,33 +157479,6 @@
      "note": "Form sample demo text."
     }
    ]
-  },
-  "prose-c130c7c845a7": {
-   "type": "fact",
-   "kind": "prose",
-   "claim": "The pricing page lists three optional add-ons alongside online checkout methods:",
-   "pages": [
-    "invoicesnap-vs-freshbooks#body[13]"
-   ],
-   "checks": [
-    {
-     "checker": "AGY/claude-sonnet-5-5-high",
-     "verdict": "confirmed",
-     "date": "2026-12-13",
-     "quote": "For extra value, add: Team Members ($11/mo per user) Advanced Payments ($20/mo) FreshBooks Payroll ($40/mo plus $6/mo per user)",
-     "note": "Three add-ons are listed."
-    },
-    {
-     "checker": "AGY/gemini-4-neon-high",
-     "verdict": "confirmed",
-     "date": "2026-12-13",
-     "quote": "For extra value, add: Team Members ($11/mo per user) Advanced Payments ($20/mo) FreshBooks Payroll ($40/mo plus $6/mo per user)",
-     "note": "Pricing page lists three optional add-ons alongside online payment methods."
-    }
-   ],
-   "source_url": "https://www.freshbooks.com/pricing",
-   "source_fetched": "2026-12-09",
-   "source_sha256": "cef627f012a97e51c5e38ef1982a2938bded3a3c73b8672bbdb587fd846914f4"
   },
   "prose-c13388100a26": {
    "type": "fact",
@@ -160388,30 +160558,6 @@
    "source_fetched": "2026-12-08",
    "source_sha256": "3aec4e527aa99048d373ed181c2dcef2b29a93055a51edd161bb99e7c6991183"
   },
-  "prose-c55b7d0d3f29": {
-   "type": "advice",
-   "kind": "prose",
-   "claim": "Count your monthly invoices and check how your customers settle up:",
-   "pages": [
-    "invoicesnap-vs-invoice-simple#body[30]"
-   ],
-   "checks": [
-    {
-     "checker": "AGY/claude-sonnet-5-5-high",
-     "verdict": "advice",
-     "date": "2026-12-13",
-     "quote": "",
-     "note": "Instruction to the reader."
-    },
-    {
-     "checker": "AGY/gemini-4-neon-high",
-     "verdict": "advice",
-     "date": "2026-12-13",
-     "quote": "",
-     "note": "Instruction to the reader on how to evaluate their needs."
-    }
-   ]
-  },
   "prose-c566fd9ccefe": {
    "type": "advice",
    "kind": "prose",
@@ -161601,7 +161747,7 @@
    "kind": "prose",
    "claim": "After the customer accepts",
    "pages": [
-    "quote-template#body[11]"
+    "quote-template#body[12]"
    ],
    "checks": [
     {
@@ -164757,7 +164903,7 @@
    "kind": "prose",
    "claim": "For an expense, the IRS says your documents should identify the payee, the amount paid, proof of payment, the date incurred and a description, and that a combination of documents may be needed.",
    "pages": [
-    "invoice-vs-receipt#body[30]"
+    "invoice-vs-receipt#body[32]"
    ],
    "checks": [
     {
@@ -165959,7 +166105,7 @@
    "kind": "prose",
    "claim": "Keep the signed quote. If the work changes, write a change order before you do the extra work. For the crew, turn the quote into a work order . When the job is done, copy the same lines into the invoice generator .",
    "pages": [
-    "quote-template#body[12]"
+    "quote-template#body[13]"
    ],
    "checks": [
     {
@@ -172409,7 +172555,7 @@
    "kind": "prose",
    "claim": "Routes and maps Visits on a map, with the fastest, most fuel-efficient route Live GPS tracking to route faster and give customers ETAs",
    "pages": [
-    "jobber-vs-housecall-pro#body[10]"
+    "jobber-vs-housecall-pro#body[11]"
    ],
    "checks": [
     {
@@ -173479,7 +173625,7 @@
    "kind": "prose",
    "claim": "Online booking A booking schedules the job and assigns an available team member Customers book online 24/7",
    "pages": [
-    "jobber-vs-housecall-pro#body[9]"
+    "jobber-vs-housecall-pro#body[10]"
    ],
    "checks": [
     {
@@ -176576,7 +176722,7 @@
    "pages": [
     "best-estimate-app-for-contractors#body[4]",
     "invoicesnap-vs-jobber#lede",
-    "jobber-vs-housecall-pro#body[2]"
+    "jobber-vs-housecall-pro#body[3]"
    ],
    "checks": [
     {
@@ -178590,7 +178736,7 @@
    "kind": "prose",
    "claim": "Need only a clean quote or invoice to send? The InvoiceSnap browser forms make that file with no sign-in: fill in the estimate generator or the invoice generator and download a PDF, Word or Excel file. The forms do not schedule, route or take payments, and they keep no customer list.",
    "pages": [
-    "jobber-vs-housecall-pro#body[27]"
+    "jobber-vs-housecall-pro#body[28]"
    ],
    "checks": [
     {
@@ -179675,7 +179821,7 @@
    "kind": "prose",
    "claim": "Treat each row as a question to ask the company. Start a trial of each product, ask about any feature you need that its page does not name, and check both sites again before you pay.",
    "pages": [
-    "jobber-vs-housecall-pro#body[29]"
+    "jobber-vs-housecall-pro#body[30]"
    ],
    "checks": [
     {
@@ -181101,7 +181247,7 @@
    "kind": "prose",
    "claim": "Quotes and estimates Quotes go out by SMS or email; clients approve them or ask for changes in a self-serve portal One-click estimates that turn into invoices",
    "pages": [
-    "jobber-vs-housecall-pro#body[6]"
+    "jobber-vs-housecall-pro#body[7]"
    ],
    "checks": [
     {
@@ -181774,30 +181920,6 @@
      "date": "2026-12-09",
      "quote": "",
      "note": "Field label text only."
-    }
-   ]
-  },
-  "prose-deb8b853d6ec": {
-   "type": "advice",
-   "kind": "prose",
-   "claim": "Before you pay, check bookipi.com for the current plans and limits.",
-   "pages": [
-    "invoicesnap-vs-bookipi#body[49]"
-   ],
-   "checks": [
-    {
-     "checker": "AGY/gemini-4-neon-high",
-     "verdict": "advice",
-     "date": "2026-12-08",
-     "quote": "",
-     "note": "Instruction advising the reader to verify current plans and limits on bookipi.com."
-    },
-    {
-     "checker": "Claude/claude-sonnet-5-5",
-     "verdict": "advice",
-     "date": "2026-12-08",
-     "quote": "",
-     "note": "Instruction to check the vendor site before paying."
     }
    ]
   },
@@ -183127,7 +183249,7 @@
    "kind": "prose",
    "claim": "A Word file that you can change for each customer.",
    "pages": [
-    "estimate-generator#body[4]"
+    "estimate-generator#body[5]"
    ],
    "checks": [
     {
@@ -184855,7 +184977,7 @@
    "kind": "prose",
    "claim": "The IRS list of supporting documents includes sales slips, paid bills, invoices, receipts, deposit slips and canceled checks.",
    "pages": [
-    "invoice-vs-receipt#body[29]"
+    "invoice-vs-receipt#body[31]"
    ],
    "checks": [
     {
@@ -188256,7 +188378,7 @@
    "kind": "prose",
    "claim": "The balance still open after this payment, or \"Paid in full\".",
    "pages": [
-    "invoice-vs-receipt#body[23]"
+    "invoice-vs-receipt#body[25]"
    ],
    "checks": [
     {
@@ -201463,7 +201585,7 @@
    "kind": "prose",
    "claim": "Customer financing Consumer financing inside the quote, powered by Wisetack Instant financing for customers",
    "pages": [
-    "jobber-vs-housecall-pro#body[8]"
+    "jobber-vs-housecall-pro#body[9]"
    ],
    "checks": [
     {
@@ -203540,6 +203662,30 @@
      "date": "2026-12-09",
      "quote": "",
      "note": "Heading question; no claim."
+    }
+   ]
+  },
+  "prose-f9d5b6c97b77": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Before you choose or pay for a plan, open bookipi.com to check the current plan details, limits and terms.",
+   "pages": [
+    "invoicesnap-vs-bookipi#body[49]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-carbon-medium",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instruction to check the vendor website for current plan details and terms."
+    },
+    {
+     "checker": "Spark/DeepSeek-V4.1-Flash-1017",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "Before you choose or pay for a plan, open bookipi.com to check the current plan details, limits and terms.",
+     "note": "Instruction to check plan details; no stated rule."
     }
    ]
   },
@@ -205629,7 +205775,7 @@
    "kind": "prose",
    "claim": "Make either paper now",
    "pages": [
-    "invoice-vs-receipt#body[33]"
+    "invoice-vs-receipt#body[35]"
    ],
    "checks": [
     {

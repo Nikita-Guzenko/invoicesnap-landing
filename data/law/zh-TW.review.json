@@ -1,10 +1,12 @@
 {
  "locale": "zh-TW",
  "method": "Automated. Each checker model read the fetched source text on its own and did not see the other verdicts. No person reviewed these facts.",
- "updated": "2026-12-05",
+ "updated": "2026-12-13",
  "checkers": [
+  "AGY/gemini-4-carbon-medium",
   "AGY/gemini-4-neon-high",
-  "Claude/claude-sonnet-5-5"
+  "Claude/claude-sonnet-5-5",
+  "Spark/DeepSeek-V4.1-Flash-1017"
  ],
  "statements": {
   "law-967f0aeae992": {
@@ -624,6 +626,30 @@
     }
    ]
   },
+  "prose-3498529808b8": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "水電報價單範本：免費線上填寫並匯出估價單檔案",
+   "pages": [
+    "zh-Hant-plumbing-estimate#title"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-carbon-medium",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Describes the online quotation template page and its fill-and-export functionality."
+    },
+    {
+     "checker": "Spark/DeepSeek-V4.1-Flash-1017",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "水電報價單範本：免費線上填寫並匯出估價單檔案",
+     "note": "Describes the template/page and its free online fill-and-export feature."
+    }
+   ]
+  },
   "prose-37aac5b4e639": {
    "type": "advice",
    "kind": "prose",
@@ -741,30 +767,6 @@
      "date": "2026-12-05",
      "quote": "",
      "note": "Field instruction."
-    }
-   ]
-  },
-  "prose-3ccc330d58f4": {
-   "type": "advice",
-   "kind": "prose",
-   "claim": "水電報價單範本，線上填寫",
-   "pages": [
-    "zh-Hant-plumbing-estimate#title"
-   ],
-   "checks": [
-    {
-     "checker": "AGY/gemini-4-neon-high",
-     "verdict": "advice",
-     "date": "2026-12-05",
-     "quote": "",
-     "note": "Page title describing the online plumbing/electrical quote template."
-    },
-    {
-     "checker": "Claude/claude-sonnet-5-5",
-     "verdict": "advice",
-     "date": "2026-12-05",
-     "quote": "",
-     "note": "Page title."
     }
    ]
   },

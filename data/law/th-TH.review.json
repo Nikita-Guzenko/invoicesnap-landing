@@ -1,10 +1,12 @@
 {
  "locale": "th-TH",
  "method": "Automated. Each checker model read the fetched source text on its own and did not see the other verdicts. No person reviewed these facts.",
- "updated": "2026-12-06",
+ "updated": "2026-12-13",
  "checkers": [
+  "AGY/gemini-4-carbon-medium",
   "AGY/gemini-4-neon-high",
-  "Claude/claude-sonnet-5-5"
+  "Claude/claude-sonnet-5-5",
+  "Spark/DeepSeek-V4.1-Flash-1017"
  ],
  "statements": {
   "law-3ca02c54e300": {
@@ -841,54 +843,6 @@
      "date": "2026-12-06",
      "quote": "",
      "note": "Source title."
-    }
-   ]
-  },
-  "prose-238be66f4a5e": {
-   "type": "advice",
-   "kind": "prose",
-   "claim": "ควรตั้งราคาตามช่วงราคาในตารางโดยตรงหรือไม่? ไม่จำเป็น ช่วงราคาดังกล่าวเป็นข้อมูลอ้างอิงจากแหล่งที่ระบุเท่านั้น ควรคำนวณค่าเดินทาง ค่าอะไหล่ และความยากของหน้างานจริงก่อนแจ้งราคากับลูกค้า",
-   "pages": [
-    "th-plumbing-estimate#faq[1]"
-   ],
-   "checks": [
-    {
-     "checker": "AGY/gemini-4-neon-high",
-     "verdict": "advice",
-     "date": "2026-12-06",
-     "quote": "",
-     "note": "Describes the page's reference table and advises how to calculate pricing."
-    },
-    {
-     "checker": "Claude/claude-sonnet-5-5",
-     "verdict": "advice",
-     "date": "2026-12-06",
-     "quote": "",
-     "note": "Says ranges are reference only and tells reader to calculate real costs."
-    }
-   ]
-  },
-  "prose-23b4605c199c": {
-   "type": "advice",
-   "kind": "prose",
-   "claim": "หากเปิดผนังหรือรื้อท่อแล้วพบปัญหาเพิ่มเติมต้องทำอย่างไร? หยุดงานชั่วคราว แจ้งสภาพที่พบให้ลูกค้าทราบ ทำใบเสนอราคาเพิ่มเติมสำหรับส่วนที่อยู่นอกขอบเขตเดิม และรอการยืนยันก่อนดำเนินการต่อ",
-   "pages": [
-    "th-plumbing-estimate#faq[0]"
-   ],
-   "checks": [
-    {
-     "checker": "AGY/gemini-4-neon-high",
-     "verdict": "advice",
-     "date": "2026-12-06",
-     "quote": "",
-     "note": "Step-by-step instructions on handling extra work discovered on site."
-    },
-    {
-     "checker": "Claude/claude-sonnet-5-5",
-     "verdict": "advice",
-     "date": "2026-12-06",
-     "quote": "",
-     "note": "Only instructions on handling extra problems; no law or amount."
     }
    ]
   },
@@ -3057,6 +3011,30 @@
     }
    ]
   },
+  "prose-a4bf6ff7e97f": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "ควรตั้งราคาตามช่วงราคาในตารางโดยตรงหรือไม่? ไม่จำเป็น เปิดดูแหล่งอ้างอิงในตารางก่อน แล้วคำนวณระยะทางเดินทาง ค่าอะไหล่ เวลาทำงาน ความยากของหน้างาน และเงื่อนไขการรับประกัน จากนั้นค่อยกรอกราคาของคุณลงในแบบฟอร์ม ก่อนดาวน์โหลดไฟล์ PDF, Word หรือ Excel ส่งให้ลูกค้า",
+   "pages": [
+    "th-plumbing-estimate#faq[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-carbon-medium",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instructs the reader how to use the page table and fill their own pricing into the form."
+    },
+    {
+     "checker": "Spark/DeepSeek-V4.1-Flash-1017",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Guidance on pricing; no law, tax rule, amount, or rate."
+    }
+   ]
+  },
   "prose-a5228c6e9ce4": {
    "type": "advice",
    "kind": "prose",
@@ -3394,6 +3372,30 @@
      "date": "2026-12-06",
      "quote": "",
      "note": "Field label only."
+    }
+   ]
+  },
+  "prose-b8d2e0e60416": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "หากเปิดผนังหรือรื้อท่อแล้วพบปัญหาเพิ่มเติมต้องทำอย่างไร? ให้หยุดงานชั่วคราว ถ่ายรูปจุดที่พบ แจ้งรายละเอียดให้ลูกค้าทราบ แยกรายการค่าแรง และค่าอะไหล่ส่วนที่เพิ่ม อัปเดตช่องขอบเขตงาน และช่องไม่รวมในงาน สร้างไฟล์ PDF, Word หรือ Excel ใบใหม่ แล้วรอให้ลูกค้ายืนยันราคาก่อนเริ่มซ่อมต่อ",
+   "pages": [
+    "th-plumbing-estimate#faq[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/gemini-4-carbon-medium",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Gives step-by-step instructions to the reader on updating form fields and sending a revised quote."
+    },
+    {
+     "checker": "Spark/DeepSeek-V4.1-Flash-1017",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instructional steps; no law, tax rule, amount, or rate."
     }
    ]
   },
