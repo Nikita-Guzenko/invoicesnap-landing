@@ -102,8 +102,10 @@ class LocaleReviewBoundary(unittest.TestCase):
         self.assertTrue(kept.startswith('/* PDF fonts header */'))
         self.assertGreater(len(kept), 2500)
         self.assertLessEqual(len(kept), rc.MAX_SOURCE)
-        # NIK-866 (6 Dec 2026): Wave 3 Arabic/Hebrew/Latin-Ext quotes, European thousands separators, and working AGY Gemini model.
-        self.assertEqual(rc.MODELS['gemini'], ('agy', 'AGY', 'gemini-4-neon-high'))
+        # 2026-12-13 (quota fix): primary Spark local endpoint + batched AGY gemini-4-carbon-medium second opinion.
+        self.assertEqual(rc.MODELS['spark'], ('openai', 'Spark', 'DeepSeek-V4.1-Flash-1017'))
+        self.assertEqual(rc.MODELS['gemini'], ('agy', 'AGY', 'gemini-4-carbon-medium'))
+        self.assertEqual(rc.MODELS['agy'], ('agy', 'AGY', 'gemini-4-carbon-medium'))
         self.assertTrue(rc.quote_ok('1 500–2 500 zł', rc.norm_q('Cena wynosi 1 500–2 500 zł za usługę'), 'Usługa: PLN 1500-PLN 2500 per job (column: x)', 'range'))
         self.assertFalse(rc.quote_ok('1 500 zł', rc.norm_q('Cena wynosi 1 500 zł za usługę'), 'Usługa: PLN 500-PLN 1500 per job (column: x)', 'range'))
         self.assertEqual(rc.quote_numbers('1,500 200–300'), {1500.0, 200.0, 300.0})
@@ -198,6 +200,85 @@ class LocaleReviewBoundary(unittest.TestCase):
         self.assertTrue(vs.on_page(1000000.5, 'Total 1,000,000.50 USD'))
         self.assertFalse(vs.on_page(12.96, 'Total 12.0 USD'))
         self.assertTrue(vs.on_page(12.96, 'Total 13.0 USD'))
+
+    def test_gate5_batching_and_cross_source_isolation(self):
+        """2026-12-13 quota fix: batch advice/fact packets under MAX_PACKET_BYTES while keeping merge() fail-closed per source."""
+        with tempfile.TemporaryDirectory(dir=Path.home() / '.cache') as name:
+            tmp = Path(name)
+            data = tmp / 'data'
+            (data / 'law').mkdir(parents=True)
+            (data / 'tool-pages').mkdir()
+            sources = {
+                f'src-{i}': {'name': f'Source {i}', 'url': f'https://example.com/s{i}'}
+                for i in range(6)
+            }
+            (data / 'sources.json').write_text(json.dumps(sources), 'utf-8')
+            (data / 'law' / 'en-US.json').write_text('{}', 'utf-8')
+            rules = [{'title': f'Rule {i}', 'html': f'State {i} requires invoice retention for {i + 3} years.', 'src': f'src-{i}'} for i in range(6)]
+            faqs = [{'q': f'Question {i} about form field {i}?', 'a': f'Use field {i} to describe your work clearly.'} for i in range(60)]
+            page = {'id': 'batch-test', 'law': 'en-US', 'title': 'Batch Test Page', 'h1': 'Batch Test Page', 'rules': {'items': rules}, 'faq': faqs}
+            (data / 'tool-pages' / 'batch-test.json').write_text(json.dumps(page), 'utf-8')
+            sts = fr.page_statements(page, sources)
+            mapping = {s['id']: 'advice' for s in sts if not s.get('source_id')}
+            (data / 'law' / 'en-US.fact-sources.json').write_text(json.dumps(mapping), 'utf-8')
+            kept = rc.ROOT, rc.CACHE
+            rc.ROOT, rc.CACHE = tmp, tmp / 'cache'
+            try:
+                (rc.CACHE / 'src').mkdir(parents=True)
+                for i in range(6):
+                    txt = f'Official regulation for source {i}: State {i} requires invoice retention for {i + 3} years under statute {100 + i}.'
+                    (rc.CACHE / 'src' / f'src-{i}.txt').write_text(txt, 'utf-8')
+                    (rc.CACHE / 'src' / f'src-{i}.meta.json').write_text(
+                        json.dumps({'url': f'https://example.com/s{i}', 'fetched': '2026-12-13', 'sha256': 'abc'}), 'utf-8'
+                    )
+                with contextlib.redirect_stdout(io.StringIO()):
+                    self.assertEqual(rc.packets(law_id='en-US'), 0)
+                pkt_files = sorted((rc.CACHE / 'packets').glob('*.txt'))
+                # 6 small fact sources -> 1 batched facts-0.txt; 60+ advice statements -> 1 advice-0.txt (2 packets vs 9 unbatched).
+                self.assertEqual([p.name for p in pkt_files], ['advice-0.txt', 'facts-0.txt'])
+                for p in pkt_files:
+                    self.assertLessEqual(len(p.read_bytes()), rc.MAX_PACKET_BYTES)
+                # Verify merge() checks each statement strictly against its OWN source even from a batched facts-0.json.
+                rule_sts = [s for s in sts if s['kind'] == 'rule']
+                r0, r1 = rule_sts[0], rule_sts[1]
+                for checker_dir, checker_name in [('spark', 'Spark/DeepSeek-V4.1-Flash-1017'), ('gemini', 'AGY/gemini-4-carbon-medium')]:
+                    d = rc.CACHE / 'results' / checker_dir
+                    d.mkdir(parents=True)
+                    (d / 'CHECKER').write_text(checker_name + '\n', 'utf-8')
+                    # r0 gets its own real quote; r1 gets r0's quote (cross-source contamination MUST fail closed to not_found).
+                    (d / 'facts-0.json').write_text(json.dumps([
+                        {'id': r0['id'], 'verdict': 'confirmed', 'quote': 'State 0 requires invoice retention for 3 years', 'note': 'ok'},
+                        {'id': r1['id'], 'verdict': 'confirmed', 'quote': 'State 0 requires invoice retention for 3 years', 'note': 'wrong source'},
+                    ]), 'utf-8')
+                with contextlib.redirect_stdout(io.StringIO()):
+                    rc.merge('en-US')
+                rec = json.loads((data / 'law' / 'en-US.review.json').read_text('utf-8'))['statements']
+                self.assertEqual({c['verdict'] for c in rec[r0['id']]['checks']}, {'confirmed'})
+                self.assertEqual({c['verdict'] for c in rec[r1['id']]['checks']}, {'not_found'})
+            finally:
+                rc.ROOT, rc.CACHE = kept
+
+    def test_openai_once_strips_think_and_parses_json(self):
+        """Local Spark OpenAI-compatible runner strips <think> blocks and parses JSON cleanly."""
+        from unittest import mock
+
+        class FakeResp:
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+            def read(self):
+                return json.dumps({
+                    'choices': [{'message': {'content': '<think>checking source...</think>\n[{"id":"rule-1234567890ab","verdict":"confirmed","quote":"keep for 3 years","note":"ok"}]'}}]
+                }).encode('utf-8')
+
+        with tempfile.TemporaryDirectory(dir=Path.home() / '.cache') as name:
+            tmp = Path(name)
+            pkt = tmp / 'facts-0.txt'
+            out = tmp / 'spark-facts-0.out'
+            pkt.write_text('prompt', 'utf-8')
+            with mock.patch.object(rc, '_load_vault_key', return_value='test-key'), \
+                 mock.patch.object(rc.urllib.request, 'urlopen', return_value=FakeResp()):
+                parsed = rc.openai_once('DeepSeek-V4.1-Flash-1017', pkt, out)
+            self.assertEqual(parsed, [{'id': 'rule-1234567890ab', 'verdict': 'confirmed', 'quote': 'keep for 3 years', 'note': 'ok'}])
 
 
 if __name__ == '__main__':
