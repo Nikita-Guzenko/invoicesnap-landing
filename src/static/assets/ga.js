@@ -28,7 +28,12 @@
      HeadlessChrome user agent as a bot, so a Playwright check needs a normal user agent; PostHog drops
      browsers with navigator.webdriver (Playwright sets it), so the test must hide that flag. */
 (function () {
-  var ID = 'G-X4TCVJMVEP';
+  var scriptEl = document.currentScript || document.querySelector('script[src="/assets/ga.js"]');
+  var srcMatch = /^https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=(G-[A-Z0-9]+)$/.exec(
+    (scriptEl && scriptEl.getAttribute('data-gtag-src')) || ''
+  );
+  var ID = srcMatch ? srcMatch[1] : 'G-X4TCVJMVEP';
+  var GTAG_SRC = srcMatch ? srcMatch[0] : 'https://www.googletagmanager.com/gtag/js?id=' + ID;
   // Analytics URLs contain public paths and validated campaign fields only; all other query/hash may contain credentials
   // (NIK-634 privacy review, 13 Nov 2026). Scrub nested replay frames and heatmap URL keys too.
   var CAMPAIGN_VALUES = {
@@ -178,7 +183,7 @@
     if (internal) config.traffic_type = 'internal';
     window.gtag('js', new Date());
     window.gtag('config', ID, config);
-    addScript('https://www.googletagmanager.com/gtag/js?id=' + ID);
+    addScript(GTAG_SRC);
     // Web vitals of real visits to GA4; CLS is sent x1000 so metric_value is a whole number.
     addScript('/assets/web-vitals.iife.js', function () {
       var wv = window.webVitals;

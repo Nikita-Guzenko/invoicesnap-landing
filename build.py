@@ -283,11 +283,11 @@ class Site:
         if "application/ld+json" not in text:
             graph = [self.web_page_node(url, tag, html.unescape(parsed.title).strip(), parsed.description), *self.entity_nodes()]
             if page["id"] == "support":
-                # The verified browser chat is the contact channel, not an invented mailbox (5 Dec 2026, NIK-863).
+                # Verified browser chat and approved support@invoicesnap.work mailbox (NIK-863, NIK-1050).
                 contact_id = f"{url}#contact"
                 graph[1]["contactPoint"] = {"@id": contact_id}
                 graph.append({"@type": "ContactPoint", "@id": contact_id, "contactType": "customer support",
-                              "url": "https://app.invoicesnap.work/support/chat"})
+                              "url": "https://app.invoicesnap.work/support/chat", "email": "support@invoicesnap.work"})
             block.append(json_ld(graph))
         if text.count("</head>") != 1:
             raise BuildError(f"{where}: expected exactly one </head>")

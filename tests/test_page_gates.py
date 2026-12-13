@@ -75,6 +75,19 @@ def check(folder):
         assert len(heads) == 1, f'{file}: expected exactly one <head>'
         head_nodes = list(nodes(heads[0]))
         head_ids = {id(n) for n in head_nodes}
+        assert id(ga[0]) in head_ids, f'{file}: deferred /assets/ga.js loader must sit inside <head>'
+        assert ga[0]['attrs'].get('data-gtag-src') == 'https://www.googletagmanager.com/gtag/js?id=G-X4TCVJMVEP', (
+            f'{file}: <script src="/assets/ga.js"> missing configured GA4 stream G-X4TCVJMVEP (NIK-1050)'
+        )
+        footers = [n for n in all_nodes if n['tag'] == 'footer']
+        assert len(footers) == 1, f'{file}: expected exactly one <footer>'
+        footer_mailtos = [
+            n for n in nodes(footers[0])
+            if n['tag'] == 'a'
+            and n['attrs'].get('href') == 'mailto:support@invoicesnap.work'
+            and text(n).strip() == 'support@invoicesnap.work'
+        ]
+        assert footer_mailtos, f'{file}: <footer> missing visible mailto:support@invoicesnap.work link (NIK-1050)'
         titles = [n for n in head_nodes if n['tag'] == 'title']
         assert len(titles) == 1 and text(titles[0]).strip(), f'{file}: non-empty <title> in <head> required'
         page_title = text(titles[0]).strip()
@@ -243,5 +256,48 @@ def test_img_missing_dimensions_rejected(tmp_path):
         raise AssertionError('Expected check() to fail when an <img> lacks width/height')
 
 
+def test_missing_ga4_stream_rejected(tmp_path):
+    import shutil
+    shutil.copytree(ROOT / 'dist', tmp_path / 'dist')
+    sample = tmp_path / 'dist' / 'invoice-template' / 'index.html'
+    original = sample.read_text(encoding='utf-8')
+    poisoned = original.replace(' data-gtag-src="https://www.googletagmanager.com/gtag/js?id=G-X4TCVJMVEP"', '', 1)
+    assert poisoned != original
+    sample.write_text(poisoned, encoding='utf-8')
+    try:
+        check(tmp_path / 'dist')
+    except AssertionError as exc:
+        assert 'missing configured GA4 stream G-X4TCVJMVEP' in str(exc)
+    else:
+        raise AssertionError('Expected check() to fail when a built page lacks G-X4TCVJMVEP in <head>')
+
+
+def test_missing_footer_mailto_rejected(tmp_path):
+    import shutil
+    shutil.copytree(ROOT / 'dist', tmp_path / 'dist')
+    sample = tmp_path / 'dist' / 'vi' / 'index.html'
+    original = sample.read_text(encoding='utf-8')
+    poisoned = original.replace('<a href="mailto:support@invoicesnap.work">support@invoicesnap.work</a>', '', 1)
+    assert poisoned != original
+    sample.write_text(poisoned, encoding='utf-8')
+    try:
+        check(tmp_path / 'dist')
+    except AssertionError as exc:
+        assert 'missing visible mailto:support@invoicesnap.work link' in str(exc)
+    else:
+        raise AssertionError('Expected check() to fail when a built page lacks footer mailto:support@invoicesnap.work')
+
+
 if __name__ == '__main__':
-    check(Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / 'dist')
+    import tempfile
+    target = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / 'dist'
+    check(target)
+    if target.resolve() == (ROOT / 'dist').resolve():
+        cache_dir = Path.home() / '.cache'
+        cache_dir.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=cache_dir, prefix='nik-1050-poison-') as td:
+            base = Path(td)
+            test_img_missing_dimensions_rejected(base / 'img')
+            test_missing_ga4_stream_rejected(base / 'ga4')
+            test_missing_footer_mailto_rejected(base / 'mailto')
+            print('PASS poison controls: missing img width/height, missing GA4 stream, and missing footer mailto rejected')
