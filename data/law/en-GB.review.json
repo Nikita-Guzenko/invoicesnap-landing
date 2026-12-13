@@ -1,8 +1,9 @@
 {
  "locale": "en-GB",
  "method": "Automated. Each checker model read the fetched source text on its own and did not see the other verdicts. No person reviewed these facts.",
- "updated": "2026-12-05",
+ "updated": "2026-12-13",
  "checkers": [
+  "AGY/claude-sonnet-5-5-high",
   "AGY/gemini-4-neon-high",
   "Codex/gpt-6.1-sol"
  ],
@@ -527,6 +528,30 @@
     }
    ]
   },
+  "prose-20f0151dd816": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Create or make an invoice for UK work. Free, with no account. PDF, Word and Excel in GBP on A4. Your form entries stay in your browser.",
+   "pages": [
+    "en-GB-invoice-generator#description"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Describes the tool and its formats. States no law, tax rule, rate or authority requirement."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Describes the invoice form's features, export formats, browser-only storage, and free no-account access."
+    }
+   ]
+  },
   "prose-231cd17805b7": {
    "type": "advice",
    "kind": "prose",
@@ -919,7 +944,7 @@
    "kind": "prose",
    "claim": "Prepare a quotation: Create a quote",
    "pages": [
-    "en-GB-invoice-generator#body[6]"
+    "en-GB-invoice-generator#body[8]"
    ],
    "checks": [
     {
@@ -1285,6 +1310,30 @@
     }
    ]
   },
+  "prose-617ac9a87554": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "How do I make an invoice online?",
+   "pages": [
+    "en-GB-invoice-generator#body[0]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "A heading question with no factual claim."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Question heading asking how to use the online invoice tool; makes no factual claim."
+    }
+   ]
+  },
   "prose-6327245c3a45": {
    "type": "advice",
    "kind": "prose",
@@ -1314,7 +1363,7 @@
    "kind": "prose",
    "claim": "PDF, Word and Excel",
    "pages": [
-    "en-GB-invoice-generator#body[4]"
+    "en-GB-invoice-generator#body[6]"
    ],
    "checks": [
     {
@@ -1869,7 +1918,7 @@
    "kind": "prose",
    "claim": "From the quotation to the completed job",
    "pages": [
-    "en-GB-invoice-generator#body[0]"
+    "en-GB-invoice-generator#body[2]"
    ],
    "checks": [
     {
@@ -1909,6 +1958,30 @@
      "date": "2026-12-05",
      "quote": "",
      "note": "Instruction to write an invoice."
+    }
+   ]
+  },
+  "prose-894f402b81f2": {
+   "type": "advice",
+   "kind": "prose",
+   "claim": "Fill in your business name and UK address, add the customer billing details, set the invoice number, service date and payment days, and enter each labour or materials line in pounds sterling. Use the buttons beside the live preview to make invoice files as an A4 PDF, editable Word document or Excel spreadsheet with no account.",
+   "pages": [
+    "en-GB-invoice-generator#body[1]"
+   ],
+   "checks": [
+    {
+     "checker": "AGY/claude-sonnet-5-5-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Instructions for filling in the form and using its buttons. No legal or tax claim."
+    },
+    {
+     "checker": "AGY/gemini-4-neon-high",
+     "verdict": "advice",
+     "date": "2026-12-13",
+     "quote": "",
+     "note": "Step-by-step instructions for filling out the form and exporting invoice files using the page buttons."
     }
    ]
   },
@@ -2309,7 +2382,7 @@
    "kind": "prose",
    "claim": "Check the details for your business",
    "pages": [
-    "en-GB-invoice-generator#body[2]"
+    "en-GB-invoice-generator#body[4]"
    ],
    "checks": [
     {
@@ -2453,7 +2526,7 @@
    "kind": "prose",
    "claim": "GBP · A4 · VAT. Your form entries stay in your browser.",
    "pages": [
-    "en-GB-invoice-generator#body[5]"
+    "en-GB-invoice-generator#body[7]"
    ],
    "checks": [
     {
@@ -3275,7 +3348,7 @@
    "kind": "prose",
    "claim": "Enter the VAT treatment that applies to your transaction. This tool creates document files in your browser; it does not submit a tax return or transmit a structured electronic invoice.",
    "pages": [
-    "en-GB-invoice-generator#body[3]"
+    "en-GB-invoice-generator#body[5]"
    ],
    "checks": [
     {
@@ -3321,30 +3394,6 @@
      "date": "2026-12-05",
      "quote": "",
      "note": "Marked form label."
-    }
-   ]
-  },
-  "prose-e143045fdeb1": {
-   "type": "advice",
-   "kind": "prose",
-   "claim": "Create a UK invoice. Free, with no account. PDF, Word and Excel. GBP, A4. Your form entries stay in your browser.",
-   "pages": [
-    "en-GB-invoice-generator#description"
-   ],
-   "checks": [
-    {
-     "checker": "AGY/gemini-4-neon-high",
-     "verdict": "advice",
-     "date": "2026-12-05",
-     "quote": "",
-     "note": "Describes the page's formats and browser-only storage."
-    },
-    {
-     "checker": "Codex/gpt-6.1-sol",
-     "verdict": "advice",
-     "date": "2026-12-05",
-     "quote": "",
-     "note": "Describes the page and its features."
     }
    ]
   },
@@ -3523,7 +3572,7 @@
    "kind": "prose",
    "claim": "Use pounds sterling and describe labour, materials and any agreed call-out charge on separate lines. The sample figures demonstrate the calculation; they are not recommended rates for a UK trade.",
    "pages": [
-    "en-GB-invoice-generator#body[1]"
+    "en-GB-invoice-generator#body[3]"
    ],
    "checks": [
     {
