@@ -234,11 +234,54 @@ def check(folder):
         'site.css base h1 must not set unconditional hyphens:auto (causes mid-word breaks on 390px/1440px Safari/Firefox)'
     )
     assert subpages >= 26, f'Expected at least 26 subpages, got {subpages}'
-    print(f'PASS {len(pages)} deferred analytics + social meta parity + lean icon + img dimension checks; {subpages} semantic/schema breadcrumbs and Updated/dateModified pairs')
+    sys.path.insert(0, str(ROOT))
+    import gate as tool_gate
+    core_floors = {
+        'invoice-generator': (1400, 832),
+        'invoice-template': (1800, 1137),
+        'receipt-generator': (1350, 600),
+        'invoice-template/proforma': (2000, 1250),
+    }
+    for rel_slug, (min_words, min_unique) in core_floors.items():
+        core_file = folder / rel_slug / 'index.html'
+        assert core_file.is_file(), f'missing core page {core_file}'
+        core_raw = core_file.read_text(encoding='utf-8')
+        core_tree = Page(core_raw).root
+        core_nodes = list(nodes(core_tree))
+        mains = [n for n in core_nodes if n['tag'] == 'main']
+        assert len(mains) == 1, f'{core_file}: expected one <main>'
+        words = sum(1 for tok in text(mains[0]).split() if any(ch.isalnum() for ch in tok))
+        assert words >= min_words, f'{core_file}: <main> has {words} words, expected >= {min_words} (NIK-1046)'
+        uniq_words = len(re.findall(r'[\w$%.,/-]+', ' '.join(tool_gate.parse(core_raw).unique)))
+        assert uniq_words >= min_unique, f'{core_file}: unique words={uniq_words}, expected >= {min_unique} (NIK-1046)'
+        faq_secs = [n for n in core_nodes if n['tag'] == 'section' and n['attrs'].get('id') == 'faq']
+        assert len(faq_secs) == 1, f'{core_file}: missing visible #faq section (NIK-1046)'
+        data_tables = [n for n in core_nodes if n['tag'] == 'table' and 'data' in (n['attrs'].get('class') or '').split()]
+        assert data_tables, f'{core_file}: missing structured <table class="data"> block (NIK-1046)'
+        core_graph = [json.loads(text(n)) for n in core_nodes if n['tag'] == 'script' and n['attrs'].get('type') == 'application/ld+json']
+        core_schema = [item for data in core_graph for item in data.get('@graph', [data])]
+        faq_ld = [n for n in core_schema if n.get('@type') == 'FAQPage' and len(n.get('mainEntity') or []) >= 5]
+        assert len(faq_ld) == 1, f'{core_file}: missing FAQPage JSON-LD with >=5 Q&A items (NIK-1046)'
+    print(f'PASS {len(pages)} deferred analytics + social meta parity + lean icon + img dimension + 4 core FAQ/word gates; {subpages} semantic/schema breadcrumbs and Updated/dateModified pairs')
 
 
 def test_built_page_gates():
     check(ROOT / 'dist')
+
+
+def test_core_faq_missing_rejected(tmp_path):
+    import shutil
+    shutil.copytree(ROOT / 'dist', tmp_path / 'dist')
+    hub = tmp_path / 'dist' / 'invoice-template' / 'index.html'
+    poisoned = hub.read_text(encoding='utf-8').replace('"@type": "FAQPage"', '"@type": "Thing"', 1)
+    assert poisoned != hub.read_text(encoding='utf-8')
+    hub.write_text(poisoned, encoding='utf-8')
+    try:
+        check(tmp_path / 'dist')
+    except AssertionError as exc:
+        assert 'missing FAQPage JSON-LD' in str(exc)
+    else:
+        raise AssertionError('Expected check() to fail when FAQPage JSON-LD is missing on a core URL')
 
 
 def test_img_missing_dimensions_rejected(tmp_path):
@@ -297,7 +340,8 @@ if __name__ == '__main__':
         cache_dir.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=cache_dir, prefix='nik-1050-poison-') as td:
             base = Path(td)
+            test_core_faq_missing_rejected(base / 'faq')
             test_img_missing_dimensions_rejected(base / 'img')
             test_missing_ga4_stream_rejected(base / 'ga4')
             test_missing_footer_mailto_rejected(base / 'mailto')
-            print('PASS poison controls: missing img width/height, missing GA4 stream, and missing footer mailto rejected')
+            print('PASS poison controls: missing core FAQPage, missing img width/height, missing GA4 stream, and missing footer mailto rejected')
