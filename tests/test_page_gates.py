@@ -338,6 +338,10 @@ def check(folder):
         'invoice-template/canva': (1400, 800),
         'invoice-template/google-docs': (1500, 900),
         'invoice-template/excel': (1800, 1100),
+        'invoice-template/word': (1700, 1200),
+        'invoice-template/pdf': (1500, 1000),
+        'invoice-template/google-sheets': (1500, 1000),
+        'receipt-template/word': (1550, 1100),
         'guides/field-service-management-software': (3175, 2500),
         'guides/what-is-an-invoice': (1800, 1400),
         'for/free-billing-software': (1800, 1400),
@@ -366,7 +370,14 @@ def check(folder):
             f'compare/invoicesnap-vs-quickbooks missing reciprocal link to /{cmp_slug}/ outside #more-tools (NIK-1049)'
         )
     hub_raw = (folder / 'invoice-template' / 'index.html').read_text(encoding='utf-8')
-    for fmt_href in ('/invoice-template/canva/', '/invoice-template/google-docs/', '/invoice-template/excel/'):
+    for fmt_href in (
+        '/invoice-template/canva/',
+        '/invoice-template/google-docs/',
+        '/invoice-template/excel/',
+        '/invoice-template/word/',
+        '/invoice-template/pdf/',
+        '/invoice-template/google-sheets/',
+    ):
         assert f'href="{fmt_href}"' in hub_raw, f'invoice-template hub missing link to {fmt_href} (NIK-1047)'
     for rel_slug, (min_words, min_unique) in core_floors.items():
         core_file = folder / rel_slug / 'index.html'
@@ -389,7 +400,7 @@ def check(folder):
         min_faqs = 7 if rel_slug == 'compare/invoicesnap-vs-quickbooks' else (6 if rel_slug in compare_slugs else 5)
         faq_ld = [n for n in core_schema if n.get('@type') == 'FAQPage' and len(n.get('mainEntity') or []) >= min_faqs]
         assert len(faq_ld) == 1, f'{core_file}: missing FAQPage JSON-LD with >={min_faqs} Q&A items (NIK-1046/NIK-1049)'
-    print(f'PASS {len(pages)} deferred analytics + social meta parity + lean icon + img dimension + 16 core/format/guide/compare FAQ/word gates; {subpages} semantic/schema breadcrumbs and Updated/dateModified pairs')
+    print(f'PASS {len(pages)} deferred analytics + social meta parity + lean icon + img dimension + {len(core_floors)} core/format/guide/compare FAQ/word gates; {subpages} semantic/schema breadcrumbs and Updated/dateModified pairs')
 
 
 def test_built_page_gates():
